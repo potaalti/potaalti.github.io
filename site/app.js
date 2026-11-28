@@ -2038,6 +2038,7 @@ function durumYukle(zorla = false) {
   S.durum.zaman = Date.now();
   Promise.all([
     durumGetir('meta', 'data/meta.json'),
+    durumGetir('telefon', 'data/telefon.json'),
     durumGetir('canli', `${KAYNAK}/hafta/index.json`),
     durumGetir('avrupa', 'data/avrupa/index.json'),
     durumGetir('seyirciTbl', 'data/tbl/seyirci.json'),
@@ -2104,6 +2105,14 @@ function gorunumDurum() {
   const canliIso = d.canli?.guncelleme;
   satirlar.push(satir(suren.length ? yas(canliIso, 10, 20) : 'gri', 'Telefon · TBL/BSL canlı skor', sureYazisi(dkOnce(canliIso)),
     suren.length ? `${suren.length} maç sürüyor: 3 dakikada bir güncellenmeli` : 'Şu an maç yok (maç saatinde 3 dakikada bir)'));
+  // Telefonun eski TBL görevi (site/data/telefon.json, telefon saat başı yazar): son kayıtları; 2026-11-28 telefon günlerce TBL
+  // verisi gönderemedi ve uzaktan görülemedi
+  const tf = d.telefon;
+  if (tf?.zaman) {
+    satirlar.push(satir(tf.tblKayitYasi == null ? 'kirmizi' : yas(tf.zaman, 90, 180), 'Telefon · TBL görevi',
+      `${tf.tblDongu ? 'maç döngüsü çalışıyor' : 'döngü yok'} · ${sureYazisi(dkOnce(tf.zaman))}`,
+      `Son TBL gönderisi: ${esc(tf.tblSonCommit || '-')}<br><code style="white-space:pre-wrap;font-size:.72rem">${esc((tf.tblKayit ?? []).slice(-8).join(' ⏎ '))}</code>`));
+  }
   // GitHub işleri
   const isler = d.isler?.workflow_runs ?? [];
   const isSatiri = (ad, aciklama, sari, kirmizi) => {

@@ -127,6 +127,33 @@ guncelle() {
       # Liderler ve seyirci sayıları sadece günde 2 kezlik tam güncellemede (seyirci Cumartesi–Salı dışında atlanır)
       timeout 900 python veri/uret.py $([ $gunluk = 1 ] && echo --gunluk) > /dev/null || echo "Puan tablosu ve liderler üretilemedi"
     fi
+    # Telefonun durumu (2026-11-28: telefon 22 Kasım'dan beri TBL verisi gönderemiyordu, uzaktan görülemedi): saatlik turda
+    # eski TBL görevinin son kayıtları ve döngünün durumu site/data/telefon.json'a yazılır (yönetici Durum sayfasında görünür)
+    if [ $gunluk = 1 ] || [ $saatlik = 1 ]; then
+      python - "$HOME/tbl-guncelle.log" "$HOME/.tbl-mac-dongusu.pid" "$HOME/tbl-fantezi" > site/data/telefon.json <<'PY' || rm -f site/data/telefon.json
+import json, os, subprocess, sys, time
+log, pid, depo = sys.argv[1:4]
+def oku(yol, n=25):
+    try:
+        return [s.rstrip() for s in open(yol, encoding="utf-8", errors="replace").readlines()[-n:]]
+    except OSError:
+        return []
+def calisiyor():
+    try:
+        os.kill(int(open(pid).read().strip()), 0)
+        return True
+    except Exception:
+        return False
+def git(*a):
+    try:
+        return subprocess.run(["git", "-C", depo, *a], capture_output=True, text=True, timeout=20).stdout.strip()
+    except Exception:
+        return ""
+print(json.dumps({"zaman": time.strftime("%Y-%m-%dT%H:%M:%S"), "tblDongu": calisiyor(),
+                  "tblKayitYasi": int(time.time() - os.path.getmtime(log)) if os.path.exists(log) else None,
+                  "tblSonCommit": git("log", "-1", "--format=%ci %s"), "tblKayit": oku(log)}, ensure_ascii=False, indent=1))
+PY
+    fi
     git add site/data site/bsl/data site/tbl/data
     if git diff --cached --quiet; then
       { [ $gunluk = 1 ] || [ $saatlik = 1 ]; } && echo "değişiklik yok"

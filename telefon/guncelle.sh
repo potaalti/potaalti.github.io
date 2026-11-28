@@ -15,6 +15,10 @@ GUNLUK_KAYIT="$HOME/.pota-alti-gunluk"
 GUNLUK_SAATLER="12 23"
 
 cd "$DEPO" || exit 1
+# Yarıda kalan git işleminin kilitleri (2026-11-28: TBL deposunda 6 gün kalmıştı): 1 dakikadan eskiler iki depoda da silinir
+for d in "$DEPO" "$HOME/tbl-fantezi"; do
+  find "$d/.git" -maxdepth 3 -name '*.lock' -mmin +1 -print -delete 2>/dev/null | sed "s/^/$(date '+%F %T') eski git kilidi silindi: /" >> "$LOG"
+done
 
 # Eski TBL Fantezi görevinin (canlı skorların kaynağı, ~/tbl-fantezi/telefon/guncelle.sh) bekçisi: maç döngüsü takılırsa
 # (nabzı 10 dakikadan eski; eski betikte nabız yoksa döngünün başladığı an) durdurulur ve o depo güncellenir ki

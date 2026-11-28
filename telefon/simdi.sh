@@ -19,6 +19,10 @@ fi
 termux-wake-lock 2>/dev/null  # güncelleme sürerken telefon uyumasın (maç döngüsü kendi kilidini ayrıca tutar)
 
 echo "0/4 Kontroller…"
+# Yarıda kalmış git işlemlerinin kilitleri (2026-11-28: TBL deposunda .git/index.lock 6 gün kaldı, hiçbir şey gönderilemedi)
+for d in "$TBL" "$APP"; do
+  for k in $(find "$d/.git" -maxdepth 3 -name '*.lock' -mmin +1 2>/dev/null); do rm -f "$k" && iyi "Eski git kilidi silindi: ${k#$HOME/}"; done
+done
 if timeout 20 curl -fsS -o /dev/null https://github.com; then iyi "İnternet"; else kotu "İnternet yok (Wi-Fi / mobil veri açık mı?)"; fi
 if [ -d "$TBL/.git" ]; then
   (cd "$TBL" && git rebase --abort 2>/dev/null; git config core.fileMode false; timeout 120 git fetch -q origin && git reset -q --hard origin/main) \
@@ -35,8 +39,8 @@ if (cd "$APP" && timeout 60 git push --dry-run -q origin HEAD:main 2>/dev/null);
 echo "1/4 TBL ve BSL canlı skorlar, TBL verileri…"
 if [ -d "$TBL" ]; then
   bash "$TBL/telefon/guncelle.sh" tam
-  if tail -n 5 "$HOME/tbl-guncelle.log" | grep -q "GitHub'a gönderildi\|atladı"; then iyi "TBL verileri gönderildi"
-  elif tail -n 5 "$HOME/tbl-guncelle.log" | grep -q "HATA\|Gönderilemedi\|Traceback\|Error"; then kotu "TBL güncellemesi başarısız"
+  if tail -n 6 "$HOME/tbl-guncelle.log" | grep -q "HATA\|fatal\|Gönderilemedi\|Traceback\|Error"; then kotu "TBL güncellemesi başarısız"
+  elif tail -n 6 "$HOME/tbl-guncelle.log" | grep -q "GitHub'a gönderildi"; then iyi "TBL verileri gönderildi"
   else iyi "TBL verileri güncel (değişiklik yok)"; fi
   tail -n 4 "$HOME/tbl-guncelle.log" | sed 's/^/     /'
 fi

@@ -1,0 +1,33 @@
+{
+ "zaman": "2026-11-28T23:52:32",
+ "tblDongu": false,
+ "tblKayitYasi": 133,
+ "tblSonCommit": "2026-11-28 23:50:17 +0300 Veriler güncellendi (telefon)",
+ "tblKayit": [
+  "Güncel TBL haftası: 13",
+  "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
+  "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
+  "  Hafta 9: 8/8 maç bitti, 190 oyuncu",
+  "  Hafta 10: 8/8 maç bitti, 189 oyuncu",
+  "  Hafta 11: 8/8 maç bitti, 189 oyuncu",
+  "  Hafta 12: 8/8 maç bitti, 188 oyuncu",
+  "  Hafta 13: 7/8 maç bitti, 167 oyuncu",
+  "BSL: güncel hafta 9, 30 haftanın maçları yazıldı",
+  "Oyuncu rehberi: 260 oyuncu. Tamamlandı.",
+  "fatal: Unable to create '/data/data/com.termux/files/home/tbl-fantezi/.git/index.lock': File exists.",
+  "",
+  "Another git process seems to be running in this repository, or the lock file may be stale",
+  "=== 2026-11-28 23:50 ===",
+  "Güncel TBL haftası: 13",
+  "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
+  "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
+  "  Hafta 9: 8/8 maç bitti, 190 oyuncu",
+  "  Hafta 10: 8/8 maç bitti, 189 oyuncu",
+  "  Hafta 11: 8/8 maç bitti, 189 oyuncu",
+  "  Hafta 12: 8/8 maç bitti, 188 oyuncu",
+  "  Hafta 13: 7/8 maç bitti, 167 oyuncu",
+  "BSL: güncel hafta 9, 30 haftanın maçları yazıldı",
+  "Oyuncu rehberi: 260 oyuncu. Tamamlandı.",
+  "GitHub'a gönderildi."
+ ]
+}

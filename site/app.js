@@ -254,7 +254,10 @@ function gorunumMac(lig, id) {
   if (!liste && (kutu === undefined || (!kutu && (!t || (haftaNo && !macListesi(lig, haftaNo)))))) return '<p class="bos">Yükleniyor…</p>';
   if (!liste && !kutu) return '<p class="bos">Maç bulunamadı.</p>';
   // Maç listesi (dakikada bir yenilenir) canlıyken kutu skordan daha güncel olabilir
-  const m = liste ?? { id, hafta: kutu.hafta, tarih: kutu.tarih, durum: kutu.durum, ev: kutu.ev.ad, dep: kutu.dep.ad, evSkor: kutu.evSkor, depSkor: kutu.depSkor, salon: kutu.salon, yayin: kutu.yayin };
+  const m0 = liste ?? { id, hafta: kutu.hafta, tarih: kutu.tarih, durum: kutu.durum, ev: kutu.ev.ad, dep: kutu.dep.ad, evSkor: kutu.evSkor, depSkor: kutu.depSkor, salon: kutu.salon, yayin: kutu.yayin };
+  // Canlıda liste ile kutu skor farklı anlarda yenilenir: üstteki skor ikisinden ilerde olanı (skor yalnız artar)
+  const m = m0.durum === 'canli' && kutu ? { ...m0, evSkor: String(Math.max(Number(m0.evSkor) || 0, Number(kutu.ev?.skor) || 0)),
+    depSkor: String(Math.max(Number(m0.depSkor) || 0, Number(kutu.dep?.skor) || 0)) } : m0;
   const hafta = m.hafta ?? kutu?.hafta;
   const durum = m.durum === 'canli' ? `<span class="canli-yazi">${canliYazisi(m)}</span>` : m.durum === 'bitti' ? 'Maç sonu' : saatYazisi(m.tarih);
   const bilgi = [gunSaat(m.tarih), m.salon, m.yayin].filter(Boolean).map(esc).join(' · ');
@@ -275,7 +278,8 @@ function gorunumMac(lig, id) {
   const benim = takimim(lig);
   return `${ust}${ME.macGovdesi(kutu, {
     yayin: macYayinVerisi(lig, m),
-    canli, sirala: S.ui.kutuSirala, donem: S.ui.kutuDonem, takimIst: takimIstatistigi(lig, kutu.id), tempoOrt: ME.ligTempoOrtalamasi(ligVerisi(lig, 'takimlar')?.takimlar), takimlar: ligVerisi(lig, 'takimlar')?.takimlar,
+    canli, canliSkor: m.durum === 'canli' ? { ev: m.evSkor, dep: m.depSkor, periyot: m.canliDurum?.periyot } : null,
+    sirala: S.ui.kutuSirala, donem: S.ui.kutuDonem, takimIst: takimIstatistigi(lig, kutu.id), tempoOrt: ME.ligTempoOrtalamasi(ligVerisi(lig, 'takimlar')?.takimlar), takimlar: ligVerisi(lig, 'takimlar')?.takimlar,
     ileriDosya: kutu.ev.ileri ? null : ileriIstatistigi(lig, kutu.id), fark: S.farklar[id],
     takimBasligi: t => takimLinki(lig, t.ad),
     oyuncuAdi: o => (String(o.id).startsWith('fiba-') ? esc(o.ad) : `<a href="#/oyuncu/${lig}/${o.id}" class="oyuncu-link">${esc(o.ad)}</a>`),

@@ -76,14 +76,30 @@ function kutuSkorTablosu(t, takim, a, koc) {
     <thead><tr><th>Oyuncu</th>${kutuBasligi(a.sirala)}</tr></thead>
     <tbody>${satirlar}${takimSatiri(takim)}<tr class="toplam"><th>Toplam</th>${kutuToplami(oyuncular, takim)}</tr></tbody></table></div></div>`;
 }
+// Canlı maçta kutu skor dosyası maç listesinden geride kalabilir (ikisi ayrı yenilenir; kullanıcı 2026-11-28: üstte 29-35, tabloda
+// 26-31 ve Ç2 0). a.canliSkor { ev, dep, periyot } verilirse toplam ikisinin büyüğü olur, oynanan çeyrek de toplamdan önceki
+// çeyrekler çıkarılarak yazılır.
+function canliCeyrekler(t, toplam, periyot) {
+  const c = [...(t.ceyrekler ?? [])];
+  const skor = Math.max(Number(t.skor) || 0, Number(toplam) || 0);
+  if (!periyot) return { c, skor };
+  const i = periyot - 1;
+  while (c.length <= i) c.push(0);
+  const digerleri = c.reduce((s, v, j) => (j === i ? s : s + (Number(v) || 0)), 0);
+  if (skor - digerleri >= (Number(c[i]) || 0)) c[i] = skor - digerleri;
+  return { c, skor };
+}
 function ceyrekTablosu(k, a) {
-  const n = Math.max(k.ev.ceyrekler?.length ?? 0, k.dep.ceyrekler?.length ?? 0);
+  const cs = a?.canliSkor;
+  const ev = cs ? canliCeyrekler(k.ev, cs.ev, cs.periyot) : { c: k.ev.ceyrekler ?? [], skor: k.ev.skor };
+  const dep = cs ? canliCeyrekler(k.dep, cs.dep, cs.periyot) : { c: k.dep.ceyrekler ?? [], skor: k.dep.skor };
+  const n = Math.max(ev.c.length, dep.c.length);
   if (!n) return '';
   const hucre = i => (i < 4 ? `Ç${i + 1}` : `U${i - 3}`);
-  const satir = t => `<tr><th>${a ? a.takimBasligi(t) : esc(baslik(t.ad))}</th>${Array.from({ length: n }, (_, i) => `<td>${t.ceyrekler?.[i] ?? '–'}</td>`).join('')}<td><b>${t.skor ?? 0}</b></td></tr>`;
+  const satir = (t, d) => `<tr><th>${a ? a.takimBasligi(t) : esc(baslik(t.ad))}</th>${Array.from({ length: n }, (_, i) => `<td>${d.c[i] ?? '–'}</td>`).join('')}<td><b>${d.skor ?? 0}</b></td></tr>`;
   return `<div class="kart"><div class="tablo-kap"><table class="kutu ceyrek">
     <thead><tr><th></th>${Array.from({ length: n }, (_, i) => `<td>${hucre(i)}</td>`).join('')}<td>T</td></tr></thead>
-    <tbody>${satir(k.ev)}${satir(k.dep)}</tbody></table></div></div>`;
+    <tbody>${satir(k.ev, ev)}${satir(k.dep, dep)}</tbody></table></div></div>`;
 }
 
 // Maç sayfasının kutu skor bölümü (başlık kartından sonrası). Ayarlar:

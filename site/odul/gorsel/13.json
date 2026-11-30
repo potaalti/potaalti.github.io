@@ -1,0 +1,94 @@
+{
+ "hafta": 13,
+ "guncelleme": "2026-11-30T13:29:11.360Z",
+ "notlar": [
+  "Ahmet Arda Aydın (Cedi Osman Basketbol): formalı fotoğrafı yok, TBF'de vesikalık var"
+ ],
+ "gorseller": [
+  {
+   "dosya": "01-13-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "13. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-josh-sharkey.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Josh Sharkey",
+   "takim": "DARÜŞŞAFAKA",
+   "vp": 34
+  },
+  {
+   "dosya": "03-yerli-mvp-samet-geyik.jpg",
+   "tur": "yerli",
+   "baslik": "Yerli MVP",
+   "oyuncu": "Samet Geyik",
+   "takim": "GAZİANTEP BASKETBOL",
+   "vp": 28
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-sam-sessoms.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Sam Sessoms",
+   "takim": "YALOVA HAREM SPOR",
+   "vp": 31
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-emir-adiguzel.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Emir Adıgüzel",
+   "takim": "TED ANKARA KOLEJLİLER",
+   "vp": 20
+  },
+  {
+   "dosya": "06-yerli-5.jpg",
+   "tur": "besli",
+   "baslik": "Yerli 5",
+   "oyuncular": [
+    "Umut Geçen",
+    "Kaan Sarıaslan",
+    "Ömercan Engin",
+    "Samet Geyik",
+    "Tolga Kaan Birer"
+   ]
+  },
+  {
+   "dosya": "07-yabanci-5.jpg",
+   "tur": "besli",
+   "baslik": "Yabancı 5",
+   "oyuncular": [
+    "Josh Sharkey",
+    "Jacob Pullen",
+    "Tobin Carberry",
+    "DeAndre Pinckney",
+    "Eric Buckner"
+   ]
+  },
+  {
+   "dosya": "08-mansiyon-5-i-i.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – I",
+   "oyuncular": [
+    "Brandon Jefferson",
+    "Keshun Sherrill",
+    "TreVion Crews",
+    "Arda Aydın",
+    "İsmail Karabilen"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5-i-ii.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – II",
+   "oyuncular": [
+    "Fred Cleveland",
+    "Erdem İlter",
+    "Tyler Harris",
+    "Kruize Pinkins",
+    "Koray Çekici"
+   ]
+  }
+ ]
+}

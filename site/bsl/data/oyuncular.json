@@ -4690,7 +4690,7 @@
   "takimKod": "TOF",
   "ulke": "TÜRKİYE",
   "turk": true,
-  "aktif": true,
+  "aktif": false,
   "mac": 0,
   "vpOrt": 0,
   "sayiOrt": 0,

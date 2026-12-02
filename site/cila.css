@@ -698,4 +698,4 @@ h3 small.koc { font-weight: 500; font-size: .78rem; color: var(--soluk); margin-
 .tl-ara { flex: 1; min-width: 140px; max-width: 260px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); font: inherit; font-size: .9rem; }
 .lider-listesi li.bulunan { background: color-mix(in srgb, var(--vurgu) 14%, transparent); border-radius: 8px; }
 .lider-listesi li.bulunan.ikinci { background: color-mix(in srgb, #f59e0b 24%, transparent); }
-.lider-listesi li.tl-ayrac { justify-content: center; color: var(--soluk); padding: 0; min-height: 0; border-top: 0; line-height: 1; }
+.lider-listesi li.tl-ayrac, .izgara.esit .lider-listesi li.tl-ayrac { justify-content: center; color: var(--soluk); padding: 0; min-height: 0; border-top: 0; line-height: 1; }

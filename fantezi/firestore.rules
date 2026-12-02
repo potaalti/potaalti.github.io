@@ -353,6 +353,15 @@ service cloud.firestore {
       allow delete: if request.auth != null && (request.auth.uid == uid || yonetici());
     }
 
+    // ---------- Pota Altı: arama ve Gelişmiş istatistikleri görecek mailler (belge adı: küçük harfle mail) ----------
+    // Yönetici ekler/siler; giriş yapan yalnız kendi mailinin listede olup olmadığına bakabilir
+    match /izinliler/{eposta} {
+      allow get: if yonetici()
+        || (google() && request.auth.token.email_verified == true && request.auth.token.email.lower() == eposta);
+      allow list, delete: if yonetici();
+      allow create, update: if yonetici() && request.resource.data.keys().hasOnly(['eklenme']);
+    }
+
     // ---------- Sunucu saati (geri sayımın herkeste aynı olması için) ----------
     match /saat/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;

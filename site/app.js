@@ -100,7 +100,7 @@ function aktifMenu() {
 const menuListesi = () => [...MENU.slice(0, 4), ['avrupa', 'Avrupa', '🌍'], ...MENU.slice(4)];
 function menuCiz() {
   const aktif = aktifMenu();
-  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['dogum', 'Doğum günleri', '🎂']] : [])].map(([y, ad, ikon]) => `<a href="#/${y}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`).join('');
+  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['dogum', 'Doğum günleri', '🎂'], ['uyeler', 'Üyeler', '🔑']] : [])].map(([y, ad, ikon]) => `<a href="#/${y}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`).join('');
   $('#alt-menu').innerHTML = menuListesi().map(([y, ad, ikon]) => `<a href="#/${y}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`).join('');
 }
 
@@ -134,6 +134,7 @@ function gorunum() {
     case 'izle': return `<div class="dar">${gorunumIzle(a)}</div>`;
     case 'durum': return `<div class="dar">${gorunumDurum()}</div>`;
     case 'istatistik': return `<div class="dar">${gorunumIstatistik()}</div>`;
+    case 'uyeler': return `<div class="dar">${gorunumUyeler()}</div>`;
     case 'dogum': return `<div class="dar">${gorunumDogum()}</div>`;
     case 'avrupa': return `<div class="dar">${gorunumAvrupa(a, b, rota()[3])}</div>`;
     case 'fantezi':
@@ -312,6 +313,15 @@ async function fanteziOturumu(apiKey) {
     return kayit && !kayit.isAnonymous ? kayit : null;
   } finally { db.close(); }
 }
+async function oturumJetonu(u, fb) {
+  const jeton = u.stsTokenManager?.accessToken;
+  if (jeton && (u.stsTokenManager.expirationTime ?? 0) >= Date.now() + 60e3) return jeton;
+  const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${fb.apiKey}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: u.stsTokenManager.refreshToken }),
+  });
+  return (await r.json()).id_token;
+}
 async function yoneticiyiTani() {
   try {
     if (yoneticiMi() || sessionStorage.getItem('potaAltiYoneticiBakildi')) return;
@@ -319,14 +329,7 @@ async function yoneticiyiTani() {
     const { firebaseConfig: fb } = await import('./tbl/config.js');
     const u = await fanteziOturumu(fb.apiKey);
     if (!u) return;
-    let jeton = u.stsTokenManager?.accessToken;
-    if (!jeton || (u.stsTokenManager.expirationTime ?? 0) < Date.now() + 60e3) {
-      const r = await fetch(`https://securetoken.googleapis.com/v1/token?key=${fb.apiKey}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: u.stsTokenManager.refreshToken }),
-      });
-      jeton = (await r.json()).id_token;
-    }
+    const jeton = await oturumJetonu(u, fb);
     const belge = (yol, yetki) => fetch(`https://firestore.googleapis.com/v1/projects/${fb.projectId}/databases/(default)/documents/${yol}`,
       yetki ? { headers: { Authorization: `Bearer ${jeton}` } } : {}).then(r => r.json());
     const takim = (await belge(`uyeler/${u.uid}`, true)).fields?.takim?.stringValue;
@@ -336,6 +339,132 @@ async function yoneticiyiTani() {
     localStorage.setItem('potaAltiYonetici', '1');
     ciz();
   } catch { /* gizli pencere ya da bağlantı yok: sekme görünmez */ }
+}
+
+// ---------- Google girişi (kullanıcı 2026-12-02): liderlerde arama ve Gelişmiş; fantezi ligindekilere ve yöneticinin
+// eklediği maillere (Üyeler sayfası; Firestore izinliler/{mail}, herkese açık dosyada durmaz) ----------
+// Oturum fantezi ile ortaktır (aynı site, aynı Firebase projesi): fantezide giren burada da girmiş sayılır, buradan giren orada da.
+// Yalnız görünümü açar/kapatır; istatistik dosyaları herkese açık.
+const GIRIS_ANAHTARI = 'potaAltiGiris';
+const girisliMi = () => { try { return yoneticiMi() || localStorage.getItem(GIRIS_ANAHTARI) === '1'; } catch { return false; } };
+const girisDugmesi = ne => {
+  girisHazirla().catch(() => {});
+  return `<button class="ld-sec" data-is="giris">🔒 ${S.oturum ? 'Bu hesap üye değil · başka hesapla gir' : `${ne} için giriş yap`}</button>`;
+};
+const firestoreAdresi = (fb, yol) => `https://firestore.googleapis.com/v1/projects/${fb.projectId}/databases/(default)/documents/${yol}`;
+async function girisAyarlari() {
+  return (await Promise.all([import('./tbl/config.js'), import('./bsl/config.js')]))
+    .map(m => m.firebaseConfig).filter(fb => !String(fb.apiKey).startsWith('BURAYA'));
+}
+// true: fantezi üyesi ya da maili listede; false: değil; null: bakılamadı (bağlantı yok)
+async function izinliMi(u, fb) {
+  try {
+    const basliklar = { headers: { Authorization: `Bearer ${await oturumJetonu(u, fb)}` } };
+    const uye = await fetch(firestoreAdresi(fb, `uyeler/${u.uid}`), basliklar);
+    if (uye.ok) return true;
+    const eposta = String(u.email ?? '').trim().toLowerCase();
+    const izin = eposta ? await fetch(firestoreAdresi(fb, `izinliler/${encodeURIComponent(eposta)}`), basliklar) : null;
+    if (izin?.ok) return true;
+    return [uye, izin].some(r => r && (r.status >= 500 || r.status === 429 || r.status === 401)) ? null : false;
+  } catch { return null; }
+}
+async function girisiTani() {
+  try {
+    const once = `${girisliMi()}|${!!S.oturum}`;
+    const oturumlar = (await Promise.all((await girisAyarlari()).map(async fb => [await fanteziOturumu(fb.apiKey), fb]))).filter(([u]) => u);
+    S.oturum = oturumlar.length > 0;
+    const izinler = await Promise.all(oturumlar.map(([u, fb]) => izinliMi(u, fb)));
+    if (izinler.includes(true)) localStorage.setItem(GIRIS_ANAHTARI, '1');
+    else if (!izinler.includes(null)) localStorage.removeItem(GIRIS_ANAHTARI); // bağlantı yoksa son bilinen durum kalır
+    if (once !== `${girisliMi()}|${!!S.oturum}`) ciz();
+  } catch { /* gizli pencere */ }
+}
+// Firebase yalnız giriş düğmesi görününce yüklenir; tıklamada hazır olmazsa tarayıcı açılır pencereyi engelleyebilir
+let girisModulu = null;
+function girisHazirla() {
+  girisModulu ??= (async () => {
+    const [{ initializeApp }, A, { firebaseConfig }] = await Promise.all([
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'), import('./tbl/config.js')]);
+    return { A, auth: A.getAuth(initializeApp(firebaseConfig)) };
+  })().catch(e => { girisModulu = null; throw e; }); // bağlantı yoksa sonraki denemede yeniden
+  return girisModulu;
+}
+async function girisYap() {
+  try {
+    const { A, auth } = await girisHazirla();
+    const saglayici = new A.GoogleAuthProvider();
+    saglayici.setCustomParameters({ prompt: 'select_account' });
+    await A.signInWithPopup(auth, saglayici);
+    await girisiTani();
+    ciz();
+  } catch (e) {
+    if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e?.code)) return;
+    alert(e?.code === 'auth/popup-blocked' ? 'Tarayıcı giriş penceresini engelledi. Açılır pencerelere izin verip tekrar dene.' : 'Giriş yapılamadı. İnternetini kontrol edip tekrar dene.');
+  }
+}
+async function cikisYap() {
+  if (!confirm('Çıkış yapılsın mı? Fantezi oturumun da kapanır.')) return;
+  try {
+    const { A, auth } = await girisHazirla();
+    await auth.authStateReady();
+    if (auth.currentUser && !auth.currentUser.isAnonymous) await A.signOut(auth);
+    for (const k of [GIRIS_ANAHTARI, 'potaAltiYonetici', 'potaAltiTakimim-tbl']) localStorage.removeItem(k);
+    S.oturum = false;
+    S.uyeler = null;
+    ciz();
+  } catch { alert('Çıkış yapılamadı. İnternetini kontrol edip tekrar dene.'); }
+}
+
+// ---------- Üyeler (yönetici): arama ve Gelişmiş'i görecek mailler ----------
+async function uyeIstegi(yol, secenek = {}) {
+  const { firebaseConfig: fb } = await import('./tbl/config.js');
+  const u = await fanteziOturumu(fb.apiKey);
+  if (!u) throw new Error('Önce TBL Fantezi\'de yönetici hesabınla giriş yap.');
+  const r = await fetch(firestoreAdresi(fb, yol), { ...secenek, headers: { Authorization: `Bearer ${await oturumJetonu(u, fb)}`, 'Content-Type': 'application/json' } });
+  if (r.status === 403) throw new Error('İzin verilmedi: Firebase kuralı henüz yayınlanmamış olabilir.');
+  if (!r.ok) throw new Error(`Sunucu hatası (${r.status}).`);
+  return r.json();
+}
+async function uyeleriYukle() {
+  S.uyeYukleniyor = true;
+  try {
+    const liste = [];
+    let devam = '';
+    do {
+      const d = await uyeIstegi(`izinliler?pageSize=300${devam ? `&pageToken=${encodeURIComponent(devam)}` : ''}`);
+      liste.push(...(d.documents ?? []).map(b => b.name.split('/').pop()));
+      devam = d.nextPageToken ?? '';
+    } while (devam);
+    S.uyeler = liste.sort((x, y) => x.localeCompare(y));
+    S.uyeHata = null;
+  } catch (e) { S.uyeHata = e.message; S.uyeler ??= []; }
+  S.uyeYukleniyor = false;
+  ciz();
+}
+async function uyeIsle(islem, epostalar) {
+  if (S.uyeYukleniyor) return;
+  S.uyeYukleniyor = true;
+  try {
+    for (const e of epostalar) {
+      const yol = `izinliler/${encodeURIComponent(e)}`;
+      if (islem === 'sil') await uyeIstegi(yol, { method: 'DELETE' });
+      else await uyeIstegi(yol, { method: 'PATCH', body: JSON.stringify({ fields: { eklenme: { timestampValue: new Date().toISOString() } } }) });
+    }
+    if (islem === 'ekle') S.ui.uyeEkle = '';
+  } catch (e) { alert(e.message); }
+  await uyeleriYukle();
+}
+const EPOSTA = /^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/;
+function gorunumUyeler() {
+  if (!yoneticiMi()) return '<p class="bos">Bu sayfa yöneticiye özel.</p>';
+  if (!S.uyeler && !S.uyeYukleniyor) uyeleriYukle();
+  return `<div class="sayfa-baslik"><h1>🔑 Üyeler</h1><p class="soluk kucuk" style="margin:0 0 12px">Fantezi ligindekiler otomatik görür; buraya diğerlerini ekle.</p></div>
+    <div class="kart"><textarea id="uye-ekle" data-ui="uyeEkle" rows="3" placeholder="Mailler (virgülle ya da alt alta)" style="width:100%;box-sizing:border-box;margin-bottom:8px;font:inherit;padding:8px">${esc(S.ui.uyeEkle ?? '')}</textarea>
+    <button class="secenek aktif" data-is="uye-ekle">Ekle</button></div>
+    <div class="kart">${S.uyeHata ? `<p class="bos">${esc(S.uyeHata)}</p>` : !S.uyeler ? '<p class="bos">Yükleniyor…</p>'
+    : !S.uyeler.length ? '<p class="bos">Henüz mail eklenmedi.</p>'
+    : `<h3>${S.uyeler.length} mail</h3><ol class="lider-listesi">${S.uyeler.map(e => `<li><span class="ad" style="overflow-wrap:anywhere">${esc(e)}</span><button class="ld-sec" data-is="uye-sil" data-id="${esc(e)}">Sil</button></li>`).join('')}</ol>`}</div>`;
 }
 
 function gorunumLig(lig, sekme, donem) {
@@ -1180,16 +1309,17 @@ function takimLiderleriKarti(lig) {
   // Her kartın başlığında kendi düğmeleri: Tümü (bütün takımlar) ve İzin verilen (rakiplerin ona karşı yaptığı)
   S.ui.takimLiderAcik ??= {};
   S.ui.takimLiderIzin ??= {};
-  const grup = S.ui.takimLiderGrup === 'g' ? 'g' : 't';
+  const girisli = girisliMi(); // arama ve Gelişmiş yalnız giriş yapanlara
+  const grup = girisli && S.ui.takimLiderGrup === 'g' ? 'g' : 't';
   // Takım ara (kullanıcı 2026-11-27): yazılan takım her kartta kendi sırasıyla görünür (ilk 5'te değilse altta "7. Takım")
   // Virgülle ikinci takım yazılınca iki takım kıyaslanır; ikincisi ayrı renkte (kullanıcı 2026-12-02)
-  const bul = kiyasArama(S.ui.takimLiderAra);
+  const bul = kiyasArama(girisli ? S.ui.takimLiderAra : '');
   const eslesme = x => bul([takimAdi(lig, x.id), takimKisa(lig, x.id)]);
   const satir = (r, sira) => `<li class="${KIYAS_SINIF[eslesme(r.x)]}"><span class="no">${sira}</span>
         <span class="ad"><a href="#/takim/${lig}/${r.x.id}" class="oyuncu-link" title="${esc(takimAdi(lig, r.x.id))}"><b>${esc(takimKisa(lig, r.x.id))}</b></a></span>
         <span class="deger"${r.alt ? ` title="Maç başı isabet/deneme: ${r.alt}"` : ''}>${yaz(r.kod, r.deger)}</span></li>`;
-  return `<div class="baslik-satir tl-ust" style="margin-bottom:8px">${grupDugmeleri('ld-takim-grup', grup)}
-    <input type="search" id="tl-ara" data-ui="takimLiderAra" placeholder="Takım ara, ikinci takım" value="${esc(S.ui.takimLiderAra ?? '')}" class="tl-ara"></div>
+  return `<div class="baslik-satir tl-ust" style="margin-bottom:8px">${girisli ? `${grupDugmeleri('ld-takim-grup', grup)}
+    <input type="search" id="tl-ara" data-ui="takimLiderAra" placeholder="Takım ara, ikinci takım" value="${esc(S.ui.takimLiderAra ?? '')}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
     <div class="izgara takim-lider-izgara">${TAKIM_LIDER.filter(([, , , g]) => g === grup).map(([kod, ad, yon0, , izinVar]) => {
       const anahtar = `${lig}|${kod}`;
       const acik = !!S.ui.takimLiderAcik[anahtar];
@@ -1213,13 +1343,14 @@ function oyuncuLiderleriKarti(lig) {
   ligVerisi(lig, 'tablo');
   if (!l) return '<p class="bos">Yükleniyor…</p>';
   // Oyuncu ya da takım ara, virgülle ikincisi (kullanıcı 2026-12-02): takım yazılınca o takımın bütün oyuncuları sıralarıyla görünür
-  const bul = kiyasArama(S.ui.liderAra);
+  const girisli = girisliMi(); // arama yalnız giriş yapanlara
+  const bul = kiyasArama(girisli ? S.ui.liderAra : '');
   const eslesme = x => bul([x.ad, takimAdi(lig, x.takim), takimKisa(lig, x.takim)]);
-  const araniyor = String(S.ui.liderAra ?? '').split(',').some(a => a.trim().length >= 2);
+  const araniyor = girisli && String(S.ui.liderAra ?? '').split(',').some(a => a.trim().length >= 2);
   if (araniyor) yukle(S.rehber, lig, rehberAdresi(lig));
   const hepsi = araniyor && S.rehber[lig] ? ligVerisi(lig, 'oyuncular') : null;
   return `<p class="soluk kucuk">Maç başı ortalamalar (+/- ve 3 sayılık: sezon toplamı). Listeye girmek için en az ${l.esik} maç oynamış olmak gerekir.</p>
-    <div class="baslik-satir tl-ust" style="margin-bottom:8px"><input type="search" id="ld-ara" data-ui="liderAra" placeholder="Oyuncu ya da takım, ikincisi" value="${esc(S.ui.liderAra ?? '')}" class="tl-ara"></div>
+    <div class="baslik-satir tl-ust" style="margin-bottom:8px">${girisli ? `<input type="search" id="ld-ara" data-ui="liderAra" placeholder="Oyuncu ya da takım, ikincisi" value="${esc(S.ui.liderAra ?? '')}" class="tl-ara">` : girisDugmesi('Arama')}</div>
     <div class="izgara esit">${l.kategoriler.map(k => {
       // "Yerli"ye dokununca kartın listesi yalnız yerli oyunculara döner (kullanıcı 2026-11-16), "Tümü" geri getirir
       const yerli = !!S.ui.liderYerli[`${lig}|${k.id}`];
@@ -1562,7 +1693,7 @@ function gorunumFantezi() {
 
 function altBilgi() {
   const g = S.meta?.guncelleme;
-  return `<p class="alt-bilgi">Veriler: TBF · İstatistikler ${g ? tarihSaat(g) : '-'} itibarıyla · Canlı skorlar maç saatlerinde yarım dakikada bir yenilenir${yoneticiMi() ? ' · <a href="#/durum">Sistem durumu</a> · <a href="#/istatistik">Ziyaret istatistikleri</a>' : ''}</p>`;
+  return `<p class="alt-bilgi">Veriler: TBF · İstatistikler ${g ? tarihSaat(g) : '-'} itibarıyla · Canlı skorlar maç saatlerinde yarım dakikada bir yenilenir${yoneticiMi() ? ' · <a href="#/durum">Sistem durumu</a> · <a href="#/istatistik">Ziyaret istatistikleri</a> · <a href="#/uyeler">Üyeler</a>' : ''}${S.oturum ? ' · <a role="button" tabindex="0" data-is="cikis" style="cursor:pointer">Çıkış yap</a>' : ''}</p>`;
 }
 
 // ---------- Avrupa'daki temsilcilerimiz (2026-11-12) ----------
@@ -1923,13 +2054,13 @@ function rekorKarti(lig) {
   const kart = (ad, grup, id, ic) => `<div class="kart" style="margin:0"><div class="baslik-satir"><h3>${esc(ad)}</h3><span class="kart-dugmeler"><span class="sag">${dugme(grup, id)}${kartAcDugme(`${lig}|rk|${grup}|${id}`)}</span></span></div>${ic}</div>`;
   // Oyuncular | Takımlar (Liderler'deki gibi; kullanıcı 2026-11-27)
   const tur = S.ui.rekorTur === 'takim' ? 'takim' : 'oyuncu';
-  const rkGrup = S.ui.rekorTakimGrup === 'g' ? 'g' : 't';
+  const rkGrup = girisliMi() && S.ui.rekorTakimGrup === 'g' ? 'g' : 't';
   const secim = `<div class="ld-tur"><span class="ld-dugmeler">${[['oyuncu', 'Oyuncular'], ['takim', 'Takımlar']].map(([k, ad]) => `<button class="ld-sec${tur === k ? ' aktif' : ''}" data-is="rk-tur" data-id="${k}">${ad}</button>`).join('')}</span></div>`;
   return `${secim}<p class="soluk kucuk">Bu sezonun biten maçlarından. Maça dokununca kutu skor açılır.</p>
     ${tur === 'oyuncu' ? `<h2 class="bolum-baslik">Tek maçta en çok</h2>
     <div class="izgara esit">${d.oyuncu.map(k => kart(k.ad, 'oyuncu', k.id, oyuncuListesi(k))).join('')}
       ${kart(`Double-double · sezonda ${d.ddToplam}`, 'dd', 'dd', dd)}</div>`
-    : `<div class="baslik-satir"><h2 class="bolum-baslik">Takım rekorları</h2>${grupDugmeleri('rk-takim-grup', rkGrup)}</div>
+    : `<div class="baslik-satir"><h2 class="bolum-baslik">Takım rekorları</h2>${girisliMi() ? grupDugmeleri('rk-takim-grup', rkGrup) : girisDugmesi('Gelişmiş')}</div>
     <div class="izgara esit">${d.takim.filter(k => GELISMIS_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, 'takim', k.id, takimListesi(k))).join('')}</div>`}`;
 }
 
@@ -2356,6 +2487,16 @@ document.addEventListener('click', e => {
   if (/^(ae|sy|odul|av|rk)-(paylas|indir)$|^odul-hepsi(-indir|-paylas)?$/.test(el.dataset.is) && !yoneticiMi()) return;
   if (el.dataset.is === 'ld-tur') { S.ui.liderTur = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'rk-tur') { S.ui.rekorTur = el.dataset.id; ciz(); return; }
+  if (el.dataset.is === 'giris') { girisYap(); return; }
+  if (el.dataset.is === 'cikis') { cikisYap(); return; }
+  if (el.dataset.is === 'uye-ekle') {
+    const parcalar = [...new Set(String(S.ui.uyeEkle ?? '').toLowerCase().split(/[\s,;]+/).filter(Boolean))];
+    const bozuk = parcalar.filter(e => !EPOSTA.test(e));
+    if (bozuk.length) alert(`Mail değil: ${bozuk.join(', ')}`);
+    else if (parcalar.length) uyeIsle('ekle', parcalar);
+    return;
+  }
+  if (el.dataset.is === 'uye-sil') { if (confirm(`${el.dataset.id} silinsin mi?`)) uyeIsle('sil', [el.dataset.id]); return; }
   if (el.dataset.is === 'ld-takim-grup') { S.ui.takimLiderGrup = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'rk-takim-grup') { S.ui.rekorTakimGrup = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'kart-ac') { S.ui.kartAcik ??= {}; S.ui.kartAcik[el.dataset.id] = !S.ui.kartAcik[el.dataset.id]; ciz(); return; }
@@ -2497,6 +2638,7 @@ async function basla() {
     S.hata = `Veriler yüklenemedi: ${e.message}`;
   }
   ciz();
+  girisiTani();
   yoneticiyiTani();
 }
 basla();

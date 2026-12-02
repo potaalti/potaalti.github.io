@@ -72,7 +72,7 @@
   "foto": "https://tbf.org.tr/res/204506a6-4405-4c63-9d1c-b3ae7c0d14d8_22.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 9.1,
+  "ribOrt": 9.0,
   "astOrt": 1.0
  },
  {
@@ -774,8 +774,8 @@
   "foto": "https://tbf.org.tr/res/9bfa0ec3-06e7-4679-82c2-f2d51eb0fb83_marcuskeene.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.2,
-  "astOrt": 5.7
+  "ribOrt": 2.1,
+  "astOrt": 5.6
  },
  {
   "id": "666515",
@@ -1744,7 +1744,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 1.9,
-  "astOrt": 1.8
+  "astOrt": 1.7
  },
  {
   "id": "485299",
@@ -1858,7 +1858,7 @@
   "boy": 194,
   "mevkiTahmini": "arka",
   "ribOrt": 3.2,
-  "astOrt": 1.9
+  "astOrt": 2.0
  },
  {
   "id": "163489",
@@ -4811,6 +4811,25 @@
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/f0a6bbfb-0e48-476f-b15d-1848f3b3aa5f_3.webp",
   "mevkiTahmini": null,
+  "ribOrt": 0,
+  "astOrt": 0
+ },
+ {
+  "id": "225810",
+  "ad": "Troy Şav",
+  "takim": "TRABZONSPOR",
+  "takimId": 266029,
+  "takimKod": "TS",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 0,
+  "vpOrt": 0,
+  "sayiOrt": 0,
+  "sureOrt": "00:00:00",
+  "foto": "https://tbf.org.tr/res/ce0d77b5-5432-422c-9896-dd0e59a142dc_46288372774.jpg",
+  "boy": 206,
+  "mevkiTahmini": "on",
   "ribOrt": 0,
   "astOrt": 0
  },

@@ -1200,11 +1200,11 @@ function tumLiderler(kod, esik, oyuncular, rehberHam, yayindaki) {
 function liderListesi(lig, k, kac, eslesme = () => 0) {
   const deger = x => (k.tur === 'atis' ? `${x.atis[0]}<small class="soluk" style="font-weight:400"> / ${x.atis[1]}</small>` : k.tur === 'toplam' ? isaretli(x.deger) : sayi(x.deger));
   if (!k.liste.length) return '<p class="bos">Yükleniyor…</p>';
-  const satir = (x, i) => `<li class="${KIYAS_SINIF[eslesme(x)]}"><span class="no">${i + 1}</span>
+  const satir = (x, i) => `<li class="${KIYAS_SINIF[eslesme(x, i)]}"><span class="no">${i + 1}</span>
     <span class="ad"><a href="#/oyuncu/${lig}/${x.id}" class="oyuncu-link"><b>${esc(x.ad)}</b></a><small><a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a> · ${x.mac} maç</small></span>
     <span class="deger">${deger(x)}${['uc', 'pm'].includes(k.id) ? `<small class="mb-deger">${macBasiLider(k.id, x)} / maç</small>` : ''}</span></li>`;
   // Aranan oyuncular görünen listede yoksa kendi sıralarıyla alta eklenir
-  const ekler = k.liste.map((x, i) => [x, i]).filter(([x, i]) => i >= kac && eslesme(x));
+  const ekler = k.liste.map((x, i) => [x, i]).filter(([x, i]) => i >= kac && eslesme(x, i));
   return `<ol class="lider-listesi">${k.liste.slice(0, kac).map(satir).join('')}${ekler.length ? `<li class="tl-ayrac">…</li>${ekler.map(([x, i]) => satir(x, i)).join('')}` : ''}</ol>`;
 }
 
@@ -1342,10 +1342,11 @@ function oyuncuLiderleriKarti(lig) {
   const l = ligVerisi(lig, 'liderler');
   ligVerisi(lig, 'tablo');
   if (!l) return '<p class="bos">Yükleniyor…</p>';
-  // Oyuncu ya da takım ara, virgülle ikincisi (kullanıcı 2026-12-02): takım yazılınca o takımın bütün oyuncuları sıralarıyla görünür
+  // Oyuncu ya da takım ara, virgülle ikincisi (kullanıcı 2026-12-02): takım yazılınca o takımın oyuncuları sıralarıyla görünür
   const girisli = girisliMi(); // arama yalnız giriş yapanlara
   const bul = kiyasArama(girisli ? S.ui.liderAra : '');
-  const eslesme = x => bul([x.ad, takimAdi(lig, x.takim), takimKisa(lig, x.takim)]);
+  // Takım yazılınca yalnız ilk 50'deki oyuncuları çıkar (kullanıcı 2026-12-02: hepsi fazla); adı yazılan oyuncu sırası ne olursa olsun çıkar
+  const eslesme = (x, i) => bul([x.ad]) || (i < 50 ? bul([takimAdi(lig, x.takim), takimKisa(lig, x.takim)]) : 0);
   const araniyor = girisli && String(S.ui.liderAra ?? '').split(',').some(a => a.trim().length >= 2);
   if (araniyor) yukle(S.rehber, lig, rehberAdresi(lig));
   const hepsi = araniyor && S.rehber[lig] ? ligVerisi(lig, 'oyuncular') : null;

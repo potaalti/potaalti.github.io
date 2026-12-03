@@ -3,12 +3,12 @@
 // "SDK setup and configuration" > "Config" kısmındaki değerleri aşağıya yapıştırın.
 // Bu bilgiler gizli değildir; güvenliği firestore.rules sağlar.
 export const firebaseConfig = {
-  apiKey: 'BURAYA_YAPISTIRIN',
-  authDomain: 'BURAYA_YAPISTIRIN.firebaseapp.com',
-  projectId: 'BURAYA_YAPISTIRIN',
-  storageBucket: 'BURAYA_YAPISTIRIN.firebasestorage.app',
-  messagingSenderId: '000000000000',
-  appId: 'BURAYA_YAPISTIRIN',
+  apiKey: 'AIzaSyA15VNi6UTnRZR5NyexEwMfKBDxWE0vcwk',
+  authDomain: 'bsl-fantezi-lig.firebaseapp.com',
+  projectId: 'bsl-fantezi-lig',
+  storageBucket: 'bsl-fantezi-lig.firebasestorage.app',
+  messagingSenderId: '857526411794',
+  appId: '1:857526411794:web:6e728b8fe6f7cf6a602ecb',
 };
 
 // Lig ayarı (ortak motor): BSL draftla kurulur; As 3 Ön + 2 Arka, As'ta ve Yedekte en az 1'er Türk

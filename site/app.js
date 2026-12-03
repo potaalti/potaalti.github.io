@@ -1129,8 +1129,32 @@ const bolgeLejanti = (lig, dusme = true) => (BOLGELER[lig] ? `<p class="bolge-le
   ...(dusme && DUSME[lig] ? [['dus', DUSME[lig] > 1 ? `Küme düşer (son ${DUSME[lig]})` : 'Küme düşer (son takım)']] : [])]
   .map(([s, ad]) => `<span><i class="bolge-${s}"></i>${ad}</span>`).join('')}</p>` : '');
 
+// İç saha / deplasman tablosu (kullanıcı 2026-12-03): biten maçlardan; takimlar.json + sonradan biten bu haftanın maçları
+function yerTablosu(lig, tablo, yer) {
+  const t = ligVerisi(lig, 'takimlar');
+  if (!t) return null;
+  const kimlik = new Map(tablo.map(s => [s.ad, s.id]));
+  const b = S.index?.maclar?.[lig];
+  const hafta = [...new Set([b?.guncel, varsayilanHafta(lig)].filter(Boolean))].flatMap(h => macListesi(lig, h) ?? [])
+    .map(m => ({ ...m, ev: kimlik.get(m.ev) ?? m.ev, dep: kimlik.get(m.dep) ?? m.dep }));
+  const maclar = [...new Map([...t.maclar, ...hafta].filter(m => m.durum === 'bitti' && m.evSkor != null).map(m => [m.id, m])).values()]
+    .sort((x, y) => x.tarih.localeCompare(y.tarih));
+  const satir = new Map(tablo.map(s => [s.id, { ...s, o: 0, g: 0, m: 0, atilan: 0, yenilen: 0, averaj: 0, son5: [] }]));
+  for (const m of maclar) {
+    const s = satir.get(yer === 'ic' ? m.ev : m.dep);
+    if (!s) continue;
+    const [a, y] = yer === 'ic' ? [Number(m.evSkor), Number(m.depSkor)] : [Number(m.depSkor), Number(m.evSkor)];
+    s.o += 1; s.atilan += a; s.yenilen += y; s[a > y ? 'g' : 'm'] += 1; s.averaj = s.atilan - s.yenilen;
+    s.son5 = [...s.son5, a > y ? 'G' : 'M'].slice(-5);
+  }
+  const liste = [...satir.values()].sort((x, y) => galibiyetYuzdesi(y) - galibiyetYuzdesi(x) || y.g - x.g || y.averaj - x.averaj || y.atilan - x.atilan);
+  liste.forEach((s, i) => { s.sira = i + 1; });
+  return liste;
+}
 function tabloKarti(lig, ilk = null) {
-  const t0 = canliTablo(lig, ligVerisi(lig, 'tablo'));
+  const genel = canliTablo(lig, ligVerisi(lig, 'tablo'));
+  const yer = ilk || !['ic', 'dep'].includes(S.ui.tabloYer) ? null : S.ui.tabloYer;
+  const t0 = yer && genel ? yerTablosu(lig, genel, yer) : genel;
   if (!t0) return '<p class="bos">Yükleniyor…</p>';
   // Tam tabloda A, Y ve Av. başlıklarına dokununca o sütuna göre sıralanır (# sütunu resmi sırayı göstermeye devam eder);
   // üçüncü dokunuş resmi sıraya döner. Paylaş/İndir görseli her zaman resmi sırayla.
@@ -1139,19 +1163,19 @@ function tabloKarti(lig, ilk = null) {
   const th = (k, ad, ek = '') => ilk ? `<th class="sayi ${ek}">${ad}</th>`
     : `<th class="sayi sirala ${ek} ${ps?.k === k ? 'aktif' : ''}" data-is="pt-sirala" data-id="${k}">${ad}${ps?.k === k ? (ps.yon > 0 ? ' ▼' : ' ▲') : ''}</th>`;
   const n = t0.length;
-  const satirlar = (ilk ? t.slice(0, ilk) : t).map((s, i, liste) => `<tr class="tikla${!ps && i < liste.length - 1 && bolgeSiniri(lig, s.sira, n) ? ' bolge-sinir' : ''}${dusuyor(lig, s.sira, n) ? ' bolge-dus-satir' : ''}" onclick="location.hash='#/takim/${lig}/${s.id}'">
-      <td class="sira"><span class="madalya ${bolgeSinifi(lig, s.sira, n) && `bolge-${bolgeSinifi(lig, s.sira, n)}`}">${s.sira}</span></td><td class="takim-ad">${esc(baslik(s.ad))}${s.canli ? ' <span class="canli-yazi kucuk">canlı</span>' : ''}</td>
+  const satirlar = (ilk ? t.slice(0, ilk) : t).map((s, i, liste) => `<tr class="tikla${!yer && !ps && i < liste.length - 1 && bolgeSiniri(lig, s.sira, n) ? ' bolge-sinir' : ''}${!yer && dusuyor(lig, s.sira, n) ? ' bolge-dus-satir' : ''}" onclick="location.hash='#/takim/${lig}/${s.id}'">
+      <td class="sira"><span class="madalya ${!yer && bolgeSinifi(lig, s.sira, n) ? `bolge-${bolgeSinifi(lig, s.sira, n)}` : ''}">${s.sira}</span></td><td class="takim-ad">${esc(baslik(s.ad))}${s.canli ? ' <span class="canli-yazi kucuk">canlı</span>' : ''}</td>
       <td class="sayi">${s.o}</td><td class="sayi"><b>${s.g}</b></td><td class="sayi">${s.m}</td>${lig === 'tbl' ? `<td class="sayi">${yuzdeYazisi(s)}</td>` : ''}
       <td class="sayi dar-gizle">${s.atilan}</td><td class="sayi dar-gizle">${s.yenilen}</td><td class="sayi">${isaretli(s.averaj)}</td>
       ${ilk ? '' : `<td><span class="form">${s.son5.map(x => `<i class="${x}">${x}</i>`).join('')}</span></td>`}</tr>`).join('');
   return `<div class="kart">${ilk ? `<div class="baslik-satir"><h2>${LIGLER[lig].kisa} puan tablosu</h2><a href="#/lig/${lig}/tablo">Tümü ›</a></div>`
-    : yoneticiMi() ? `<div class="baslik-satir"><h2>Puan durumu</h2><span class="satir"><button class="secenek" data-is="pt-paylas" data-id="${lig}">📤 Paylaş</button><button class="secenek" data-is="pt-indir" data-id="${lig}">⬇ İndir</button></span></div>` : ''}
+    : `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><span class="ld-dugmeler">${[['', 'Genel'], ['ic', 'İç saha'], ['dep', 'Deplasman']].map(([k, ad]) => `<button class="ld-sec${(yer ?? '') === k ? ' aktif' : ''}" data-is="pt-yer" data-id="${k}">${ad}</button>`).join('')}</span>${yoneticiMi() && !yer ? `<span class="satir"><button class="secenek" data-is="pt-paylas" data-id="${lig}">📤 Paylaş</button><button class="secenek" data-is="pt-indir" data-id="${lig}">⬇ İndir</button></span>` : ''}</div>`}
     <div class="tablo-kap"><table class="puan-tablosu">
     <thead><tr><th>#</th><th>Takım</th><th class="sayi">O</th><th class="sayi">G</th><th class="sayi">M</th>${lig === 'tbl' ? '<th class="sayi">G%</th>' : ''}
       ${th('atilan', 'A', 'dar-gizle')}${th('yenilen', 'Y', 'dar-gizle')}${th('averaj', 'Av.')}${ilk ? '' : '<th>Son 5</th>'}</tr></thead>
     <tbody>${satirlar}</tbody></table></div>
-    ${bolgeLejanti(lig, !ilk)}
-    ${ilk ? '' : `<p class="soluk kucuk" style="margin:8px 0 0">O: oynanan · G: galibiyet · M: mağlubiyet · A/Y: atılan/yenilen sayı · Av.: averaj. ${lig === 'tbl' ? 'G%: galibiyet yüzdesi. Sıralama galibiyet yüzdesine göre, eşitlikte averaj' : 'Sıralama galibiyete göre, eşitlikte averaj'} (resmi sıralamada ikili averaj gibi farklı kurallar olabilir). A, Y ya da Av. başlığına dokununca o sütuna göre sıralanır; üçüncü dokunuş resmi sıraya döner.</p>`}</div>`;
+    ${yer ? '' : bolgeLejanti(lig, !ilk)}
+    ${ilk ? '' : `<p class="soluk kucuk" style="margin:8px 0 0">O: oynanan · G: galibiyet · M: mağlubiyet · A/Y: atılan/yenilen sayı · Av.: averaj. ${yer ? 'Sıralama galibiyet yüzdesine göre, eşitlikte galibiyet sayısı, sonra averaj.' : `${lig === 'tbl' ? 'G%: galibiyet yüzdesi. Sıralama galibiyet yüzdesine göre, eşitlikte averaj' : 'Sıralama galibiyete göre, eşitlikte averaj'} (resmi sıralamada ikili averaj gibi farklı kurallar olabilir).`} A, Y ya da Av. başlığına dokununca o sütuna göre sıralanır; üçüncü dokunuş resmi sıraya döner.</p>`}</div>`;
 }
 
 // Yerli liderler: bütün oyuncuların ortalamalarından (en az eşik kadar maç), oyuncu rehberinde Türk olanlar; rehber
@@ -1528,6 +1552,10 @@ function kadroTablosu(kadro, href) {
     <tbody>${liste.map(x => `<tr class="tikla" onclick="location.hash='${href(x)}'"><th>${ME.formaNo(x.no)}<b>${esc(x.ad)}</b></th>
       ${KADRO_SUTUNLARI.map(col => `<td class="sayi">${col[3](x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
+// Takım sayfalarında kaç sıradaki maç (kullanıcı 2026-12-03: 5); saati açıklanmamış maç TBF'de 00:00 gelir, günü de değişebilir
+const SIRADAKI_MAC = 5;
+const macTarihi = iso => (!iso ? 'Tarih belli değil' : iso.endsWith('T00:00:00')
+  ? `${kisaTarih(iso)}<small class="soluk" style="display:block">saati belli değil</small>` : tarihSaat(iso));
 function gorunumTakim(lig, id) {
   const t = ligVerisi(lig, 'takimlar');
   const tablo = ligVerisi(lig, 'tablo');
@@ -1537,14 +1565,14 @@ function gorunumTakim(lig, id) {
   if (!tk) return '<p class="bos">Takım bulunamadı.</p>';
   const maclar = t.maclar.filter(m => m.ev === id || m.dep === id).sort((a, b) => a.tarih.localeCompare(b.tarih));
   const oynanan = maclar.filter(m => m.durum !== 'oynanmadi');
-  const gelecek = maclar.filter(m => m.durum === 'oynanmadi').slice(0, 3);
+  const gelecek = maclar.filter(m => m.durum === 'oynanmadi').slice(0, SIRADAKI_MAC);
   const macSatir = m => {
     const ev = m.ev === id;
     const rakip = ev ? m.dep : m.ev;
     const biz = Number(ev ? m.evSkor : m.depSkor);
     const onlar = Number(ev ? m.depSkor : m.evSkor);
     const sonuc = m.durum === 'canli' ? '<span class="canli-yazi">canlı</span>' : m.durum === 'bitti'
-      ? `<span class="${biz > onlar ? 'yesil-yazi' : 'kirmizi-yazi'}">${biz > onlar ? 'G' : 'M'}</span> ${biz}-${onlar}` : tarihSaat(m.tarih);
+      ? `<span class="${biz > onlar ? 'yesil-yazi' : 'kirmizi-yazi'}">${biz > onlar ? 'G' : 'M'}</span> ${biz}-${onlar}` : macTarihi(m.tarih);
     return `<tr class="tikla" onclick="location.hash='#/mac/${lig}/${m.id}'"><td class="sira">${m.hafta}.</td>
       <td>${ev ? '' : '@ '}${esc(takimAdi(lig, rakip))}</td><td class="sayi">${sonuc}</td></tr>`;
   };
@@ -1824,12 +1852,14 @@ function avTakim(kod, k, id) {
     const ev = m.ev === id, rakip = ev ? m.dep : m.ev;
     const biz = ev ? m.evSkor : m.depSkor, onlar = ev ? m.depSkor : m.evSkor;
     const sonuc = m.durum === 'canli' ? '<span class="canli-yazi">canlı</span>' : m.durum === 'bitti'
-      ? `<span class="${biz > onlar ? 'yesil-yazi' : 'kirmizi-yazi'}">${biz > onlar ? 'G' : 'M'}</span> ${biz}-${onlar}` : tarihSaat(m.tarih);
+      ? `<span class="${biz > onlar ? 'yesil-yazi' : 'kirmizi-yazi'}">${biz > onlar ? 'G' : 'M'}</span> ${biz}-${onlar}` : m.tarih ? saatYazisi(m.tarih) : 'Tarih belli değil'; // tarih ilk sütunda
     return `<tr class="tikla" onclick="location.hash='#/avrupa/${kod}/mac/${m.id}'"><td class="sira kucuk">${kisaTarih(m.tarih)}</td>
       <td>${ev ? '' : '@ '}${esc(avTakimAdi(d, rakip))}</td><td class="sayi">${sonuc}</td></tr>`;
   };
-  const oynanan = t.maclar.filter(m => m.durum !== 'oynanmadi');
-  const gelecek = t.maclar.filter(m => m.durum === 'oynanmadi').slice(0, 3);
+  // EuroLeague/EuroCup listesi yeniden eskiye gelir: tarihe göre sıralanmazsa sıradaki yerine sezonun son maçları çıkar (2026-12-03)
+  const maclar = [...t.maclar].sort((a, b) => (a.tarih ?? '9').localeCompare(b.tarih ?? '9'));
+  const oynanan = maclar.filter(m => m.durum !== 'oynanmadi');
+  const gelecek = maclar.filter(m => m.durum === 'oynanmadi').slice(0, SIRADAKI_MAC);
   const o = t.ort;
   if (!t.o) {
     return `<a class="geri" href="#/avrupa/${kod}">‹ ${esc(k.ad)}</a>
@@ -1858,7 +1888,7 @@ function avOyuncu(kod, k, id) {
   if (!d || p === undefined) return '<p class="bos">Yükleniyor…</p>';
   if (!p) return '<p class="bos">Oyuncu bulunamadı.</p>';
   const o = p.ozet;
-  const satirlar = [...p.maclar].reverse().map(x => {
+  const satirlar = [...p.maclar].sort((x, y) => (y.tarih ?? '').localeCompare(x.tarih ?? '')).map(x => {
     const oynadi = x.sn > 0;
     const sonuc = `<span class="${x.skor > x.rakipSkor ? 'yesil-yazi' : 'kirmizi-yazi'}">${x.skor > x.rakipSkor ? 'G' : 'M'}</span> ${x.skor}-${x.rakipSkor}`;
     return `<tr class="tikla" onclick="location.hash='#/avrupa/${kod}/mac/${x.mac}'"><td class="sira kucuk">${kisaTarih(x.tarih)}</td>
@@ -2596,6 +2626,7 @@ document.addEventListener('click', e => {
   if (el.dataset.is === 'kart-ac') { S.ui.kartAcik ??= {}; S.ui.kartAcik[el.dataset.id] = !S.ui.kartAcik[el.dataset.id]; ciz(); return; }
   if (el.dataset.is === 'ld-takim-izin') { S.ui.takimLiderIzin ??= {}; S.ui.takimLiderIzin[el.dataset.id] = !S.ui.takimLiderIzin[el.dataset.id]; ciz(); return; }
   if (el.dataset.is === 'ld-takim-ac') { S.ui.takimLiderAcik ??= {}; S.ui.takimLiderAcik[el.dataset.id] = !S.ui.takimLiderAcik[el.dataset.id]; ciz(); return; }
+  if (el.dataset.is === 'pt-yer') { S.ui.tabloYer = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'rk-yerli') {
     const [lig, id, v] = el.dataset.id.split('|');
     (S.ui.rekorYerli ??= {})[`${lig}|${id}`] = v === '1';

@@ -11,7 +11,7 @@ herkese açık bölümü için özet dosyaları üretir:
   site/data/<lig>/oyuncu/<id>.json   oyuncunun maç maç istatistikleri
   site/data/<lig>/takim-istatistik.json  biten maçlarda oyuncuya yazılmayan takım istatistikleri (TBF'den)
   site/data/<lig>/gorsel.json, foto/, logo/  oyuncu fotoğrafları ve takım logoları (TBF'den; --gunluk ile, haftanın ödülleri için)
-  site/data/<lig>/rekorlar.json      sezon rekorları (tek maç, double-double, takım rekorları)
+  site/data/<lig>/rekorlar.json      sezon rekorları (tek maç, double-double, takım rekorları); rekorlar50.json: aramada ilk 50
   site/data/<lig>/seyirci.json       biten maçların seyirci sayıları (TBF'den; --gunluk ile, Cumartesi–Salı)
                                      (salon doluluğu için kapasiteler elle: site/data/salonlar.json, maç salonu takimlar.json'da)
   site/data/youtube.json             Pota Altı YouTube kanalının son canlı yayınları ve son videoları
@@ -570,6 +570,9 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             "oyuncuSayisi": len(oyuncular), "_haftaOzet": hafta_ozet}
 
 
+REKOR_KAC = 50  # aramada görünen sıra sınırı (kullanıcı 2026-12-03)
+
+
 def rekor_uret(lig, oyuncular, takimlar, maclar):
     """Sezon rekorları (site/data/<lig>/rekorlar.json): oyuncuların tek maç rekorları (biten maçlar), double-double ve
     triple-double sayıları (listeler ilk 10) (sayı, ribaund, asist, top çalma, blok'tan en az ikisi/üçü 10+), takımların en yüksek skoru,
@@ -584,13 +587,13 @@ def rekor_uret(lig, oyuncular, takimlar, maclar):
                 ("sa", "Serbest atış isabeti", lambda x: x["sa"][0])]
     oyuncu = []
     for anah, ad, f in KATEGORI:
-        sirali = sorted(satirlar, key=lambda px: (-f(px[1]), px[1]["tarih"]))[:10]
+        sirali = sorted(satirlar, key=lambda px: (-f(px[1]), px[1]["tarih"]))[:REKOR_KAC]
         oyuncu.append({"id": anah, "ad": ad, "liste": [{"oyuncu": p["id"], "ad": p["ad"], "takim": x["takim"], "rakip": x["rakip"], "mac": x["mac"],
                                                        "hafta": x["hafta"], "evde": x["evde"], "deger": x["sure"] if anah == "dk" else f(x),
                                                        **({"deneme": x[anah][1]} if anah in ("iki", "uc", "sa") else {})} for p, x in sirali]})
     def rekor_listesi(sirali, deger, ek=lambda x: {}):
         return [{"oyuncu": p["id"], "ad": p["ad"], "takim": x["takim"], "rakip": x["rakip"], "mac": x["mac"], "hafta": x["hafta"],
-                 "evde": x["evde"], "deger": deger(x), **ek(x)} for p, x in sirali[:10]]
+                 "evde": x["evde"], "deger": deger(x), **ek(x)} for p, x in sirali[:REKOR_KAC]]
     yedek = sorted([px for px in satirlar if not px[1]["ilk5"]], key=lambda px: (-px[1]["sayi"], px[1]["tarih"]))
     oyuncu.append({"id": "yedek", "ad": "Yedekten gelip sayı", "liste": rekor_listesi(yedek, lambda x: x["sayi"])})
     isabet = lambda x: (x["iki"][0] + x["uc"][0], x["iki"][1] + x["uc"][1])
@@ -657,7 +660,7 @@ def rekor_uret(lig, oyuncular, takimlar, maclar):
 
     def tek_mac(anah, ad, f, az=False, deneme=None):
         uygun = [t for t in tmac.values() if f(t) is not None]
-        sirali = sorted(uygun, key=lambda t: ((f(t) if az else -f(t)), t["mac"]))[:10]
+        sirali = sorted(uygun, key=lambda t: ((f(t) if az else -f(t)), t["mac"]))[:REKOR_KAC]
         return {"id": anah, "ad": ad, "liste": [{k: t[k] for k in ("takim", "rakip", "mac", "hafta", "skor", "rakipSkor")}
                                                 | {"deger": f(t), **({"deneme": deneme(t)} if deneme else {})} for t in sirali]}
     ileri = lambda k: (lambda t: (t["ileri"] or {}).get(k) if t["ileri"] else None)
@@ -682,19 +685,22 @@ def rekor_uret(lig, oyuncular, takimlar, maclar):
         tek_mac("iseri", "Bir maçta en büyük sayı serisi", ileri("seri")),
     ]
     takim = [
-        {"id": "skor", "ad": "En yüksek skor", "liste": [{**x, "deger": x["skor"]} for x in sorted(skorlar, key=lambda x: (-x["skor"], x["mac"]))[:10]]},
+        {"id": "skor", "ad": "En yüksek skor", "liste": [{**x, "deger": x["skor"]} for x in sorted(skorlar, key=lambda x: (-x["skor"], x["mac"]))[:REKOR_KAC]]},
         {"id": "fark", "ad": "En farklı galibiyet", "liste": [{**x, "deger": x["skor"] - x["rakipSkor"]}
-                                                             for x in sorted(skorlar, key=lambda x: (-(x["skor"] - x["rakipSkor"]), x["mac"]))[:10]]},
-        {"id": "ucluk", "ad": "Bir maçta en çok üçlük", "liste": sorted(ucluk.values(), key=lambda x: (-x["deger"], x["deneme"], x["mac"]))[:10]},
-        {"id": "seyirci", "ad": "En kalabalık maç", "liste": sorted(kalabalik, key=lambda x: (-x["deger"], x["mac"]))[:10]},
-        {"id": "seri", "ad": "En uzun galibiyet serisi", "liste": sorted(seriler, key=lambda x: (-x["deger"], not x["suruyor"]))[:10]},
-        {"id": "dusuk", "ad": "En düşük skor", "liste": [{**x, "deger": x["skor"]} for x in sorted(skorlar, key=lambda x: (x["skor"], x["mac"]))[:10]]},
+                                                             for x in sorted(skorlar, key=lambda x: (-(x["skor"] - x["rakipSkor"]), x["mac"]))[:REKOR_KAC]]},
+        {"id": "ucluk", "ad": "Bir maçta en çok üçlük", "liste": sorted(ucluk.values(), key=lambda x: (-x["deger"], x["deneme"], x["mac"]))[:REKOR_KAC]},
+        {"id": "seyirci", "ad": "En kalabalık maç", "liste": sorted(kalabalik, key=lambda x: (-x["deger"], x["mac"]))[:REKOR_KAC]},
+        {"id": "seri", "ad": "En uzun galibiyet serisi", "liste": sorted(seriler, key=lambda x: (-x["deger"], not x["suruyor"]))[:REKOR_KAC]},
+        {"id": "dusuk", "ad": "En düşük skor", "liste": [{**x, "deger": x["skor"]} for x in sorted(skorlar, key=lambda x: (x["skor"], x["mac"]))[:REKOR_KAC]]},
         {"id": "yenilen", "ad": "En az sayı yenen", "liste": [{**x, "deger": x["rakipSkor"]}
-                                                           for x in sorted(skorlar, key=lambda x: (x["rakipSkor"], x["mac"]))[:10]]},
+                                                           for x in sorted(skorlar, key=lambda x: (x["rakipSkor"], x["mac"]))[:REKOR_KAC]]},
         *tek_mac_kategori,
     ]
-    yaz(CIKTI / lig / "rekorlar.json", {"oyuncu": oyuncu, "dd": dd[:15], "ddToplam": sum(k["dd"] for k in cift.values()),
-                                        "tdToplam": sum(k["td"] for k in cift.values()), "takim": takim})
+    # rekorlar.json ilk 10 (herkese açılır); rekorlar50.json ilk 50 (yalnız arama yapılınca yüklenir)
+    ilk = lambda kategoriler, n: [{**k, "liste": k["liste"][:n]} for k in kategoriler]
+    toplam = {"ddToplam": sum(k["dd"] for k in cift.values()), "tdToplam": sum(k["td"] for k in cift.values())}
+    yaz(CIKTI / lig / "rekorlar.json", {"oyuncu": ilk(oyuncu, 10), "dd": dd[:15], **toplam, "takim": ilk(takim, 10)})
+    yaz(CIKTI / lig / "rekorlar50.json", {"oyuncu": oyuncu, "dd": dd[:REKOR_KAC], "takim": takim})
 
 
 def tbl_fantezi_uret(kaynak, bilgi, hafta_ozet):

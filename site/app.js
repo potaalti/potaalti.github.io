@@ -1186,25 +1186,29 @@ function macBasiLider(kod, x) {
 const KIYAS_SINIF = ['', 'bulunan', 'bulunan ikinci'];
 function kiyasArama(metin) {
   const aranan = String(metin ?? '').split(',').slice(0, 2).map(a => aramaNorm(a).trim());
-  return adlar => aranan.findIndex(a => a.length >= 2 && adlar.some(ad => aramaNorm(ad).includes(a))) + 1;
+  // Kelime kelime de bakılır: "isaiah washington" -> Isaiah Dandre Washington, "sam sessoms" -> Samuel Lee Sessoms
+  const uyar = (ad, a) => ad.includes(a) || a.split(/\s+/).every(k => ad.split(/\s+/).some(p => p.startsWith(k)));
+  return adlar => aranan.findIndex(a => a.length >= 2 && adlar.some(ad => uyar(aramaNorm(ad), a))) + 1;
 }
-// Yeterli maçı ve lisansı olan bütün oyuncular (aramada; liderler.json yalnız ilk 15'i tutar, kural uret.py ile aynı)
+// Yeterli maçı ve lisansı olan bütün oyuncular (aramada; liderler.json yalnız ilk 15'i tutar, kural uret.py ile aynı).
+// az: maçı yetmeyenler; adı yazılınca sırasız ("–") çıkarlar
 function tumLiderler(kod, esik, oyuncular, rehberHam, yayindaki) {
   const aktif = aktifBulucu(rehberHam);
   // Eşitlikte liderler.json'daki sıra korunur (arayınca liste yer değiştirmesin)
   const sira = new Map(yayindaki.map((x, i) => [x.id, i]));
-  return oyuncular.filter(o => o.mac >= esik && aktif(o.id))
+  const sirali = uygun => oyuncular.filter(o => o.mac > 0 && aktif(o.id) && uygun(o))
     .map(o => ({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: liderDegeri(kod, o), atis: kod === 'uc' ? o.uc : null }))
     .sort((a, b) => b.deger - a.deger || (a.atis ? a.atis[1] - b.atis[1] : 0) || (sira.get(a.id) ?? 99) - (sira.get(b.id) ?? 99));
+  return { liste: sirali(o => o.mac >= esik), az: sirali(o => o.mac < esik) };
 }
 function liderListesi(lig, k, kac, eslesme = () => 0) {
   const deger = x => (k.tur === 'atis' ? `${x.atis[0]}<small class="soluk" style="font-weight:400"> / ${x.atis[1]}</small>` : k.tur === 'toplam' ? isaretli(x.deger) : sayi(x.deger));
   if (!k.liste.length) return '<p class="bos">Yükleniyor…</p>';
-  const satir = (x, i) => `<li class="${KIYAS_SINIF[eslesme(x, i)]}"><span class="no">${i + 1}</span>
+  const satir = (x, i) => `<li class="${KIYAS_SINIF[eslesme(x, i)]}"><span class="no">${i === Infinity ? '–' : i + 1}</span>
     <span class="ad"><a href="#/oyuncu/${lig}/${x.id}" class="oyuncu-link"><b>${esc(x.ad)}</b></a><small><a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a> · ${x.mac} maç</small></span>
     <span class="deger">${deger(x)}${['uc', 'pm'].includes(k.id) ? `<small class="mb-deger">${macBasiLider(k.id, x)} / maç</small>` : ''}</span></li>`;
   // Aranan oyuncular görünen listede yoksa kendi sıralarıyla alta eklenir
-  const ekler = k.liste.map((x, i) => [x, i]).filter(([x, i]) => i >= kac && eslesme(x, i));
+  const ekler = [...k.liste.map((x, i) => [x, i]), ...(k.az ?? []).map(x => [x, Infinity])].filter(([x, i]) => i >= kac && eslesme(x, i));
   return `<ol class="lider-listesi">${k.liste.slice(0, kac).map(satir).join('')}${ekler.length ? `<li class="tl-ayrac">…</li>${ekler.map(([x, i]) => satir(x, i)).join('')}` : ''}</ol>`;
 }
 
@@ -1351,7 +1355,7 @@ function oyuncuLiderleriKarti(lig) {
   if (araniyor) yukle(S.rehber, lig, rehberAdresi(lig));
   const hepsi = araniyor && S.rehber[lig] ? ligVerisi(lig, 'oyuncular') : null;
   return `<p class="soluk kucuk">Maç başı ortalamalar (+/- ve 3 sayılık: sezon toplamı). Listeye girmek için en az ${l.esik} maç oynamış olmak gerekir.</p>
-    <div class="baslik-satir tl-ust" style="margin-bottom:8px">${girisli ? `<input type="search" id="ld-ara" data-ui="liderAra" placeholder="Oyuncu ya da takım, ikincisi" value="${esc(S.ui.liderAra ?? '')}" class="tl-ara">` : girisDugmesi('Arama')}</div>
+    <div class="baslik-satir tl-ust" style="margin-bottom:8px">${girisli ? `<input type="search" id="ld-ara" data-ui="liderAra" placeholder="Oyuncu ya da takım ara" value="${esc(S.ui.liderAra ?? '')}" class="tl-ara">` : girisDugmesi('Arama')}</div>
     <div class="izgara esit">${l.kategoriler.map(k => {
       // "Yerli"ye dokununca kartın listesi yalnız yerli oyunculara döner (kullanıcı 2026-11-16), "Tümü" geri getirir
       const yerli = !!S.ui.liderYerli[`${lig}|${k.id}`];
@@ -1360,7 +1364,7 @@ function oyuncuLiderleriKarti(lig) {
         const oyuncular = ligVerisi(lig, 'oyuncular');
         yukle(S.rehber, lig, rehberAdresi(lig));
         liste = { ...k, liste: oyuncular && S.rehber[lig] ? yerliLiderleri(lig, k.id, l.esik, oyuncular, S.rehber[lig]) : [] };
-      } else if (hepsi) liste = { ...k, liste: tumLiderler(k.id, l.esik, hepsi, S.rehber[lig], k.liste) };
+      } else if (hepsi) liste = { ...k, ...tumLiderler(k.id, l.esik, hepsi, S.rehber[lig], k.liste) };
       const ldD = liderDugmeleri(lig, k.id, yerli);
       return `<div class="kart" style="margin:0"><div class="baslik-satir"><h3>${esc(k.ad)}${yerli ? ' <small class="soluk">· Yerli</small>' : ''}</h3><span class="kart-dugmeler">${ldD.sol}<span class="sag">${ldD.sag}${kartAcDugme(`${lig}|ld|${k.id}`)}</span></span></div>${liderListesi(lig, liste, kartKac(`${lig}|ld|${k.id}`), eslesme)}</div>`;
     }).join('')}</div>`;
@@ -1427,15 +1431,18 @@ function oyuncularKarti(lig) {
   const liste = ligVerisi(lig, 'oyuncular');
   ligVerisi(lig, 'tablo');
   if (!liste) return '<p class="bos">Yükleniyor…</p>';
-  const ara = aramaNorm(S.ui.ara);
+  // Virgülle iki oyuncu ya da takım kıyaslanır; renk yalnız kıyasta çıkar
+  const metin = String(S.ui.ara ?? ''), bul = kiyasArama(metin), kiyas = metin.includes(',');
+  const ara = metin.split(',').some(a => aramaNorm(a).trim().length >= 2);
   const sirala = S.ui.oyuncuSirala;
-  const secili = liste.filter(o => o.mac > 0 && (!ara || aramaNorm(o.ad).includes(ara) || aramaNorm(takimAdi(lig, o.takim)).includes(ara)))
+  const eslesme = o => bul([o.ad, takimAdi(lig, o.takim), takimKisa(lig, o.takim)]);
+  const secili = liste.filter(o => o.mac > 0 && (!ara || eslesme(o)))
     .sort((a, b) => b[sirala] - a[sirala]);
   return `<input type="search" id="ara" data-ui="ara" placeholder="Oyuncu ya da takım ara" value="${esc(S.ui.ara)}" style="margin-bottom:10px">
     <div class="secenekler">${OYUNCU_SIRALARI.map(([k, ad]) => `<button class="secenek ${k === sirala ? 'aktif' : ''}" data-is="oyuncu-sirala" data-id="${k}">${ad}</button>`).join('')}</div>
     <div class="kart" style="padding:6px 10px"><div class="tablo-kap"><table>
       <thead><tr><th>Oyuncu</th><th class="sayi">M</th><th class="sayi">Dk</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi">+/-</th><th class="sayi">VP</th></tr></thead>
-      <tbody>${secili.slice(0, 150).map(o => `<tr class="tikla" onclick="location.hash='#/oyuncu/${lig}/${o.id}'">
+      <tbody>${secili.slice(0, 150).map(o => `<tr class="tikla ${kiyas ? KIYAS_SINIF[eslesme(o)] : ''}" onclick="location.hash='#/oyuncu/${lig}/${o.id}'">
         <td><b>${esc(o.ad)}</b><div class="soluk kucuk">${esc(takimAdi(lig, o.takim))}</div></td><td class="sayi">${o.mac}</td><td class="sayi">${sayi(o.dk)}</td>
         <td class="sayi">${sayi(o.sayi)}</td><td class="sayi">${sayi(o.rib)}</td><td class="sayi">${sayi(o.ast)}</td><td class="sayi">${isaretli(o.pm)}</td>
         <td class="sayi"><b>${sayi(o.vp)}</b></td></tr>`).join('') || '<tr><td colspan="8" class="bos">Oyuncu bulunamadı</td></tr>'}</tbody></table></div></div>

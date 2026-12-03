@@ -466,7 +466,8 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             "iki": atis["iki"], "uc": atis["uc"], "sa": atis["sa"],
             **({"dogum": dogumlar[p["id"]]} if p["id"] in dogumlar else {}),
         }
-        oyuncu_ozet.append(p["ozet"])
+        # top: yuvarlanmamış toplamlar (liderlerde Gelişmiş: oranlar ve 30 dakika değerleri)
+        oyuncu_ozet.append({**p["ozet"], "top": {a: top[a] for a in ("sn", "rib", "ast", "tk")}})
         yaz(CIKTI / lig / "oyuncu" / f"{p['id']}.json", {"ozet": p["ozet"], "gorsel": gorsel(p), "maclar": sorted(p["maclar"], key=lambda x: x["tarih"])})
 
     # ---------- Puan tablosu: galibiyet, eşitlikte sayı averajı ----------

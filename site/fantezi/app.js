@@ -855,7 +855,8 @@ function gorunumDraft() {
   return `${durumKarti()}${benimDraftim()}${sekmeHtml}${icerik}`;
 }
 
-// Önerilen seçim (kullanıcı 2026-12-04: yayındayken hızlı karar için, yalnız yöneticinin kendi takımına; diğer menajerler görmez).
+// Önerilen seçim (kullanıcı 2026-12-04: yayındayken hızlı karar için, yalnız kurucunun takımına (config oneriTakimi); diğer
+// yönetici takımları ve menajerler görmez).
 // Değer: VP ortalaması ve son 3 maçın formu (0,6/0,4; 3 maçtan az oynayan biraz düşük). Sıradaki seçimime kadar diğer takımların
 // en iyi müsait oyuncuları alacağı varsayılır; bir oyuncunun tipinde (Ön/Arka, Türk/yabancı) o arada kaybolacak değer de eklenir
 // (beklersen o tipte daha zayıf oyuncu kalır). Yalnız kadro kuralına uyan oyuncular önerilir.
@@ -889,7 +890,7 @@ function onerilenSecimler(tid, adet = 3) {
 function oneriKarti() {
   const tid = benimTakimim();
   const d = S.durum;
-  if (!yonetici() || !tid || !['draft', 'duraklatildi'].includes(d?.asama)) return '';
+  if (!yonetici() || !tid || tid !== LIG.oneriTakimi || !['draft', 'duraklatildi'].includes(d?.asama)) return '';
   const k = S.kadrolar[tid];
   if ([...(k?.as ?? []), ...(k?.yedek ?? [])].length >= kadroBoyu()) return '';
   const { liste, kac } = onerilenSecimler(tid);

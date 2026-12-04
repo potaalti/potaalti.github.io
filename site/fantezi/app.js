@@ -899,24 +899,99 @@ function gorunumDraft() {
 // Değer: VP ortalaması ve son 3 maçın formu (0,6/0,4; 3 maçtan az oynayan biraz düşük). Sıradaki seçimime kadar diğer takımların
 // en iyi müsait oyuncuları alacağı varsayılır; bir oyuncunun tipinde (Ön/Arka, Türk/yabancı) o arada kaybolacak değer de eklenir
 // (beklersen o tipte daha zayıf oyuncu kalır). Yalnız kadro kuralına uyan oyuncular önerilir.
-function onerilenSecimler(tid, adet = 3) {
+// Kupa değeri: oyuncunun 9 kategorideki maç başı katkısının z-skoru (kullanıcı 2026-12-04: "daha kapsamlı öneri").
+// Referans: maç başı süresi en yüksek (takım × kadro boyu) oyuncu; yüzdeler "lig yüzdesinin üstünde atılan isabet / maç"
+// (çok deneyen iyi şutör daha değerli), top kaybı tersine. Haftalık dosyalardan; hafta ya da havuz değişince yeniden hesaplanır.
+let kupaOnbellek = null;
+function kupaDegerleri() {
+  const anahtar = `${Object.keys(S.haftalar).length}:${S.havuz.length}`;
+  if (kupaOnbellek?.anahtar === anahtar) return kupaOnbellek;
+  const T = new Map();
+  for (const h of Object.values(S.haftalar)) for (const [pid, v] of Object.entries(h.oyuncular ?? {})) {
+    if (!v.saniye || !S.havuzMap.has(pid) || !Array.isArray(v.uc)) continue;
+    const t = T.get(pid) ?? { g: 0, sn: 0, sayi: 0, rib: 0, ast: 0, tc: 0, blk: 0, tk: 0, uc: [0, 0], sah: [0, 0], sa: [0, 0] };
+    t.g += v.mac || 1; t.sn += v.saniye;
+    for (const k of ['sayi', 'rib', 'ast', 'tc', 'blk', 'tk']) t[k] += v[k] ?? 0;
+    for (const k of ['uc', 'sah', 'sa']) { t[k][0] += v[k]?.[0] ?? 0; t[k][1] += v[k]?.[1] ?? 0; }
+    T.set(pid, t);
+  }
+  const oyuncular = [...T].filter(([, t]) => t.g >= 2);
+  const refIds = [...oyuncular].sort((a, b) => b[1].sn / b[1].g - a[1].sn / a[1].g).slice(0, (S.ayar?.takimSayisi ?? 16) * kadroBoyu()).map(([pid]) => pid);
+  const ref = refIds.map(pid => T.get(pid));
+  const ortSd = xs => { const m = xs.reduce((s, x) => s + x, 0) / (xs.length || 1); return [m, Math.sqrt(xs.reduce((s, x) => s + (x - m) ** 2, 0) / (xs.length || 1)) || 1]; };
+  const olcum = {};
+  for (const kat of C.KUPA_KATEGORILERI) {
+    let f;
+    if (kat.yuzde) {
+      const lig = ref.reduce((s, t) => s + t[kat.k][0], 0) / (ref.reduce((s, t) => s + t[kat.k][1], 0) || 1);
+      f = t => (t[kat.k][0] - lig * t[kat.k][1]) / t.g;
+    } else if (kat.k === 'uc') f = t => t.uc[0] / t.g;
+    else f = t => t[kat.k] / t.g;
+    const [m, sd] = ortSd(ref.map(f));
+    olcum[kat.k] = t => ((f(t) - m) / sd) * (kat.az ? -1 : 1);
+  }
+  const z = new Map(oyuncular.map(([pid, t]) => {
+    const zk = Object.fromEntries(C.KUPA_KATEGORILERI.map(kat => [kat.k, olcum[kat.k](t)]));
+    return [pid, { zk, toplam: Object.values(zk).reduce((s, x) => s + x, 0), dk: t.sn / t.g / 60, g: t.g }];
+  }));
+  const [km, ks] = ortSd(refIds.map(pid => z.get(pid).toplam));
+  kupaOnbellek = { anahtar, z, km, ks };
+  return kupaOnbellek;
+}
+
+// Takımın kupa profili: kadrodaki oyuncuların kategori z-skorlarının ortalaması (artı güçlü, eksi zayıf)
+function kupaProfili(tid) {
+  const { z } = kupaDegerleri();
+  const k = S.kadrolar[tid];
+  const ids = [...(k?.as ?? []), ...(k?.yedek ?? [])].filter(p => z.has(p));
+  if (!ids.length) return null;
+  return Object.fromEntries(C.KUPA_KATEGORILERI.map(kat => [kat.k, ids.reduce((s, p) => s + z.get(p).zk[kat.k], 0) / ids.length]));
+}
+
+const ONERI_AGIRLIK = { vp: ['VP', 0.8], dengeli: ['Dengeli', 0.5], kupa: ['Kupa', 0.2] };
+const oneriAgirligi = () => { try { const a = localStorage.getItem('potaAltiOneriAgirlik'); return ONERI_AGIRLIK[a] ? a : 'dengeli'; } catch { return 'dengeli'; } };
+
+// Önerilen seçimler. Değer = ağırlık × VP değeri + (1 − ağırlık) × kupa değeri (ikisi de havuzda standartlaştırılmış):
+//  · VP değeri: sezon VP ort. %60 + son 3 maç %40 (3 maçtan az oynayan %15 düşük)
+//  · kupa değeri: 9 kategori z-skoru toplamı + takımın zayıf kategorilerini kapatana ek
+//  · az süre alan (maç başı 15 dk altı) biraz düşer
+// Sonra sıram tekrar gelene kadar aynı tipte (Ön/Arka × Türk/yabancı) kaybolacak değerin yarısı eklenir; kadro kuralına uymayan önerilmez.
+function onerilenSecimler(tid, adet = 5) {
   const d = S.durum;
   const sira = d.secimSirasi ?? [];
   const simdi = sira.indexOf(tid, d.secimNo);
   if (simdi < 0 || !S.havuz.length) return { liste: [], arada: 0, kac: -1 };
   const sahip = sahipler();
   const izin = izinliTipler(tid);
-  const deger = o => {
+  const w = ONERI_AGIRLIK[oneriAgirligi()][1];
+  const { z, km, ks } = kupaDegerleri();
+  const profil = kupaProfili(tid);
+  // Zayıf kategoriler: takım ortalamasının en altındaki 3 (en az 2 oyuncu varken)
+  const kadroSay = [...(S.kadrolar[tid]?.as ?? []), ...(S.kadrolar[tid]?.yedek ?? [])].length;
+  const zayif = profil && kadroSay >= 2 ? Object.entries(profil).sort((a, b) => a[1] - b[1]).slice(0, 3).filter(([, v]) => v < 0.3).map(([k]) => k) : [];
+  const vpHam = o => {
     const f = formBilgisi(o.id);
     const v = f ? 0.6 * (o.vpOrt ?? 0) + 0.4 * f.ort : (o.vpOrt ?? 0);
     return (o.mac ?? 0) < 3 ? v * 0.85 : v;
   };
-  const musait = S.havuz.filter(o => !sahip.has(o.id)).map(o => ({ o, v: deger(o), t: C.tipi(o.mevki, o.turk) })).sort((a, b) => b.v - a.v);
-  // Bu seçimden (ya da sıram gelene kadarki seçimlerden) sonra, bir sonraki seçimime kadar başkalarının yapacağı seçimler
+  const musaitHam = S.havuz.filter(o => !sahip.has(o.id));
+  const vpler = musaitHam.map(vpHam);
+  const vm = vpler.reduce((s, x) => s + x, 0) / (vpler.length || 1);
+  const vs = Math.sqrt(vpler.reduce((s, x) => s + (x - vm) ** 2, 0) / (vpler.length || 1)) || 1;
+  const musait = musaitHam.map((o, i) => {
+    const vpZ = (vpler[i] - vm) / vs;
+    const kz = z.get(o.id);
+    const ihtiyac = kz ? zayif.filter(k => kz.zk[k] > 0.5) : [];
+    const kupaZ = kz ? (kz.toplam - km) / ks + 0.15 * ihtiyac.reduce((s, k) => s + kz.zk[k], 0) : vpZ * 0.8;
+    const azSure = kz && kz.dk < 15 ? 0.25 : 0;
+    const v = 10 * (w * vpZ + (1 - w) * kupaZ - azSure);
+    const guclu = kz ? C.KUPA_KATEGORILERI.filter(k => kz.zk[k.k] >= 1).sort((a, b) => kz.zk[b.k] - kz.zk[a.k]).slice(0, 3).map(k => k.kisa) : [];
+    return { o, v, t: C.tipi(o.mevki, o.turk), vpHam: vpler[i], kupa: kz ? (kz.toplam - km) / ks : null, guclu, ihtiyac, dk: kz?.dk };
+  }).sort((a, b) => b.v - a.v);
   const sonraki = sira.indexOf(tid, simdi + 1);
   const arada = sonraki < 0 ? 0 : sonraki - simdi - 1;
-  const once = simdi - d.secimNo;  // sıram gelmeden önce yapılacak seçimler
-  const kalan = musait.slice(once);  // sıram geldiğinde en iyiler gitmiş olur (yaklaşık)
+  const once = simdi - d.secimNo;
+  const kalan = musait.slice(once);
   const gidecek = {};
   for (const x of kalan.slice(1, 1 + arada)) gidecek[x.t] = (gidecek[x.t] ?? 0) + 1;
   const tipte = t => kalan.filter(x => x.t === t);
@@ -924,7 +999,7 @@ function onerilenSecimler(tid, adet = 3) {
   const liste = kalan.filter(x => izin.includes(x.t))
     .map(x => { const kayip = Math.max(0, x.v - yerine(x.t)); return { ...x, kayip, puan: x.v + 0.5 * kayip }; })
     .sort((a, b) => b.puan - a.puan).slice(0, adet);
-  return { liste, arada, kac: once };
+  return { liste, arada, kac: once, profil, zayif };
 }
 function oneriKarti() {
   const tid = benimTakimim();
@@ -932,13 +1007,20 @@ function oneriKarti() {
   if (!yonetici() || !tid || tid !== LIG.oneriTakimi || !['draft', 'duraklatildi'].includes(d?.asama)) return '';
   const k = S.kadrolar[tid];
   if ([...(k?.as ?? []), ...(k?.yedek ?? [])].length >= kadroBoyu()) return '';
-  const { liste, kac } = onerilenSecimler(tid);
+  tumHaftalariYukle();
+  const { liste, kac, profil, zayif } = onerilenSecimler(tid);
   if (!liste.length) return '';
   const benim = siradakiTakim() === tid && d.asama === 'draft' && !hazirlikMs();
-  return `<div class="kart oneri-kart"><h3>💡 Önerilen seçim <span class="soluk kucuk">${benim ? 'sıra sende' : `${kac} seçim sonra`} · yalnız sana görünür</span></h3>
+  const ag = oneriAgirligi();
+  const kisa = kk => C.KUPA_KATEGORILERI.find(x => x.k === kk)?.kisa ?? kk;
+  return `<div class="kart oneri-kart"><h3>💡 Önerilen seçim <span class="soluk kucuk">${benim ? 'sıra sende' : `${kac} seçim sonra`} · yalnız sana</span></h3>
+    <div class="oneri-agirlik">${Object.entries(ONERI_AGIRLIK).map(([a, [ad]]) => `<button class="${a === ag ? 'aktif' : ''}" data-is="oneri-agirlik" data-id="${a}">${ad}</button>`).join('')}</div>
     ${liste.map((x, i) => `<div class="oneri-satir"><span class="oneri-no">${i + 1}</span><span class="oneri-ad">${oyuncuAdi(x.o.id)}
-      <br><span class="kucuk soluk">${sayi(x.v)} değer${x.kayip >= 1 ? ` · beklersen −${sayi(x.kayip)}` : ''}</span></span>
-      ${benim ? `<button class="btn kucuk ana" data-is="sec" data-id="${x.o.id}">Seç</button>` : ''}</div>`).join('')}</div>`;
+      <span class="oneri-bilgi"><i>VP ${sayi(x.o.vpOrt ?? 0)}</i>${x.kupa != null ? (() => { const kp = Math.round(x.kupa * 10) / 10 || 0; return `<i class="${kp > 0 ? 'art' : kp < 0 ? 'eks' : ''}">Kupa ${kp > 0 ? '+' : ''}${sayi(kp)}</i>`; })() : ''}${x.guclu.length ? `<i>${x.guclu.join(' ')}</i>` : ''}${x.ihtiyac.length ? `<i class="art">ihtiyaç ${x.ihtiyac.map(kisa).join(' ')}</i>` : ''}${x.dk != null && x.dk < 15 ? `<i class="eks">${Math.round(x.dk)} dk</i>` : ''}${x.kayip >= 1 ? `<i class="eks">beklersen −${sayi(x.kayip)}</i>` : ''}</span></span>
+      ${benim ? `<button class="btn kucuk ana" data-is="sec" data-id="${x.o.id}">Seç</button>` : ''}</div>`).join('')}
+    ${profil ? `<div class="kupa-profil">${C.KUPA_KATEGORILERI.map(kat => { const v = profil[kat.k]; const g = Math.max(-1.5, Math.min(1.5, v));
+      return `<div class="${zayif.includes(kat.k) ? 'zayif' : ''}" title="${kat.ad}: ${v >= 0 ? '+' : ''}${sayi(v)}"><span class="kp-cubuk"><i style="height:${Math.round(Math.abs(g) / 1.5 * 50)}%" class="${v >= 0 ? 'art' : 'eks'}"></i></span><small>${kat.kisa}</small></div>`; }).join('')}</div>` : ''}
+  </div>`;
 }
 
 // Draft sırasında yöneticilerin araç kutusu
@@ -2977,6 +3059,9 @@ async function eylem(is, id, el) {
       S.ui.degisimModu = false;
       return bildir('Değişiklik yapıldı');
     }
+    case 'oneri-agirlik':
+      try { localStorage.setItem('potaAltiOneriAgirlik', id); } catch { /* gizli pencere */ }
+      return ciz();
     case 'kupa-ac': S.ui.kupaAcik = S.ui.kupaAcik === id ? null : id; return ciz();
     case 'takim-adi': {
       const ad = deger('takim-adi');

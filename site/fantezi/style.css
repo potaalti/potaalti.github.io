@@ -528,3 +528,20 @@ body.yayin-kamera .ys-kart { width: 74vw; }
   .yuva { min-height: 66px; }
   .yuva .avatar { width: 32px; height: 32px; }
 }
+
+/* Önerilen seçim: ağırlık düğmeleri, bilgi etiketleri, kupa profili */
+.oneri-agirlik { display: inline-flex; border: 1px solid var(--cizgi); border-radius: 999px; overflow: hidden; margin: 2px 0 8px; }
+.oneri-agirlik button { background: none; border: 0; padding: 4px 12px; font: inherit; font-size: .8rem; color: var(--soluk); cursor: pointer; }
+.oneri-agirlik button.aktif { background: var(--vurgu); color: var(--vurgu-uzeri); font-weight: 700; }
+.oneri-bilgi { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.oneri-bilgi i { font-style: normal; font-size: .7rem; padding: 0 6px; border-radius: 6px; background: var(--zemin); color: var(--soluk); }
+.oneri-bilgi i.art { color: var(--yesil); }
+.oneri-bilgi i.eks { color: var(--kirmizi); }
+.kupa-profil { display: grid; grid-template-columns: repeat(9, 1fr); gap: 3px; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--cizgi); }
+.kupa-profil div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.kupa-profil small { font-size: .6rem; color: var(--soluk); }
+.kupa-profil .zayif small { color: var(--kirmizi); font-weight: 700; }
+.kp-cubuk { position: relative; width: 10px; height: 34px; background: var(--zemin); border-radius: 3px; }
+.kp-cubuk i { position: absolute; left: 0; right: 0; border-radius: 3px; }
+.kp-cubuk i.art { bottom: 50%; background: var(--yesil); max-height: 50%; }
+.kp-cubuk i.eks { top: 50%; background: var(--kirmizi); max-height: 50%; }

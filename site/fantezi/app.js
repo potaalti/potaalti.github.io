@@ -848,11 +848,57 @@ function gorunumDraft() {
   const sekmeHtml = `<div class="sekmeler">${sekmeler.map(([id, ad]) => `<button data-is="draft-sekme" data-id="${id}" class="${S.ui.draftSekme === id ? 'aktif' : ''}">${ad}</button>`).join('')}</div>`;
   if (['draft', 'duraklatildi'].includes(a)) {
     return `<div class="draft-duzen">
-      <aside class="draft-yan">${durumKarti()}${yoneticiAraclari()}${sonSecimler()}${benimDraftim()}</aside>
+      <aside class="draft-yan">${durumKarti()}${oneriKarti()}${yoneticiAraclari()}${sonSecimler()}${benimDraftim()}</aside>
       <section class="draft-ana">${sekmeHtml}${icerik}</section>
     </div>`;
   }
   return `${durumKarti()}${benimDraftim()}${sekmeHtml}${icerik}`;
+}
+
+// Önerilen seçim (kullanıcı 2026-12-04: yayındayken hızlı karar için, yalnız yöneticinin kendi takımına; diğer menajerler görmez).
+// Değer: VP ortalaması ve son 3 maçın formu (0,6/0,4; 3 maçtan az oynayan biraz düşük). Sıradaki seçimime kadar diğer takımların
+// en iyi müsait oyuncuları alacağı varsayılır; bir oyuncunun tipinde (Ön/Arka, Türk/yabancı) o arada kaybolacak değer de eklenir
+// (beklersen o tipte daha zayıf oyuncu kalır). Yalnız kadro kuralına uyan oyuncular önerilir.
+function onerilenSecimler(tid, adet = 3) {
+  const d = S.durum;
+  const sira = d.secimSirasi ?? [];
+  const simdi = sira.indexOf(tid, d.secimNo);
+  if (simdi < 0 || !S.havuz.length) return { liste: [], arada: 0, kac: -1 };
+  const sahip = sahipler();
+  const izin = izinliTipler(tid);
+  const deger = o => {
+    const f = formBilgisi(o.id);
+    const v = f ? 0.6 * (o.vpOrt ?? 0) + 0.4 * f.ort : (o.vpOrt ?? 0);
+    return (o.mac ?? 0) < 3 ? v * 0.85 : v;
+  };
+  const musait = S.havuz.filter(o => !sahip.has(o.id)).map(o => ({ o, v: deger(o), t: C.tipi(o.mevki, o.turk) })).sort((a, b) => b.v - a.v);
+  // Bu seçimden (ya da sıram gelene kadarki seçimlerden) sonra, bir sonraki seçimime kadar başkalarının yapacağı seçimler
+  const sonraki = sira.indexOf(tid, simdi + 1);
+  const arada = sonraki < 0 ? 0 : sonraki - simdi - 1;
+  const once = simdi - d.secimNo;  // sıram gelmeden önce yapılacak seçimler
+  const kalan = musait.slice(once);  // sıram geldiğinde en iyiler gitmiş olur (yaklaşık)
+  const gidecek = {};
+  for (const x of kalan.slice(1, 1 + arada)) gidecek[x.t] = (gidecek[x.t] ?? 0) + 1;
+  const tipte = t => kalan.filter(x => x.t === t);
+  const yerine = t => { const l = tipte(t); return l[Math.min(gidecek[t] ?? 0, l.length - 1)]?.v ?? 0; };
+  const liste = kalan.filter(x => izin.includes(x.t))
+    .map(x => { const kayip = Math.max(0, x.v - yerine(x.t)); return { ...x, kayip, puan: x.v + 0.5 * kayip }; })
+    .sort((a, b) => b.puan - a.puan).slice(0, adet);
+  return { liste, arada, kac: once };
+}
+function oneriKarti() {
+  const tid = benimTakimim();
+  const d = S.durum;
+  if (!yonetici() || !tid || !['draft', 'duraklatildi'].includes(d?.asama)) return '';
+  const k = S.kadrolar[tid];
+  if ([...(k?.as ?? []), ...(k?.yedek ?? [])].length >= kadroBoyu()) return '';
+  const { liste, kac } = onerilenSecimler(tid);
+  if (!liste.length) return '';
+  const benim = siradakiTakim() === tid && d.asama === 'draft';
+  return `<div class="kart oneri-kart"><h3>💡 Önerilen seçim <span class="soluk kucuk">${benim ? 'sıra sende' : `${kac} seçim sonra`} · yalnız sana görünür</span></h3>
+    ${liste.map((x, i) => `<div class="oneri-satir"><span class="oneri-no">${i + 1}</span><span class="oneri-ad">${oyuncuAdi(x.o.id)}
+      <br><span class="kucuk soluk">${sayi(x.v)} değer${x.kayip >= 1 ? ` · beklersen −${sayi(x.kayip)}` : ''}</span></span>
+      ${benim ? `<button class="btn kucuk ana" data-is="sec" data-id="${x.o.id}">Seç</button>` : ''}</div>`).join('')}</div>`;
 }
 
 // Draft sırasında yöneticilerin araç kutusu

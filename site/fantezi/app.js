@@ -105,11 +105,16 @@ const havuzBilgi = pid => {
   const o = S.havuzMap.get(pid);
   return o ? { id: pid, mevki: o.mevki, turk: !!o.turk, vpOrt: o.vpOrt ?? 0 } : bilgi(pid);
 };
-const kural = () => ({ tur: LIG.kural, asOn: S.ayar.asOn ?? 3, asArka: S.ayar.asArka ?? 2, yedek: S.ayar.yedekSayisi, enFazlaYabanci: S.ayar.asEnFazlaYabanci ?? 2 });
+const kural = () => ({ tur: LIG.kural, esnek: !!LIG.esnekDizilis, asOn: S.ayar.asOn ?? 3, asArka: S.ayar.asArka ?? 2, yedek: S.ayar.yedekSayisi, enFazlaYabanci: S.ayar.asEnFazlaYabanci ?? 2 });
 // Kuralın kısa anlatımı (değişiklik ekranlarında)
 const kuralCumlesi = () => (LIG.kural === 'tbl'
   ? `As'ta en fazla ${kural().enFazlaYabanci} yabancı oyuncu olabilir`
-  : `As'taki bir oyuncunun yerine aynı mevkiden oyuncu gelmeli (As ${kural().asOn} Ön + ${kural().asArka} Arka)`);
+  : `${dizilisMetni()}; As'ta ve Yedekte en az 1'er Türk`);
+// BSL: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka (kullanıcı 2026-12-04)
+const dizilisMetni = () => (kural().esnek ? `As ${kural().asOn} Ön + ${kural().asArka} Arka ya da ${kural().asArka} Ön + ${kural().asOn} Arka olabilir`
+  : `As ${kural().asOn} Ön + ${kural().asArka} Arka olmalı`);
+// Takımın şu anki As dizilişi ve nasıl değişeceği (kısa)
+const dizilisDurumu = k => (kural().esnek && k ? `<p class="kucuk" style="margin:8px 0 0">Dizilişin: <b>${k.as.filter(p => mevki(p) === 'on').length} Ön + ${k.as.filter(p => mevki(p) !== 'on').length} Arka</b> <span class="soluk">· değiştirmek için bir Ön ile bir Arka'yı yer değiştir</span></p>` : '');
 // Sezonluk hak: 99 ve üstü sınırsız sayılır
 // TBL'de serbest oyuncu ve As–Yedek değişikliği aynı haktan düşer: "transfer hakkı"
 const ortakHak = () => !!(S.ayar?.ortakHak ?? LIG.ortakHak);
@@ -1403,7 +1408,7 @@ function haftaTakimlari(hafta) {
     const k = C.haftaKadrosu(S.kadrolar[t.id] ?? { as: [], yedek: [] }, hafta);
     // BSL: süre almayan As'ın yerine önce aynı mevkiden yedek (kullanıcı 2026-12-04)
     const o = pid => (LIG.mevki ? { ...oyuncu(pid), mevki: mevki(pid) } : oyuncu(pid));
-    return { id: t.id, ad: t.ad, menajer: t.menajer, ayniMevki: !!LIG.mevki, as: k.as.map(o), yedek: k.yedek.map(o) };
+    return { id: t.id, ad: t.ad, menajer: t.menajer, ayniMevki: !!LIG.mevki, onSayilari: kural().esnek ? [kural().asOn, kural().asArka] : null, as: k.as.map(o), yedek: k.yedek.map(o) };
   });
 }
 
@@ -1956,7 +1961,7 @@ function gorunumKadrom() {
     const kutu = `<div class="kart"><h3>As–Yedek dizilişi</h3>
       <p style="margin:0 0 10px">${kadroKilitli() ? `<span class="kucuk soluk">${S.ayar.baslangicHaftasi}. hafta başladı; As–Yedek değişikliği sezon başlayınca açılır.</span>` : S.ui.degisimModu ? '<span class="kucuk soluk">Sahadan bir As’a ve kulübeden bir Yedeğe dokun.</span>'
         : '<button class="btn ana" data-is="degisim-modu">⇄ As–Yedek değişikliği yap</button>'}</p>
-      <p class="kucuk" style="margin:0">${ilkHaftaMaci() ? `${gunSaat(ilkHaftaMaci())}'e (${S.ayar.baslangicHaftasi}. haftanın ilk maçı) kadar` : 'Sezon başlayana kadar'} istediğin kadar değiştirebilirsin, hak harcanmaz. As ${kural().asOn} Ön + ${kural().asArka} Arka; As'ta ve Yedekte en az 1'er Türk.</p>
+      <p class="kucuk" style="margin:0">${ilkHaftaMaci() ? `${gunSaat(ilkHaftaMaci())}'e (${S.ayar.baslangicHaftasi}. haftanın ilk maçı) kadar` : 'Sezon başlayana kadar'} istediğin kadar değiştirebilirsin, hak harcanmaz. ${kuralCumlesi()}.</p>${dizilisDurumu(k)}
       <p class="kucuk" style="margin:10px 0 0"><a href="#/bostakiler">Boştaki oyuncular ›</a>${LIG.kupa ? ' · <a href="#/kupa">Kupa ›</a>' : ''}</p></div>`;
     return `<div class="kadrom-duzen"><div>${sahaKarti(tid, k, true)}</div><div>${kutu}${varsayilanAdMi(t?.ad) ? '' : takimAdiKarti(false)}</div></div>`;
   }
@@ -1969,7 +1974,7 @@ function gorunumKadrom() {
       : '<button class="btn ana" data-is="degisim-modu">⇄ As–Yedek değişikliği yap</button>'}</p>` : ''}
     ${zorunlu ? '<p class="kirmizi-yazi" style="margin:0">Önce lisansı düşen oyuncunun yerine <a href="#/bostakiler">boştakilerden</a> oyuncu almalısın.</p>'
       : hak > 0 ? `<p style="margin:0"><b>⇄ As–Yedek değişikliği yap</b>'a bas, sonra sahadan bir As'a ve kulübeden bir Yedeğe dokun; ikisi yer değiştirir. ${ortakHak() ? (faSinirsiz() ? 'İstediğin kadar değiştirebilirsin.' : `Her değişiklik <b>transfer hakkından 1</b> düşer (kalan: <b>${hak}</b>).`)
-        : `Sezon boyunca <b>${hakYazisi(S.ayar.degisiklikHakki)}</b> değiştirebilirsin.`} ${kuralCumlesi()}. Değişiklik <b>${hf(etkinHafta())}. haftadan</b> itibaren geçerli olur.</p>`
+        : `Sezon boyunca <b>${hakYazisi(S.ayar.degisiklikHakki)}</b> değiştirebilirsin.`} ${kuralCumlesi()}. Değişiklik <b>${hf(etkinHafta())}. haftadan</b> itibaren geçerli olur.</p>${dizilisDurumu(S.kadrolar[tid])}`
         : `<p class="soluk" style="margin:0">${ortakHak() ? 'Transfer hakkın kalmadı.' : 'As–Yedek değişikliği hakkını kullandın.'}</p>`}
     <p class="kucuk" style="margin:10px 0 0">${HakAdi()}n: <b>${faKalan(k)}</b> · <a href="#/bostakiler">Boştaki oyuncular ›</a>${LIG.takas ? ' · <a href="#/takas">Takas ›</a>' : ''}</p></div>`;
   return `<div class="kadrom-ust">${benimOzetKarti()}</div><div class="kadrom-duzen"><div>${sahaKarti(tid, k, hak > 0 && !zorunlu)}</div>
@@ -2353,7 +2358,7 @@ function gorunumKurallar() {
       <li>Yöneticiler gerektiğinde her takımın kadrosunu düzenleyebilir${LIG.hareketler ? "; yaptıkları değişiklikler Hareketler'de görünür" : ''}.</li>
       ${ortakHak() ? '' : `<li>Her takım sezon boyunca ${hakSayisi(a.degisiklikHakki)} As–Yedek değişikliği yapabilir.</li>`}
       <li>${tbl ? `As–Yedek değişikliği${LIG.takas ? ', takas' : ''} ve serbest oyuncu sonrasında da As'ta en fazla ${kural().enFazlaYabanci} yabancı kalmalı.`
-        : `Diziliş, As–Yedek değişikliği, takas ve serbest oyuncu sonrasında da As ${kural().asOn} Ön + ${kural().asArka} Arka olmalı ve As'ta en az 1, Yedekte en az 1 Türk kalmalı. Bu yüzden As'taki bir oyuncunun yerine ancak aynı mevkiden oyuncu gelebilir.`}</li>
+        : `Diziliş, As–Yedek değişikliği, takas ve serbest oyuncu sonrasında da ${dizilisMetni()} ve As'ta en az 1, Yedekte en az 1 Türk kalmalı.`}</li>
       <li>Kadro değişiklikleri, ilk maçı henüz başlamamış ilk haftadan itibaren geçerlidir (hafta ortasında yapılan değişiklik bir sonraki haftadan sayılır). Geçmiş haftalar değişmez.</li>
     </ul>
     ${tbl ? '' : `<h3>Draft havuzundaki sütunlar</h3><ul>
@@ -2364,7 +2369,7 @@ function gorunumKurallar() {
     <h3>Puanlama</h3><ul>
       <li>Puanlama ${a.baslangicHaftasi}. ${LIG.kisa} haftasından itibaren başlar${LIG.fanteziHaftasi ? ` (fantezi ligin 1. haftası)` : ''}.</li>
       <li>Takımın haftalık puanı, ${a.asSayisi} As oyuncunun o hafta ${LIG.kisa}'de aldığı verimlilik (VP) puanlarının toplamıdır.</li>
-      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), ${LIG.mevki ? 'onun yerine yalnız aynı mevkiden yedek sayılır (Ön yerine Ön, Arka yerine Arka); Türk As’ın yerine de yalnız Türk yedek girer. Birden fazla uygun yedek varsa o hafta en yüksek VP alan sayılır; uygun yedek yoksa kimse girmez. As’ta Türk kalmalı: Türk As oynamazsa ve yedekteki Türk başka mevkideyse o Türk yine girer; mevki dengesi bozulmasın diye As’ta o mevkideki en düşük VP’li yabancı çıkar, yerine yedekteki (Türk As’ın mevkisinden) oyuncu girer.' : 'yedeklerden o hafta en yüksek VP alan onun yerine sayılır.'}</li>
+      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), ${LIG.mevki ? 'yedeklerden o hafta en yüksek VP alan girer; ama giren yedekle As yine kurala uymalı (${kural().esnek ? `${kural().asOn} Ön + ${kural().asArka} Arka ya da ${kural().asArka} Ön + ${kural().asOn} Arka` : `${kural().asOn} Ön + ${kural().asArka} Arka`}, As’ta en az 1 Türk). Uyan yedek yoksa kimse girmez. As’ta Türk kalmalı: Türk As oynamazsa ve yedekteki Türk başka mevkideyse o Türk yine girer; mevki dengesi bozulmasın diye As’ta o mevkideki en düşük VP’li yabancı çıkar, yerine yedekteki (Türk As’ın mevkisinden) oyuncu girer.' : 'yedeklerden o hafta en yüksek VP alan onun yerine sayılır.'}</li>
       <li>Haftalık sıralamaya göre lig puanı: ${C.puanTablosuOlustur(takimlar().length).map((p, i) => `${i + 1}. ${p}`).join(', ')}.</li>
       <li>Haftalık eşitlikte, sayılan oyuncular içindeki en yüksek VP'li Türk oyuncusu daha yüksek olan takım üstte yer alır; bu da eşitse aynı sırayı ve puanı paylaşırlar.</li>
       <li>Genel klasman haftalık lig puanlarının toplamıdır; eşitlikte toplam VP yüksek olan üstte.</li>

@@ -147,7 +147,10 @@ export function dizilisHatasi(as, yedek, k = varsayilanKural) {
     return yabanci > (k.enFazlaYabanci ?? 2) ? `As'ta en fazla ${k.enFazlaYabanci ?? 2} yabancı oyuncu olabilir (şu an ${yabanci})` : null;
   }
   const on = as.filter(o => o.mevki === 'on').length;
-  if (as.length !== k.asOn + k.asArka || on !== k.asOn) return `As'ta ${k.asOn} Ön ve ${k.asArka} Arka oyuncu olmalı`;
+  // k.esnek (BSL, kullanıcı 2026-12-04): As 2 Ön + 3 Arka da olabilir 3 Ön + 2 Arka da (asOn/asArka ikisi)
+  if (k.esnek) {
+    if (as.length !== k.asOn + k.asArka || ![k.asOn, k.asArka].includes(on)) return `As'ta ${k.asOn} Ön + ${k.asArka} Arka ya da ${k.asArka} Ön + ${k.asOn} Arka olmalı`;
+  } else if (as.length !== k.asOn + k.asArka || on !== k.asOn) return `As'ta ${k.asOn} Ön ve ${k.asArka} Arka oyuncu olmalı`;
   if (!as.some(o => o.turk)) return "As'ta en az 1 Türk oyuncu olmalı";
   if (!yedek.some(o => o.turk)) return 'Yedekte en az 1 Türk oyuncu olmalı';
   return null;
@@ -197,9 +200,9 @@ export function haftaKadrosu(kadro, hafta) {
 // - Takım puanı 5 As oyuncunun haftalık VP toplamıdır.
 // - Bir As hafta içinde hiç süre almazsa (maçı bitti ve 0 dk oynadı ya da takımı bay geçti),
 //   yedeklerden o hafta en yüksek VP alan onun yerine sayılır. İki As süre almazsa iki yedek de girer.
-//   takim.ayniMevki (BSL, kullanıcı 2026-12-04): yalnız aynı mevkiden (Ön yerine Ön, Arka yerine Arka) yedek girer,
-//   Türk As'ın yerine yalnız Türk yedek (yabancı As'ın yerine Türk de girebilir). Birden fazla uygun yedek varsa
-//   o hafta en yüksek VP alan; uygun yedek yoksa kimse girmez.
+//   takim.ayniMevki (BSL, kullanıcı 2026-12-04): giren yedekle As yine kurala uymalı: Ön sayısı takim.onSayilari'ndan
+//   biri (2 Ön + 3 Arka ya da 3 Ön + 2 Arka; yoksa As'taki gibi) ve As'ta Türk kalmalı. Uyan yedeklerden o hafta
+//   en yüksek VP alan girer; uyan yedek yoksa kimse girmez.
 //   As'ta Türk kalmalı (kullanıcı 2026-12-04): süre almayan Türk As'ın mevkisinden Türk yedek yoksa, başka mevkideki
 //   (süre almış) Türk yedek girer; mevki dengesi bozulmasın diye As'ta o mevkideki en düşük VP'li yabancı çıkar ve
 //   yerine yedekte Türk As'ın mevkisinden oyuncu girer. Bunlardan biri yoksa kimse girmez.
@@ -233,10 +236,19 @@ export function takimHaftaPuani(takim, hafta) {
     .map(o => ({ ...oyuncuDurumu(o, hafta), rol: 'yedek', sayildi: false }))
     .sort((a, b) => b.vp - a.vp);
   const bosYedekler = [...yedekler];
+  // Sahadaki diziliş (giren yedek, çıkanın yerini alır): BSL'de sonuç izinli Ön sayısında olmalı ve As'ta Türk kalmalı
+  const dizi = [...aslar];
+  const izinli = takim.onSayilari ?? [aslar.filter(o => o.mevki === 'on').length];
+  const turkVardi = aslar.some(o => o.turk);
+  const uyar = (cikan, giren) => {
+    const d = dizi.map(o => (o === cikan ? giren : o));
+    return izinli.includes(d.filter(o => o.mevki === 'on').length) && (!turkVardi || d.some(o => o.turk));
+  };
   const gir = (as, ayni) => {
     if (!as.sureAlmadi || as.yerineGiren) return;
-    const i = bosYedekler.findIndex(y => !ayni || (y.mevki === as.mevki && (!as.turk || y.turk)));
+    const i = bosYedekler.findIndex(y => !ayni || uyar(as, y));
     if (i < 0) return;
+    dizi[dizi.indexOf(as)] = bosYedekler[i];
     const [yedek] = bosYedekler.splice(i, 1);
     as.sayildi = false;
     as.yerineGiren = yedek.ad;
@@ -251,6 +263,7 @@ export function takimHaftaPuani(takim, hafta) {
       const yi = t && bosYedekler.find(y => y !== t && y.mevki === x.mevki);
       const z = t && yi && aslar.filter(a => a !== x && a.sayildi && !a.turk && a.mevki === t.mevki).sort((a, b) => a.vp - b.vp)[0];
       if (!z) continue;
+      dizi[dizi.indexOf(x)] = t; dizi[dizi.indexOf(z)] = yi;
       for (const y of [t, yi]) bosYedekler.splice(bosYedekler.indexOf(y), 1);
       Object.assign(x, { sayildi: false, yerineGiren: t.ad });
       Object.assign(t, { sayildi: true, yerineGirdigi: x.ad });

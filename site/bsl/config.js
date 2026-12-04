@@ -19,6 +19,8 @@ export const lig = {
   degisiklikHakki: 999, beklemeSaat: 24,
   // Kullanıcı 2026-12-04: sezon 10. haftayla başlar ama transferler (serbest oyuncu, talep, takas) Pazartesi açılır
   transferAcilis: '2026-12-07T00:00:00+03:00',
+  // Kullanıcı 2026-12-04: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka olabilir (takım seçer); As'ta en az 1 Türk
+  esnekDizilis: true,
   ayarGuncelle: { faHakki: 999, degisiklikHakki: 999, beklemeSaat: 24 },
   // Lisansı düşen yabancının yerine aynı takıma gelen yabancı fantezi takımına otomatik GEÇMEZ (TBL'de geçiyor)
   otomatikYerine: false,

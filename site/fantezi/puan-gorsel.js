@@ -205,3 +205,6 @@ function cubuklar(g, puanlar, x, tabanY, gen, yuk, enCok, renk) {
   });
   g.globalAlpha = 1;
 }
+
+// Kadro görseli (kadro-gorsel.js) aynı yazı tiplerini ve yardımcıları kullanır
+export { yaziTipleri, yaz, yuvarlak, degrade, buyuk, kisaAd, sayi, LIG as GORSEL_LIGLERI };

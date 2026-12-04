@@ -548,3 +548,7 @@ body.yayin-kamera .ys-kart { width: 74vw; }
 .kp-cubuk i.eks { top: 50%; background: var(--kirmizi); max-height: 50%; }
 .yayin-secenek { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--cizgi); }
 .yayin-secenek code { display: block; margin-top: 4px; font-size: .78rem; color: var(--soluk); word-break: break-all; }
+.kura li.ben { background: var(--vurgu-acik); border-color: var(--vurgu); box-shadow: 0 0 0 1px var(--vurgu); }
+.kura-ben { margin: 0 0 10px; font-size: 1.05rem; }
+body.kamera-1 .ye-yan { padding-bottom: calc(19vw * 9 / 16 + 2vh); }
+body.kamera-2 .ye-yan { padding-bottom: calc(2 * 19vw * 9 / 16 + 3.4vh); }

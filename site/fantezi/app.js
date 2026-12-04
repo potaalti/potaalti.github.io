@@ -435,7 +435,7 @@ const KAMERA = YAYIN ? Math.min(2, Math.max(0, Number(new URLSearchParams(locati
 const yayinVeri = { dekupe: {}, logo: {}, son: null, kuyruk: [], gosterilen: null, zamanlayici: null };
 if (YAYIN) {
   document.body.classList.add('yayin-modu', `yayin-${LIG.kod}`);
-  if (KAMERA) document.body.classList.add('yayin-kamera');
+  if (KAMERA) document.body.classList.add('yayin-kamera', `kamera-${KAMERA}`);
   const l = document.createElement('link');
   l.rel = 'stylesheet';
   l.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap';
@@ -518,7 +518,7 @@ function yayinEkrani() {
   const tid = siradakiTakim();
   const son = [];
   for (let i = d.secimNo - 1; i >= 0 && son.length < 4; i--) if (S.secimler[i]) son.push(S.secimler[i]);
-  const sonraki = draftta ? d.secimSirasi.slice(d.secimNo + 1, d.secimNo + (KAMERA ? 4 : 5)) : [];
+  const sonraki = draftta ? d.secimSirasi.slice(d.secimNo + 1, d.secimNo + (KAMERA === 2 ? 3 : KAMERA ? 4 : 5)) : [];
   const yan = draftta ? `<div class="ye-saat-kart">
       <div class="ye-etiket">${hazirlikMs() ? 'DRAFT BAŞLIYOR · İLK SEÇİM' : 'SIRADA'}</div>
       <div class="ye-siradaki">${esc(takimAdi(tid))}</div>
@@ -1175,13 +1175,17 @@ function kuraKarti(canli) {
   const T = d.sira.length;
   const acilan = kuraAcilan();
   const bitti = acilan >= T;
+  // Menajer kendi takımını listede işaretli görür (kullanıcı 2026-12-04)
+  const benSira = d.sira.indexOf(benimTakimim());
+  const benAcik = benSira >= 0 && benSira >= T - acilan;
   return `<div class="kart">
     <h2>${canli && !bitti ? 'Kura çekiliyor…' : 'Draft sırası'}</h2>
+    ${benAcik ? `<p class="kura-ben">Sen <b>${benSira + 1}.</b> sıradasın.</p>` : ''}
     <ol class="kura">${d.sira.map((tid, i) => {
       const acik = i >= T - acilan;
       const yeni = canli && i === T - acilan;
       return acik
-        ? `<li class="${yeni ? 'yeni' : ''}"><span class="no">${i + 1}</span><span><b>${esc(takimAdi(tid))}</b>${S.takimlar[tid]?.menajer ? `<br><span class="soluk kucuk">${esc(S.takimlar[tid].menajer)}</span>` : ''}</span></li>`
+        ? `<li class="${yeni ? 'yeni' : ''} ${tid === benimTakimim() ? 'ben' : ''}"><span class="no">${i + 1}</span><span><b>${esc(takimAdi(tid))}</b>${S.takimlar[tid]?.menajer ? `<br><span class="soluk kucuk">${esc(S.takimlar[tid].menajer)}</span>` : ''}</span></li>`
         : `<li class="gizli"><span class="no">${i + 1}</span><span>?</span></li>`;
     }).join('')}</ol>
     ${canli && bitti ? '<p style="margin-bottom:0">Draft, yönetici başlatınca başlayacak.</p>' : ''}

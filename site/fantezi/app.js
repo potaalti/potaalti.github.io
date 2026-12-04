@@ -431,6 +431,9 @@ function ciz() {
 // ---------- Yayın ekranı (?yayin=1): YouTube/OBS için tam ekran draft: saat, tahta, son seçimler ve "SEÇİM YAPILDI" kartı ----------
 const YAYIN = new URLSearchParams(location.search).has('yayin');
 // ?yayin=1&kamera=2: sol altta OBS'deki kameralar için çerçeveli yer (1 ya da 2); "seçim yapıldı" kartı sağa kayar
+// ?goster=kupa / ?goster=tahta: yayın ekranında kupa eşleşmeleri ya da draft tahtası sabit kalır (kullanıcı 2026-12-04)
+const GOSTER = YAYIN ? new URLSearchParams(location.search).get('goster') : null;
+const KUPA_EKRAN_MS = 60000; // eşleşmeler açıldıktan sonra bu kadar kalır, sonra draft tahtasına dönülür
 const KAMERA = YAYIN ? Math.min(2, Math.max(0, Number(new URLSearchParams(location.search).get('kamera')) || 0)) : 0;
 const yayinVeri = { dekupe: {}, logo: {}, son: null, kuyruk: [], gosterilen: null, zamanlayici: null };
 if (YAYIN) {
@@ -504,7 +507,8 @@ function yayinEkrani() {
       return `<li class="${acik ? 'acik' : ''}"><span class="no">${i + 1}</span><span>${acik ? esc(takimAdi(t)) : '?'}</span></li>`;
     }).join('')}</ol></div></div>`;
   }
-  if (kupaAcik()) {
+  const kupaSure = () => { const t = S.durum?.kupaAciklama?.toMillis?.(); return t == null || simdi() - t < (kupaPlani().eslesme(kupaPlani().tk.duzenli[0]).length * KUPA_ARALIK_MS + KUPA_EKRAN_MS); };
+  if (kupaAcik() && GOSTER !== 'tahta' && (GOSTER === 'kupa' || kupaSure())) {
     const plan = kupaPlani();
     const ilk = plan.tk.duzenli[0];
     const acilan = kupaAcilan();

@@ -3723,7 +3723,7 @@ function veriGeldi(ad, v) {
   if (onceki && ligEkraniMi(onceki) !== ligEkraniMi(v)) location.hash = ligEkraniMi(v) ? '#/puan' : '#/draft';
   S.hazir = !!(S.ayar && S.durum);
   const a = v.asama;
-  if (['kura', 'draft', 'duraklatildi', 'kadro'].includes(a)) secimleriDinle();
+  if (['kura', 'draft', 'duraklatildi', 'kadro'].includes(a) || (YAYIN && a === 'sezon')) secimleriDinle(); // yayın ekranı sezonda da tahtayı gösterir
   if (DRAFT_ASAMALARI.includes(a) && (!S.havuzYuklendi || (onceki && onceki.asama !== a && a === 'draft'))) havuzuYukleIstemci(true);
   if (a === 'kadro' && yonetici() && !S.havuzYuklendi) havuzuYukleIstemci(true); // seçim düzeltme için
   if (a === 'sezon' && !S.haftalarYuklendi) haftalariYukle();

@@ -334,6 +334,15 @@ function kalanMs() {
   return d.saatBaslangic.toMillis() + d.saatSure * 1000 - simdi();
 }
 
+// Draft başlatıldı ama hazırlık süresi bitmedi: ilk seçimin saati henüz işlemiyor (kalan ms, yoksa 0)
+function hazirlikMs() {
+  const d = S.durum;
+  if (d?.asama !== 'draft' || d.secimNo !== 0 || !d.saatBaslangic?.toMillis) return 0;
+  return Math.max(0, d.saatBaslangic.toMillis() - simdi());
+}
+const hazirlikSuresi = () => S.ayar?.hazirlikSuresi ?? 180;
+let hazirlikVar = false;
+
 function siradakiTakim() {
   const d = S.durum;
   return d && ['draft', 'duraklatildi'].includes(d.asama) ? d.secimSirasi[d.secimNo] : null;
@@ -482,7 +491,7 @@ function yayinEkrani() {
   for (let i = d.secimNo - 1; i >= 0 && son.length < 4; i--) if (S.secimler[i]) son.push(S.secimler[i]);
   const sonraki = draftta ? d.secimSirasi.slice(d.secimNo + 1, d.secimNo + 5) : [];
   const yan = draftta ? `<div class="ye-saat-kart">
-      <div class="ye-etiket">SIRADA</div>
+      <div class="ye-etiket">${hazirlikMs() ? 'DRAFT BAŞLIYOR · İLK SEÇİM' : 'SIRADA'}</div>
       <div class="ye-siradaki">${esc(takimAdi(tid))}</div>
       ${S.takimlar[tid]?.menajer ? `<div class="ye-menajer">${esc(S.takimlar[tid].menajer)}</div>` : ''}
       <div id="sayac" class="ye-sayac">--:--</div>
@@ -895,7 +904,7 @@ function oneriKarti() {
   if ([...(k?.as ?? []), ...(k?.yedek ?? [])].length >= kadroBoyu()) return '';
   const { liste, kac } = onerilenSecimler(tid);
   if (!liste.length) return '';
-  const benim = siradakiTakim() === tid && d.asama === 'draft';
+  const benim = siradakiTakim() === tid && d.asama === 'draft' && !hazirlikMs();
   return `<div class="kart oneri-kart"><h3>💡 Önerilen seçim <span class="soluk kucuk">${benim ? 'sıra sende' : `${kac} seçim sonra`} · yalnız sana görünür</span></h3>
     ${liste.map((x, i) => `<div class="oneri-satir"><span class="oneri-no">${i + 1}</span><span class="oneri-ad">${oyuncuAdi(x.o.id)}
       <br><span class="kucuk soluk">${sayi(x.v)} değer${x.kayip >= 1 ? ` · beklersen −${sayi(x.kayip)}` : ''}</span></span>
@@ -907,6 +916,10 @@ function yoneticiAraclari() {
   if (!yonetici()) return '';
   const d = S.durum;
   const durdu = d.asama === 'duraklatildi';
+  if (hazirlikMs()) {
+    return `<div class="kart yonetici-araclari"><h3>Yönetici araçları <a class="btn kucuk" href="?yayin=1" target="_blank" rel="noopener" title="YouTube/OBS için tam ekran draft">📺 Yayın ekranı</a></h3>
+    <div class="satir"><button class="btn ana kucuk" data-is="hazirlik-bitir">▶ Hazırlığı bitir, şimdi başlat</button></div></div>`;
+  }
   return `<div class="kart yonetici-araclari"><h3>Yönetici araçları <a class="btn kucuk" href="?yayin=1" target="_blank" rel="noopener" title="YouTube/OBS için tam ekran draft">📺 Yayın ekranı</a></h3>
     <div class="satir">
       ${durdu ? '<button class="btn ana kucuk" data-is="devam">▶ Devam ettir</button>' : '<button class="btn kucuk" data-is="duraklat">⏸ Duraklat</button>'}
@@ -977,6 +990,14 @@ function durumKarti() {
       const benimSiram = tid === benimTakimim();
       const sonrakiler = d.secimSirasi.slice(n + 1, n + 6);
       const kisit = secimKisiti(tid);
+      if (hazirlikMs()) {
+        return `<div class="kart saat-kart">
+        <div class="soluk saat-ust">Draft başlıyor · ilk seçim: ${benimSiram ? 'sende' : esc(takimAdi(tid))}</div>
+        <div id="sayac" class="sayac">--:--</div>
+        <div class="cubuk"><div id="cubuk" style="width:100%"></div></div>
+        ${benimTakimim() ? '<div class="uyari-kutu">İstek listeni kur: oyuncuların yanındaki ☆ ile ekle.</div>' : ''}
+      </div>`;
+      }
       return `<div class="kart saat-kart ${benimSiram ? 'sira-sende' : ''}">
         <div class="soluk saat-ust">Tur ${tur} · ${turSecimi}. seçim · Genel ${n + 1}/${toplam}</div>
         <div class="siradaki">${benimSiram ? 'Sıra sende!' : esc(takimAdi(tid))}</div>
@@ -1006,14 +1027,15 @@ function sayacGuncelle() {
   const el = document.getElementById('sayac');
   if (!el || !S.durum) return;
   const d = S.durum;
-  let kalan = d.asama === 'duraklatildi' ? (d.kalanSure ?? 0) * 1000 : kalanMs();
+  const hz = hazirlikMs();
+  let kalan = d.asama === 'duraklatildi' ? (d.kalanSure ?? 0) * 1000 : hz || kalanMs();
   if (kalan == null) return;
   kalan = Math.max(0, kalan);
   const sn = Math.ceil(kalan / 1000);
   el.textContent = `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}`;
   el.classList.toggle('az', sn <= 10);
   const cubuk = document.getElementById('cubuk');
-  if (cubuk) cubuk.style.width = `${Math.min(100, (kalan / (d.saatSure * 1000)) * 100)}%`;
+  if (cubuk) cubuk.style.width = `${Math.min(100, (kalan / ((hz ? hazirlikSuresi() : d.saatSure) * 1000)) * 100)}%`;
 }
 
 function kuraAcilan() {
@@ -1094,7 +1116,7 @@ function draftOyunculari() {
   const d = S.durum;
   const sahip = sahipler();
   const tid = siradakiTakim();
-  const secebilir = d.asama === 'draft' && tid && (tid === benimTakimim() || yonetici());
+  const secebilir = d.asama === 'draft' && tid && (tid === benimTakimim() || yonetici()) && !hazirlikMs();
   const izin = tid ? izinliTipler(tid) : C.TIPLER;
   const kisit = tid && secimKisiti(tid);
   const ara = aramaNorm(S.ui.ara);
@@ -2129,6 +2151,7 @@ function gorunumKurallar() {
       <li>${a.takimSayisi} takım. Draft sırası sistemde kurayla belirlenir ve herkese canlı gösterilir.</li>
       <li>Yılan draft: 1. tur 1→${a.takimSayisi}, 2. tur ${a.takimSayisi}→1, 3. tur yine 1→${a.takimSayisi}…</li>
       <li>Her takım ${kadroBoyu()} oyuncu seçer: ${a.asSayisi} As + ${a.yedekSayisi} Yedek (toplam ${a.takimSayisi * kadroBoyu()} seçim). Bir oyuncu sadece bir takımda olabilir.</li>
+      ${(a.hazirlikSuresi ?? 180) ? `<li>Draft başlatılınca önce ${sureMetni(a.hazirlikSuresi ?? 180)} hazırlık süresi işler: seçim yapılmaz, herkes istek listesini kurar.</li>` : ''}
       <li>Her seçim için süre ${sureMetni(a.secimSuresi)}. Süre dolarsa, takımın istek listesindeki müsait (ve kadro kuralına uyan) oyunculardan rastgele biri seçilir; listede uygun oyuncu yoksa müsait oyuncular içinden bu sezonun ${LIG.kisa} maç başı VP ortalamasına göre en iyi 15 oyuncudan rastgele biri otomatik seçilir. İstek listesini sadece takımın kendisi görür.</li>
       <li>Aynı ${LIG.kisa} takımından istediğin kadar oyuncu seçebilirsin.</li>
       <li>Her oyuncu <b>Ön</b> (uzun/forvet) ya da <b>Arka</b> (oyun kurucu/şutör) sahadır. As beşi <b>${kural().asOn} Ön + ${kural().asArka} Arka</b>; ${kural().yedek} Yedeğin mevkisi serbest.</li>
@@ -2334,13 +2357,14 @@ function gorunumYonetici() {
     <div>${takimlar().map(t => `<button class="secim-chip ${yoneticiler.includes(t.id) ? 'secili' : ''}" data-is="yonetici-takim" data-id="${t.id}">${yoneticiler.includes(t.id) ? '✓ ' : ''}${esc(t.ad)}${t.menajer ? ` <span class="kucuk">(${esc(t.menajer)})</span>` : ''}</button>`).join('')}</div></div>`);
   adimlar.push(`<div class="kart"><h3>Ayarlar</h3><div class="form-izgara">
       <label for="ay-sure">Seçim süresi (saniye)</label><input type="number" id="ay-sure" min="5" max="600" value="${S.ayar.secimSuresi}">
+      ${LIG.draft ? `<label for="ay-hazirlik">Draft öncesi hazırlık (saniye, 0 = yok)</label><input type="number" id="ay-hazirlik" min="0" max="900" value="${hazirlikSuresi()}">` : ''}
       ${LIG.draft ? `<label for="ay-yedek">Yedek sayısı (As ${S.ayar.asSayisi})</label><input type="number" id="ay-yedek" min="1" max="5" value="${S.ayar.yedekSayisi}" ${a === 'kurulum' ? '' : 'disabled title="Kura çekildikten sonra değişmez"'}>` : ''}
       <label for="ay-hafta">Puanlamanın başlayacağı ${LIG.kisa} haftası</label><input type="number" id="ay-hafta" min="1" max="40" value="${S.ayar.baslangicHaftasi}" ${a === 'sezon' ? 'disabled' : ''}>
     </div><p><button class="btn" data-is="ayar-kaydet">Ayarları kaydet</button></p></div>`);
   const akis = [];
   if (['kurulum', 'kura'].includes(a)) akis.push(`<button class="btn ${a === 'kurulum' ? 'ana' : ''}" data-is="kura" ${S.havuz.length ? '' : 'disabled'}>${a === 'kura' ? 'Kurayı yeniden çek' : 'Kurayı çek'}</button>`);
   if (a === 'kura') akis.push('<button class="btn ana" data-is="draft-baslat">Draftı başlat</button>');
-  if (a === 'draft') akis.push('<button class="btn" data-is="duraklat">Duraklat</button>');
+  if (a === 'draft' && !hazirlikMs()) akis.push('<button class="btn" data-is="duraklat">Duraklat</button>');
   if (a === 'duraklatildi') akis.push('<button class="btn ana" data-is="devam">Devam ettir</button>');
   if (['draft', 'duraklatildi', 'kadro'].includes(a) && d.secimNo > 0) akis.push('<button class="btn tehlike" data-is="geri-al">Son seçimi geri al</button>');
   if (a === 'kadro') akis.push('<button class="btn ana" data-is="sezon-baslat">Sezonu başlat (dizilişleri kilitle)</button>');
@@ -2824,6 +2848,7 @@ async function eylem(is, id, el) {
       const o = S.havuzMap.get(id);
       const d = S.durum;
       const tid = d.secimSirasi[d.secimNo];
+      if (hazirlikMs()) return bildir('Hazırlık süresi bitmeden seçim yapılamaz.', true);
       const kimin = tid === benimTakimim() ? '' : ` (${takimAdi(tid)} adına)`;
       if (!confirm(`${o.ad} – ${o.takim}${kimin} seçilsin mi?`)) return;
       await D.secimYap({ takim: tid, oyuncu: o, otomatik: false, beklenenNo: d.secimNo, dizilis: draftDizilisi });
@@ -3100,11 +3125,13 @@ async function eylem(is, id, el) {
       const secimSuresi = Number(deger('ay-sure'));
       const baslangicHaftasi = Number(deger('ay-hafta'));
       if (secimSuresi < 5) return bildir('Süre en az 5 saniye olmalı.', true);
+      const hazirlik = LIG.draft ? Number(deger('ay-hazirlik')) : hazirlikSuresi();
+      if (!(hazirlik >= 0 && hazirlik <= 900)) return bildir('Hazırlık 0 ile 900 saniye arasında olmalı.', true);
       const yedek = LIG.draft && asama() === 'kurulum' ? Number(deger('ay-yedek')) : S.ayar.yedekSayisi;
       if (!(yedek >= 1 && yedek <= 5)) return bildir('Yedek sayısı 1 ile 5 arasında olmalı.', true);
       if (yedek !== S.ayar.yedekSayisi && S.havuz.length < takimlar().length * (S.ayar.asSayisi + yedek)) return bildir('Havuzdaki oyuncu bu kadro boyuna yetmiyor.', true);
       if (yedek !== S.ayar.yedekSayisi) await D.yedekSayisiniKaydet(yedek);
-      await D.ayarlariKaydet({ secimSuresi, ...(asama() === 'sezon' ? {} : { baslangicHaftasi }) });
+      await D.ayarlariKaydet({ secimSuresi, hazirlikSuresi: hazirlik, ...(asama() === 'sezon' ? {} : { baslangicHaftasi }) });
       if (asama() !== 'sezon' && S.durum.aktifHafta !== baslangicHaftasi) await D.aktifHaftayiKaydet(baslangicHaftasi);
       return bildir('Ayarlar kaydedildi');
     }
@@ -3127,11 +3154,16 @@ async function eylem(is, id, el) {
       location.hash = '#/draft';
       return;
     case 'draft-baslat':
-      if (!confirm('Draft başlasın mı? İlk seçimin saati hemen işlemeye başlar.')) return;
+      const hz = hazirlikSuresi();
+      if (!confirm(hz ? `Draft başlasın mı? Önce ${sureMetni(hz)} hazırlık (istek listeleri), sonra ilk seçimin saati işler.` : 'Draft başlasın mı? İlk seçimin saati hemen işlemeye başlar.')) return;
       el.disabled = true;
       await havuzuGuncelle(); // son mevki düzeltmeleri ve otomatik seçim sıraları havuza işlensin
-      await D.draftiBaslat(S.ayar.secimSuresi);
+      await D.draftiBaslat(S.ayar.secimSuresi, hz ? simdi() + hz * 1000 : 0);
       location.hash = '#/draft';
+      return;
+    case 'hazirlik-bitir':
+      if (!confirm('Hazırlık bitsin, ilk seçimin saati şimdi başlasın mı?')) return;
+      await D.draftiBaslat(S.ayar.secimSuresi);
       return;
     case 'duraklat': await D.duraklat((kalanMs() ?? 0) / 1000); return;
     case 'devam': await D.devamEt(S.durum.kalanSure ?? S.ayar.secimSuresi); return;
@@ -3437,6 +3469,8 @@ async function otomatikKontrol() {
 
 setInterval(() => {
   sayacGuncelle();
+  const hz = hazirlikMs() > 0;
+  if (hz !== hazirlikVar) { hazirlikVar = hz; ciz(); }
   if (asama() === 'kura') {
     const acilan = kuraAcilan();
     if (acilan !== S.kuraAcilan) { S.kuraAcilan = acilan; ciz(); }

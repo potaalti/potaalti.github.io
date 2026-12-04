@@ -257,8 +257,11 @@ export async function ekranDegistir(ekran) {
   await F.updateDoc(yol('lig', 'durum'), { ekran });
 }
 
-export async function draftiBaslat(secimSuresi) {
-  await F.updateDoc(yol('lig', 'durum'), { asama: 'draft', saatBaslangic: simdi(), saatSure: secimSuresi });
+// baslangicMs verilirse ilk seçimin saati o ana kadar işlemez (hazırlık: herkes istek listesini kurar, seçim yapılamaz)
+export async function draftiBaslat(secimSuresi, baslangicMs = 0) {
+  await F.updateDoc(yol('lig', 'durum'), {
+    asama: 'draft', saatBaslangic: baslangicMs ? F.Timestamp.fromMillis(baslangicMs) : simdi(), saatSure: secimSuresi,
+  });
 }
 
 export async function duraklat(kalanSn) {

@@ -493,6 +493,16 @@ function yayinEkrani() {
       return `<li class="${acik ? 'acik' : ''}"><span class="no">${i + 1}</span><span>${acik ? esc(takimAdi(t)) : '?'}</span></li>`;
     }).join('')}</ol></div></div>`;
   }
+  if (kupaAcik()) {
+    const plan = kupaPlani();
+    const ilk = plan.tk.duzenli[0];
+    const acilan = kupaAcilan();
+    const ad = t => t ? esc(takimAdi(t)) : 'HAFTANIN ORTALAMASI';
+    return `<div class="ye">${baslikHtml}<div class="ye-orta"><div class="ye-dev">${esc(LIG.kupa?.ad ?? 'Kupa').toLocaleUpperCase('tr')}</div>
+      <div class="ye-etiket ye-kupa-alt">${hf(ilk)}. HAFTA EŞLEŞMELERİ</div>
+      <div class="ye-kupa">${plan.eslesme(ilk).map(([a, b], i) => `<div class="ye-mac ${i < acilan ? 'acik' : ''}">${i < acilan
+        ? `<span>${ad(a)}</span><b>VS</b><span>${ad(b)}</span>` : '<span>?</span><b>VS</b><span>?</span>'}</div>`).join('')}</div></div></div>`;
+  }
   const draftta = ['draft', 'duraklatildi'].includes(d.asama);
   const tid = siradakiTakim();
   const son = [];
@@ -1022,6 +1032,8 @@ function durumKarti() {
       return `<div class="kart"><h2>Draft tamamlandı 🎉</h2>
         <p>Sezon başlayana kadar her takım As/Yedek dizilişini <a href="#/kadrom">Takımım</a> sayfasından serbestçe kurabilir
         (oyuncular mevkilerine göre yerleştirildi). Yönetici sezonu başlatınca dizilişler kilitlenir.</p>
+        ${LIG.kupa && yonetici() && !d.kupaAciklama ? '<p><button class="btn ana" data-is="draft-bitir">🏁 Draftı bitir</button> <span class="soluk kucuk ipucu">Kupa eşleşmeleri açılır, yayın ekranında da.</span></p>' : ''}
+        ${LIG.kupa && d.kupaAciklama ? `<p><a href="#/kupa">🥇 ${esc(LIG.kupa.ad)} eşleşmeleri ›</a></p>` : ''}
         ${yonetici() ? '<p style="margin-bottom:0"><button class="btn ana" data-is="ekran" data-id="lig">Herkesi lig ekranına geçir →</button> <span class="soluk kucuk">Puan durumu, takımlar, boştakiler… İstediğin an "Draft ekranı" düğmesiyle geri dönebilirsin.</span></p>' : ''}</div>`;
     default:
       return '';
@@ -2201,6 +2213,15 @@ function gorunumKurallar() {
 // ---------- Pota Altı Kupası (kullanıcı 2026-11-26 / 2026-12-04) ----------
 // Hesap site/fantezi/core.js'te (kupa*): haftalık kafa kafaya 9 kategori, 7 oyuncu sayılır, düzenli sezonun ilk 4'ü play-off.
 // Fikstür takım sırasından (no) üretilir, veritabanına bir şey yazılmaz.
+// Kupa eşleşmeleri yönetici "Draftı bitir"e basınca açılır (sezon başlamışsa her zaman açık)
+const kupaAcik = () => asama() === 'sezon' || (asama() === 'kadro' && !!S.durum?.kupaAciklama);
+const KUPA_ARALIK_MS = 1500; // yayın ekranında eşleşmeler bu aralıkla tek tek açılır
+function kupaAcilan() {
+  const t = S.durum?.kupaAciklama;
+  if (!kupaAcik()) return 0;
+  if (asama() === 'sezon' || !t?.toMillis) return 99;
+  return Math.max(0, Math.floor((simdi() - t.toMillis()) / KUPA_ARALIK_MS) + 1);
+}
 function kupaPlani() {
   // Fikstür kura sırasından kurulur (kullanıcı 2026-12-04: eşleşmeler önceden bilinmesin); kura yoksa takım sırası
   const tum = takimlar().map(t => t.id);
@@ -2260,7 +2281,7 @@ function gorunumKupa(secilen) {
   if (!S.ayar || !S.index) return '<p class="bos">Yükleniyor…</p>';
   const baslik = `<div class="baslik-satir"><h2>🥇 ${esc(LIG.kupa.ad)}</h2><a href="#/kurallar">Kurallar ›</a></div>
     <p class="soluk kucuk ipucu">Her hafta bir rakip, 9 kategori; takımın ${LIG.kupa.sayilan} oyuncusu sayılır. İlk 4 play-off.</p>`;
-  if (!['kadro', 'sezon'].includes(asama())) {
+  if (!kupaAcik()) {
     return `<div class="kart">${baslik}<p class="bos">Eşleşmeler draft bitince açıklanır.</p></div>`;
   }
   const plan = kupaPlani();
@@ -2382,6 +2403,7 @@ function gorunumYonetici() {
   if (a === 'draft' && !hazirlikMs()) akis.push('<button class="btn" data-is="duraklat">Duraklat</button>');
   if (a === 'duraklatildi') akis.push('<button class="btn ana" data-is="devam">Devam ettir</button>');
   if (['draft', 'duraklatildi', 'kadro'].includes(a) && d.secimNo > 0) akis.push('<button class="btn tehlike" data-is="geri-al">Son seçimi geri al</button>');
+  if (a === 'kadro' && LIG.kupa && !d.kupaAciklama) akis.push('<button class="btn ana" data-is="draft-bitir">🏁 Draftı bitir (kupa eşleşmeleri açılır)</button>');
   if (a === 'kadro') akis.push('<button class="btn ana" data-is="sezon-baslat">Sezonu başlat (dizilişleri kilitle)</button>');
   adimlar.push(`<div class="kart"><h3>Draft akışı</h3><p>Durum: <b>${asamaAdi}</b>${['draft', 'duraklatildi'].includes(a) ? ` · ${d.secimNo + 1}. seçim` : ''}</p>
     <div class="satir">${akis.join('') || '<span class="soluk">Bu aşamada yapılacak bir şey yok.</span>'}</div>
@@ -3193,6 +3215,10 @@ async function eylem(is, id, el) {
       if (!confirm(id === 'lig' ? 'Herkesin ekranı lig ekranına (puan durumu, takımlar, boştakiler…) geçsin mi?' : 'Herkesin ekranı draft ekranına dönsün mü?')) return;
       await D.ekranDegistir(id);
       return;
+    case 'draft-bitir':
+      if (!confirm('Draft bitsin mi? Kupa eşleşmeleri herkese ve yayın ekranına açıklanır.')) return;
+      await D.kupayiAcikla();
+      return bildir('Kupa eşleşmeleri açıklandı');
     case 'sezon-baslat':
       if (!confirm(`Sezon başlasın mı? Dizilişler kilitlenir; puanlama ${S.ayar.baslangicHaftasi}. haftadan başlar.`)) return;
       await D.sezonuBaslat(S.kadrolar, S.ayar.baslangicHaftasi);
@@ -3489,6 +3515,10 @@ setInterval(() => {
   if (asama() === 'kura') {
     const acilan = kuraAcilan();
     if (acilan !== S.kuraAcilan) { S.kuraAcilan = acilan; ciz(); }
+  }
+  if (asama() === 'kadro' && S.durum?.kupaAciklama) {
+    const acilan = kupaAcilan();
+    if (acilan !== S.kupaAcilan) { S.kupaAcilan = acilan; ciz(); }
   }
   otomatikKontrol();
 }, 250);

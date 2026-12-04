@@ -264,6 +264,11 @@ export async function draftiBaslat(secimSuresi, baslangicMs = 0) {
   });
 }
 
+// Yönetici draftı bitirir: kupa eşleşmeleri herkese (ve yayın ekranına, tek tek) açıklanır
+export async function kupayiAcikla() {
+  await F.updateDoc(yol('lig', 'durum'), { kupaAciklama: simdi() });
+}
+
 export async function duraklat(kalanSn) {
   await F.updateDoc(yol('lig', 'durum'), { asama: 'duraklatildi', kalanSure: Math.max(5, Math.round(kalanSn)) });
 }
@@ -431,7 +436,7 @@ export async function kodlariGetir() {
 export async function draftiSifirla(takimIdleri, secimSuresi) {
   // Önce durum: silme yarıda kalırsa bile lig "kurulum" aşamasında olur ve sıfırlama tekrarlanabilir
   await F.updateDoc(yol('lig', 'durum'), {
-    asama: 'kurulum', sira: null, secimSirasi: [], secimNo: 0, saatBaslangic: null, saatSure: secimSuresi, kalanSure: null, ekran: 'draft',
+    asama: 'kurulum', sira: null, secimSirasi: [], secimNo: 0, saatBaslangic: null, saatSure: secimSuresi, kalanSure: null, ekran: 'draft', kupaAciklama: null,
   });
   const silinecek = [];
   for (const ad of ['secimler', 'alinan', 'teklifler', 'hareketler', 'bekleme', 'istekler']) {

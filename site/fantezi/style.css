@@ -424,6 +424,14 @@ body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-son:nth-of-type(n+5) { display:
 .ye-sik { display: inline-block; transform-origin: left center; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-siradaki { font-size: 3.8vh; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-sayac { font-size: 9vh; }
+/* Yayın: draft bitince kupa eşleşmeleri tek tek açılır */
+.ye-kupa-alt { font-size: 2.6vh; margin: -2vh 0 0; }
+.ye-kupa { display: grid; grid-template-columns: repeat(2, 34vw); gap: 1.6vh 2vw; }
+.ye-mac { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.2vw; background: rgba(255,255,255,.05); border-radius: 1.2vh; padding: 1.6vh 1.4vw; font-size: 3.2vh; opacity: .4; }
+.ye-mac span:first-child { text-align: right; }
+.ye-mac b { font-family: Anton, Oswald, sans-serif; color: var(--yv); font-size: 2.6vh; letter-spacing: .1em; }
+.ye-mac.acik { opacity: 1; background: color-mix(in srgb, var(--yv) 22%, transparent); animation: ye-gir .5s ease-out; }
+body.yayin-kamera .ye-kupa { grid-template-columns: repeat(2, 33vw); }
 /* Kamera yerleri (?kamera=1|2): OBS'de kameralar çerçevenin içine, tarayıcı kaynağının üstüne konur */
 .ye-kameralar { position: fixed; left: 1.4vw; bottom: 1.6vh; width: 19vw; display: flex; flex-direction: column; gap: 1.4vh; z-index: 25; }
 .ye-kamera { aspect-ratio: 16 / 9; box-sizing: border-box; border: 3px solid var(--yv); border-radius: .8vh; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; box-shadow: 0 1vh 3vh rgba(0,0,0,.45); }

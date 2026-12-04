@@ -23,13 +23,68 @@ const resim = src => new Promise(ok => {
   i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src;
 });
 
-// Fotoğrafın belden yukarısını (x, y, w, h) kutusuna "cover" çizer; baş üstte kalır
-function govde(g, img, x, y, w, h) {
-  const sh = img.width * (h / w) * 1.0;
-  const kesH = Math.min(img.height, Math.max(sh, img.width * 0.55));
-  const kesW = Math.min(img.width, kesH * (w / h));
-  g.drawImage(img, (img.width - kesW) / 2, 0, kesW, kesH, x, y, w, h);
+// Oyuncu fotoğrafı (kullanıcı 2026-12-05: "fotoların tepeleri hep hiza olsun", "beyaz olmasın çevresini kes"):
+// dekupe değilse (köşeler opak) kenardan dolgu ile arka plan rengi silinir; sonra başın tepesi (top) ve baş ortası (cx) ölçülür
+async function foto(src) {
+  const img = await resim(src);
+  if (!img) return null;
+  const W = img.width, H = img.height;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(img, 0, 0);
+  const v = g.getImageData(0, 0, W, H), d = v.data;
+  const a = (x, y) => d[(y * W + x) * 4 + 3];
+  if (a(0, 0) > 200 && a(W - 1, 0) > 200) {
+    // Arka plan rengi: üst köşelerin ortalaması; kenarlardan başlayıp ona yakın pikselleri sil, sınırı yumuşat
+    const kose = [[0, 0], [W - 1, 0], [2, 2], [W - 3, 2]].map(([x, y]) => (y * W + x) * 4);
+    const bg = [0, 1, 2].map(k => kose.reduce((t, i) => t + d[i + k], 0) / kose.length);
+    const fark = i => Math.hypot(d[i] - bg[0], d[i + 1] - bg[1], d[i + 2] - bg[2]);
+    const TOL = 38, YUMUSAK = 70;
+    const gor = new Uint8Array(W * H), yigin = [];
+    const it = (x, y) => { const j = y * W + x; if (!gor[j] && fark(j * 4) < TOL) { gor[j] = 1; yigin.push(j); } };
+    for (let x = 0; x < W; x++) { it(x, 0); }
+    for (let y = 0; y < H; y++) { it(0, y); it(W - 1, y); }
+    while (yigin.length) {
+      const j = yigin.pop(), x = j % W, y = (j - x) / W;
+      d[j * 4 + 3] = 0;
+      if (x > 0) it(x - 1, y); if (x < W - 1) it(x + 1, y); if (y > 0) it(x, y - 1); if (y < H - 1) it(x, y + 1);
+    }
+    // Silinen alana komşu, arka plana yakın pikseller yarı saydam
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const j = y * W + x;
+      if (gor[j] || !(gor[j - 1] || gor[j + 1] || gor[j - W] || gor[j + W])) continue;
+      const f = fark(j * 4);
+      if (f < YUMUSAK) d[j * 4 + 3] = Math.round(255 * (f - TOL) / (YUMUSAK - TOL)) | 0;
+    }
+    g.putImageData(v, 0, 0);
+  }
+  // Başın tepesi: genişliği görselin %3'ünü geçen ilk satır (tek tük saç teli sayılmaz); baş ortası: sonraki %8'lik dilimin ortası
+  let top = 0;
+  const satir = y => { let l = -1, r = -1; for (let x = 0; x < W; x++) if (d[(y * W + x) * 4 + 3] > 100) { if (l < 0) l = x; r = x; } return [l, r]; };
+  for (let y = 0; y < H; y++) { const [l, r] = satir(y); if (l >= 0 && r - l > W * 0.03) { top = y; break; } }
+  let ts = 0, n = 0;
+  for (let y = top; y < Math.min(H, top + W * 0.25); y += 2) { const [l, r] = satir(y); if (l >= 0) { ts += (l + r) / 2; n++; } }
+  // Ölçek: boyun genişliği (başın altındaki en dar satır, omuzlardan önce) bütün fotoğraflarda aynı olsun; saçtan etkilenmez.
+  // Fotoğrafların çoğunda boyun genişliğin ~%22'si; yakın çekimlerde daha geniş, onlar küçültülür
+  let basMax = 0, boyun = 0;
+  for (let y = top; y < Math.min(H, top + W * 0.8); y++) {
+    const [l, r] = satir(y), w = l < 0 ? 0 : r - l;
+    if (y < top + W * 0.12) { basMax = Math.max(basMax, w); continue; }
+    if (w > basMax * 1.5) break;
+    if (!boyun || w < boyun) boyun = w;
+  }
+  c.top = top; c.cx = n ? ts / n : W / 2;
+  c.carpan = boyun ? Math.min(2.2, Math.max(0.8, boyun / W / 0.22)) : 1;
+  return c;
 }
+// Fotoğrafı (x, y, w, h) kutusuna çizer: başın tepesi kutunun üstünden ust px aşağıda, baş yatayda ortada, ölçek
+// görsel genişliğinin olcek'i kadarı kutu genişliğine sığar (bütün fotoğraflarda aynı oran; tepeler hizalı)
+function basCiz(g, img, x, y, w, h, { olcek = 0.78, ust = 8 } = {}) {
+  const kesW = img.width * olcek * (img.carpan ?? 1), k = kesW / w;
+  const sx = img.cx - kesW / 2, sy = img.top - ust * k;
+  g.drawImage(img, sx, sy, kesW, h * k, x, y, w, h);
+}
+function govde(g, img, x, y, w, h) { basCiz(g, img, x, y, w, h, { olcek: 0.62, ust: 6 }); }
 
 function mevkiCipi(g, mevki, x, y) {
   const on = mevki === 'on';
@@ -145,7 +200,7 @@ export async function kadroGorseli({ lig = 'bsl', takim, altYazi = '', duzen = '
   const L = GORSEL_LIGLERI[lig] ?? GORSEL_LIGLERI.bsl;
   await Promise.all([yaziTipleri(), markaYazilari()]);
   const hepsi = [...takim.as, ...takim.yedek];
-  await Promise.all(hepsi.map(async o => { [o.img, o.logo] = await Promise.all([resim(o.foto), resim(o.logoAdresi)]); }));
+  await Promise.all(hepsi.map(async o => { [o.img, o.logo] = await Promise.all([foto(o.foto), resim(o.logoAdresi)]); }));
   const c = document.createElement('canvas'); c.width = G; c.height = Y;
   const g = c.getContext('2d');
 
@@ -200,7 +255,7 @@ async function secimGorseli({ lig, takim, altYazi }) {
   const L = GORSEL_LIGLERI[lig] ?? GORSEL_LIGLERI.bsl;
   await Promise.all([yaziTipleri(), markaYazilari()]);
   const liste = takim.secimler;
-  await Promise.all(liste.map(async o => { [o.img, o.logo] = await Promise.all([resim(o.foto), resim(o.logoAdresi)]); }));
+  await Promise.all(liste.map(async o => { [o.img, o.logo] = await Promise.all([foto(o.foto), resim(o.logoAdresi)]); }));
   const c = document.createElement('canvas'); c.width = G; c.height = Y;
   const g = c.getContext('2d');
   zemin(g, L);
@@ -222,8 +277,7 @@ async function secimGorseli({ lig, takim, altYazi }) {
     isik.addColorStop(0, `${L.vurgu}88`); isik.addColorStop(1, `${L.vurgu}00`);
     g.fillStyle = isik; g.fillRect(fx + fw / 2 - fw, y, fw * 2, h);
     if (o.img) {
-      const kesW = o.img.width * 0.78, kesH = kesW * (h - 6) / fw;
-      g.drawImage(o.img, (o.img.width - kesW) / 2, 0, kesW, kesH, fx, y + 6, fw, h - 6);
+      basCiz(g, o.img, fx, y, fw, h, { olcek: 0.78, ust: 10 });
     } else {
       const bas = String(o.ad ?? '?').split(/\s+/).filter(Boolean).map(s => s[0]).slice(0, 2).join('');
       yaz(g, adBuyuk(bas), fx + fw / 2, y + h / 2, { font: '52px Anton', renk: 'rgba(255,255,255,0.4)', hiza: 'center' });
@@ -270,7 +324,7 @@ const bosFoto = (g, o, x, y, w, h, boy = 60) => {
 async function hazirla(lig, takim) {
   const L = GORSEL_LIGLERI[lig] ?? GORSEL_LIGLERI.bsl;
   await Promise.all([yaziTipleri(), markaYazilari()]);
-  await Promise.all(takim.secimler.map(async o => { [o.img, o.logo] = await Promise.all([resim(o.foto), resim(o.logoAdresi)]); }));
+  await Promise.all(takim.secimler.map(async o => { [o.img, o.logo] = await Promise.all([foto(o.foto), resim(o.logoAdresi)]); }));
   const c = document.createElement('canvas'); c.width = G; c.height = Y;
   return { L, c, g: c.getContext('2d') };
 }
@@ -294,8 +348,7 @@ export async function izgaraGorseli({ lig = 'bsl', takim, altYazi = '' }) {
     isik.addColorStop(0, `${L.vurgu}99`); isik.addColorStop(1, `${L.vurgu}00`);
     g.fillStyle = isik; g.fillRect(x, y, w, h);
     if (o.img) {
-      const kesW = o.img.width * 0.92, kesH = kesW * (h - 10) / fw;
-      g.drawImage(o.img, (o.img.width - kesW) / 2, 0, kesW, Math.min(o.img.height, kesH), fx, y + 10, fw, h - 10);
+      basCiz(g, o.img, fx, y, fw, h, { olcek: 0.92, ust: 14 });
     } else bosFoto(g, o, fx, y, fw, h);
     // Büyük silik seçim numarası arkada
     yaz(g, String(i + 1), x + 22, y + h / 2 + 6, { font: '150px Anton', renk: 'rgba(255,255,255,0.07)' });
@@ -335,8 +388,7 @@ export async function yildizGorseli({ lig = 'bsl', takim, altYazi = '' }) {
   g.fillStyle = isik; g.fillRect(sx, sy, sw, sh);
   yaz(g, '1', sx + sw / 2, sy + 250, { font: '420px Anton', renk: 'rgba(255,255,255,0.07)', hiza: 'center' });
   if (ilk.img) {
-    const fh = sh - 150, fw = Math.min(sw, fh * ilk.img.width / ilk.img.height);
-    g.drawImage(ilk.img, sx + (sw - fw) / 2, sy + 70, fw, fh);
+    basCiz(g, ilk.img, sx, sy + 70, sw, sh - 150, { olcek: 438 / 380, ust: 6 });
   } else bosFoto(g, ilk, sx, sy, sw, sh - 150, 120);
   g.fillStyle = degrade(g, sx, sy + sh - 260, sx, sy + sh, ['rgba(18,10,38,0)', 'rgba(18,10,38,0.95)', '#120a26']); g.fillRect(sx, sy + sh - 260, sw, 260);
   g.restore();
@@ -364,8 +416,7 @@ export async function yildizGorseli({ lig = 'bsl', takim, altYazi = '' }) {
     isik2.addColorStop(0, `${L.vurgu}88`); isik2.addColorStop(1, `${L.vurgu}00`);
     g.fillStyle = isik2; g.fillRect(fx + fw / 2 - fw, y, fw * 2, lh);
     if (o.img) {
-      const kesW = o.img.width * 0.8, kesH = kesW * (lh - 6) / fw;
-      g.drawImage(o.img, (o.img.width - kesW) / 2, 0, kesW, kesH, fx, y + 6, fw, lh - 6);
+      basCiz(g, o.img, fx, y, fw, lh, { olcek: 0.8, ust: 8 });
     } else bosFoto(g, o, fx, y, fw, lh, 40);
     g.restore();
     yaz(g, String(i + 2), lx + 32, y + lh / 2 + 2, { font: '46px Anton', renk: L.vurgu, hiza: 'center' });
@@ -386,7 +437,7 @@ export async function yildizGorseli({ lig = 'bsl', takim, altYazi = '' }) {
 export async function kapakGorseli({ lig = 'bsl', ilkSecimler, takimSayisi, secimSayisi, ustYazi = 'POTA ALTI', baslikYazisi = 'DRAFT' }) {
   const L = GORSEL_LIGLERI[lig] ?? GORSEL_LIGLERI.bsl;
   await Promise.all([yaziTipleri(), markaYazilari()]);
-  await Promise.all(ilkSecimler.map(async o => { o.img = await resim(o.foto); }));
+  await Promise.all(ilkSecimler.map(async o => { o.img = await foto(o.foto); }));
   const c = document.createElement('canvas'); c.width = G; c.height = Y;
   const g = c.getContext('2d');
   zemin(g, L);
@@ -418,8 +469,8 @@ export async function kapakGorseli({ lig = 'bsl', ilkSecimler, takimSayisi, seci
       p.addColorStop(0, `${L.vurgu}77`); p.addColorStop(1, `${L.vurgu}00`);
       g.fillStyle = p; g.fillRect(x - fw / 2, y, fw * 2, fh);
       if (o.img) {
-        const w = fw + 34, kesW = o.img.width * 0.95, kesH = Math.min(o.img.height, kesW * (fh - 60) / w);
-        g.drawImage(o.img, (o.img.width - kesW) / 2, 0, kesW, kesH, x + fw / 2 - w / 2, y + 8, w, fh - 60);
+        const w = fw + 34;
+        basCiz(g, o.img, x + fw / 2 - w / 2, y, w, fh - 52, { olcek: 0.95, ust: 10 });
       } else bosFoto(g, o, x, y, fw, fh - 60, 44);
     });
     g.fillStyle = degrade(g, 0, y + fh - 90, 0, y + fh, ['rgba(12,7,26,0)', 'rgba(12,7,26,0.92)', '#0c071a']); g.fillRect(30, y + fh - 90, G - 60, 90);

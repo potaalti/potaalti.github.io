@@ -85,6 +85,17 @@ function oyuncu(pid) {
     ?? { id: pid, ad: String(pid).startsWith('adsiz:') ? pid.slice(6) : Object.values(S.secimler).find(s => s.oyuncu === pid)?.ad ?? `Oyuncu ${pid}`, takim: '', turk: false, vpOrt: 0, mac: 0 };
 }
 const turkMu = pid => !!oyuncu(pid).turk;
+// Draft ekranı görselleri (kullanıcı 2026-12-04: "daha güzel"): küçük oyuncu fotoğrafı ve takım logosu (site/data/<lig>/foto-k, logo-k).
+// Fotoğraf yoksa TBF'nin vesikalığı, o da yoksa baş harfler kalır; logo yoksa gizlenir.
+const basHarf = ad => String(ad ?? '').trim().split(/\s+/).filter(Boolean).map(k => k[0]).slice(0, 2).join('').toLocaleUpperCase('tr');
+const avatar = (o, buyuk = false) => `<span class="avatar ${buyuk ? 'buyuk' : ''}"><b>${esc(basHarf(o?.ad))}</b>${o?.id
+  ? `<img src="../data/${LIG.kod}/foto-k/${esc(o.id)}.webp" loading="lazy" alt="" class="ok-gorsel" data-yedek="${esc(o.foto ?? '')}">` : ''}</span>`;
+const miniLogo = takim => (takim ? `<img class="mini-logo ok-gorsel" src="../data/${LIG.kod}/logo-k/${takimKimligi(takim)}.webp" loading="lazy" alt="">` : '');
+document.addEventListener('error', e => {
+  const i = e.target;
+  if (!(i instanceof HTMLImageElement) || !i.classList.contains('ok-gorsel')) return;
+  if (i.dataset.yedek) { i.src = i.dataset.yedek; i.dataset.yedek = ''; } else i.remove();
+}, true);
 // Oyuncunun mevkisi (Ön = uzun/forvet, Arka = oyun kurucu/şutör): yöneticinin sitede değiştirdiği,
 // yoksa yöneticinin listesi (data/mevkiler.json), listede olmayan yeni oyuncu için istatistik tahmini
 const mevki = pid => S.mevkiler[pid] ?? S.mevkiListesi[pid] ?? S.havuzMap.get(pid)?.mevki ?? oyuncu(pid).mevkiTahmini ?? 'arka';
@@ -130,7 +141,7 @@ const takimLinki = (ad, gorunen = ad, ham = false) => (!ad ? ''
 const bslTakimHucre = o => `<span class="uzun-ad">${takimLinki(o.takim, o.takim, true)}</span><span class="kisa-ad" title="${esc(o.takim)}">${takimLinki(o.takim, o.takimKod || o.takim, true)}</span>`;
 // Oyuncuların Ön/Arka mevkisi herkese gösterilir; yönetici Mevkiler sayfasından gizleyebilir (ayar.mevkilerHazir)
 const mevkilerHazir = () => LIG.mevki && S.ayar?.mevkilerHazir !== false;
-const mevkiRozeti = m => !mevkilerHazir() ? '' : `<span class="rozet mv" title="${m === 'on' ? 'Ön saha (uzun/forvet)' : 'Arka saha (oyun kurucu/şutör)'}">${C.MEVKI_ADI[m]}</span>`;
+const mevkiRozeti = m => !mevkilerHazir() ? '' : `<span class="rozet mv mv-${m}" title="${m === 'on' ? 'Ön saha (uzun/forvet)' : 'Arka saha (oyun kurucu/şutör)'}">${C.MEVKI_ADI[m]}</span>`;
 
 // Oyuncu id -> fantezi takımı (kadrolardan)
 function sahipler() {
@@ -996,9 +1007,16 @@ function durumKarti() {
   const toplam = d.toplamSecim;
   switch (d.asama) {
     case 'kurulum':
-      return `<div class="kart"><h2>Draft henüz başlamadı</h2>
-        <p>Önce yönetici kurayı çekecek; çıkan sıra herkese burada canlı gösterilir. Sonra draft başlar.</p>
-        <p class="soluk">${S.ayar.takimSayisi} takım · ${kadroBoyu()} tur · seçim süresi ${sureMetni(S.ayar.secimSuresi)} · <a href="#/kurallar">Kurallar</a></p></div>`;
+      return `<div class="kart draft-hero">
+        <div class="hero-etiket">${esc(LIG.kisa)} FANTEZİ DRAFT</div>
+        <h2>Kura bekleniyor</h2>
+        <div class="hero-kutular">
+          <div><b>${S.ayar.takimSayisi}</b><small>takım</small></div>
+          <div><b>${kadroBoyu()}</b><small>tur</small></div>
+          <div><b>${sureMetni(S.ayar.secimSuresi)}</b><small>seçim süresi</small></div>
+          ${hazirlikSuresi() ? `<div><b>${sureMetni(hazirlikSuresi())}</b><small>hazırlık</small></div>` : ''}
+        </div>
+        <p class="hero-alt">Sıra kurada canlı açılır.${benimTakimim() ? ' İstek listeni şimdiden kurabilirsin.' : ''} <a href="#/kurallar">Kurallar ›</a></p></div>`;
     case 'kura':
       return kuraKarti(true);
     case 'draft':
@@ -1025,6 +1043,8 @@ function durumKarti() {
         <div class="cubuk"><div id="cubuk" style="width:100%"></div></div>
         ${d.asama === 'duraklatildi' ? '<div class="uyari-kutu">Draft yönetici tarafından duraklatıldı.</div>' : ''}
         ${kisit ? `<div class="uyari-kutu">Kadro kuralı gereği ${benimSiram ? `bu seçimde ${kisit} seçebilirsin` : `bu takım ${kisit} seçebilir`}.</div>` : ''}
+        ${(() => { const ben = benimTakimim(); const i = ben && !benimSiram ? d.secimSirasi.indexOf(ben, n) : -1;
+          return i > n ? `<div class="saat-sen">Senin sıran: <b>${i - n} seçim sonra</b></div>` : ''; })()}
         ${sonrakiler.length ? `<div class="sonraki saat-sonraki"><span class="soluk" style="border:0;background:none">Sıradakiler:</span>${sonrakiler.map(t => `<span class="${t === benimTakimim() ? 'rozet uyari' : ''}">${esc(takimAdi(t))}</span>`).join('')}</div>` : ''}
       </div>`;
     }
@@ -1093,14 +1113,36 @@ function benimDraftim() {
   const benimSiralarim = (S.durum.secimSirasi ?? []).map((t, i) => (t === tid ? i : -1)).filter(i => i >= S.durum.secimNo);
   const siradaki = benimSiralarim[0];
   return `<div class="kart">
-    <div class="baslik-satir"><h3>${esc(takimAdi(tid))} <span class="soluk kucuk">${oyuncular.length}/${kadroBoyu()}${mevkilerHazir() ? ` · Ön ${(k?.tip?.oT ?? 0) + (k?.tip?.oY ?? 0)} · Arka ${(k?.tip?.aT ?? 0) + (k?.tip?.aY ?? 0)}` : ''} · Türk ${(k?.tip?.oT ?? 0) + (k?.tip?.aT ?? 0)}</span></h3>
+    <div class="baslik-satir"><h3>${esc(takimAdi(tid))} <span class="soluk kucuk">${oyuncular.length}/${kadroBoyu()}</span></h3>
     ${siradaki != null && S.durum.asama !== 'kurulum' ? `<span class="soluk kucuk">Sıradaki seçimin: ${siradaki + 1}. seçim${siradaki > S.durum.secimNo ? ` (${siradaki - S.durum.secimNo} seçim sonra)` : ''}</span>` : ''}</div>
     ${secimKisiti(tid) && oyuncular.length < kadroBoyu() && siradakiTakim() !== tid ? `<div class="uyari-kutu kucuk">Sıradaki seçiminde ${secimKisiti(tid)} seçebilirsin.</div>` : ''}
-    ${oyuncular.length ? `<div>${[...k.as.map(p => [p, 'as']), ...k.yedek.map(p => [p, 'yedek'])].map(([p, rol]) => `<span class="secim-chip">${oyuncuAdi(p)} <span class="rozet ${rol}">${rol === 'as' ? 'As' : 'Yedek'}</span></span>`).join('')}</div>`
-      : '<p class="soluk" style="margin:0">Henüz oyuncu seçmedin.</p>'}
+    ${kadroYuvalari(k)}
     ${oyuncular.length < kadroBoyu() ? `<p class="kucuk soluk" style="margin:6px 0 0">${S.istek.length
       ? `İstek listende ${S.istek.length} oyuncu${istekUygunlar(tid).length ? ` · ${istekUygunlar(tid).length} uygun` : ' · şu an uygun oyuncu yok'}`
       : ''}${S.istek.length ? ' · ' : ''}<a href="#" data-is="draft-sekme" data-id="istek">${S.istek.length ? 'Listeyi düzenle' : 'İstek listeni hazırla'}</a></p>` : ''}
+  </div>`;
+}
+
+// Takımım kartında kadro: As (Ön/Arka yerleri) ve Yedek yuvaları; boş yuvada gereken mevki yazar
+function kadroYuvalari(k) {
+  const as = k?.as ?? [];
+  const yedek = k?.yedek ?? [];
+  const yuva = (pid, etiket) => {
+    if (!pid) return `<div class="yuva bos"><span>${etiket}</span></div>`;
+    const o = oyuncu(pid);
+    return `<a class="yuva dolu mv-${mevki(pid)}" href="#/oyuncu/${esc(pid)}" title="${esc(o.ad)}">${avatar(o)}<span class="yuva-ad">${esc(soyad(o.ad))}</span>${o.turk ? '<i class="yuva-tr">TR</i>' : ''}</a>`;
+  };
+  const doldur = (liste, adet, etiket) => Array.from({ length: Math.max(adet, liste.length) }, (_, i) => yuva(liste[i], etiket)).join('');
+  let asHtml;
+  if (mevkilerHazir()) {
+    const on = as.filter(p => mevki(p) === 'on');
+    asHtml = doldur(on, S.ayar.asOn ?? 3, 'Ön') + doldur(as.filter(p => mevki(p) !== 'on'), S.ayar.asArka ?? 2, 'Arka');
+  } else asHtml = doldur(as, S.ayar.asSayisi ?? 5, 'As');
+  const tr = l => l.some(turkMu);
+  const isaret = (ad, l) => `<span class="tr-sart ${tr(l) ? 'tamam' : ''}">${ad} TR ${tr(l) ? '✓' : '–'}</span>`;
+  return `<div class="yuvalar">
+    <div class="yuva-baslik"><span>As</span>${LIG.kural !== 'tbl' ? isaret('As', as) : ''}</div><div class="yuva-satir">${asHtml}</div>
+    <div class="yuva-baslik"><span>Yedek</span>${LIG.kural !== 'tbl' ? isaret('Yedek', yedek) : ''}</div><div class="yuva-satir">${doldur(yedek, S.ayar.yedekSayisi ?? 2, 'Yedek')}</div>
   </div>`;
 }
 
@@ -1171,17 +1213,18 @@ function draftOyunculari() {
     </div>
     <p class="kucuk soluk ipucu">${musait} müsait oyuncu</p>
     <div class="tablo-kap"><table class="draft-havuz">
-      <thead><tr><th class="sayi">#</th><th>Oyuncu</th><th>${LIG.kisa} takımı</th><th class="sayi dar-gizle">Maç</th><th class="sayi">VP ort.</th><th class="sayi" title="Son 3 maçın VP ortalaması">Form</th><th title="${haftalar.map(hf).join(', ')}. haftaların rakipleri · yeşil kolay, kırmızı zor, @ deplasman">Fikstür</th><th class="sayi" title="Bu 3 haftada tahmini toplam VP">Beklenti</th><th></th></tr></thead>
+      <thead><tr><th class="sayi c-no">#</th><th>Oyuncu</th><th class="c-takim">${LIG.kisa} takımı</th><th class="sayi dar-gizle">Maç</th><th class="sayi">VP ort.</th><th class="sayi" title="Son 3 maçın VP ortalaması">Form</th><th title="${haftalar.map(hf).join(', ')}. haftaların rakipleri · yeşil kolay, kırmızı zor, @ deplasman">Fikstür</th><th class="sayi" title="Bu 3 haftada tahmini toplam VP">Beklenti</th><th></th></tr></thead>
       <tbody>${liste.slice(0, 300).map(o => {
         const kimde = sahip.get(o.id);
         const engel = !izin.includes(C.tipi(o.mevki, o.turk));
         return `<tr class="${kimde ? 'alindi' : ''}">
-          <td class="sayi soluk">${o.sira}</td>
-          <td>${benimTakimim() && !kimde ? `<button class="yildiz ${S.istek.includes(o.id) ? 'acik' : ''}" data-is="istek" data-id="${o.id}" title="${S.istek.includes(o.id) ? 'İstek listemden çıkar' : 'İstek listeme ekle'}">${S.istek.includes(o.id) ? '★' : '☆'}</button>` : ''}<a href="#/oyuncu/${o.id}" class="oyuncu-link">${esc(o.ad)}</a> ${mevkiRozeti(o.mevki)}${trRozeti(o)}</td>
-          <td class="kucuk">${bslTakimHucre(o)}</td>
-          <td class="sayi dar-gizle">${o.mac}</td><td class="sayi"><b>${sayi(o.vpOrt)}</b></td><td class="sayi">${formHtml(formlar.get(o.id))}</td>
-          <td>${fiksturHtml(fiksturler.get(o.id))}</td><td class="sayi">${v.n ? sayi(beklentiler.get(o.id)) : '–'}</td>
-          <td class="sayi">${kimde ? `<span class="kucuk">${esc(takimAdi(kimde))}</span>`
+          <td class="sayi soluk c-no">${o.sira}</td>
+          <td class="c-oy"><div class="oy">${benimTakimim() && !kimde ? `<button class="yildiz ${S.istek.includes(o.id) ? 'acik' : ''}" data-is="istek" data-id="${o.id}" title="${S.istek.includes(o.id) ? 'İstek listemden çıkar' : 'İstek listeme ekle'}">${S.istek.includes(o.id) ? '★' : '☆'}</button>` : ''}${avatar(o)}
+            <div class="oy-yazi"><a href="#/oyuncu/${o.id}" class="oyuncu-link">${esc(o.ad)}</a><div class="oy-alt">${mevkiRozeti(o.mevki)}${trRozeti(o)}<span class="oy-takim">${miniLogo(o.takim)}${esc(o.takimKod || '')}</span></div></div></div></td>
+          <td class="c-takim"><span class="bsl-takim" title="${esc(baslik(o.takim))}">${miniLogo(o.takim)}<span class="tam">${takimLinki(o.takim)}</span><span class="kod">${esc(o.takimKod || '')}</span></span></td>
+          <td class="sayi dar-gizle c-mac">${o.mac}</td><td class="sayi c-vp" data-e="VP ort."><b>${sayi(o.vpOrt)}</b></td><td class="sayi c-form" data-e="Form">${formHtml(formlar.get(o.id))}</td>
+          <td class="c-fik">${fiksturHtml(fiksturler.get(o.id))}</td><td class="sayi c-bek" data-e="Beklenti">${v.n ? sayi(beklentiler.get(o.id)) : '–'}</td>
+          <td class="sayi c-sec">${kimde ? `<span class="kucuk">${esc(takimAdi(kimde))}</span>`
             : secebilir ? `<button class="btn kucuk ${engel ? '' : 'ana'}" data-is="sec" data-id="${o.id}" ${engel ? `disabled title="Kadro kuralı: ${kisit}"` : ''}>Seç</button>` : ''}</td>
         </tr>`;
       }).join('') || '<tr><td colspan="9" class="bos">Oyuncu bulunamadı</td></tr>'}</tbody>

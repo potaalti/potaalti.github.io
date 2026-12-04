@@ -454,3 +454,74 @@ body.yayin-kamera .ys-kart { width: 74vw; }
 .oneri-satir:first-of-type { border-top: 0; }
 .oneri-no { font-weight: 800; color: var(--vurgu); width: 16px; }
 .oneri-ad { flex: 1; min-width: 0; }
+
+/* ---------- Draft ekranı görselleri (2026-12-04) ---------- */
+:root { --on: #d9730d; --arka: #2f80c9; }
+@media (prefers-color-scheme: dark) { :root { --on: #ff9f43; --arka: #4dabf7; } }
+.rozet.mv.mv-on { color: var(--on); border-color: color-mix(in srgb, var(--on) 55%, transparent); background: color-mix(in srgb, var(--on) 12%, transparent); }
+.rozet.mv.mv-arka { color: var(--arka); border-color: color-mix(in srgb, var(--arka) 55%, transparent); background: color-mix(in srgb, var(--arka) 12%, transparent); }
+.avatar { position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; background: var(--vurgu-acik); color: var(--vurgu); display: inline-flex; align-items: center; justify-content: center; font-size: .72rem; }
+.avatar.buyuk { width: 44px; height: 44px; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; }
+.mini-logo { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 6px; }
+.oy { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.oy .yildiz { padding: 0 2px 0 0; }
+.oy-yazi { min-width: 0; }
+.oy-yazi .oyuncu-link { font-weight: 600; }
+.oy-alt { display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+.oy-alt .rozet { font-size: .64rem; padding: 0 6px; }
+.oy-takim { display: none; font-size: .72rem; color: var(--soluk); align-items: center; }
+.oy-takim .mini-logo { width: 14px; height: 14px; margin-right: 3px; vertical-align: -2px; }
+.bsl-takim { display: inline-flex; align-items: center; font-size: .85rem; }
+.oy-yazi .oyuncu-link { white-space: nowrap; }
+.bsl-takim .kod { display: none; }
+.draft-duzen .bsl-takim .tam { display: none; }
+.draft-duzen .bsl-takim .kod { display: inline; font-size: .8rem; color: var(--soluk); }
+.yuvalar { max-width: 460px; }
+.draft-havuz tr.alindi .avatar { filter: grayscale(1); opacity: .6; }
+/* Kurulum kartı */
+.draft-hero { background: var(--baslik-zemin); color: #fff; border: 0; }
+.draft-hero h2 { margin: 2px 0 14px; font-size: 1.7rem; }
+.draft-hero a { color: #fff; font-weight: 600; }
+.hero-etiket { font-size: .72rem; letter-spacing: .16em; font-weight: 700; opacity: .8; }
+.hero-kutular { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-kutular div { background: rgba(255,255,255,.12); border-radius: 12px; padding: 10px 16px; min-width: 84px; }
+.hero-kutular b { display: block; font-size: 1.45rem; line-height: 1.1; }
+.hero-kutular small { opacity: .8; font-size: .75rem; }
+.hero-alt { margin: 14px 0 0; font-size: .88rem; opacity: .9; }
+.saat-sen { margin-top: 8px; font-size: .9rem; color: var(--soluk); }
+.saat-sen b { color: var(--yazi); }
+/* Takımım: kadro yuvaları */
+.yuvalar { margin-top: 10px; }
+.yuva-baslik { display: flex; align-items: center; justify-content: space-between; font-size: .72rem; font-weight: 700; letter-spacing: .1em; color: var(--soluk); text-transform: uppercase; margin: 8px 0 5px; }
+.tr-sart { letter-spacing: 0; text-transform: none; font-weight: 600; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--cizgi); }
+.tr-sart.tamam { color: var(--yesil); border-color: color-mix(in srgb, var(--yesil) 50%, transparent); }
+.yuva-satir { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.yuva { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 7px 3px 6px; border-radius: 10px; min-height: 74px; justify-content: center; text-decoration: none; color: inherit; }
+.yuva.bos { border: 1.5px dashed var(--cizgi); color: var(--soluk); font-size: .72rem; font-weight: 600; }
+.yuva.dolu { background: var(--vurgu-acik); border-top: 3px solid var(--cizgi); }
+.yuva.dolu.mv-on { border-top-color: var(--on); }
+.yuva.dolu.mv-arka { border-top-color: var(--arka); }
+.yuva-ad { font-size: .72rem; font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yuva-tr { position: absolute; top: 4px; right: 4px; font-style: normal; font-size: .55rem; font-weight: 800; background: var(--kirmizi); color: #fff; border-radius: 4px; padding: 0 3px; }
+/* Telefon: oyuncu listesi kart görünümü */
+@media (max-width: 560px) {
+  .draft-havuz thead { display: none; }
+  .draft-havuz, .draft-havuz tbody { display: block; width: 100%; }
+  .draft-havuz tr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; grid-template-areas: "oy oy oy sec" "vp form bek sec" "fik fik fik fik"; gap: 6px 10px; padding: 10px 2px; border-bottom: 1px solid var(--cizgi); }
+  .draft-havuz td { padding: 0; border: 0; text-align: left; }
+  .draft-havuz td.c-no, .draft-havuz td.c-takim, .draft-havuz td.c-mac { display: none; }
+  .draft-havuz td.c-oy { grid-area: oy; }
+  .draft-havuz td.c-vp { grid-area: vp; }
+  .draft-havuz td.c-form { grid-area: form; }
+  .draft-havuz td.c-bek { grid-area: bek; }
+  .draft-havuz td.c-fik { grid-area: fik; }
+  .draft-havuz td.c-sec { grid-area: sec; align-self: center; }
+  .draft-havuz td[data-e]::before { content: attr(data-e); display: block; font-size: .66rem; color: var(--soluk); letter-spacing: .04em; }
+  .draft-havuz td.c-fik:empty { display: none; }
+  .oy-takim { display: inline-flex; }
+  .draft-havuz tr .bos { display: block; }
+  .hero-kutular div { flex: 1 1 40%; }
+  .yuva { min-height: 66px; }
+  .yuva .avatar { width: 32px; height: 32px; }
+}

@@ -2160,6 +2160,7 @@ function gorunumYonetici() {
     <div>${takimlar().map(t => `<button class="secim-chip ${yoneticiler.includes(t.id) ? 'secili' : ''}" data-is="yonetici-takim" data-id="${t.id}">${yoneticiler.includes(t.id) ? '✓ ' : ''}${esc(t.ad)}${t.menajer ? ` <span class="kucuk">(${esc(t.menajer)})</span>` : ''}</button>`).join('')}</div></div>`);
   adimlar.push(`<div class="kart"><h3>Ayarlar</h3><div class="form-izgara">
       <label for="ay-sure">Seçim süresi (saniye)</label><input type="number" id="ay-sure" min="5" max="600" value="${S.ayar.secimSuresi}">
+      ${LIG.draft ? `<label for="ay-yedek">Yedek sayısı (As ${S.ayar.asSayisi})</label><input type="number" id="ay-yedek" min="1" max="5" value="${S.ayar.yedekSayisi}" ${a === 'kurulum' ? '' : 'disabled title="Kura çekildikten sonra değişmez"'}>` : ''}
       <label for="ay-hafta">Puanlamanın başlayacağı ${LIG.kisa} haftası</label><input type="number" id="ay-hafta" min="1" max="40" value="${S.ayar.baslangicHaftasi}" ${a === 'sezon' ? 'disabled' : ''}>
     </div><p><button class="btn" data-is="ayar-kaydet">Ayarları kaydet</button></p></div>`);
   const akis = [];
@@ -2921,6 +2922,10 @@ async function eylem(is, id, el) {
       const secimSuresi = Number(deger('ay-sure'));
       const baslangicHaftasi = Number(deger('ay-hafta'));
       if (secimSuresi < 5) return bildir('Süre en az 5 saniye olmalı.', true);
+      const yedek = LIG.draft && asama() === 'kurulum' ? Number(deger('ay-yedek')) : S.ayar.yedekSayisi;
+      if (!(yedek >= 1 && yedek <= 5)) return bildir('Yedek sayısı 1 ile 5 arasında olmalı.', true);
+      if (yedek !== S.ayar.yedekSayisi && S.havuz.length < takimlar().length * (S.ayar.asSayisi + yedek)) return bildir('Havuzdaki oyuncu bu kadro boyuna yetmiyor.', true);
+      if (yedek !== S.ayar.yedekSayisi) await D.yedekSayisiniKaydet(yedek);
       await D.ayarlariKaydet({ secimSuresi, ...(asama() === 'sezon' ? {} : { baslangicHaftasi }) });
       if (asama() !== 'sezon' && S.durum.aktifHafta !== baslangicHaftasi) await D.aktifHaftayiKaydet(baslangicHaftasi);
       return bildir('Ayarlar kaydedildi');
@@ -3143,7 +3148,7 @@ async function haftalariYukle() {
 function veriGeldi(ad, v) {
   if (ad !== 'durum') {
     S[ad] = v;
-    if (ad === 'ayar') S.hazir = !!(S.ayar && S.durum);
+    if (ad === 'ayar') { S.hazir = !!(S.ayar && S.durum); kadroTablosu = null; } // yedek sayısı değişmiş olabilir
     if (ad === 'ayar') D.beklemeSaatiniAyarla(S.ayar?.beklemeSaat);
     if (ad === 'ayar' && asama() === 'sezon' && !S.haftalarYuklendi) haftalariYukle();
     lisanssizlariEsitle();

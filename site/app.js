@@ -109,7 +109,14 @@ function ciz() {
   menuCiz();
   const odak = document.activeElement?.id;
   const secim = odak && document.activeElement.selectionStart;
+  // Yana kaydırılan tablolar ve seçenek şeritleri yeniden çizimde başa dönmesin (aynı sayfada, aynı sırada olanlar)
+  const kaydir = [...document.querySelectorAll('#icerik .tablo-kap, #icerik .secenekler')].map(e => e.scrollLeft);
+  const sayfa = location.hash;
   $('#icerik').innerHTML = gorunum();
+  if (sayfa === ciz.sonSayfa) {
+    document.querySelectorAll('#icerik .tablo-kap, #icerik .secenekler').forEach((e, i) => { if (kaydir[i]) e.scrollLeft = kaydir[i]; });
+  }
+  ciz.sonSayfa = sayfa;
   if (odak && document.getElementById(odak)) {
     const el = document.getElementById(odak);
     el.focus();
@@ -1518,14 +1525,16 @@ function oyuncularKarti(lig) {
   const eslesme = o => bul([o.ad, takimAdi(lig, o.takim), takimKisa(lig, o.takim)]);
   const secili = liste.filter(o => o.mac > 0 && (!ara || eslesme(o)))
     .sort((a, b) => b[sirala] - a[sirala]);
+  // Sıralanan istatistik adın hemen yanında (telefonda tablonun sağı ekrana sığmıyor)
+  const sutunlar = [['dk', 'Dk', o => sayi(o.dk)], ['sayi', 'Sy', o => sayi(o.sayi)], ['rib', 'Rb', o => sayi(o.rib)], ['ast', 'As', o => sayi(o.ast)],
+    ['pm', '+/-', o => isaretli(o.pm)], ['vp', 'VP', o => sayi(o.vp)]].sort((a, b) => (b[0] === sirala) - (a[0] === sirala));
   return `<input type="search" id="ara" data-ui="ara" placeholder="Oyuncu ya da takım ara" value="${esc(S.ui.ara)}" style="margin-bottom:10px">
     <div class="secenekler">${OYUNCU_SIRALARI.map(([k, ad]) => `<button class="secenek ${k === sirala ? 'aktif' : ''}" data-is="oyuncu-sirala" data-id="${k}">${ad}</button>`).join('')}</div>
     <div class="kart" style="padding:6px 10px"><div class="tablo-kap"><table>
-      <thead><tr><th>Oyuncu</th><th class="sayi">M</th><th class="sayi">Dk</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi">+/-</th><th class="sayi">VP</th></tr></thead>
+      <thead><tr><th>Oyuncu</th>${sutunlar.map(([, ad]) => `<th class="sayi">${ad}</th>`).join('')}<th class="sayi">M</th></tr></thead>
       <tbody>${secili.slice(0, 150).map(o => `<tr class="tikla ${kiyas ? KIYAS_SINIF[eslesme(o)] : ''}" onclick="location.hash='#/oyuncu/${lig}/${o.id}'">
-        <td><b>${esc(o.ad)}</b><div class="soluk kucuk">${esc(takimAdi(lig, o.takim))}</div></td><td class="sayi">${o.mac}</td><td class="sayi">${sayi(o.dk)}</td>
-        <td class="sayi">${sayi(o.sayi)}</td><td class="sayi">${sayi(o.rib)}</td><td class="sayi">${sayi(o.ast)}</td><td class="sayi">${isaretli(o.pm)}</td>
-        <td class="sayi"><b>${sayi(o.vp)}</b></td></tr>`).join('') || '<tr><td colspan="8" class="bos">Oyuncu bulunamadı</td></tr>'}</tbody></table></div></div>
+        <td><b>${esc(o.ad)}</b><div class="soluk kucuk">${esc(takimAdi(lig, o.takim))}</div></td>
+        ${sutunlar.map(([k, , f]) => `<td class="sayi">${k === sirala ? `<b>${f(o)}</b>` : f(o)}</td>`).join('')}<td class="sayi">${o.mac}</td></tr>`).join('') || '<tr><td colspan="8" class="bos">Oyuncu bulunamadı</td></tr>'}</tbody></table></div></div>
     <p class="soluk kucuk">Maç başı ortalamalar (+/-: sezon toplamı). ${secili.length > 150 ? `İlk 150 oyuncu gösteriliyor; aramayla daralt.` : ''}</p>`;
 }
 
@@ -1668,10 +1677,12 @@ function gorunumOyuncu(lig, id) {
 function buHaftaKarti(lig) {
   const n = varsayilanHafta(lig);
   const maclar = macListesi(lig, n);
-  const sirali = maclar ? [...maclar].sort((a, b) => (b.durum === 'canli') - (a.durum === 'canli') || a.tarih.localeCompare(b.tarih)) : [];
+  const sirali = maclar ? [...maclar].sort((a, b) => a.tarih.localeCompare(b.tarih)) : [];
+  const gunler = new Set(sirali.map(m => m.tarih.slice(0, 10)));
+  const satirlar = sirali.map((m, i) => `${gunler.size > 1 && m.tarih.slice(0, 10) !== sirali[i - 1]?.tarih.slice(0, 10) ? `<h3>${gunBasligi(m.tarih)}</h3>` : ''}${macSatiri(lig, m)}`).join('');
   return `<div class="kart mac-gun"><div class="baslik-satir" style="padding:12px 14px 0"><h2 style="margin:0">${LIGLER[lig].kisa} · ${n}. hafta</h2><a href="#/maclar/${lig}/${n}">Fikstür ›</a></div>
     <p class="soluk kucuk" style="margin:2px 14px 6px">${maclar ? haftaDurumu(maclar) : 'Yükleniyor…'}</p>
-    ${sirali.map(m => macSatiri(lig, m)).join('')}</div>`;
+    ${satirlar}</div>`;
 }
 
 // ---------- TBL'yi izle ----------
@@ -1776,7 +1787,7 @@ function fantezKartlari() {
   return `<a class="kart fantezi-kart bsl" href="bsl/"><span class="fantezi-etiket">BSL</span><strong>BSL Fantezi Ligi ›</strong>
       <span class="soluk">Canlı draft, takaslar, talep kurası, haftalık puanlama. Katıl üyelerine özel.</span></a>
     <a class="kart fantezi-kart tbl" href="tbl/"><span class="fantezi-etiket">TBL</span><strong>TBL Fantezi Ligi ›</strong>
-      <span class="soluk">Puan durumu, kadron, serbest oyuncu ve talep kurası, takaslar. Menajerler kendi değişikliklerini yapar.</span></a>`;
+      <span class="soluk">Puan durumu, kadron, serbest oyuncu ve talep kurası. Menajerler kendi değişikliklerini yapar.</span></a>`;
 }
 function gorunumFantezi() {
   return `<div class="sayfa-baslik"><h1>Fantezi ligleri</h1><p class="soluk">Pota Altı'nın fantezi ligleri. Menajerler davet linkiyle ve Google hesabıyla girer.</p></div>
@@ -2734,28 +2745,30 @@ async function canliYenile() {
   if (document.hidden || !S.index) return;
   await kaynakSec(); // Pages yayını takıldıysa depodan oku
   const simdi = Date.now();
+  let degisti = false;
+  const koy = (nesne, anahtar, yeni) => { if (JSON.stringify(nesne[anahtar]) !== JSON.stringify(yeni)) { nesne[anahtar] = yeni; degisti = true; } };
   for (const [k, v] of Object.entries(S.maclar)) {
     if (!v?.maclar?.some(m => m.durum !== 'bitti' && !m.tarih.endsWith('T00:00:00') && simdi >= new Date(m.tarih).getTime() - 10 * 60000)) continue;
-    try { S.maclar[k] = listeDuzelt(await getir(`${KAYNAK}/maclar/${k}.json`)); } catch { /* sonraki denemede */ }
+    try { koy(S.maclar, k, listeDuzelt(await getir(`${KAYNAK}/maclar/${k}.json`))); } catch { /* sonraki denemede */ }
   }
-  if (rota()[0] === 'durum') durumYukle(true);
+  if (rota()[0] === 'durum') { durumYukle(true); degisti = true; }
   // Avrupa: maç saatindeki (canlı ya da başlamak üzere) kupaların dosyası yenilenir (GitHub'da 10 dakikada bir güncellenir)
   if (rota()[0] === 'avrupa') {
     for (const [k, v] of Object.entries(S.avrupa)) {
       if (k.includes('/') || !v?.maclar?.some(m => m.durum === 'canli' || (m.durum === 'oynanmadi' && m.tarih
         && simdi >= new Date(m.tarih).getTime() - 10 * 60000 && simdi <= new Date(m.tarih).getTime() + 3 * 3600000))) continue;
-      try { [S.avrupa[k], S.avrupa.index] = await Promise.all([getir(`data/avrupa/${k}.json`), getir('data/avrupa/index.json')]); } catch { /* sonraki denemede */ }
+      try { const [a, i] = await Promise.all([getir(`data/avrupa/${k}.json`), getir('data/avrupa/index.json')]); koy(S.avrupa, k, a); koy(S.avrupa, 'index', i); } catch { /* sonraki denemede */ }
     }
     const [, kod, tur, mid] = rota();
     if (tur === 'mac' && S.avrupa[kod]?.maclar?.find(m => m.id === mid)?.durum === 'canli') {
-      try { S.avrupa[`${kod}/mac/${mid}`] = await getir(`data/avrupa/${kod}/mac/${mid}.json`); } catch { /* sonraki denemede */ }
+      try { koy(S.avrupa, `${kod}/mac/${mid}`, await getir(`data/avrupa/${kod}/mac/${mid}.json`)); } catch { /* sonraki denemede */ }
     }
   }
   const [s, lig, id] = rota();
   if (s === 'mac' && macBul(lig, Number(id))?.durum === 'canli') {
-    try { S.kutular[Number(id)] = await getir(`${KAYNAK}/mac/${id}.json`); } catch { /* sonraki denemede */ }
+    try { koy(S.kutular, Number(id), await getir(`${KAYNAK}/mac/${id}.json`)); } catch { /* sonraki denemede */ }
   }
-  ciz();
+  if (degisti && s !== 'yayin') ciz();
 }
 setInterval(canliYenile, 15 * 1000); // canlı skor: bilgisayar maç saatinde 30 sn'de bir gönderir, Pages ~35 sn sonra yayınlar; yalnız maç sürerken indirir
 document.addEventListener('visibilitychange', () => { if (!document.hidden) canliYenile(); });

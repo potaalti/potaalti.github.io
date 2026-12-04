@@ -371,6 +371,19 @@ export async function ayarlariKaydet(ayar) {
   await F.updateDoc(yol('lig', 'ayar'), ayar);
 }
 
+// Yönetici kura çekilmeden kadro boyunu değiştirir (As 5 sabit, yedek sayısı): kadro kuralı tablosu ve toplam seçim de güncellenir
+export async function yedekSayisiniKaydet(yedek) {
+  return F.runTransaction(db, async tx => {
+    const ayar = (await tx.get(yol('lig', 'ayar'))).data();
+    const d = (await tx.get(yol('lig', 'durum'))).data();
+    if (d.asama !== 'kurulum') throw new Hata('Kadro boyu sadece kura çekilmeden önce değiştirilebilir.');
+    const k = { asOn: ayar.asOn ?? varsayilanKural.asOn, asArka: ayar.asArka ?? varsayilanKural.asArka, yedek };
+    tx.update(yol('lig', 'ayar'), { yedekSayisi: yedek });
+    tx.set(yol('lig', 'kadroKurali'), { gecerli: kadroTablosu(k) });
+    tx.update(yol('lig', 'durum'), { toplamSecim: ayar.takimSayisi * (ayar.asSayisi + yedek) });
+  });
+}
+
 export async function aktifHaftayiKaydet(hafta) {
   await F.updateDoc(yol('lig', 'durum'), { aktifHafta: hafta });
 }

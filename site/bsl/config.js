@@ -18,7 +18,12 @@ export const lig = {
   // Kurulumda varsayılan; lig kurulduktan sonra yönetici uygulamayı açınca lig/ayar'a bir kez yazılır (Firestore kuralları buna bakar)
   degisiklikHakki: 999, beklemeSaat: 24,
   // Kullanıcı 2026-12-04: sezon 10. haftayla başlar ama transferler (serbest oyuncu, talep, takas) Pazartesi açılır
-  transferAcilis: '2026-12-07T00:00:00+03:00',
+  // Kullanıcı 2026-12-05: Pazartesi 22.00'ye kadar doğrudan transfer/takas yok, sadece As–Yedek değişikliği. Bu sürede
+  // boştaki her oyuncuya talep verilebilir (topluTalep); talepler 22.00'de kurayla sonuçlanır
+  transferAcilis: '2026-12-07T22:00:00+03:00',
+  topluTalep: true,
+  duyurular: [{ zaman: '2026-12-05T00:30:00+03:00', ikon: '📣', link: '#/bostakiler',
+    metin: 'Transfer dönemi: Boştakilerden istediğin oyuncuya şimdiden <b>talep</b> verebilirsin (kazanırsan bırakacağın oyuncuyu seç). Talepler <b>Pazartesi 22.00</b>’de kurayla sonuçlanır; o saate kadar transfer ve takas yok, sadece As–Yedek değişikliği yapılabilir.' }],
   // Kullanıcı 2026-12-04: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka olabilir (takım seçer); As'ta en az 1 Türk
   esnekDizilis: true,
   ayarGuncelle: { faHakki: 999, degisiklikHakki: 999, beklemeSaat: 24 },

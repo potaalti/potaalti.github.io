@@ -1,13 +1,18 @@
-# TBL Fantezi Firestore yedeği (veri/fantezi_yedek.mjs): saat başı bütün koleksiyonlar okunur, şifrelenip "yedek" dalına
-# yazılır (yalnızca değiştiyse). Geri yükleme: Actions > "Fantezi yedeği" > Run workflow; dosya (ör. 2026-11-12T20-50.json,
+# TBL ve BSL Fantezi Firestore yedeği (veri/fantezi_yedek.mjs): 15 dakikada bir (BSL draftı hızlı ilerler) bütün koleksiyonlar okunur, şifrelenip "yedek" dalına
+# yazılır (yalnızca değiştiyse). Geri yükleme: Actions > "Fantezi yedeği" > Run workflow; lig, dosya (ör. 2026-11-12T20-50.json,
 # boş: en son yedek), koleksiyon (ör. bekleme) ve "uygula" seçilir. "uygula" işaretlenmezse yalnızca neyin değişeceğini yazar.
 name: Fantezi yedeği
 
 on:
   schedule:
-    - cron: '50 * * * *'
+    - cron: '5,20,35,50 * * * *'
   workflow_dispatch:
     inputs:
+      lig:
+        description: 'Geri yüklenecek lig'
+        type: choice
+        options: [bsl, tbl]
+        default: bsl
       koleksiyon:
         description: 'Geri yüklenecek koleksiyon (boş: geri yükleme yok, yalnızca yedek al). Ör: bekleme, kadrolar'
         required: false
@@ -42,28 +47,35 @@ jobs:
           url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if ! git clone -q --depth 1 --branch yedek --single-branch "$url" yedek; then
             mkdir yedek && cd yedek && git init -q -b yedek && git remote add origin "$url"
-            echo "# TBL Fantezi Firestore yedekleri (şifreli; veri/fantezi_yedek.mjs)" > README.md
+            echo "# TBL ve BSL Fantezi Firestore yedekleri (şifreli; veri/fantezi_yedek.mjs)" > README.md
           fi
       - name: Geri yükle
         if: inputs.koleksiyon != ''
         env:
           FIREBASE_TBL_HESAP: ${{ secrets.FIREBASE_TBL_HESAP }}
+          FIREBASE_BSL_HESAP: ${{ secrets.FIREBASE_BSL_HESAP }}
+          LIG: ${{ inputs.lig }}
           DOSYA: ${{ inputs.dosya }}
         run: |
-          d="${DOSYA:-$(node -p "require('./yedek/tbl/son.json').dosya")}"
-          node veri/fantezi_yedek.mjs geri "yedek/tbl/$d" "${{ inputs.koleksiyon }}" ${{ inputs.uygula && '--uygula' || '' }}
+          d="${DOSYA:-$(node -p "require('./yedek/$LIG/son.json').dosya")}"
+          node veri/fantezi_yedek.mjs geri "yedek/$LIG/$d" "${{ inputs.koleksiyon }}" ${{ inputs.uygula && '--uygula' || '' }}
       - name: Yedekle
         if: inputs.koleksiyon == ''
         env:
           FIREBASE_TBL_HESAP: ${{ secrets.FIREBASE_TBL_HESAP }}
+          FIREBASE_BSL_HESAP: ${{ secrets.FIREBASE_BSL_HESAP }}
         run: |
-          node veri/fantezi_yedek.mjs yedekle yedek
+          # Biri okunamazsa öbürünün yedeği yine alınır; iş sonunda hata verir
+          hata=0
+          LIG=tbl node veri/fantezi_yedek.mjs yedekle yedek || hata=1
+          LIG=bsl node veri/fantezi_yedek.mjs yedekle yedek || hata=1
           cd yedek
           git add -A
-          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet; then exit 0; fi
+          if git rev-parse -q --verify HEAD >/dev/null && git diff --cached --quiet; then exit $hata; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Dal her seferinde tek kayıt: geçmiş birikmez (depoyu indiren telefon şişmesin)
           git checkout -q --orphan yeni && git add -A
           git commit -q -m "Fantezi yedeği $(date -u +%FT%H:%M)"
           git push -q -f origin yeni:yedek
+          exit $hata

@@ -1,28 +1,31 @@
-// Robot yönetici (GitHub Actions, .github/workflows/robot-yonetici.yml, 15 dakikada bir): TBL Fantezi uygulamasını yönetici
+// Robot yönetici (GitHub Actions, .github/workflows/robot-yonetici.yml, 15 dakikada bir): TBL ya da BSL Fantezi (LIG=tbl|bsl) uygulamasını yönetici
 // yetkisiyle arka planda açar; yönetici ekranının otomatik işleri kimse uygulamayı açmasa da yapılır:
 //   - lige yeni katılan oyuncunun talep süresi başlar (hareketler.json'daki zamanla), süresi biten taleplerin kurası çekilir
-// Giriş: Firebase hizmet hesabı (GitHub sırrı FIREBASE_TBL_HESAP, JSON) ile 'robot-yonetici' kullanıcısına özel jeton;
+//   - draftta süresi dolan takımın seçimi (istek listesinden ya da otomatik) kimse sayfada değilse de yapılır
+// Giriş: Firebase hizmet hesabı (GitHub sırrı FIREBASE_TBL_HESAP / FIREBASE_BSL_HESAP, JSON) ile 'robot-yonetici' kullanıcısına özel jeton;
 // bu kullanıcının uyeler belgesi (takim: 'admin') hizmet hesabıyla bir kez yazılır. Sır yoksa bir şey yapmadan çıkar.
-// Ayrıca telefonun verisi 3 saatten eskiyse (telefon görevi durmuş) bir kez hata verir, GitHub e-postayla bildirir.
+// Ayrıca (yalnız TBL çalışmasında) telefonun verisi 3 saatten eskiyse (telefon görevi durmuş) bir kez hata verir, GitHub e-postayla bildirir.
 //   FIREBASE_TBL_HESAP='{...}' node veri/robot_yonetici.mjs
 import { createSign } from 'node:crypto';
 import puppeteer from 'puppeteer-core';
 
 const SITE = 'https://potaalti.github.io';
+const LIG = process.env.LIG ?? 'tbl';
+const SIR = `FIREBASE_${LIG.toUpperCase()}_HESAP`;
 const UID = 'robot-yonetici';
 const BEKLE_MS = 75000; // talep süresi ve kura ekranın 30 sn'lik döngüsünde yapılır: en az iki tur
 const CHROME = process.env.CHROME ?? (process.platform === 'win32' ? 'C:/Program Files/Google/Chrome/Application/chrome.exe' : '/usr/bin/google-chrome');
 
 // Telefon verisi: 3–3,5 saat eskiyse hata (her 15 dakikada değil, durduğu ilk yarım saatte bir iki kez uyarır)
 let telefonUyarisi = null;
-try {
+if (LIG === 'tbl') try {
   const meta = await (await fetch(`${SITE}/data/meta.json?t=${Date.now()}`)).json();
   const saat = (Date.now() - Date.parse(meta.guncelleme)) / 3600e3;
   if (saat >= 3 && saat < 3.5) telefonUyarisi = `Telefon ${saat.toFixed(1)} saattir veri göndermiyor (son: ${meta.guncelleme})`;
 } catch (e) { console.log('meta.json okunamadı:', e.message); }
 // Canlı skor (eski TBL sitesinin verisi, telefonun maç döngüsü 3 dakikada bir yazar): maç saatinde 20–35 dakikadır
 // güncellenmediyse bir kez hata. Telefon bekçisi takılan döngüyü kendisi yeniden başlatır; bu uyarı o da olmazsa gelir.
-try {
+if (LIG === 'tbl') try {
   const idx = await (await fetch(`${SITE}/tbl_fantezi_lig/data/hafta/index.json?t=${Date.now()}`)).json();
   // macSaatleri Türkiye saatinde, saat dilimi yazılmadan
   const tr = s => Date.parse(`${s}+03:00`);
@@ -35,9 +38,9 @@ try {
   }
 } catch (e) { console.log('Canlı skor verisi okunamadı:', e.message); }
 
-const hesap = process.env.FIREBASE_TBL_HESAP ? JSON.parse(process.env.FIREBASE_TBL_HESAP) : null;
+const hesap = process.env[SIR] ? JSON.parse(process.env[SIR]) : null;
 if (!hesap) {
-  console.log('FIREBASE_TBL_HESAP yok: robot yönetici çalışmadı.');
+  console.log(`${SIR} yok: robot yönetici çalışmadı.`);
 } else {
   const b64 = v => Buffer.from(typeof v === 'string' ? v : JSON.stringify(v)).toString('base64url');
   const jwt = govde => {
@@ -76,10 +79,10 @@ if (!hesap) {
   try {
     const s = await tarayici.newPage();
     const kayit = [];
-    s.on('console', m => { if (/BİLDİRİM|Talep kurası|hata|error/i.test(m.text())) kayit.push(m.text()); });
+    s.on('console', m => { if (/BİLDİRİM|Talep kurası|Otomatik seçim|hata|error/i.test(m.text())) kayit.push(m.text()); });
     s.on('pageerror', e => kayit.push(`sayfa hatası: ${e.message}`));
     await s.evaluateOnNewDocument(j => { window.robotJetonu = j; }, jeton);
-    await s.goto(`${SITE}/tbl/?t=${Date.now()}`, { waitUntil: 'networkidle2', timeout: 90000 });
+    await s.goto(`${SITE}/${LIG}/?t=${Date.now()}`, { waitUntil: 'networkidle2', timeout: 90000 });
     await s.waitForFunction(() => window.robotDurumu, { timeout: 90000 });
     const durum = await s.evaluate(() => window.robotDurumu);
     if (durum.ben !== 'admin') throw new Error(`Robot yönetici olarak girilemedi (takım: ${durum.ben})`);

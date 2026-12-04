@@ -1,11 +1,12 @@
-// TBL Fantezi'nin Firestore verilerinin yedeği ve geri yüklemesi (GitHub Actions; .github/workflows/fantezi-yedek.yml).
+// TBL ve BSL Fantezi'nin Firestore verilerinin yedeği ve geri yüklemesi (GitHub Actions; .github/workflows/fantezi-yedek.yml).
 // 2026-11-11'de talepler (bekleme) silindi ve geri getirilemedi: bir daha olursa son yedekten geri yüklenir.
 //
-//   node veri/fantezi_yedek.mjs yedekle <klasör>                     bütün koleksiyonlar -> <klasör>/tbl/<zaman>.json (şifreli)
+// LIG=tbl|bsl (varsayılan tbl) hangi ligin yedeği olduğunu seçer: sır FIREBASE_<LIG>_HESAP, klasör <klasör>/<lig>/
+//   node veri/fantezi_yedek.mjs yedekle <klasör>                     bütün koleksiyonlar -> <klasör>/<lig>/<zaman>.json (şifreli)
 //   node veri/fantezi_yedek.mjs goster <dosya>                       yedeğin özeti (koleksiyon ve belge sayıları)
 //   node veri/fantezi_yedek.mjs geri <dosya> <koleksiyon> [--uygula] o koleksiyonun belgelerini yedekteki haline getirir
 //                                                                   (--uygula olmadan yalnızca neyin değişeceğini yazar)
-// Giriş: Firebase hizmet hesabı (GitHub sırrı FIREBASE_TBL_HESAP, robot yöneticiyle aynı). Depo herkese açık olduğu için yedek
+// Giriş: Firebase hizmet hesabı (GitHub sırrı FIREBASE_TBL_HESAP / FIREBASE_BSL_HESAP, robot yöneticiyle aynı). Depo herkese açık olduğu için yedek
 // AES-256-GCM ile şifrelenir; anahtar hizmet hesabının gizli anahtarından türetilir (yani yalnızca GitHub'daki iş açabilir).
 // İçerik değişmediyse yeni dosya yazılmaz. Saklama: son 2 günün her yedeği, daha eskilerden günün son yedeği (30 gün). Yedek
 // dalı her seferinde tek kayıt olarak yeniden yazılır (geçmiş birikmez, telefondaki kopya şişmez).
@@ -14,8 +15,10 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 import { join } from 'node:path';
 import { gzipSync, gunzipSync } from 'node:zlib';
 
-const hesap = process.env.FIREBASE_TBL_HESAP ? JSON.parse(process.env.FIREBASE_TBL_HESAP) : null;
-if (!hesap) { console.log('FIREBASE_TBL_HESAP yok: yedek alınmadı.'); process.exit(0); }
+const LIG = process.env.LIG ?? 'tbl';
+const SIR = `FIREBASE_${LIG.toUpperCase()}_HESAP`;
+const hesap = process.env[SIR] ? JSON.parse(process.env[SIR]) : null;
+if (!hesap) { console.log(`${SIR} yok: yedek alınmadı.`); process.exit(0); }
 const KOK = `https://firestore.googleapis.com/v1/projects/${hesap.project_id}/databases/(default)/documents`;
 const anahtar = createHash('sha256').update(`${hesap.private_key}|pota-alti-yedek`).digest();
 
@@ -74,7 +77,7 @@ function budama(klasor) {
 
 const [mod, a1, a2] = process.argv.slice(2);
 if (mod === 'yedekle') {
-  const klasor = join(a1, 'tbl');
+  const klasor = join(a1, LIG);
   mkdirSync(klasor, { recursive: true });
   // YEDEK_DENE: Firestore'a gitmeden şifreleme ve budamayı denemek için örnek veri (JSON)
   const koleksiyonlar = process.env.YEDEK_DENE ? JSON.parse(process.env.YEDEK_DENE) : await hepsiniOku(await erisim());

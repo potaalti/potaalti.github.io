@@ -1,4 +1,4 @@
-# Robot yönetici: 15 dakikada bir TBL Fantezi'yi yönetici yetkisiyle arka planda açar (veri/robot_yonetici.mjs):
+# Robot yönetici: 15 dakikada bir TBL ve BSL Fantezi'yi yönetici yetkisiyle arka planda açar (veri/robot_yonetici.mjs):
 # lige yeni katılan oyuncunun talep süresini başlatır, süresi biten taleplerin kurasını çeker. Telefon 3 saattir veri
 # göndermiyorsa da hata verir (GitHub e-postayla bildirir). Firebase hizmet hesabı sırrı: FIREBASE_TBL_HESAP.
 name: Robot yönetici
@@ -25,6 +25,14 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-save --no-audit --no-fund --prefix veri puppeteer-core@25.16.0
-      - run: node veri/robot_yonetici.mjs
+      - name: TBL
+        run: node veri/robot_yonetici.mjs
         env:
+          LIG: tbl
           FIREBASE_TBL_HESAP: ${{ secrets.FIREBASE_TBL_HESAP }}
+      - name: BSL
+        if: always()
+        run: node veri/robot_yonetici.mjs
+        env:
+          LIG: bsl
+          FIREBASE_BSL_HESAP: ${{ secrets.FIREBASE_BSL_HESAP }}

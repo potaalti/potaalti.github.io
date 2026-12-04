@@ -240,11 +240,16 @@ export async function secimYap({ takim, oyuncu, otomatik, beklenenNo, dizilis })
 // ---------- Yönetici: draft akışı ----------
 
 export async function kuraCek(takimIdleri) {
-  const sira = karistir(takimIdleri);
-  await F.updateDoc(yol('lig', 'durum'), {
-    asama: 'kura', sira, secimSirasi: yilanSirasi(sira, 7), secimNo: 0, toplamSecim: sira.length * 7, kuraZamani: simdi(), ekran: 'draft',
+  // Tur sayısı kadro boyu kadar (As + Yedek; yönetici kura öncesi yedek sayısını değiştirebilir). 2026-12-04'e kadar 7'ye sabitti.
+  return F.runTransaction(db, async tx => {
+    const ayar = (await tx.get(yol('lig', 'ayar'))).data();
+    const tur = (ayar.asSayisi ?? 5) + (ayar.yedekSayisi ?? 2);
+    const sira = karistir(takimIdleri);
+    tx.update(yol('lig', 'durum'), {
+      asama: 'kura', sira, secimSirasi: yilanSirasi(sira, tur), secimNo: 0, toplamSecim: sira.length * tur, kuraZamani: simdi(), ekran: 'draft',
+    });
+    return sira;
   });
-  return sira;
 }
 
 // Herkesin ana ekranı: 'draft' (kura, canlı draft) ya da 'lig' (puan durumu, takımlar, boştakiler...)

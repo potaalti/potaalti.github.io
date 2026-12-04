@@ -274,7 +274,8 @@ button.saha-oyuncu:hover, a.saha-oyuncu:hover { border-color: color-mix(in srgb,
   .ana-menu a { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 12px; color: rgba(255, 255, 255, .78); font-weight: 600; font-size: .95rem; }
   .ana-menu a:hover { background: rgba(255, 255, 255, .1); color: #fff; }
   .ana-menu .ikon, .grup-baslik .ikon { width: 1.5em; text-align: center; font-size: 1.05rem; }
-  .fantezi-grup { display: flex; flex-direction: column; flex: 1 1 auto; gap: 3px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .14); min-height: 0; }
+  /* Küçülmez: kısa ekranda menü hesap kutusunun üstüne taşmasın, yan menü kayar (kullanıcı 2026-12-04) */
+  .fantezi-grup { display: flex; flex-direction: column; flex: 1 0 auto; gap: 3px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .14); }
   .grup-ust, .grup-alt { display: flex; flex-direction: column; gap: 3px; }
   .grup-ad { font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .55); padding: 0 14px 4px; }
   .grup-baslik { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 12px; color: rgba(255, 255, 255, .82); font-weight: 700; font-size: .95rem; }

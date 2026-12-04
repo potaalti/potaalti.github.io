@@ -314,9 +314,10 @@ function hataGoster(e) {
   bildir(`Bir hata oluştu: ${e?.message ?? e}`, true);
 }
 
-// Veri dosyaları: GitHub Pages önbelleği (10 dk) canlı skoru geciktirmesin diye her istekte yeni adres
+// Veri dosyaları: tarayıcı önbelleği (10 dk) canlı skoru geciktirmesin diye her istekte sunucuya sorulur; değişmediyse (ETag)
+// yeniden indirilmez
 async function jsonGetir(yol) {
-  const r = await fetch(`${yol}?t=${Date.now()}`, { cache: 'no-store' });
+  const r = await fetch(yol, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`${yol} okunamadı`);
   return r.json();
 }
@@ -565,6 +566,8 @@ function cizHemen() {
 
 // Benim takımımın oyuncuları bu tarayıcıda saklanır: ana uygulamanın maç sayfası da onları şeritle işaretler (aynı site)
 const TAKIMIM_ANAHTARI = `potaAltiTakimim-${LIG.kod}`;
+// Pota Altı'nın Fantezi düğmesi son girilen lige gider (site/app.js fanteziAdresi)
+try { localStorage.setItem('potaAltiSonFantezi', LIG.kod); } catch { /* gizli pencere */ }
 function takimimiKaydet() {
   try { if (S.hazir && yonetici()) localStorage.setItem('potaAltiYonetici', '1'); } catch { /* gizli pencere */ }
   const tid = benimTakimim();

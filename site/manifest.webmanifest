@@ -4,7 +4,6 @@
   "id": "./",
   "description": "TBL ve BSL canlı skorlar, kutu skorlar, puan tablosu, istatistik liderleri ve Pota Altı fantezi ligleri.",
   "lang": "tr",
-  "orientation": "portrait",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

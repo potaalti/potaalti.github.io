@@ -43,6 +43,48 @@ YOUTUBE = {"id": "UCIkf6xlbhB23cSYr57ltiPA", "kullanici": "potaaltitv", "ad": "P
 TARAYICI = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"
 
 
+def ad_kucult(ad, turk):
+    """'HALİL İBRAHİM ATEŞ' -> 'Halil İbrahim Ateş', 'DESHON DAVION TAYLOR' -> 'Deshon Davion Taylor'."""
+    def kelime(k):
+        if turk:
+            k = k.replace("I", "ı").replace("İ", "i")
+        k = k.lower()
+        return "-".join((x[:1].replace("i", "İ").upper() if turk else x[:1].upper()) + x[1:] for x in k.split("-"))
+    return " ".join(kelime(k) for k in ad.split())
+
+
+def ikili_sirala(lig, tablo, biten):
+    """Eşitlik (kullanıcı 2026-12-04): eşit takımlar kendi aralarındaki iki maçı da oynadıysa ikili sıralama (aralarındaki
+    galibiyet, sonra aralarındaki averaj ve atılan), oynamadıysa genel averaj. site/app.js ikiliSirala ile aynı."""
+    def ana(x):
+        return (x["g"] / x["o"] if x["o"] else 0) if lig == "tbl" else (x["g"], -x["m"])
+
+    sonuc, i = [], 0
+    while i < len(tablo):
+        j = i
+        while j < len(tablo) and ana(tablo[j]) == ana(tablo[i]):
+            j += 1
+        grup = tablo[i:j]
+        if len(grup) > 1:
+            ids = {t["id"] for t in grup}
+            ara = [m for m in biten if m["ev"] in ids and m["dep"] in ids]
+            ciftler = {}
+            for m in ara:
+                ciftler[frozenset((m["ev"], m["dep"]))] = ciftler.get(frozenset((m["ev"], m["dep"])), 0) + 1
+            if all(ciftler.get(frozenset((a["id"], b["id"])), 0) >= 2 for k, a in enumerate(grup) for b in grup[k + 1:]):
+                ic = {t: [0, 0, 0] for t in ids}  # galibiyet, averaj, atılan
+                for m in ara:
+                    es, ds = sayi(m["evSkor"]), sayi(m["depSkor"])
+                    ic[m["ev" if es > ds else "dep"]][0] += 1
+                    ic[m["ev"]][1] += es - ds
+                    ic[m["dep"]][1] += ds - es
+                    ic[m["ev"]][2] += es
+                    ic[m["dep"]][2] += ds
+                grup = sorted(grup, key=lambda x: (-ic[x["id"]][0], -ic[x["id"]][1], -ic[x["id"]][2], -x["averaj"], -x["atilan"]))
+        sonuc += grup
+        i = j
+    return sonuc
+
 def oku(kaynak, yol, kalici=False):
     """Kaynaktan JSON okur. kalici: değişmeyecek dosya (biten maçın kutu skoru), cache'ten okunur."""
     cache_yol = CACHE / yol
@@ -443,6 +485,12 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
                         "iki": o.get("iki") or [0, 0], "uc": o.get("uc") or [0, 0], "sa": o.get("sa") or [0, 0],
                     })
 
+    # TBF'de bazı adlar BÜYÜK HARF geliyor ("HALİL İBRAHİM ATEŞ"): Türk oyuncuda Türkçe (I -> ı), yabancıda İngilizce küçültülür
+    turkler = turk_oyuncular(kaynak, lig)
+    for p in oyuncular.values():
+        if p["ad"] == p["ad"].upper() and any(c.isalpha() for c in p["ad"]):
+            p["ad"] = ad_kucult(p["ad"], turk=p["id"] in turkler or any(c in p["ad"] for c in "İŞĞÇÖÜ"))
+
     # ---------- Oyuncu sezon ortalamaları (biten maçlar, süre aldığı maçlar) ----------
     def ort(t, n):
         return round(t / n, 1) if n else 0
@@ -500,6 +548,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
         tablo.sort(key=lambda x: (-(x["g"] / x["o"] if x["o"] else 0), -x["averaj"], -x["atilan"]))
     else:
         tablo.sort(key=lambda x: (-x["g"], x["m"], -x["averaj"], -x["atilan"]))
+    tablo = ikili_sirala(lig, tablo, [m for m in maclar_hepsi if m["durum"] == "bitti" and m["evSkor"] is not None])
     for i, s in enumerate(tablo):
         s["sira"] = i + 1
 
@@ -576,7 +625,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
     yaz(CIKTI / lig / "takimlar.json", {"takimlar": takim_ozet, "maclar": maclar_hepsi})
     takim_istatistik_uret(lig, maclar_hepsi)
     ileri_istatistik_uret(lig, maclar_hepsi)
-    rekor_uret(lig, oyuncular, takimlar, maclar_hepsi, turk_oyuncular(kaynak, lig))
+    rekor_uret(lig, oyuncular, takimlar, maclar_hepsi, turkler)
     fark_akisi_uret(lig, maclar_hepsi)
     if gunluk or not (CIKTI / lig / "seyirci.json").exists():
         seyirci_uret(lig, maclar_hepsi)

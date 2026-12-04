@@ -49,8 +49,9 @@ export const gunSaat = iso => (iso ? `${gunBasligi(iso)}${iso.endsWith('T00:00:0
 export const tarihSaat = iso => new Date(iso).toLocaleString('tr-TR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 export const sureSn = s => { const [dk, sn] = String(s || '0:00').split(':').map(Number); return (dk || 0) * 60 + (sn || 0); };
 
+// no-cache: tarayıcı her seferinde sunucuya sorar, dosya değişmediyse (ETag) yeniden indirmez (304)
 export async function getir(url) {
-  const r = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+  const r = await fetch(url, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`${url} okunamadı (${r.status})`);
   return r.json();
 }

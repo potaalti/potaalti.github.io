@@ -100,8 +100,20 @@ function aktifMenu() {
 const menuListesi = () => [...MENU.slice(0, 4), ['avrupa', 'Avrupa', '🌍'], ...MENU.slice(4)];
 function menuCiz() {
   const aktif = aktifMenu();
-  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['dogum', 'Doğum günleri', '🎂'], ['uyeler', 'Üyeler', '🔑']] : [])].map(([y, ad, ikon]) => `<a href="#/${y}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`).join('');
-  $('#alt-menu').innerHTML = menuListesi().map(([y, ad, ikon]) => `<a href="#/${y}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`).join('');
+  const bag = ([y, ad, ikon]) => `<a href="${y === 'fantezi' ? fanteziAdresi() : `#/${y}`}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`;
+  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['dogum', 'Doğum günleri', '🎂'], ['uyeler', 'Üyeler', '🔑']] : [])].map(bag).join('');
+  // Telefonun alt menüsü 5 düğme (kullanıcı 2026-12-04): Avrupa ve Yayın ana sayfadan ve yan menüden açılır
+  $('#alt-menu').innerHTML = MENU.filter(([y]) => y !== 'yayin').map(bag).join('');
+}
+// Fantezi düğmesi (kullanıcı 2026-12-04): son girilen fantezi ligi (fantezi/app.js yazar), yoksa giriş yapılan lig, yoksa ligler sayfası
+function fanteziAdresi() {
+  try {
+    const son = localStorage.getItem('potaAltiSonFantezi');
+    if (['bsl', 'tbl'].includes(son)) return `${son}/`;
+    const girilen = ['bsl', 'tbl'].filter(l => localStorage.getItem(`potaAltiTakimim-${l}`));
+    if (girilen.length) return `${girilen[0]}/`;
+  } catch { /* gizli pencere */ }
+  return '#/fantezi';
 }
 
 // ---------- Çizim ----------
@@ -117,6 +129,11 @@ function ciz() {
     document.querySelectorAll('#icerik .tablo-kap, #icerik .secenekler').forEach((e, i) => { if (kaydir[i]) e.scrollLeft = kaydir[i]; });
   }
   ciz.sonSayfa = sayfa;
+  // Sekme başlığı: sayfanın başlığı (yoksa menüdeki bölüm adı) · Pota Altı
+  const h1 = $('#icerik h1')?.textContent.trim().replace(/^★\s*/, '');
+  const bolum = rota()[0] && (menuListesi().find(([y]) => y === aktifMenu())?.[1]);
+  const ad = rota()[0] ? (h1 || bolum) : '';
+  if (document.title !== (ad ? `${ad} · Pota Altı` : 'Pota Altı')) document.title = ad ? `${ad} · Pota Altı` : 'Pota Altı';
   if (odak && document.getElementById(odak)) {
     const el = document.getElementById(odak);
     el.focus();
@@ -251,8 +268,10 @@ function macBul(lig, id) {
 }
 
 function gorunumMac(lig, id) {
-  yukle(S.kutular, id, `${KAYNAK}/mac/${id}.json`);
-  const kutu = S.kutular[id];
+  // Oynanmadığı bilinen maçın kutu skoru yoktur: istenmez (404 olmasın); maç başlayınca liste 'canli' olur ve istenir
+  const oynanmadi = (macBul(lig, id) ?? S.takimlar[lig]?.maclar?.find(x => x.id === id))?.durum === 'oynanmadi' && S.kutular[id] === undefined;
+  if (!oynanmadi) yukle(S.kutular, id, `${KAYNAK}/mac/${id}.json`);
+  const kutu = oynanmadi ? null : S.kutular[id];
   // Sayfa doğrudan maçta açıldıysa (yenileme) haftanın listesi henüz yüklenmemiştir: kutu skordaki haftadan yüklenir;
   // canlı maçın çeyreği/kalan süresi ve dakikalık yenileme bu listeden gelir
   // Kutu skoru olmayan (oynanmamış) maçın haftası sezonun maç listesinden (takimlar.json) bulunur
@@ -1076,7 +1095,14 @@ function canliTablo(lig, tablo) {
     }
   }
   // Sıralama her zaman burada da yapılır (kural değişince veri dosyası yeniden üretilmeden de doğru sıra görünsün)
-  const liste = [...satir.values()].sort(siralamaKarsilastir(lig));
+  const sirali = [...satir.values()].sort(siralamaKarsilastir(lig));
+  // Sezonun maçları (takimlar.json) yalnız eşit takım varsa gerekir
+  const ana = x => (lig === 'tbl' ? galibiyetYuzdesi(x) : x.g * 1000 - x.m);
+  const t = sirali.some((x, i) => i && ana(x) === ana(sirali[i - 1])) ? ligVerisi(lig, 'takimlar') : S.takimlar?.[lig];
+  const kimlik = new Map(tablo.map(s => [s.ad, s.id]));
+  const biten = [...new Map([...(t?.maclar ?? []), ...maclar.map(m => ({ ...m, ev: kimlik.get(m.ev) ?? m.ev, dep: kimlik.get(m.dep) ?? m.dep }))]
+    .filter(m => m.durum === 'bitti' && m.evSkor != null).map(m => [m.id, m])).values()];
+  const liste = ikiliSirala(lig, sirali, biten);
   liste.forEach((s, i) => { s.sira = i + 1; });
   return liste;
 }
@@ -1090,6 +1116,36 @@ const yuzdeYazisi = s => (TELEFON.matches ? `%${Math.round(galibiyetYuzdesi(s) *
 const siralamaKarsilastir = lig => (lig === 'tbl'
   ? (x, y) => galibiyetYuzdesi(y) - galibiyetYuzdesi(x) || y.averaj - x.averaj || y.atilan - x.atilan
   : (x, y) => y.g - x.g || x.m - y.m || y.averaj - x.averaj || y.atilan - x.atilan);
+// Eşitlik (kullanıcı 2026-12-04, veri/uret.py ikili_sirala ile aynı): eşit takımlar kendi aralarındaki iki maçı da oynadıysa
+// aralarındaki galibiyet, sonra aralarındaki averaj ve atılan; oynamadıysa genel averaj
+function ikiliSirala(lig, liste, biten) {
+  const ana = x => (lig === 'tbl' ? `${galibiyetYuzdesi(x)}` : `${x.g}-${x.m}`);
+  const sonuc = [];
+  for (let i = 0; i < liste.length;) {
+    let j = i;
+    while (j < liste.length && ana(liste[j]) === ana(liste[i])) j++;
+    let grup = liste.slice(i, j);
+    if (grup.length > 1) {
+      const ids = new Set(grup.map(x => x.id));
+      const ara = biten.filter(m => ids.has(m.ev) && ids.has(m.dep));
+      const cift = (a, b) => ara.filter(m => (m.ev === a && m.dep === b) || (m.ev === b && m.dep === a)).length;
+      if (grup.every((a, k) => grup.slice(k + 1).every(b => cift(a.id, b.id) >= 2))) {
+        const ic = new Map(grup.map(x => [x.id, [0, 0, 0]]));
+        for (const m of ara) {
+          const es = Number(m.evSkor), ds = Number(m.depSkor);
+          ic.get(es > ds ? m.ev : m.dep)[0] += 1;
+          ic.get(m.ev)[1] += es - ds; ic.get(m.dep)[1] += ds - es;
+          ic.get(m.ev)[2] += es; ic.get(m.dep)[2] += ds;
+        }
+        const d = x => ic.get(x.id);
+        grup = grup.sort((x, y) => d(y)[0] - d(x)[0] || d(y)[1] - d(x)[1] || d(y)[2] - d(x)[2] || y.averaj - x.averaj || y.atilan - x.atilan);
+      }
+    }
+    sonuc.push(...grup);
+    i = j;
+  }
+  return sonuc;
+}
 
 // İç puan ve iç averaj (BSL puan durumu görseli): puanı eşit takımların kendi aralarında oynadığı biten maçlardan
 function icDegerler(tablo, maclar) {
@@ -1182,7 +1238,7 @@ function tabloKarti(lig, ilk = null) {
       ${th('atilan', 'A', 'dar-gizle')}${th('yenilen', 'Y', 'dar-gizle')}${th('averaj', 'Av.')}${ilk ? '' : '<th>Son 5</th>'}</tr></thead>
     <tbody>${satirlar}</tbody></table></div>
     ${yer ? '' : bolgeLejanti(lig, !ilk)}
-    ${ilk ? '' : `<p class="soluk kucuk" style="margin:8px 0 0">O: oynanan · G: galibiyet · M: mağlubiyet · A/Y: atılan/yenilen sayı · Av.: averaj. ${yer ? 'Sıralama galibiyet yüzdesine göre, eşitlikte galibiyet sayısı, sonra averaj.' : `${lig === 'tbl' ? 'G%: galibiyet yüzdesi. Sıralama galibiyet yüzdesine göre, eşitlikte averaj' : 'Sıralama galibiyete göre, eşitlikte averaj'} (resmi sıralamada ikili averaj gibi farklı kurallar olabilir).`} A, Y ya da Av. başlığına dokununca o sütuna göre sıralanır; üçüncü dokunuş resmi sıraya döner.</p>`}</div>`;
+    ${ilk ? '' : `<p class="soluk kucuk" style="margin:8px 0 0">O: oynanan · G: galibiyet · M: mağlubiyet · A/Y: atılan/yenilen sayı · Av.: averaj. ${yer ? 'Sıralama galibiyet yüzdesine göre, eşitlikte galibiyet sayısı, sonra averaj.' : `${lig === 'tbl' ? 'G%: galibiyet yüzdesi. Sıralama galibiyet yüzdesine göre' : 'Sıralama galibiyete göre'}; eşitlikte iki maç da oynandıysa ikili averaj, yoksa genel averaj.`} A, Y ya da Av. başlığına dokununca o sütuna göre sıralanır; üçüncü dokunuş resmi sıraya döner.</p>`}</div>`;
 }
 
 // Yerli liderler: bütün oyuncuların ortalamalarından (en az eşik kadar maç), oyuncu rehberinde Türk olanlar; rehber
@@ -1587,7 +1643,8 @@ function gorunumTakim(lig, id) {
   };
   const o = tk.ort;
   return `<a class="geri" href="#/lig/${lig}/tablo">‹ ${LIGLER[lig].kisa} puan tablosu</a>
-    <div class="kart sayfa-baslik"><h1>${esc(baslik(tk.ad))}</h1>
+    <div class="kart sayfa-baslik"><div class="baslik-satir"><h1>${esc(baslik(tk.ad))}</h1>${(() => { const f = favori(); const ben = f?.lig === lig && f.id === id;
+      return `<button class="secenek ${ben ? 'aktif' : ''}" data-is="favori" data-id="${lig}/${id}" title="Ana sayfada en üstte görünür">${ben ? '★ Takımım' : '☆ Takımım yap'}</button>`; })()}</div>
       <p class="soluk" style="margin:0 0 12px"><span class="lig-etiket">${LIGLER[lig].kisa}</span> ${sira ? `${sira.sira}. sıra · ${sira.g} galibiyet, ${sira.m} mağlubiyet · averaj ${isaretli(sira.averaj)}` : ''}</p>
       <div class="istatistik">${[['Sayı', o.sayi], ['Ribaund', o.rib], ['Asist', o.ast], ['Top çalma', o.tc], ['Blok', o.blk], ['Top kaybı', o.tk], ['2S %', yuzde(tk.atis.iki)], ['3S %', yuzde(tk.atis.uc)], ['SA %', yuzde(tk.atis.sa)]]
         .map(([ad, d]) => `<div><b>${typeof d === 'number' ? sayi(d) : d}</b><span>${ad}</span></div>`).join('')}</div>
@@ -1755,6 +1812,33 @@ function macYayini(lig, m) {
   return v ? `<div class="oynat-satir">${Oynatici.dugme(v, `${baslik(m.ev)} - ${baslik(m.dep)}`, m.durum === 'bitti')}</div>` : '';
 }
 
+// ---------- Favori takım (kullanıcı 2026-12-04) ----------
+// Takım sayfasında seçilir (bu tarayıcıda); ana sayfanın üstünde sırası, son maçı ve sıradaki (ya da canlı) maçı
+const FAVORI_ANAHTARI = 'potaAltiFavori';
+function favori() {
+  try { const f = JSON.parse(localStorage.getItem(FAVORI_ANAHTARI) ?? 'null'); return f && LIGLER[f.lig] && f.id ? f : null; } catch { return null; }
+}
+function favoriKarti() {
+  const f = favori();
+  if (!f) return '';
+  const tablo = canliTablo(f.lig, ligVerisi(f.lig, 'tablo'));
+  const t = ligVerisi(f.lig, 'takimlar');
+  const s = tablo?.find(x => x.id === f.id);
+  if (!s || !t) return '';
+  const ad = new Map(tablo.map(x => [x.id, x.ad]));
+  const b = S.index?.maclar?.[f.lig];
+  const hafta = [...new Set([b?.guncel, varsayilanHafta(f.lig)].filter(Boolean))].flatMap(h => macListesi(f.lig, h) ?? []);
+  const maclar = [...new Map([...t.maclar.map(m => ({ ...m, ev: ad.get(m.ev) ?? m.ev, dep: ad.get(m.dep) ?? m.dep })), ...hafta]
+    .filter(m => m.ev === s.ad || m.dep === s.ad).map(m => [m.id, m])).values()].sort((x, y) => x.tarih.localeCompare(y.tarih));
+  const son = maclar.filter(m => m.durum === 'bitti').at(-1);
+  const sonraki = maclar.find(m => m.durum === 'canli') ?? maclar.find(m => m.durum === 'oynanmadi');
+  const satir = (etiket, m) => (m ? `<p class="soluk kucuk" style="margin:8px 14px 0">${etiket}${m.durum === 'oynanmadi' ? ` · ${esc(gunBasligi(m.tarih))}` : ''}</p>${macSatiri(f.lig, m)}` : '');
+  return `<div class="kart mac-gun favori-kart"><div class="baslik-satir" style="padding:12px 14px 0"><h2 style="margin:0">★ ${esc(baslik(s.ad))}</h2>
+      <a href="#/takim/${f.lig}/${f.id}">Takım ›</a></div>
+    <p class="soluk kucuk" style="margin:2px 14px 0"><span class="lig-etiket">${LIGLER[f.lig].kisa}</span> ${s.sira}. sıra · ${s.g}G ${s.m}M · Av. ${isaretli(s.averaj)}</p>
+    ${satir('Son maç', son)}${satir(sonraki?.durum === 'canli' ? 'Şu an' : 'Sıradaki maç', sonraki)}<div style="height:8px"></div></div>`;
+}
+
 function gorunumAna() {
   // Ana sayfada solda BSL, sağda TBL (puan tablosunun ilk 10'u). Bugün temsilcilerimizin Avrupa maçı varsa en üstte kartı;
   // yoksa Avrupa bölümü TBL/BSL'nin altında (telefonda BSL · TBL · Avrupa seçimi)
@@ -1768,10 +1852,10 @@ function gorunumAna() {
     const lig = S.ui.anaLig;
     const secici = `<div class="lig-secici">${[...Object.entries(LIGLER).map(([l, v]) => [l, v.kisa]), ['avrupa', 'Avrupa']]
       .map(([l, ad]) => `<button class="${l === lig ? 'aktif' : ''}" data-is="ana-lig" data-id="${l}">${ad}</button>`).join('')}</div>`;
-    return `${Yayin.anaKart()}${bugun}${secici}${lig === 'avrupa' ? avrupaBolumu : sutun(lig)}${fantezi}${altBilgi()}`;
+    return `${Yayin.anaKart()}${favoriKarti()}${bugun}${secici}${lig === 'avrupa' ? avrupaBolumu : sutun(lig)}${fantezi}${altBilgi()}`;
   }
   return `<div class="ana-ust">${karsilama}${Yayin.anaKart()}</div>
-    ${bugun}<div class="iki-sutun">${sutun('bsl')}${sutun('tbl')}</div>${bugun ? '' : `<h2 class="bolum-baslik">Avrupa'daki temsilcilerimiz</h2>${avrupaBolumu}`}${fantezi}${altBilgi()}`;
+    ${favoriKarti()}${bugun}<div class="iki-sutun">${sutun('bsl')}${sutun('tbl')}</div>${bugun ? '' : `<h2 class="bolum-baslik">Avrupa'daki temsilcilerimiz</h2>${avrupaBolumu}`}${fantezi}${altBilgi()}`;
 }
 // Ana sayfadaki Avrupa bölümü: sıradaki maç günü (bugün varsa bugün) ve dört kupadaki son sonuçlar
 function avAnaBolum(idx, bugunUstte = false) {
@@ -1929,7 +2013,8 @@ function avOyuncu(kod, k, id) {
 }
 function avMac(kod, k, id) {
   const d = av(kod);
-  const kb = av(`${kod}/mac/${id}`);
+  // Oynanmamış maçın kutu skoru yok: istenmez (404 olmasın)
+  const kb = d?.maclar?.find(x => x.id === id)?.durum === 'oynanmadi' && S.avrupa[`${kod}/mac/${id}`] === undefined ? null : av(`${kod}/mac/${id}`);
   if (!d || kb === undefined) return '<p class="bos">Yükleniyor…</p>';
   const liste = d.maclar.find(x => x.id === id);
   if (!kb && !liste) return '<p class="bos">Maç bulunamadı.</p>';
@@ -2590,6 +2675,15 @@ document.addEventListener('pointerover', e => {
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-is]');
   if (!el) return;
+  if (el.dataset.is === 'favori') {
+    const [lig, id] = el.dataset.id.split('/');
+    const f = favori();
+    try {
+      if (f?.lig === lig && f.id === id) localStorage.removeItem(FAVORI_ANAHTARI);
+      else localStorage.setItem(FAVORI_ANAHTARI, JSON.stringify({ lig, id }));
+    } catch { /* gizli pencere */ }
+    ciz();
+  }
   if (el.dataset.is === 'ist-donem') { S.ui.istDonem = el.dataset.id; ciz(); }
   if (el.dataset.is === 'ist-olcu') { S.ui.istOlcu = el.dataset.id; ciz(); }
   if (el.dataset.is === 'ist-cubuk') istCubukGoster(el);

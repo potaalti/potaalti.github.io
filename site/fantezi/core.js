@@ -200,6 +200,9 @@ export function haftaKadrosu(kadro, hafta) {
 //   takim.ayniMevki (BSL, kullanıcı 2026-12-04): yalnız aynı mevkiden (Ön yerine Ön, Arka yerine Arka) yedek girer,
 //   Türk As'ın yerine yalnız Türk yedek (yabancı As'ın yerine Türk de girebilir). Birden fazla uygun yedek varsa
 //   o hafta en yüksek VP alan; uygun yedek yoksa kimse girmez.
+//   As'ta Türk kalmalı (kullanıcı 2026-12-04): süre almayan Türk As'ın mevkisinden Türk yedek yoksa, başka mevkideki
+//   (süre almış) Türk yedek girer; mevki dengesi bozulmasın diye As'ta o mevkideki en düşük VP'li yabancı çıkar ve
+//   yerine yedekte Türk As'ın mevkisinden oyuncu girer. Bunlardan biri yoksa kimse girmez.
 // - Haftalık sıralamadaki yer puan tablosuna göre lig puanı verir. Eşit VP'de sayılan oyuncular içindeki
 //   en yüksek VP'li Türk oyuncusu daha yüksek olan üstte; bu da eşitse aynı sıra ve aynı puan.
 // - Genel klasmanda eşit puanda toplam VP yüksek olan üstte.
@@ -241,6 +244,20 @@ export function takimHaftaPuani(takim, hafta) {
     yedek.yerineGirdigi = as.ad;
   };
   for (const as of aslar) gir(as, !!takim.ayniMevki);
+  if (takim.ayniMevki) {
+    for (const x of aslar) {
+      if (!x.turk || !x.sureAlmadi || x.yerineGiren) continue;
+      const t = bosYedekler.find(y => y.turk && !y.sureAlmadi && y.mevki !== x.mevki);
+      const yi = t && bosYedekler.find(y => y !== t && y.mevki === x.mevki);
+      const z = t && yi && aslar.filter(a => a !== x && a.sayildi && !a.turk && a.mevki === t.mevki).sort((a, b) => a.vp - b.vp)[0];
+      if (!z) continue;
+      for (const y of [t, yi]) bosYedekler.splice(bosYedekler.indexOf(y), 1);
+      Object.assign(x, { sayildi: false, yerineGiren: t.ad });
+      Object.assign(t, { sayildi: true, yerineGirdigi: x.ad });
+      Object.assign(z, { sayildi: false, yerineGiren: yi.ad, turkKurali: true });
+      Object.assign(yi, { sayildi: true, yerineGirdigi: z.ad });
+    }
+  }
   const toplam = [...aslar, ...yedekler].filter(o => o.sayildi).reduce((t, o) => t + o.vp, 0);
   return { ...takim, toplam, aslar, yedekler };
 }

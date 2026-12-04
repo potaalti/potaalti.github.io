@@ -1622,7 +1622,7 @@ function haftaDetayi(s, h) {
   const satir = o => {
     const oynanmadi = ['oynanmadi', 'bay'].includes(o.macDurumu);
     const not = o.yerineGirdigi ? `<span class="detay-not yesil">${esc(o.yerineGirdigi)} yerine sayıldı</span>`
-      : o.yerineGiren ? `<span class="detay-not">süre almadı · yerine ${esc(o.yerineGiren)}</span>` : '';
+      : o.yerineGiren ? `<span class="detay-not">${o.turkKurali ? 'Türk kuralıyla çıktı' : 'süre almadı'} · yerine ${esc(o.yerineGiren)}</span>` : '';
     return `<div class="detay-satir ${o.sayildi ? '' : 'soluk-satir'}">
       <div class="detay-ad">${oyuncuLinki(o.id, o.ad)}${trRozeti(o)} ${not}
         <small>${takimLinki(o.takim, o.takimKod || o.takim)} · ${macBilgisi(o)}</small></div>
@@ -1872,7 +1872,7 @@ function sahaKarti(tid, kGuncel, secilebilir) {
     const d = hafta && durum.get(p);
     if (!d) return '';
     if (d.macDurumu === 'canli') return '<span class="saha-not canli-yazi">canlı</span>';
-    if (d.rol === 'as' && !d.sayildi) return `<span class="saha-not">${d.macDurumu === 'bay' ? 'bu hafta maçı yok' : 'süre almadı'}</span>`;
+    if (d.rol === 'as' && !d.sayildi) return `<span class="saha-not">${d.turkKurali ? `Türk kuralı · yerine ${esc(d.yerineGiren)}` : d.macDurumu === 'bay' ? 'bu hafta maçı yok' : 'süre almadı'}</span>`;
     if (d.yerineGirdigi) return `<span class="saha-not yerine">${esc(d.yerineGirdigi)} yerine sayıldı</span>`;
     return '';
   };
@@ -2364,7 +2364,7 @@ function gorunumKurallar() {
     <h3>Puanlama</h3><ul>
       <li>Puanlama ${a.baslangicHaftasi}. ${LIG.kisa} haftasından itibaren başlar${LIG.fanteziHaftasi ? ` (fantezi ligin 1. haftası)` : ''}.</li>
       <li>Takımın haftalık puanı, ${a.asSayisi} As oyuncunun o hafta ${LIG.kisa}'de aldığı verimlilik (VP) puanlarının toplamıdır.</li>
-      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), ${LIG.mevki ? 'onun yerine yalnız aynı mevkiden yedek sayılır (Ön yerine Ön, Arka yerine Arka); Türk As’ın yerine de yalnız Türk yedek girer. Birden fazla uygun yedek varsa o hafta en yüksek VP alan sayılır; uygun yedek yoksa kimse girmez.' : 'yedeklerden o hafta en yüksek VP alan onun yerine sayılır.'}</li>
+      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), ${LIG.mevki ? 'onun yerine yalnız aynı mevkiden yedek sayılır (Ön yerine Ön, Arka yerine Arka); Türk As’ın yerine de yalnız Türk yedek girer. Birden fazla uygun yedek varsa o hafta en yüksek VP alan sayılır; uygun yedek yoksa kimse girmez. As’ta Türk kalmalı: Türk As oynamazsa ve yedekteki Türk başka mevkideyse o Türk yine girer; mevki dengesi bozulmasın diye As’ta o mevkideki en düşük VP’li yabancı çıkar, yerine yedekteki (Türk As’ın mevkisinden) oyuncu girer.' : 'yedeklerden o hafta en yüksek VP alan onun yerine sayılır.'}</li>
       <li>Haftalık sıralamaya göre lig puanı: ${C.puanTablosuOlustur(takimlar().length).map((p, i) => `${i + 1}. ${p}`).join(', ')}.</li>
       <li>Haftalık eşitlikte, sayılan oyuncular içindeki en yüksek VP'li Türk oyuncusu daha yüksek olan takım üstte yer alır; bu da eşitse aynı sırayı ve puanı paylaşırlar.</li>
       <li>Genel klasman haftalık lig puanlarının toplamıdır; eşitlikte toplam VP yüksek olan üstte.</li>

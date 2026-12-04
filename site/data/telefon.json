@@ -1,11 +1,9 @@
 {
- "zaman": "2026-12-04T22:09:26",
+ "zaman": "2026-12-04T23:14:27",
  "tblDongu": false,
- "tblKayitYasi": 8314,
- "tblSonCommit": "2026-12-04 19:50:49 +0300 Veriler güncellendi (telefon)",
+ "tblKayitYasi": 68,
+ "tblSonCommit": "2026-12-04 23:01:00 +0300 Veriler güncellendi (pc)",
  "tblKayit": [
-  "Güncel TBL haftası: 13",
-  "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 9: 8/8 maç bitti, 190 oyuncu",
   "  Hafta 10: 8/8 maç bitti, 189 oyuncu",
@@ -28,6 +26,8 @@
   "  Hafta 13: 8/8 maç bitti, 191 oyuncu",
   "BSL: güncel hafta 9, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 263 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi."
+  "GitHub'a gönderildi.",
+  "=== 2026-12-04 23:13 ===",
+  "Bilgisayar çekiyor; telefon bu turu atladı."
  ]
 }

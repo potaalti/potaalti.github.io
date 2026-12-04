@@ -15,22 +15,9 @@
    "yayin": ""
   },
   {
-   "id": 346387,
-   "tarih": "2027-01-09T00:00:00",
-   "durum": "canli",
-   "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
-   "evId": 265994,
-   "evSkor": null,
-   "dep": "TÜRK TELEKOM",
-   "depId": 266030,
-   "depSkor": null,
-   "salon": "Çayırova Belediyesi Spor Kompleksi",
-   "yayin": ""
-  },
-  {
    "id": 346388,
-   "tarih": "2027-01-09T00:00:00",
-   "durum": "canli",
+   "tarih": "2027-01-09T13:00:00",
+   "durum": "oynanmadi",
    "ev": "KARŞIYAKA",
    "evId": 266027,
    "evSkor": null,
@@ -38,25 +25,12 @@
    "depId": 266029,
    "depSkor": null,
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
-   "yayin": ""
-  },
-  {
-   "id": 346389,
-   "tarih": "2027-01-09T00:00:00",
-   "durum": "canli",
-   "ev": "BURSASPOR BASKETBOL",
-   "evId": 266176,
-   "evSkor": null,
-   "dep": "ANADOLU EFES",
-   "depId": 265990,
-   "depSkor": null,
-   "salon": "Tofaş Spor Salonu",
-   "yayin": ""
+   "yayin": "beINSports"
   },
   {
    "id": 346390,
-   "tarih": "2027-01-09T00:00:00",
-   "durum": "canli",
+   "tarih": "2027-01-09T15:30:00",
+   "durum": "oynanmadi",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
    "evSkor": null,
@@ -64,38 +38,25 @@
    "depId": 265995,
    "depSkor": null,
    "salon": "Turkcell Basketbol Gelişim Merkezi",
-   "yayin": ""
+   "yayin": "beINSports"
   },
   {
-   "id": 346391,
-   "tarih": "2027-01-09T00:00:00",
-   "durum": "canli",
-   "ev": "PİZZABULLS BORDO BANDIRMA",
-   "evId": 265993,
+   "id": 346389,
+   "tarih": "2027-01-09T18:00:00",
+   "durum": "oynanmadi",
+   "ev": "BURSASPOR BASKETBOL",
+   "evId": 266176,
    "evSkor": null,
-   "dep": "ALİAĞA PETKİM SPOR",
-   "depId": 266048,
+   "dep": "ANADOLU EFES",
+   "depId": 265990,
    "depSkor": null,
-   "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
-   "yayin": ""
-  },
-  {
-   "id": 346392,
-   "tarih": "2027-01-09T00:00:00",
-   "durum": "canli",
-   "ev": "YUKATEL DENİZLİ BASKET",
-   "evId": 266028,
-   "evSkor": null,
-   "dep": "BİOTEKNO KÖRFEZ BASKET",
-   "depId": 268222,
-   "depSkor": null,
-   "salon": "Pamukkale Üniversitesi Spor Salonu",
-   "yayin": ""
+   "salon": "Tofaş Spor Salonu",
+   "yayin": "beINSports"
   },
   {
    "id": 346393,
-   "tarih": "2027-01-09T00:00:00",
-   "durum": "canli",
+   "tarih": "2027-01-09T20:30:00",
+   "durum": "oynanmadi",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
    "evSkor": null,
@@ -103,7 +64,46 @@
    "depId": 266025,
    "depSkor": null,
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
-   "yayin": ""
+   "yayin": "beINSports"
+  },
+  {
+   "id": 346387,
+   "tarih": "2027-01-10T13:00:00",
+   "durum": "oynanmadi",
+   "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "evId": 265994,
+   "evSkor": null,
+   "dep": "TÜRK TELEKOM",
+   "depId": 266030,
+   "depSkor": null,
+   "salon": "Çayırova Belediyesi Spor Kompleksi",
+   "yayin": "beINSports"
+  },
+  {
+   "id": 346392,
+   "tarih": "2027-01-10T15:30:00",
+   "durum": "oynanmadi",
+   "ev": "YUKATEL DENİZLİ BASKET",
+   "evId": 266028,
+   "evSkor": null,
+   "dep": "BİOTEKNO KÖRFEZ BASKET",
+   "depId": 268222,
+   "depSkor": null,
+   "salon": "Pamukkale Üniversitesi Spor Salonu",
+   "yayin": "beINSports"
+  },
+  {
+   "id": 346391,
+   "tarih": "2027-01-10T20:30:00",
+   "durum": "oynanmadi",
+   "ev": "PİZZABULLS BORDO BANDIRMA",
+   "evId": 265993,
+   "evSkor": null,
+   "dep": "ALİAĞA PETKİM SPOR",
+   "depId": 266048,
+   "depSkor": null,
+   "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
+   "yayin": "beINSports"
   }
  ]
 }

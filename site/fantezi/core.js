@@ -198,7 +198,8 @@ export function haftaKadrosu(kadro, hafta) {
 // - Bir As hafta içinde hiç süre almazsa (maçı bitti ve 0 dk oynadı ya da takımı bay geçti),
 //   yedeklerden o hafta en yüksek VP alan onun yerine sayılır. İki As süre almazsa iki yedek de girer.
 //   takim.ayniMevki (BSL, kullanıcı 2026-12-04): yalnız aynı mevkiden (Ön yerine Ön, Arka yerine Arka) yedek girer,
-//   birden fazlaysa o hafta en yüksek VP alan; aynı mevkiden yedek yoksa kimse girmez.
+//   Türk As'ın yerine yalnız Türk yedek (yabancı As'ın yerine Türk de girebilir). Birden fazla uygun yedek varsa
+//   o hafta en yüksek VP alan; uygun yedek yoksa kimse girmez.
 // - Haftalık sıralamadaki yer puan tablosuna göre lig puanı verir. Eşit VP'de sayılan oyuncular içindeki
 //   en yüksek VP'li Türk oyuncusu daha yüksek olan üstte; bu da eşitse aynı sıra ve aynı puan.
 // - Genel klasmanda eşit puanda toplam VP yüksek olan üstte.
@@ -231,7 +232,7 @@ export function takimHaftaPuani(takim, hafta) {
   const bosYedekler = [...yedekler];
   const gir = (as, ayni) => {
     if (!as.sureAlmadi || as.yerineGiren) return;
-    const i = bosYedekler.findIndex(y => !ayni || y.mevki === as.mevki);
+    const i = bosYedekler.findIndex(y => !ayni || (y.mevki === as.mevki && (!as.turk || y.turk)));
     if (i < 0) return;
     const [yedek] = bosYedekler.splice(i, 1);
     as.sayildi = false;

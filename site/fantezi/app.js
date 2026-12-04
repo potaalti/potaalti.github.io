@@ -2350,7 +2350,7 @@ function gorunumKurallar() {
     <h3>Puanlama</h3><ul>
       <li>Puanlama ${a.baslangicHaftasi}. ${LIG.kisa} haftasından itibaren başlar${LIG.fanteziHaftasi ? ` (fantezi ligin 1. haftası)` : ''}.</li>
       <li>Takımın haftalık puanı, ${a.asSayisi} As oyuncunun o hafta ${LIG.kisa}'de aldığı verimlilik (VP) puanlarının toplamıdır.</li>
-      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), ${LIG.mevki ? 'onun yerine yalnız aynı mevkiden yedek sayılır (Ön yerine Ön, Arka yerine Arka; birden fazlaysa o hafta en yüksek VP alan). Yedekte aynı mevkiden oyuncu yoksa kimse girmez.' : 'yedeklerden o hafta en yüksek VP alan onun yerine sayılır.'}</li>
+      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), ${LIG.mevki ? 'onun yerine yalnız aynı mevkiden yedek sayılır (Ön yerine Ön, Arka yerine Arka); Türk As’ın yerine de yalnız Türk yedek girer. Birden fazla uygun yedek varsa o hafta en yüksek VP alan sayılır; uygun yedek yoksa kimse girmez.' : 'yedeklerden o hafta en yüksek VP alan onun yerine sayılır.'}</li>
       <li>Haftalık sıralamaya göre lig puanı: ${C.puanTablosuOlustur(takimlar().length).map((p, i) => `${i + 1}. ${p}`).join(', ')}.</li>
       <li>Haftalık eşitlikte, sayılan oyuncular içindeki en yüksek VP'li Türk oyuncusu daha yüksek olan takım üstte yer alır; bu da eşitse aynı sırayı ve puanı paylaşırlar.</li>
       <li>Genel klasman haftalık lig puanlarının toplamıdır; eşitlikte toplam VP yüksek olan üstte.</li>

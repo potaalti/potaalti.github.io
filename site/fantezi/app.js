@@ -463,7 +463,12 @@ function yayinTahta() {
     }
     govde += `<tr><th>${r + 1}</th>${hucreler}</tr>`;
   }
-  return `<table class="ye-tahta ${T > 12 ? 'cok' : ''}"><thead><tr><th></th>${d.sira.map(t => `<th>${esc(takimAdi(t))}</th>`).join('')}</tr></thead><tbody>${govde}</tbody></table>`;
+  return `<table class="ye-tahta ${T > 12 ? 'cok' : ''}"><thead><tr><th></th>${d.sira.map(t => {
+    // Dar sütunda uzun tek kelimelik ad ortadan bölünmesin: yazı küçülür
+    const enUzun = Math.max(...takimAdi(t).split(/\s+/).map(k => k.length));
+    const k = T > 12 && enUzun > 11 ? 11 / enUzun : 1; // tarayıcı yazıyı belli boydan küçültmüyor: kutu genişletilip ölçeklenir
+    return `<th>${k < 1 ? `<span class="ye-sik" style="width:${(100 / k).toFixed(1)}%;transform:scale(${k.toFixed(3)})">${esc(takimAdi(t))}</span>` : esc(takimAdi(t))}</th>`;
+  }).join('')}</tr></thead><tbody>${govde}</tbody></table>`;
 }
 
 function yayinEkrani() {
@@ -471,7 +476,7 @@ function yayinEkrani() {
   if (S.ligYok || S.hataMesaji) return `<div class="ye-bos">${S.hataMesaji ? 'Bağlantı kurulamadı' : 'Lig henüz kurulmadı'}</div>`;
   const d = S.durum;
   const T = S.ayar.takimSayisi;
-  const baslikHtml = `<div class="ye-ust"><span class="ye-lig">${esc(LIG.kisa)} FANTEZİ LİGİ</span><span class="ye-draft">DRAFT</span>
+  const baslikHtml = `<div class="ye-ust"><img class="ye-logo" src="../icon-192.png" alt=""><span class="ye-lig">POTA ALTI ${esc(LIG.kisa)} FANTEZİ LİGİ</span><span class="ye-draft">DRAFT</span>
     <span class="ye-bilgi">${['draft', 'duraklatildi'].includes(d.asama) ? (() => { const { tur, turSecimi } = C.secimBilgisi(d.secimNo, T); return `${tur}. TUR · ${turSecimi}. SEÇİM · ${d.secimNo + 1}/${d.toplamSecim}`; })()
       : d.asama === 'kadro' || d.asama === 'sezon' ? 'TAMAMLANDI' : d.asama === 'kura' ? 'KURA' : `${T} TAKIM · ${kadroBoyu()} TUR`}</span></div>`;
   if (d.asama === 'kurulum') {

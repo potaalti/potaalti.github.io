@@ -336,7 +336,8 @@ body.yayin-modu .ust, body.yayin-modu .alt-menu, body.yayin-modu .bildirim { dis
 body.yayin-modu .icerik { max-width: none; margin: 0; padding: 0; }
 .ye, .ye-bos { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; overflow: hidden; background: radial-gradient(120% 120% at 0% 0%, var(--y2) 0%, var(--y1) 60%); }
 .ye-bos { align-items: center; justify-content: center; font-size: 4vh; color: rgba(255,255,255,.7); }
-.ye-ust { display: flex; align-items: baseline; gap: 1.2vw; padding: 2vh 2.5vw 1.5vh; border-bottom: 2px solid color-mix(in srgb, var(--yv) 45%, transparent); }
+.ye-ust { display: flex; align-items: center; gap: 1.2vw; padding: 2vh 2.5vw 1.5vh; border-bottom: 2px solid color-mix(in srgb, var(--yv) 45%, transparent); }
+.ye-logo { height: 6.4vh; width: 6.4vh; border-radius: 50%; margin-right: -.2vw; box-shadow: 0 0 0 2px color-mix(in srgb, var(--yv) 60%, transparent); }
 .ye-lig { font-family: Anton, Oswald, sans-serif; font-size: 4.4vh; letter-spacing: .04em; }
 .ye-draft { font-family: Anton, Oswald, sans-serif; font-size: 4.4vh; color: var(--yv); letter-spacing: .08em; }
 .ye-bilgi { margin-left: auto; font-size: 2.6vh; font-weight: 600; letter-spacing: .08em; opacity: .85; }
@@ -420,6 +421,7 @@ body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-son:nth-of-type(n+5) { display:
 .ye-tahta.cok td b { font-size: 1.5vh; }
 .ye-tahta.cok td small { font-size: 1.2vh; }
 .ye-tahta.cok th:first-child { width: 1.6vw; }
+.ye-sik { display: inline-block; transform-origin: left center; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-siradaki { font-size: 3.8vh; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-sayac { font-size: 9vh; }
 

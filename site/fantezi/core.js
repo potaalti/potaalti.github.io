@@ -375,12 +375,29 @@ export function kupaTurlari(idler) {
   return turlar;
 }
 
-// Kupa takvimi: düzenli sezon başlangıçtan son 3 haftaya kadar, sonra yarı final (1-4, 2-3) ve iki haftalık final
-export function kupaTakvimi(baslangic, sonHafta) {
+// Kupa takvimi (kullanıcı 2026-12-04): düzenli sezon herkesle bir kez (fikstür tekrar etmez), kalan haftalar play-off.
+// Sığarsa çeyrek final (ilk 8); her tur en çok iki hafta, haftalar önce finale, sonra yarı finale verilir.
+// Sezon tek devreye yetmiyorsa düzenli sezon kısalır; fazla hafta kalırsa fikstür baştan başlar.
+export const PLAYOFF_ADLARI = ['Final', 'Yarı final', 'Çeyrek final'];
+export function kupaTakvimi(baslangic, sonHafta, turSayisi = Infinity, takimSayisi = 4) {
+  const toplam = sonHafta - baslangic + 1;
+  let tur = takimSayisi >= 8 ? 3 : takimSayisi >= 4 ? 2 : 1;
+  const kalan = toplam - turSayisi;
+  while (tur > 2 && kalan < tur + 1) tur--;  // çeyrek final ancak final iki hafta kalabiliyorsa
+  const p = Math.max(1, Math.min(Math.max(kalan, tur + 1), 2 * tur, toplam - 1));
+  const sure = Array(tur).fill(1);
+  for (let i = 0, fazla = p - tur; fazla > 0; i = (i + 1) % tur) { if (sure[i] < 2) { sure[i]++; fazla--; } }  // [final, yarı, çeyrek]
   const duzenli = [];
-  for (let h = baslangic; h <= sonHafta - 3; h++) duzenli.push(h);
-  return { duzenli, yariFinal: sonHafta - 2, final: [sonHafta - 1, sonHafta] };
+  for (let h = baslangic; h <= sonHafta - p; h++) duzenli.push(h);
+  const playoff = [];
+  let h = sonHafta - p + 1;
+  for (let i = tur - 1; i >= 0; i--) {
+    playoff.push({ ad: PLAYOFF_ADLARI[i], haftalar: Array.from({ length: sure[i] }, () => h++) });
+  }
+  return { duzenli, playoff, boyut: 2 ** tur };
 }
+// Play-off eşleşme sırası (tohum indeksleri): 1-8, 4-5, 2-7, 3-6 → yarı finalde 1/8–4/5, 2/7–3/6
+export const PLAYOFF_AGACI = { 8: [0, 7, 3, 4, 1, 6, 2, 5], 4: [0, 3, 1, 2], 2: [0, 1] };
 
 // Haftanın eşleşmeleri ve sonuçları ({ ev, dep, ta, tb, a, b, berabere, sonuclar }). toplamlar: Map(id -> toplam). Rakipsiz takım haftanın ortalamasına karşı oynar.
 export function kupaHaftaSonuclari(eslesmeler, toplamlar) {

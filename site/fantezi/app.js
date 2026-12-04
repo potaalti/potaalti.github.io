@@ -1907,7 +1907,12 @@ function sahaKarti(tid, kGuncel, secilebilir) {
   return `<div class="kart saha-kart">
     <div class="baslik-satir"><h2>Kadro</h2>${yabanci != null ? `<span class="rozet ${yabanci > kural().enFazlaYabanci ? 'uyari' : ''}">As'ta yabancı: ${yabanci}/${kural().enFazlaYabanci}</span>` : ''}</div>
     ${secimModu ? '' : gezgin}
-    <div class="saha"><div class="saha-cizgi"></div>${k.as.map(p => kart(p, 'as')).join('')}</div>
+    ${(() => {
+      // BSL: Ön oyuncular üst sırada (pota tarafı), Arka oyuncular alt sırada (kullanıcı 2026-12-04)
+      const sirali = LIG.mevki ? [...k.as.filter(p => mevki(p) === 'on'), ...k.as.filter(p => mevki(p) !== 'on')] : k.as;
+      const onSayisi = LIG.mevki ? sirali.filter(p => mevki(p) === 'on').length : 3;
+      return `<div class="saha ${onSayisi === 2 && sirali.length === 5 ? 'on-2' : ''}"><div class="saha-cizgi"></div>${sirali.map(p => kart(p, 'as')).join('')}</div>`;
+    })()}
     <div class="kulube" style="--yedek:${Math.max(1, k.yedek.length)}"><span class="kulube-ad">Yedek</span>${k.yedek.map(p => kart(p, 'yedek')).join('')}</div>
     ${secimModu ? cubuk : ''}
   </div>`;

@@ -433,9 +433,9 @@ export function kupaTablosu(idler, haftaSonuclari) {
       if (y) { y[fark < 0 ? 'g' : fark > 0 ? 'm' : 'b'] += 1; y.son.push(fark < 0 ? 'G' : fark > 0 ? 'M' : 'B'); }
     }
   }
-  const oran = x => (x.kg + x.km + x.kb ? (x.kg + x.kb / 2) / (x.kg + x.km + x.kb) : 0);
-  const liste = [...t.values()].sort((x, y) => oran(y) - oran(x) || y.g - x.g || y.kg - x.kg);
-  liste.forEach((x, i) => { x.oran = oran(x); x.sira = i + 1; });
+  // Puan: kazanılan her kategori 1 puan (kullanıcı 2026-12-04); eşitlikte maç galibiyeti, sonra az maç mağlubiyeti
+  const liste = [...t.values()].sort((x, y) => y.kg - x.kg || y.g - x.g || x.m - y.m);
+  liste.forEach((x, i) => { x.puan = x.kg; x.sira = i + 1; });
   return liste;
 }
 

@@ -2446,6 +2446,15 @@ function kupaEslesme(s, anahtar, etiket = '') {
       <td class="soluk kucuk" style="text-align:center">${k.ad}</td><td class="${s.sonuclar[i] < 0 ? 'kazanan' : ''}">${kupaDeger(s.tb, k)}</td></tr>`).join('');
   return `${satir}<tr class="detay"><td colspan="3"><table class="kupa-kategori">${kat}</table></td></tr>`;
 }
+// Kupa puan durumu: kazanılan her kategori 1 puan (kullanıcı 2026-12-04); sezon başlamadan da sıfırlarla görünür
+function kupaTabloHtml(tablo, tk, duzenliBitti) {
+  return `<div class="kart"><h3>Puan durumu</h3><div class="tablo-kap"><table class="kupa-tablo">
+    <thead><tr><th class="sayi">#</th><th>Takım</th><th class="sayi">Puan</th><th class="sayi">Maç</th></tr></thead>
+    <tbody>${tablo.map(x => `<tr class="tikla ${x.id === benimTakimim() ? 'ben' : ''} ${x.sira === tk.boyut ? 'playoff-cizgi' : ''}" data-is="git" data-yol="#/takim/${x.id}">
+      <td class="sayi"><span class="madalya m${x.sira}">${x.sira}</span></td><td><b>${esc(takimAdi(x.id))}</b></td>
+      <td class="sayi"><b>${x.puan}</b></td><td class="sayi" style="white-space:nowrap">${x.g}-${x.m}${x.b ? `-${x.b}` : ''}</td></tr>`).join('')}</tbody></table></div>
+    <p class="soluk kucuk ipucu">Kazanılan her kategori 1 puan. Maç: galibiyet-mağlubiyet. İlk ${tk.boyut} play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}.</p></div>`;
+}
 function gorunumKupa(secilen) {
   if (!S.ayar || !S.index) return '<p class="bos">Yükleniyor…</p>';
   const baslik = `<div class="baslik-satir"><h2>🥇 ${esc(LIG.kupa.ad)}</h2><a href="#/kurallar">Kurallar ›</a></div>
@@ -2469,7 +2478,7 @@ function gorunumKupa(secilen) {
     const po = poPlan(h);
     return `<div class="kart">${baslik}${sekmeler(tumHaftalar, h, kisaEtiket)}
       <h3>${po ? po.ad : `${khEtiket(h)}`}</h3>${po ? poBekliyor(po) : fikstur(h)}
-      ${h === plan.tk.duzenli[0] ? `<p class="soluk kucuk">Kupa ${LIG.kisa}'nin ${h}. haftasında başlar.</p>` : ''}</div>`;
+      ${h === plan.tk.duzenli[0] ? `<p class="soluk kucuk">Kupa ${LIG.kisa}'nin ${h}. haftasında başlar.</p>` : ''}</div>${kupaTabloHtml(C.kupaTablosu(plan.ids, []), plan.tk, false)}`;
   }
   const k = kupaDurumu();
   // Play-off turu tek sekme (ilk haftasıyla); turun hangi haftası seçilirse seçilsin o tur açılır
@@ -2497,12 +2506,7 @@ function gorunumKupa(secilen) {
   const finalBitti = f && fTur.haftalar.every(x => S.haftalar[x] && C.haftaDurumu(S.haftalar[x]).tamamlandi);
   const sampiyon = finalBitti ? (f.b > f.a ? f.dep : f.ev) : null;
   const duzenliBitti = k.plan.tk.duzenli.every(x => k.oynanan.has(x));
-  const tablo = `<div class="kart"><h3>Puan durumu</h3><div class="tablo-kap"><table class="kupa-tablo">
-    <thead><tr><th class="sayi">#</th><th>Takım</th><th class="sayi">Kategori</th><th class="sayi">Maç</th></tr></thead>
-    <tbody>${k.tablo.map(x => `<tr class="tikla ${x.id === benimTakimim() ? 'ben' : ''} ${x.sira === k.plan.tk.boyut ? 'playoff-cizgi' : ''}" data-is="git" data-yol="#/takim/${x.id}">
-      <td class="sayi"><span class="madalya m${x.sira}">${x.sira}</span></td><td><b>${esc(takimAdi(x.id))}</b></td>
-      <td class="sayi" style="white-space:nowrap">${x.kg}-${x.km}-${x.kb}</td><td class="sayi" style="white-space:nowrap">${x.g}-${x.m}${x.b ? `-${x.b}` : ''}</td></tr>`).join('')}</tbody></table></div>
-    <p class="soluk kucuk ipucu">Kategori ve maç: galibiyet-mağlubiyet-beraberlik. İlk ${k.plan.tk.boyut} play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}: ${playoffMetni(k.plan.tk)}.</p></div>`;
+  const tablo = kupaTabloHtml(k.tablo, k.plan.tk, duzenliBitti);
   return `<div class="kart">${baslik}
     ${sekmeler(tumHaftalar, h, kisaEtiket)}
     ${sampiyon ? `<div class="uyari-kutu">🏆 Şampiyon: <b>${esc(takimAdi(sampiyon))}</b></div>` : ''}
@@ -2517,7 +2521,7 @@ function kupaKurallari() {
       <li>Takımın ${LIG.kupa.sayilan} oyuncusu sayılır: süre alan As'ların hepsi, kalan yerlere o hafta en çok VP alan (süre alan) yedekler.</li>
       <li>Saha içi % ve serbest atış %, sayılan oyuncuların haftalık toplam isabet ve denemesinden hesaplanır; hiç denemesi olmayan takım o kategoriyi kaybeder.</li>
       <li>Fikstürde herkes herkesle bir kez karşılaşır (${p.turlar.length} hafta)${p.tk.duzenli.length > p.turlar.length ? ', sonra fikstür baştan başlar' : ''}. Kupanın 1. haftası ${LIG.kisa}'nin ${p.tk.duzenli[0]}. haftasıdır; düzenli sezon ${kh(p.tk.duzenli[0])}.–${kh(p.tk.duzenli.at(-1))}. hafta (${LIG.kisa} ${p.tk.duzenli[0]}–${p.tk.duzenli.at(-1)}).</li>
-      <li>Sıralama kategori galibiyet oranına göredir (beraberlik yarım sayılır); eşitlikte maç galibiyeti, sonra alınan kategori sayısı.</li>
+      <li>Puan durumu: kazanılan her kategori 1 puan (ör. 6-3 kazanan 6, kaybeden 3 puan alır; berabere kategori puan getirmez). Eşitlikte maç galibiyeti çok olan, sonra maç mağlubiyeti az olan üstte.</li>
       <li>Düzenli sezonun ilk ${p.tk.boyut}'${p.tk.boyut === 8 ? 'i' : 'ü'} play-off oynar: ${playoffMetni(p.tk)} (${LIG.kisa} ${p.tk.playoff[0].haftalar[0]}–${p.tk.playoff.at(-1).haftalar.at(-1)}). İki haftalık turlarda iki haftanın toplamına bakılır. Eşitlikte düzenli sezonda üstteki takım turu geçer.</li>
     </ul>`;
 }

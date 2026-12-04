@@ -1392,7 +1392,9 @@ function puanHaftalari() {
 function haftaTakimlari(hafta) {
   return takimlar().map(t => {
     const k = C.haftaKadrosu(S.kadrolar[t.id] ?? { as: [], yedek: [] }, hafta);
-    return { id: t.id, ad: t.ad, menajer: t.menajer, as: k.as.map(oyuncu), yedek: k.yedek.map(oyuncu) };
+    // BSL: süre almayan As'ın yerine önce aynı mevkiden yedek (kullanıcı 2026-12-04)
+    const o = pid => (LIG.mevki ? { ...oyuncu(pid), mevki: mevki(pid) } : oyuncu(pid));
+    return { id: t.id, ad: t.ad, menajer: t.menajer, ayniMevki: !!LIG.mevki, as: k.as.map(o), yedek: k.yedek.map(o) };
   });
 }
 
@@ -2348,7 +2350,7 @@ function gorunumKurallar() {
     <h3>Puanlama</h3><ul>
       <li>Puanlama ${a.baslangicHaftasi}. ${LIG.kisa} haftasından itibaren başlar${LIG.fanteziHaftasi ? ` (fantezi ligin 1. haftası)` : ''}.</li>
       <li>Takımın haftalık puanı, ${a.asSayisi} As oyuncunun o hafta ${LIG.kisa}'de aldığı verimlilik (VP) puanlarının toplamıdır.</li>
-      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), yedeklerden o hafta en yüksek VP alan onun yerine sayılır.</li>
+      <li>Bir As hafta içinde hiç süre almazsa (0 dakika oynarsa ya da takımı bay geçerse), ${LIG.mevki ? 'onun yerine aynı mevkiden yedek sayılır (Ön yerine Ön, Arka yerine Arka; birden fazlaysa o hafta en yüksek VP alan). Aynı mevkiden yedek yoksa yedeklerden o hafta en yüksek VP alan sayılır.' : 'yedeklerden o hafta en yüksek VP alan onun yerine sayılır.'}</li>
       <li>Haftalık sıralamaya göre lig puanı: ${C.puanTablosuOlustur(takimlar().length).map((p, i) => `${i + 1}. ${p}`).join(', ')}.</li>
       <li>Haftalık eşitlikte, sayılan oyuncular içindeki en yüksek VP'li Türk oyuncusu daha yüksek olan takım üstte yer alır; bu da eşitse aynı sırayı ve puanı paylaşırlar.</li>
       <li>Genel klasman haftalık lig puanlarının toplamıdır; eşitlikte toplam VP yüksek olan üstte.</li>

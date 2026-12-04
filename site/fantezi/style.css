@@ -424,6 +424,13 @@ body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-son:nth-of-type(n+5) { display:
 .ye-sik { display: inline-block; transform-origin: left center; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-siradaki { font-size: 3.8vh; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-sayac { font-size: 9vh; }
+/* Kamera yerleri (?kamera=1|2): OBS'de kameralar çerçevenin içine, tarayıcı kaynağının üstüne konur */
+.ye-kameralar { position: fixed; left: 1.4vw; bottom: 1.6vh; width: 19vw; display: flex; flex-direction: column; gap: 1.4vh; z-index: 25; }
+.ye-kamera { aspect-ratio: 16 / 9; box-sizing: border-box; border: 3px solid var(--yv); border-radius: .8vh; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; box-shadow: 0 1vh 3vh rgba(0,0,0,.45); }
+.ye-kamera span { font-size: 1.8vh; letter-spacing: .2em; opacity: .35; font-weight: 700; }
+body.yayin-kamera .ye-orta { padding-left: 21vw; }
+body.yayin-kamera #yayin-secim { left: 21.5vw; }
+body.yayin-kamera .ys-kart { width: 74vw; }
 
 /* Pota Altı Kupası */
 .kupa-tablo td { vertical-align: middle; }

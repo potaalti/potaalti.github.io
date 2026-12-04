@@ -419,9 +419,12 @@ function ciz() {
 
 // ---------- Yayın ekranı (?yayin=1): YouTube/OBS için tam ekran draft: saat, tahta, son seçimler ve "SEÇİM YAPILDI" kartı ----------
 const YAYIN = new URLSearchParams(location.search).has('yayin');
+// ?yayin=1&kamera=2: sol altta OBS'deki kameralar için çerçeveli yer (1 ya da 2); "seçim yapıldı" kartı sağa kayar
+const KAMERA = YAYIN ? Math.min(2, Math.max(0, Number(new URLSearchParams(location.search).get('kamera')) || 0)) : 0;
 const yayinVeri = { dekupe: {}, logo: {}, son: null, kuyruk: [], gosterilen: null, zamanlayici: null };
 if (YAYIN) {
   document.body.classList.add('yayin-modu', `yayin-${LIG.kod}`);
+  if (KAMERA) document.body.classList.add('yayin-kamera');
   const l = document.createElement('link');
   l.rel = 'stylesheet';
   l.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&display=swap';
@@ -494,7 +497,7 @@ function yayinEkrani() {
   const tid = siradakiTakim();
   const son = [];
   for (let i = d.secimNo - 1; i >= 0 && son.length < 4; i--) if (S.secimler[i]) son.push(S.secimler[i]);
-  const sonraki = draftta ? d.secimSirasi.slice(d.secimNo + 1, d.secimNo + 5) : [];
+  const sonraki = draftta ? d.secimSirasi.slice(d.secimNo + 1, d.secimNo + (KAMERA ? 4 : 5)) : [];
   const yan = draftta ? `<div class="ye-saat-kart">
       <div class="ye-etiket">${hazirlikMs() ? 'DRAFT BAŞLIYOR · İLK SEÇİM' : 'SIRADA'}</div>
       <div class="ye-siradaki">${esc(takimAdi(tid))}</div>
@@ -507,7 +510,7 @@ function yayinEkrani() {
     : '<div class="ye-saat-kart"><div class="ye-siradaki">Draft tamamlandı</div></div>';
   return `<div class="ye">${baslikHtml}<div class="ye-govde">
     <aside class="ye-yan">${yan}
-      ${son.length ? `<div class="ye-blok"><div class="ye-etiket">SON SEÇİMLER</div>${son.map(x => `<div class="ye-son mv-${x.mevki ?? mevki(x.oyuncu)}"><span>${x.no + 1}</span><div><b>${esc(x.ad)}</b><small>${esc(takimAdi(x.takim))}</small></div></div>`).join('')}</div>` : ''}
+      ${son.length && !KAMERA ? `<div class="ye-blok"><div class="ye-etiket">SON SEÇİMLER</div>${son.map(x => `<div class="ye-son mv-${x.mevki ?? mevki(x.oyuncu)}"><span>${x.no + 1}</span><div><b>${esc(x.ad)}</b><small>${esc(takimAdi(x.takim))}</small></div></div>`).join('')}</div>` : ''}
     </aside>
     <section class="ye-ana">${yayinTahta()}</section></div></div>`;
 }
@@ -552,7 +555,8 @@ function yayinSecimGoster() {
 }
 const adBuyukYayin = (ad, o) => String(ad ?? '').toLocaleUpperCase(o?.turk ? 'tr' : 'en');
 function yayinCiz() {
-  $('#icerik').innerHTML = yayinEkrani();
+  $('#icerik').innerHTML = yayinEkrani()
+    + (KAMERA ? `<div class="ye-kameralar">${Array.from({ length: KAMERA }, (_, i) => `<div class="ye-kamera"><span>KAMERA ${i + 1}</span></div>`).join('')}</div>` : '');
   sayacGuncelle();
   yayinSecimKontrol();
 }

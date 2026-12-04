@@ -664,6 +664,8 @@ const TAKIMIM_ANAHTARI = `potaAltiTakimim-${LIG.kod}`;
 try { localStorage.setItem('potaAltiSonFantezi', LIG.kod); } catch { /* gizli pencere */ }
 function takimimiKaydet() {
   try { if (S.hazir && yonetici()) localStorage.setItem('potaAltiYonetici', '1'); } catch { /* gizli pencere */ }
+  // Fantezi takımı olan (TBL ya da BSL) liderlerde arama ve Gelişmiş'i görür (kullanıcı 2026-12-05)
+  try { if (S.hazir && benimTakimim()) localStorage.setItem('potaAltiGiris', '1'); } catch { /* gizli pencere */ }
   const tid = benimTakimim();
   const k = tid && S.kadrolar[tid];
   if (!k) return;

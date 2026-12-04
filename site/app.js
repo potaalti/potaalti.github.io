@@ -322,6 +322,7 @@ const yoneticiMi = () => { try { return localStorage.getItem('potaAltiYonetici')
 // Fantezi uygulaması o anahtarı yazar; yazılmamışsa (fantezi bu tarayıcıda yeni sürümle henüz açılmadı) Firebase'in
 // bu tarayıcıda sakladığı Google oturumundan bakılır: uyeler/{uid} 'admin' ya da yönetici takımı ise anahtar yazılır.
 // Oturumu olmayan ziyaretçide hiçbir istek yapılmaz; sonuç oturum boyunca bir kez aranır.
+// Liderler sayfasındaki girişte BSL projesi ikinci uygulama adıyla ('pota-bsl') açılır; fantezi sayfaları [DEFAULT] kullanır
 async function fanteziOturumu(apiKey) {
   if (indexedDB.databases && !(await indexedDB.databases()).some(d => d.name === 'firebaseLocalStorageDb')) return null;
   const db = await new Promise((ok, hata) => {
@@ -332,9 +333,9 @@ async function fanteziOturumu(apiKey) {
   });
   try {
     const kayit = await new Promise((ok, hata) => {
-      const r = db.transaction('firebaseLocalStorage', 'readonly').objectStore('firebaseLocalStorage').get(`firebase:authUser:${apiKey}:[DEFAULT]`);
-      r.onsuccess = () => ok(r.result?.value);
-      r.onerror = () => hata(r.error);
+      const depo = db.transaction('firebaseLocalStorage', 'readonly').objectStore('firebaseLocalStorage');
+      const oku = ad => new Promise((tamam, h) => { const r = depo.get(`firebase:authUser:${apiKey}:${ad}`); r.onsuccess = () => tamam(r.result?.value); r.onerror = () => h(r.error); });
+      oku('[DEFAULT]').then(v => (v && !v.isAnonymous ? v : oku('pota-bsl'))).then(ok, hata);
     });
     return kayit && !kayit.isAnonymous ? kayit : null;
   } finally { db.close(); }
@@ -375,7 +376,7 @@ const GIRIS_ANAHTARI = 'potaAltiGiris';
 const girisliMi = () => { try { return yoneticiMi() || localStorage.getItem(GIRIS_ANAHTARI) === '1'; } catch { return false; } };
 const girisDugmesi = ne => {
   girisHazirla().catch(() => {});
-  return `<button class="ld-sec" data-is="giris">🔒 ${S.oturum ? 'Bu hesap üye değil · başka hesapla gir' : `${ne} için giriş yap`}</button>`;
+  return `<button class="ld-sec" data-is="giris">🔒 ${S.bslIleGir ? 'BSL Fantezi hesabınla gir' : S.oturum ? 'Bu hesap üye değil · başka hesapla gir' : `${ne} için giriş yap`}</button>`;
 };
 const firestoreAdresi = (fb, yol) => `https://firestore.googleapis.com/v1/projects/${fb.projectId}/databases/(default)/documents/${yol}`;
 async function girisAyarlari() {
@@ -409,20 +410,30 @@ async function girisiTani() {
 let girisModulu = null;
 function girisHazirla() {
   girisModulu ??= (async () => {
-    const [{ initializeApp }, A, { firebaseConfig }] = await Promise.all([
+    const [{ initializeApp }, A, { firebaseConfig }, { firebaseConfig: bslConfig }] = await Promise.all([
       import('https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js'),
-      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'), import('./tbl/config.js')]);
-    return { A, auth: A.getAuth(initializeApp(firebaseConfig)) };
+      import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js'), import('./tbl/config.js'), import('./bsl/config.js')]);
+    // BSL Fantezi üyeleri de girebilsin (kullanıcı 2026-12-05): BSL projesi ayrı uygulama adıyla
+    return { A, auth: A.getAuth(initializeApp(firebaseConfig)), authB: A.getAuth(initializeApp(bslConfig, 'pota-bsl')) };
   })().catch(e => { girisModulu = null; throw e; }); // bağlantı yoksa sonraki denemede yeniden
   return girisModulu;
 }
 async function girisYap() {
   try {
-    const { A, auth } = await girisHazirla();
+    const { A, auth, authB } = await girisHazirla();
     const saglayici = new A.GoogleAuthProvider();
     saglayici.setCustomParameters({ prompt: 'select_account' });
-    await A.signInWithPopup(auth, saglayici);
+    if (S.bslIleGir) await A.signInWithPopup(authB, saglayici); // ilk giriş üye çıkmadıysa ikinci tıklama BSL Fantezi hesabıyla
+    else {
+      const sonuc = await A.signInWithPopup(auth, saglayici);
+      // Aynı Google hesabıyla BSL projesine de sessizce girilir (BSL Fantezi üyesi ise orada tanınır)
+      try {
+        const k = A.GoogleAuthProvider.credentialFromResult(sonuc);
+        if (k?.accessToken) await A.signInWithCredential(authB, A.GoogleAuthProvider.credential(null, k.accessToken));
+      } catch { /* olmazsa ikinci tıklamada BSL penceresi açılır */ }
+    }
     await girisiTani();
+    S.bslIleGir = !girisliMi() && !S.bslIleGir;
     ciz();
   } catch (e) {
     if (['auth/popup-closed-by-user', 'auth/cancelled-popup-request'].includes(e?.code)) return;
@@ -432,9 +443,12 @@ async function girisYap() {
 async function cikisYap() {
   if (!confirm('Çıkış yapılsın mı? Fantezi oturumun da kapanır.')) return;
   try {
-    const { A, auth } = await girisHazirla();
-    await auth.authStateReady();
-    if (auth.currentUser && !auth.currentUser.isAnonymous) await A.signOut(auth);
+    const { A, auth, authB } = await girisHazirla();
+    for (const a of [auth, authB]) {
+      await a.authStateReady();
+      if (a.currentUser && !a.currentUser.isAnonymous) await A.signOut(a);
+    }
+    S.bslIleGir = false;
     for (const k of [GIRIS_ANAHTARI, 'potaAltiYonetici', 'potaAltiTakimim-tbl']) localStorage.removeItem(k);
     S.oturum = false;
     S.uyeler = null;

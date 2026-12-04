@@ -370,6 +370,8 @@ const transferAcilis = () => S.ayar?.transferAcilis ?? LIG.transferAcilis ?? nul
 const transferAcik = () => asama() === 'sezon' && (!transferAcilis() || simdi() >= new Date(transferAcilis()).getTime());
 // Toplu talep (config topluTalep): transferler açılana kadar boştaki her oyuncu talep süresinde, talepler açılışta kurayla sonuçlanır
 const topluTalepAcik = () => !!LIG.topluTalep && asama() === 'sezon' && !!transferAcilis() && simdi() < new Date(transferAcilis()).getTime();
+// Lisansı yeni çıkan ve 24 saati (bekleme) henüz dolmamış oyuncu
+const yeniLisansli = pid => S.bslHareketleri.some(h => h.id === pid && h.tur === 'yeni' && new Date(h.zaman).getTime() + D.BEKLEME_MS > simdi());
 const transferKapaliMetni = () => (asama() === 'sezon' ? `Transferler ${gunSaat(transferAcilis())}'da açılır.` : 'Transferler sezon başlayınca açılır.');
 const kadroKilitli = () => asama() === 'kadro' && !!ilkHaftaMaci() && new Date(ilkHaftaMaci()).getTime() <= simdi();
 
@@ -2120,7 +2122,7 @@ function gorunumSerbest() {
   const bslTakimlar = [...new Set([...S.rehber.values()].filter(o => o.aktif).map(o => o.takim))].sort((a, b) => a.localeCompare(b, 'tr'));
   const toplu = topluTalepAcik();
   // Toplu talepte bütün liste talep süresinde: ayrı kartta sadece talip olunan oyuncular, ana listede herkes
-  const talepte = talepteOyuncular().filter(x => !toplu || x.td.talipler.length);
+  const talepte = talepteOyuncular().filter(x => !toplu || x.td.talipler.length || yeniLisansli(x.pid));
   const talepteIdler = toplu ? new Set() : new Set(talepte.map(x => x.pid));
   const liste = [...S.rehber.values()].filter(o => o.aktif && !sahip.has(o.id) && !talepteIdler.has(o.id)
     && (!S.ui.sadeceTurk || o.turk) && (!S.ui.bslTakim || o.takim === S.ui.bslTakim)
@@ -2165,27 +2167,29 @@ function gorunumSerbest() {
     return td ? talepHucresi(o.id, td, hak > 0) : alabilir ? `<button class="btn kucuk ana" data-is="fa-al" data-id="${o.id}">Al</button>` : '';
   };
   const adLinki = o => oyuncuLinki(o.id, o.ad);
+  // Talip olan takımlar oyuncunun adının altında (kullanıcı 2026-12-05: "kimler olduğu görünsün")
+  const talipSatiri = pid => { const t = talepDurumu(pid)?.talipler ?? []; return t.length ? `<small class="talipler">Talip: ${t.map(x => esc(takimAdi(x))).join(', ')}</small>` : ''; };
   const gosterilen = liste.slice(0, 300);
   const listeHtml = telefon()
     ? `<div class="fa-liste">${gosterilen.map(o => `<div class="fa-kart">
-        <div class="ad">${adLinki(o)} ${mevkiRozeti(mevki(o.id))}${trRozeti(o)}${bayRozeti(o)}<small>${takimLinki(o.takim)} · ${o.mac} maç${sirala === 'form' ? ` · VP ort. ${sayi(o.vpOrt)}` : formlar.get(o.id) ? ` · form ${formHtml(formlar.get(o.id))}` : ''}</small></div>
+        <div class="ad">${adLinki(o)} ${mevkiRozeti(mevki(o.id))}${trRozeti(o)}${bayRozeti(o)}${talipSatiri(o.id)}<small>${takimLinki(o.takim)} · ${o.mac} maç${sirala === 'form' ? ` · VP ort. ${sayi(o.vpOrt)}` : formlar.get(o.id) ? ` · form ${formHtml(formlar.get(o.id))}` : ''}</small></div>
         <div class="fa-vp"><b>${haftaSutunu ? (sonHafta.oyuncular[o.id] ? sayi(sonHafta.oyuncular[o.id].vp) : '–') : sirala === 'sayi' ? sayi(o.sayiOrt) : sirala === 'form' ? formHtml(formlar.get(o.id)) : sayi(o.vpOrt)}</b><small>${SIRALAR[sirala][0]}</small></div>
         <div class="fa-al">${alHucresi(o)}</div></div>`).join('') || '<p class="bos">Oyuncu bulunamadı</p>'}</div>`
     : `<div class="tablo-kap"><table>
         <thead><tr><th>Oyuncu</th><th>${LIG.kisa} takımı</th><th class="sayi ${haftaSutunu ? 'dar-gizle' : ''}">Maç</th><th class="sayi">VP ort.</th><th class="sayi" title="Süre aldığı son 3 haftanın VP ortalaması; ▲ ▼ sezon ortalamasına göre">Form</th>${haftaSutunu ? `<th class="sayi">${sonHafta.hafta}. hf</th>` : '<th class="sayi dar-gizle">Sayı</th>'}<th></th></tr></thead>
         <tbody>${gosterilen.map(o => `<tr class="${S.ui.panel === o.id ? 'ben' : ''}">
-          <td>${adLinki(o)} ${mevkiRozeti(mevki(o.id))}${trRozeti(o)}${bayRozeti(o)}</td><td class="kucuk">${bslTakimHucre(o)}</td>
+          <td>${adLinki(o)} ${mevkiRozeti(mevki(o.id))}${trRozeti(o)}${bayRozeti(o)}${talipSatiri(o.id)}</td><td class="kucuk">${bslTakimHucre(o)}</td>
           <td class="sayi ${haftaSutunu ? 'dar-gizle' : ''}">${o.mac}</td><td class="sayi"><b>${sayi(o.vpOrt)}</b></td><td class="sayi">${formHtml(formlar.get(o.id))}</td>${haftaSutunu ? `<td class="sayi"><b>${sonHafta.oyuncular[o.id] ? sayi(sonHafta.oyuncular[o.id].vp) : '–'}</b></td>` : `<td class="sayi dar-gizle">${sayi(o.sayiOrt)}</td>`}
           <td class="sayi">${alHucresi(o)}</td></tr>`).join('')
           || '<tr><td colspan="7" class="bos">Oyuncu bulunamadı</td></tr>'}</tbody>
       </table></div>`;
   // Sezon boyunca hep görünür (boşsa da), menajerler yerini bilsin
-  const talepKarti = toplu && !talepte.length ? '' : alimAcik || toplu ? `<div class="kart talep-kart"><h3>${toplu ? 'Talip olunan oyuncular' : 'Talep süresindeki oyuncular'} <span class="soluk">(${talepte.length})</span></h3>
+  const talepKarti = toplu && !talepte.length ? '' : alimAcik || toplu ? `<div class="kart talep-kart"><h3>Talep süresindeki oyuncular <span class="soluk">(${talepte.length})</span></h3>
     ${talepte.length ? '' : '<p class="soluk kucuk" style="margin:0">Şu an talep süresinde oyuncu yok.</p>'}
     <div class="fa-liste">${talepte.map(({ pid, td }) => {
       const o = S.rehber.get(pid);
       return `<div class="fa-kart">
-        <div class="ad">${adLinki(o)} ${mevkiRozeti(mevki(pid))}${trRozeti(o)}<small>${toplu ? '' : `${esc(talepKaynagi(pid))} · `}${takimLinki(o.takim)}</small></div>
+        <div class="ad">${adLinki(o)} ${mevkiRozeti(mevki(pid))}${trRozeti(o)}<small>${toplu && !yeniLisansli(pid) ? '' : `${esc(talepKaynagi(pid))} · `}${takimLinki(o.takim)}</small>${td.talipler.length ? `<small class="talipler">Talip: ${td.talipler.map(t => esc(takimAdi(t))).join(', ')}</small>` : ''}</div>
         <div class="fa-vp"><b>${sayi(o.vpOrt)}</b><small>VP ort.</small></div>
         <div class="fa-al">${talepHucresi(pid, td, hak > 0)}</div></div>`;
     }).join('')}</div></div>` : '';
@@ -2210,7 +2214,7 @@ function gorunumSerbest() {
 // Talep süresindeki oyuncunun satırı: kalan süre, talip sayısı, talep et / geri çek
 function talepHucresi(pid, td, hakVar) {
   const tid = benimTakimim();
-  const talip = td.talipler.length ? `<a href="#/oyuncu/${pid}" class="kucuk">${td.talipler.length} talip</a>` : '';
+  const talip = td.talipler.length ? `<a href="#/oyuncu/${pid}" class="rozet talip-sayisi" title="${esc(td.talipler.map(t => takimAdi(t)).join(', '))}">${td.talipler.length} talip</a>` : '';
   if (td.evre === 'kura') return `<div class="talep-hucre"><span class="rozet uyari" title="Talep süresi bitti, kura çekilecek">🎲 Kura</span>${talip}</div>`;
   const rozet = `<span class="rozet uyari" title="${topluTalepAcik() ? `${gunSaat(transferAcilis())}'a kadar` : `${beklemeSaati()} saat`} kimse alamaz; süre bitince talip olanlar arasında kura çekilir">⏳ ${sureYazisi(td.kalan)}</span>${talip}`;
   if (!tid || !td.acik) return `<div class="talep-hucre">${rozet}</div>`;
@@ -3615,11 +3619,26 @@ function beklemeleriEsitle() {
       if (!sahip.has(pid) && !S.bekleme[pid] && S.rehber.get(pid)?.aktif !== false) eksik[pid] = new Date(simdi());
     }
   }
-  // Toplu talep: boştaki her oyuncunun talep süresi transfer açılışında biter (talepler korunur; süre yalnızca uzatılır)
+  // Geri alma (config: geriAl): takımın aldığı oyuncu (birak) çıkar, bıraktığı oyuncu (al) geri gelir; bir kez, durum hâlâ uyuyorsa
+  const geriAlinan = new Set();
+  for (const ga of LIG.geriAl ?? []) {
+    const k = S.kadrolar[ga.takim];
+    if (!k || ![...k.as, ...k.yedek].includes(ga.birak) || sahip.has(ga.al)) continue;
+    geriAlinan.add(ga.al);
+    if (S.beklemeYazilan.has(`geriAl-${ga.birak}`)) continue;
+    S.beklemeYazilan.add(`geriAl-${ga.birak}`);
+    D.yoneticiOyuncuDegistir(ga.takim, ga.birak, oyuncu(ga.al), etkinHafta())
+      .then(() => (S.bekleme[ga.al] ? D.beklemeyiKaldir(ga.al) : null))
+      .then(() => bildir(`Geri alındı: ${oyuncu(ga.al).ad} ${takimAdi(ga.takim)} takımına döndü, ${oyuncu(ga.birak).ad} boşa çıktı`))
+      .catch(hataGoster);
+  }
+  // Toplu talep: boştaki her oyuncunun talep süresi transfer açılışında biter (talepler korunur; süre yalnızca uzatılır).
+  // Lisansı yeni çıkan oyuncu kendi 24 saatini doldurur (TBL'deki gibi), sonra boştaysa o da toplu talebe girer
   if (topluTalepAcik() && S.ayar && Object.keys(S.kadrolar).length) {
     const bitis = new Date(transferAcilis()).getTime();
     for (const o of S.rehber.values()) {
-      if (!o.aktif || o.haric || sahip.has(o.id) || otomatik.has(o.id) || LIG.haricOyuncular?.includes(o.id) || S.beklemeYazilan.has(`toplu-${o.id}`)) continue;
+      if (!o.aktif || o.haric || sahip.has(o.id) || otomatik.has(o.id) || geriAlinan.has(o.id) || yeniLisansli(o.id)
+        || LIG.haricOyuncular?.includes(o.id) || S.beklemeYazilan.has(`toplu-${o.id}`)) continue;
       const b = S.bekleme[o.id];
       if ((b?.zaman?.toMillis?.() ?? 0) + D.BEKLEME_MS >= bitis) continue;
       S.beklemeYazilan.add(`toplu-${o.id}`);

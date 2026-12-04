@@ -22,6 +22,9 @@ export const lig = {
   // boştaki her oyuncuya talep verilebilir (topluTalep); talepler 22.00'de kurayla sonuçlanır
   transferAcilis: '2026-12-07T22:00:00+03:00',
   topluTalep: true,
+  // Kullanıcı 2026-12-05: kapalı dönemde (eski önbellekli uygulamadan) yapılan serbest alımlar geri alınır; yönetici ekranı bir kez yapar
+  // (Titan Yıldızları: Alex Perez → Melih Mahmutoğlu, Enes Berkay Taşkıran → Melih Tunca). Ballo değişikliği kalır.
+  geriAl: [{ takim: 't06', birak: '441857', al: '27541' }, { takim: 't06', birak: '160245', al: '351474' }],
   duyurular: [{ zaman: '2026-12-05T00:30:00+03:00', ikon: '📣', link: '#/bostakiler',
     metin: 'Transfer dönemi: Boştakilerden istediğin oyuncuya şimdiden <b>talep</b> verebilirsin (kazanırsan bırakacağın oyuncuyu seç). Talepler <b>Pazartesi 22.00</b>’de kurayla sonuçlanır; o saate kadar transfer ve takas yok, sadece As–Yedek değişikliği yapılabilir.' }],
   // Kullanıcı 2026-12-04: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka olabilir (takım seçer); As'ta en az 1 Türk

@@ -557,3 +557,6 @@ body.yayin-kamera .ys-kart { width: 74vw; }
 .kura-ben { margin: 0 0 10px; font-size: 1.05rem; }
 body.kamera-1 .ye-yan { padding-bottom: calc(19vw * 9 / 16 + 2vh); }
 body.kamera-2 .ye-yan { padding-bottom: calc(2 * 19vw * 9 / 16 + 3.4vh); }
+/* Boştakiler: talip olan takımlar ve talip sayısı (2026-12-05) */
+.talipler { display: block; font-size: 12px; font-weight: 600; color: var(--turuncu); margin-top: 2px; }
+.rozet.talip-sayisi { background: var(--turuncu); color: #fff; text-decoration: none; }

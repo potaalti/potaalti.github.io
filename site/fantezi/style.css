@@ -422,3 +422,12 @@ body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-son:nth-of-type(n+5) { display:
 .ye-tahta.cok th:first-child { width: 1.6vw; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-siradaki { font-size: 3.8vh; }
 body.yayin-modu .ye-govde:has(.ye-tahta.cok) .ye-sayac { font-size: 9vh; }
+
+/* Pota Altı Kupası */
+.kupa-tablo td { vertical-align: middle; }
+.kupa-tablo td.kazanan, .kupa-kategori td.kazanan { font-weight: 800; color: var(--yazi); }
+.kupa-tablo tr.playoff-cizgi td { border-bottom: 2px solid var(--vurgu); }
+.kupa-kategori { width: 100%; margin: 2px 0 6px; }
+.kupa-kategori td { padding: 4px 6px; border: 0; }
+.kupa-kategori td:first-child { text-align: right; width: 38%; }
+.kupa-kategori td:last-child { width: 38%; }

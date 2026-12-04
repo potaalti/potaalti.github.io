@@ -117,6 +117,21 @@ def hafta_maclari(hafta, guncel):
                       lambda v: bool(v) and all(m["matchStatusId"] == DURUM_BITTI for m in v)) or []
 
 
+# Pota Altı Kupası (kullanıcı 2026-12-04): oyuncunun haftalık kategori toplamları. Atışlar [isabet, deneme]; sah: saha içi (2+3)
+KATEGORI_ALANLARI = (("sayi", "points"), ("rib", "totalRebounds"), ("ast", "assists"), ("tc", "steals"), ("blk", "blocks"), ("tk", "turnovers"))
+
+
+def kategori_ekle(k, o):
+    n = lambda a: o.get(a) or 0  # noqa: E731
+    for alan, tbf in KATEGORI_ALANLARI:
+        k[alan] = k.get(alan, 0) + n(tbf)
+    for alan, isabet, deneme in (("uc", ("threePointShots",), ("threePointShotAttempts",)),
+                                 ("sah", ("twoPointShots", "threePointShots"), ("twoPointShotAttempts", "threePointShotAttempts")),
+                                 ("sa", ("freeThrows",), ("freeThrowAttempts",))):
+        eski = k.get(alan, [0, 0])
+        k[alan] = [eski[0] + sum(n(a) for a in isabet), eski[1] + sum(n(a) for a in deneme)]
+
+
 def mac_istatistik(mac_id, bitti):
     yol = f"/Match/mac-istatistik?matchId={mac_id}"
     if not bitti:
@@ -165,6 +180,11 @@ def fiba_istatistik(d, mac, kimlik):
                 "playerId": pid, "playerName": ad, "minutesPlayed": f"{sn // 60}:{sn % 60:02d}",
                 "efficiency": p.get("eff_1", 0), "totalRebounds": p.get("sReboundsTotal", 0),
                 "blocks": p.get("sBlocks", 0), "assists": p.get("sAssists", 0),
+                # Pota Altı Kupası kategorileri (TBF'nin alan adlarıyla)
+                "points": p.get("sPoints", 0), "steals": p.get("sSteals", 0), "turnovers": p.get("sTurnovers", 0),
+                "twoPointShots": p.get("sTwoPointersMade", 0), "twoPointShotAttempts": p.get("sTwoPointersAttempted", 0),
+                "threePointShots": p.get("sThreePointersMade", 0), "threePointShotAttempts": p.get("sThreePointersAttempted", 0),
+                "freeThrows": p.get("sFreeThrowsMade", 0), "freeThrowAttempts": p.get("sFreeThrowsAttempted", 0),
             }
             (ilk5 if p.get("starter") else yedek).append(kayit)
         stat[f"{taraf}TopFive"], stat[f"{taraf}BenchPlayers"] = ilk5, yedek
@@ -340,6 +360,7 @@ def guncelle(akilli):
                     k["vp"] += o.get("efficiency") or 0
                     k["saniye"] += saniye(o.get("minutesPlayed"))
                     k["mac"] += 1
+                    kategori_ekle(k, o)
                     s = sezon_stat.setdefault(pid, {"ad": k["ad"], "vp": 0, "mac": 0, "rib": 0, "blk": 0, "ast": 0})
                     s.update(takim=mac[taraf], takimId=mac[f"{taraf}Id"])
                     if saniye(o.get("minutesPlayed")) > 0:

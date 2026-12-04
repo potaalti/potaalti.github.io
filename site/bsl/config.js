@@ -24,5 +24,7 @@ export const lig = {
   // menajere "yerine oyuncu ekle" uyarısı gider (hakkından düşmez); çıkarılanlar boştakilerde görünmez, alınamaz.
   // Oyuncu kimliği (TBF personId) ve açıklama: vedaEdenler: ['123456'], // Ad Soyad (takım)
   vedaEdenler: [],
+  // Pota Altı Kupası (kullanıcı 2026-12-04): 9 kategoride haftalık kafa kafaya; takımın 7 oyuncusu sayılır, ilk 4 play-off
+  kupa: { ad: 'Pota Altı Kupası', sayilan: 7 },
   haricOyuncular: [],
 };

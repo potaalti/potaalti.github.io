@@ -286,6 +286,136 @@ export function genelKlasman(kadroBul, haftalar, puanTablosu = undefined) {
   return sonuc;
 }
 
+// ---------- Pota Altı Kupası (BSL, kullanıcı 2026-11-26 / 2026-12-04) ----------
+// Her hafta iki takım 9 kategoride kafa kafaya: hangi kategoride üstünse onu alır (6-3, 5-4…); top kaybında az olan alır.
+// Takımın 7 oyuncusu sayılır: süre alan As'lar her zaman, kalan yerler o hafta en çok VP alan (süre alan) yedeklerle dolar.
+export const KUPA_KATEGORILERI = [
+  { k: 'sayi', ad: 'Sayı', kisa: 'SY' }, { k: 'rib', ad: 'Ribaund', kisa: 'RB' }, { k: 'ast', ad: 'Asist', kisa: 'AS' },
+  { k: 'tc', ad: 'Top çalma', kisa: 'TÇ' }, { k: 'blk', ad: 'Blok', kisa: 'BL' }, { k: 'uc', ad: 'Üçlük', kisa: '3S' },
+  { k: 'sah', ad: 'Saha içi %', kisa: 'SH%', yuzde: true }, { k: 'sa', ad: 'Serbest atış %', kisa: 'SA%', yuzde: true },
+  { k: 'tk', ad: 'Top kaybı', kisa: 'TK', az: true },
+];
+const SAYILAR = ['sayi', 'rib', 'ast', 'tc', 'blk', 'tk'];
+const ATISLAR = ['uc', 'sah', 'sa'];
+const bosToplam = () => ({ sayi: 0, rib: 0, ast: 0, tc: 0, blk: 0, tk: 0, uc: [0, 0], sah: [0, 0], sa: [0, 0] });
+
+// Kutu skordaki oyuncunun (TBL sitesi biçimi: sayi, rib, ast, tc, blk, tk, iki/uc/sa [isabet, deneme]) değerlerini haftalık kayda ekler
+export function kategoriEkle(x, o) {
+  for (const a of SAYILAR) x[a] = (x[a] ?? 0) + (Number(o[a]) || 0);
+  const at = a => [Number(o[a]?.[0]) || 0, Number(o[a]?.[1]) || 0];
+  const [iki, uc, sa] = [at('iki'), at('uc'), at('sa')];
+  for (const [a, v] of [['uc', uc], ['sah', [iki[0] + uc[0], iki[1] + uc[1]]], ['sa', sa]]) {
+    x[a] = [(x[a]?.[0] ?? 0) + v[0], (x[a]?.[1] ?? 0) + v[1]];
+  }
+}
+
+// Toplamları birleştirir (iki haftalık final, haftanın ortalaması)
+export function toplamlariBirlestir(liste) {
+  const t = bosToplam();
+  for (const x of liste) {
+    for (const a of SAYILAR) t[a] += x[a] ?? 0;
+    for (const a of ATISLAR) { t[a][0] += x[a]?.[0] ?? 0; t[a][1] += x[a]?.[1] ?? 0; }
+  }
+  return t;
+}
+
+// Takımın haftası: sayılan 7 oyuncu ve kategori toplamları
+export function kupaTakimHaftasi(takim, hafta, sayilan = 7) {
+  const aslar = takim.as.map(o => ({ ...oyuncuDurumu(o, hafta), rol: 'as' }));
+  const yedekler = takim.yedek.map(o => ({ ...oyuncuDurumu(o, hafta), rol: 'yedek' })).sort((a, b) => b.vp - a.vp);
+  const sayilanlar = aslar.filter(o => !o.sureAlmadi);
+  for (const y of yedekler) if (sayilanlar.length < sayilan && !y.sureAlmadi) sayilanlar.push(y);
+  const kim = new Set(sayilanlar.map(o => o.id));
+  const oyuncular = [...aslar, ...yedekler].map(o => ({ ...o, sayildi: kim.has(o.id), stat: hafta.oyuncular[o.id] ?? null }));
+  const t = bosToplam();
+  for (const o of oyuncular) {
+    if (!o.sayildi || !o.stat) continue;
+    for (const a of SAYILAR) t[a] += o.stat[a] ?? 0;
+    for (const a of ATISLAR) { t[a][0] += o.stat[a]?.[0] ?? 0; t[a][1] += o.stat[a]?.[1] ?? 0; }
+  }
+  return { id: takim.id, ad: takim.ad, toplam: t, oyuncular };
+}
+
+// Kategorinin değeri: sayı ya da isabet oranı (deneme yoksa null); üçlükte isabet sayısı
+export const kategoriDegeri = (t, kat) => (kat.yuzde ? (t[kat.k][1] ? t[kat.k][0] / t[kat.k][1] : null) : kat.k === 'uc' ? t.uc[0] : t[kat.k]);
+
+// İki takımın karşılaştırması: { a, b, berabere, sonuclar: [1 (a aldı) | -1 (b aldı) | 0] }. Yüzdelerde denemesi olmayan kaybeder.
+export function kupaKarsilastir(ta, tb) {
+  const sonuclar = KUPA_KATEGORILERI.map(kat => {
+    let f;
+    if (kat.yuzde) {
+      const [ia, da] = ta[kat.k], [ib, db] = tb[kat.k];
+      if (!da && !db) f = 0;
+      else if (!da) f = -1;
+      else if (!db) f = 1;
+      else f = ia * db - ib * da;  // kesirler çapraz çarpımla (yuvarlama farkı olmasın)
+    } else {
+      f = kategoriDegeri(ta, kat) - kategoriDegeri(tb, kat);
+      if (kat.az) f = -f;
+    }
+    return Math.sign(f);
+  });
+  return { a: sonuclar.filter(x => x > 0).length, b: sonuclar.filter(x => x < 0).length, berabere: sonuclar.filter(x => x === 0).length, sonuclar };
+}
+
+// Tek devreli fikstür turları (çember yöntemi). Tek sayıda takımda null: o hafta "haftanın ortalaması"na karşı oynar.
+export function kupaTurlari(idler) {
+  const t = [...idler];
+  if (t.length % 2) t.push(null);
+  const n = t.length, turlar = [];
+  for (let r = 0; r < n - 1; r++) {
+    const eslesme = [];
+    for (let i = 0; i < n / 2; i++) {
+      const [a, b] = [t[i], t[n - 1 - i]];
+      eslesme.push(r % 2 && i === 0 ? [b, a] : [a, b]);
+    }
+    turlar.push(eslesme.map(e => (e[0] === null ? [e[1], null] : e)));
+    t.splice(1, 0, t.pop());
+  }
+  return turlar;
+}
+
+// Kupa takvimi: düzenli sezon başlangıçtan son 3 haftaya kadar, sonra yarı final (1-4, 2-3) ve iki haftalık final
+export function kupaTakvimi(baslangic, sonHafta) {
+  const duzenli = [];
+  for (let h = baslangic; h <= sonHafta - 3; h++) duzenli.push(h);
+  return { duzenli, yariFinal: sonHafta - 2, final: [sonHafta - 1, sonHafta] };
+}
+
+// Haftanın eşleşmeleri ve sonuçları ({ ev, dep, ta, tb, a, b, berabere, sonuclar }). toplamlar: Map(id -> toplam). Rakipsiz takım haftanın ortalamasına karşı oynar.
+export function kupaHaftaSonuclari(eslesmeler, toplamlar) {
+  const hepsi = [...toplamlar.values()];
+  const ort = (() => {
+    const t = toplamlariBirlestir(hepsi), n = hepsi.length || 1;
+    for (const a of SAYILAR) t[a] /= n;
+    for (const a of ATISLAR) t[a] = [t[a][0] / n, t[a][1] / n];
+    return t;
+  })();
+  return eslesmeler.map(([a, b]) => {
+    const ta = toplamlar.get(a) ?? bosToplam(), tb = b ? (toplamlar.get(b) ?? bosToplam()) : ort;
+    return { ev: a, dep: b, ta, tb, ...kupaKarsilastir(ta, tb) };  // a, b: aldıkları kategori sayısı
+  });
+}
+
+// Düzenli sezon tablosu: kategori G-M-B toplamı; sıralama kategori yüzdesine göre (beraberlik yarım), sonra maç galibiyeti
+export function kupaTablosu(idler, haftaSonuclari) {
+  const t = new Map(idler.map(id => [id, { id, kg: 0, km: 0, kb: 0, g: 0, m: 0, b: 0, son: [] }]));
+  for (const sonuclar of haftaSonuclari) {
+    for (const s of sonuclar) {
+      const x = t.get(s.ev), y = s.dep ? t.get(s.dep) : null;
+      if (x) { x.kg += s.a; x.km += s.b; x.kb += s.berabere; }
+      if (y) { y.kg += s.b; y.km += s.a; y.kb += s.berabere; }
+      const fark = s.a - s.b;
+      if (x) { x[fark > 0 ? 'g' : fark < 0 ? 'm' : 'b'] += 1; x.son.push(fark > 0 ? 'G' : fark < 0 ? 'M' : 'B'); }
+      if (y) { y[fark < 0 ? 'g' : fark > 0 ? 'm' : 'b'] += 1; y.son.push(fark < 0 ? 'G' : fark > 0 ? 'M' : 'B'); }
+    }
+  }
+  const oran = x => (x.kg + x.km + x.kb ? (x.kg + x.kb / 2) / (x.kg + x.km + x.kb) : 0);
+  const liste = [...t.values()].sort((x, y) => oran(y) - oran(x) || y.g - x.g || y.kg - x.kg);
+  liste.forEach((x, i) => { x.oran = oran(x); x.sira = i + 1; });
+  return liste;
+}
+
 // ---------- Giriş kodları ----------
 const KOD_HARFLERI = 'abcdefghjkmnpqrstuvwxyz23456789';
 

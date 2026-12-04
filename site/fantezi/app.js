@@ -622,7 +622,7 @@ function yayinSecimGoster() {
 const adBuyukYayin = (ad, o) => String(ad ?? '').toLocaleUpperCase(o?.turk ? 'tr' : 'en');
 function yayinCiz() {
   $('#icerik').innerHTML = yayinEkrani()
-    + (KAMERA ? `<div class="ye-kameralar">${Array.from({ length: KAMERA }, (_, i) => `<div class="ye-kamera"><span>KAMERA ${i + 1}</span></div>`).join('')}</div>` : '');
+    + (KAMERA ? `<div class="ye-kameralar">${Array.from({ length: KAMERA }, (_, i) => `<div class="ye-kamera"><img src="../marka/logo.webp" alt=""></div>`).join('')}</div>` : '');
   sayacGuncelle();
   yayinSecimKontrol();
 }

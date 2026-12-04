@@ -444,6 +444,8 @@ body.yayin-kamera .ye-kupa { grid-template-columns: repeat(2, 33vw); }
 .ye-kameralar { position: fixed; left: 1.4vw; bottom: 1.6vh; width: 19vw; display: flex; flex-direction: column; gap: 1.4vh; z-index: 25; }
 .ye-kamera { aspect-ratio: 16 / 9; box-sizing: border-box; border: 3px solid var(--yv); border-radius: .8vh; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; box-shadow: 0 1vh 3vh rgba(0,0,0,.45); }
 .ye-kamera span { font-size: 1.8vh; letter-spacing: .2em; opacity: .35; font-weight: 700; }
+/* Kamera yerinde Pota Altı logosu (kullanıcı 2026-12-05); OBS kamerası üstüne biner */
+.ye-kamera img { height: 62%; width: auto; opacity: .9; filter: drop-shadow(0 .6vh 1.6vh rgba(0,0,0,.5)); }
 body.yayin-kamera .ye-orta { padding-left: 21vw; }
 body.yayin-kamera #yayin-secim { left: 21.5vw; }
 body.yayin-kamera .ys-kart { width: 74vw; }

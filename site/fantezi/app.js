@@ -293,7 +293,7 @@ function oyuncuCekmecesi() {
   if (!o) return '';
   const tid = benimTakimim();
   const k = tid && S.kadrolar[tid];
-  const alabilir = k && asama() === 'sezon' && !sahipler().has(o.id) && !talepDurumu(o.id)
+  const alabilir = k && transferAcik() && !sahipler().has(o.id) && !talepDurumu(o.id)
     && (S.ayar.faHakki - k.fa > 0 || zorunluBekleyen(tid).length > 0);
   return `<div class="cekmece-arka" data-is="panel-kapat"></div>
     <aside class="cekmece" aria-label="${esc(o.ad)}">
@@ -337,6 +337,10 @@ async function jsonGetir(yol) {
 // Sezon öncesi (kadro) As–Yedek değişikliği, puanlamanın ilk haftasının ilk maçı başlayınca kapanır: sezon sonradan
 // başlatılsa da o haftanın dizilişi geriye dönük değişmesin (kullanıcı 2026-12-04: transferler Pazartesi açılacak)
 const ilkHaftaMaci = () => S.index?.haftalar?.find(h => h.hafta === S.ayar?.baslangicHaftasi)?.ilkMac;
+// Transfer (serbest oyuncu, talep, takas) sezon başlasa da bu zamandan önce açılmaz (kullanıcı 2026-12-04: Pazartesi)
+const transferAcilis = () => S.ayar?.transferAcilis ?? LIG.transferAcilis ?? null;
+const transferAcik = () => asama() === 'sezon' && (!transferAcilis() || simdi() >= new Date(transferAcilis()).getTime());
+const transferKapaliMetni = () => (asama() === 'sezon' ? `Transferler ${gunSaat(transferAcilis())}'da açılır.` : 'Transferler sezon başlayınca açılır.');
 const kadroKilitli = () => asama() === 'kadro' && !!ilkHaftaMaci() && new Date(ilkHaftaMaci()).getTime() <= simdi();
 
 function etkinHafta() {
@@ -1904,7 +1908,7 @@ function sahaKarti(tid, kGuncel, secilebilir) {
     <div class="baslik-satir"><h2>Kadro</h2>${yabanci != null ? `<span class="rozet ${yabanci > kural().enFazlaYabanci ? 'uyari' : ''}">As'ta yabancı: ${yabanci}/${kural().enFazlaYabanci}</span>` : ''}</div>
     ${secimModu ? '' : gezgin}
     <div class="saha"><div class="saha-cizgi"></div>${k.as.map(p => kart(p, 'as')).join('')}</div>
-    <div class="kulube"><span class="kulube-ad">Yedek</span>${k.yedek.map(p => kart(p, 'yedek')).join('')}</div>
+    <div class="kulube" style="--yedek:${Math.max(1, k.yedek.length)}"><span class="kulube-ad">Yedek</span>${k.yedek.map(p => kart(p, 'yedek')).join('')}</div>
     ${secimModu ? cubuk : ''}
   </div>`;
 }
@@ -2071,7 +2075,7 @@ function beklenti(o, f = fikstur(o)) {
 
 function gorunumSerbest() {
   if (!['kadro', 'sezon'].includes(asama())) return '<div class="kart"><p class="bos">Boştaki oyuncular draft bitince burada görünür.</p></div>';
-  const alimAcik = asama() === 'sezon';
+  const alimAcik = transferAcik();
   const tid = benimTakimim();
   const k = tid && S.kadrolar[tid];
   const sahip = sahipler();
@@ -2150,7 +2154,7 @@ function gorunumSerbest() {
     ${panel}
     ${talepKarti}
     <div class="kart">
-      <div class="baslik-satir"><h2>Boştaki oyuncular</h2>${!alimAcik ? '<span class="soluk kucuk">Serbest oyuncu alımı sezon başlayınca açılır.</span>'
+      <div class="baslik-satir"><h2>Boştaki oyuncular</h2>${!alimAcik ? `<span class="soluk kucuk">${transferKapaliMetni()}</span>`
         : tid ? `<span class="rozet">${HakAdi()}: ${faKalan(k)}</span>` : ''}</div>
       <div class="satir" style="margin-bottom:10px">
         <input type="search" id="ara" data-ui="ara" placeholder="Oyuncu ara" value="${esc(S.ui.ara)}" class="ara">
@@ -2215,7 +2219,7 @@ function teklifKarti(t, butonlar = '') {
 }
 
 function gorunumTakas() {
-  if (asama() !== 'sezon') return '<div class="kart"><p class="bos">Takaslar yönetici sezonu başlatınca açılır.</p></div>';
+  if (!transferAcik()) return `<div class="kart"><p class="bos">${transferKapaliMetni()}</p></div>`;
   const tid = benimTakimim();
   const hepsi = Object.values(S.teklifler).sort((a, b) => (b.zaman?.toMillis?.() ?? 0) - (a.zaman?.toMillis?.() ?? 0));
   const gelen = hepsi.filter(t => t.durum === 'bekliyor' && t.alan === tid);
@@ -2428,8 +2432,10 @@ const kupaDeger = (t, kat) => {
   return v == null ? '–' : kat.yuzde ? `%${(Math.round(v * 1000) / 10).toLocaleString('tr-TR')}` : sayi(Math.round(v * 10) / 10);
 };
 // Eşleşme satırı; dokununca 9 kategorinin tablosu açılır
+// Takım adı takımın sayfasına gider (kadrosu görünür); satırın geri kalanı kategorileri açar (kullanıcı 2026-12-04)
+const kupaTakimAdi = id => (id ? `<a href="#/takim/${id}" data-is="git" data-yol="#/takim/${id}">${esc(takimAdi(id))}</a>` : '<i>Haftanın ortalaması</i>');
 function kupaEslesme(s, anahtar, etiket = '') {
-  const ad = id => (id ? esc(takimAdi(id)) : '<i>Haftanın ortalaması</i>');
+  const ad = kupaTakimAdi;
   const acik = S.ui.kupaAcik === anahtar;
   const ben = [s.ev, s.dep].includes(benimTakimim());
   const satir = `<tr class="tikla ${ben ? 'ben' : ''}" data-is="kupa-ac" data-id="${anahtar}">
@@ -2448,23 +2454,35 @@ function gorunumKupa(secilen) {
     return `<div class="kart">${baslik}<p class="bos">Eşleşmeler draft bitince açıklanır.</p></div>`;
   }
   const plan = kupaPlani();
+  // Bütün haftalar sırayla sekme (kullanıcı 2026-12-04); oynanmamış haftada fikstür, play-off turu tek sekme
+  const ben = benimTakimim();
+  const fikstur = x => `<div class="tablo-kap"><table class="kupa-tablo"><tbody>${[...plan.eslesme(x)].sort((p, q) => q.includes(ben) - p.includes(ben))
+    .map(([a, b]) => `<tr class="${[a, b].includes(ben) ? 'ben' : ''}"><td>${kupaTakimAdi(a)}</td><td class="sayi soluk">–</td><td style="text-align:right">${kupaTakimAdi(b)}</td></tr>`).join('')}</tbody></table></div>`;
+  const poBekliyor = t => `<p class="soluk kucuk">${t.ad}: ${LIG.kisa} ${t.haftalar.join('–')}. hafta. Eşleşmeler düzenli sezon bitince belli olur (${playoffMetni(plan.tk)}).</p>`;
+  const sekmeler = (liste, h, etiket) => `<div class="sekmeler sik"><span class="soluk kucuk">Hafta</span>${liste.map(x => `<button data-is="git" data-yol="#/kupa/${x}" class="${x === h ? 'aktif' : ''}">${etiket(x)}</button>`).join('')}</div>`;
+  const tumHaftalar = [...plan.tk.duzenli, ...plan.tk.playoff.map(t => t.haftalar[0])];
+  const poPlan = x => plan.tk.playoff.find(t => t.haftalar.includes(x));
+  const kisaEtiket = x => (poPlan(x) ? { Final: 'Final', 'Yarı final': 'Yarı final', 'Çeyrek final': 'Çeyrek final' }[poPlan(x).ad] : `${kh(x)}`);
   if (asama() !== 'sezon' || !puanHaftalari().length) {
     if (asama() === 'sezon' && !S.haftalarYuklendi) eksikHaftalariTamamla();
-    const ilk = plan.tk.duzenli[0];
-    return `<div class="kart">${baslik}<h3>${khEtiket(ilk)} eşleşmeleri</h3><div class="tablo-kap"><table class="kupa-tablo"><tbody>${plan.eslesme(ilk)
-      .map(([a, b]) => `<tr class="${[a, b].includes(benimTakimim()) ? 'ben' : ''}"><td>${esc(takimAdi(a))}</td><td class="sayi soluk">–</td><td style="text-align:right">${b ? esc(takimAdi(b)) : '<i>Haftanın ortalaması</i>'}</td></tr>`).join('')}</tbody></table></div>
-      <p class="soluk kucuk">Kupa ${LIG.kisa}'nin ${ilk}. haftasında başlar.</p></div>`;
+    const h = poPlan(secilen)?.haftalar[0] ?? (tumHaftalar.includes(secilen) ? secilen : plan.tk.duzenli[0]);
+    const po = poPlan(h);
+    return `<div class="kart">${baslik}${sekmeler(tumHaftalar, h, kisaEtiket)}
+      <h3>${po ? po.ad : `${khEtiket(h)}`}</h3>${po ? poBekliyor(po) : fikstur(h)}
+      ${h === plan.tk.duzenli[0] ? `<p class="soluk kucuk">Kupa ${LIG.kisa}'nin ${h}. haftasında başlar.</p>` : ''}</div>`;
   }
   const k = kupaDurumu();
   // Play-off turu tek sekme (ilk haftasıyla); turun hangi haftası seçilirse seçilsin o tur açılır
   const poTur = x => k.playoff.find(t => t.haftalar.includes(x));
   const haftalar = [...k.plan.tk.duzenli.filter(h => k.oynanan.has(h)), ...k.playoff.filter(t => t.sonuc).map(t => t.haftalar[0])];
-  const sec = poTur(secilen)?.haftalar[0] ?? secilen;
-  const h = haftalar.includes(sec) ? sec : haftalar.at(-1);
-  const etiket = x => poTur(x)?.ad ?? `${kh(x)}. hafta`;
+  const sec = poPlan(secilen)?.haftalar[0] ?? secilen;
+  const h = tumHaftalar.includes(sec) ? sec : haftalar.at(-1);
   let maclar;
   const po = poTur(h);
-  if (po) {
+  const oynanmadi = !haftalar.includes(h);
+  if (oynanmadi) {
+    maclar = null;
+  } else if (po) {
     const not = po.haftalar.length > 1 ? (po.oy.length > 1 ? 'iki haftanın toplamı' : '1. hafta') : '';
     maclar = (po.sonuc ?? []).map((s, i) => kupaEslesme(s, `p${h}-${i}`, not)).join('');
   } else {
@@ -2486,10 +2504,11 @@ function gorunumKupa(secilen) {
       <td class="sayi" style="white-space:nowrap">${x.kg}-${x.km}-${x.kb}</td><td class="sayi" style="white-space:nowrap">${x.g}-${x.m}${x.b ? `-${x.b}` : ''}</td></tr>`).join('')}</tbody></table></div>
     <p class="soluk kucuk ipucu">Kategori ve maç: galibiyet-mağlubiyet-beraberlik. İlk ${k.plan.tk.boyut} play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}: ${playoffMetni(k.plan.tk)}.</p></div>`;
   return `<div class="kart">${baslik}
-    <div class="sekmeler">${haftalar.map(x => `<button data-is="git" data-yol="#/kupa/${x}" class="${x === h ? 'aktif' : ''}">${etiket(x)}</button>`).join('')}</div>
+    ${sekmeler(tumHaftalar, h, kisaEtiket)}
     ${sampiyon ? `<div class="uyari-kutu">🏆 Şampiyon: <b>${esc(takimAdi(sampiyon))}</b></div>` : ''}
-    ${hd ? `<p class="soluk kucuk">${hd.bitti}/${hd.toplam} maç bitti${hd.canli ? ' · canlı maç var' : ''}</p>` : ''}
-    <div class="tablo-kap"><table class="kupa-tablo"><tbody>${maclar || '<tr><td class="bos">Eşleşme yok</td></tr>'}</tbody></table></div></div>${tablo}`;
+    <h3>${poPlan(h) ? poPlan(h).ad : khEtiket(h)}</h3>
+    ${oynanmadi ? (poPlan(h) ? poBekliyor(poPlan(h)) : fikstur(h)) : `${hd ? `<p class="soluk kucuk">${hd.bitti}/${hd.toplam} maç bitti${hd.canli ? ' · canlı maç var' : ''}</p>` : ''}
+    <div class="tablo-kap"><table class="kupa-tablo"><tbody>${maclar || '<tr><td class="bos">Eşleşme yok</td></tr>'}</tbody></table></div>`}</div>${tablo}`;
 }
 function kupaKurallari() {
   const p = kupaPlani();
@@ -3122,6 +3141,7 @@ async function eylem(is, id, el) {
       return bildir('Takım adı kaydedildi');
     }
     case 'fa-al':
+      if (!transferAcik()) return bildir(transferKapaliMetni(), true);
       S.ui.panel = null;
       if (!['bostakiler', 'serbest'].includes(rota()[0])) { S.ui.faAlSonraki = id; location.hash = '#/bostakiler'; return; }
       S.ui.faAl = id; ciz(); window.scrollTo(0, 0); return;
@@ -3150,6 +3170,7 @@ async function eylem(is, id, el) {
     case 'paylas': if (!yonetici()) return; return siralamayiPaylas(el, el.dataset.tur, Number(id), el.dataset.islem === 'indir');
     case 'talep-git': S.ui.faAlSonraki = id; location.hash = '#/bostakiler'; return;
     case 'talep-onayla': {
+      if (!transferAcik()) return bildir(transferKapaliMetni(), true);
       const birak = deger('fa-birak');
       if (!birak) return bildir('Kazanırsan bırakacağın oyuncuyu seç.', true);
       const tid = benimTakimim();
@@ -3172,6 +3193,7 @@ async function eylem(is, id, el) {
     }
     case 'fa-vazgec': S.ui.faAl = null; return ciz();
     case 'fa-onayla': {
+      if (!transferAcik()) return bildir(transferKapaliMetni(), true);
       const birak = deger('fa-birak');
       if (!birak) return bildir('Bırakacağın oyuncuyu seç.', true);
       const tid = benimTakimim();
@@ -3195,6 +3217,7 @@ async function eylem(is, id, el) {
       return ciz();
     }
     case 'teklif-gonder': {
+      if (!transferAcik()) return bildir(transferKapaliMetni(), true);
       if (zorunluBekleyen(benimTakimim()).length) return bildir('Önce lisansı düşen oyuncunun yerine boştakilerden oyuncu almalısın.', true);
       const tid = benimTakimim();
       const y = C.takasKadrolari(S.kadrolar[tid], S.kadrolar[S.ui.takasTakim], S.ui.verilen, S.ui.alinan);
@@ -3206,6 +3229,7 @@ async function eylem(is, id, el) {
       return bildir('Teklif gönderildi');
     }
     case 'teklif-kabul': {
+      if (!transferAcik()) return bildir(transferKapaliMetni(), true);
       if (zorunluBekleyen(benimTakimim()).length) return bildir('Önce lisansı düşen oyuncunun yerine boştakilerden oyuncu almalısın.', true);
       if (!confirm('Takası kabul ediyor musun? Yönetici onaylayınca oyuncular yer değiştirecek.')) return;
       await D.teklifKabul(id);

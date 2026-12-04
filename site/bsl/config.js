@@ -17,6 +17,8 @@ export const lig = {
   // Kullanıcı 2026-11-25: serbest oyuncu ve As–Yedek değişikliği sınırsız (99 ve üstü sınırsız sayılır), talep süresi 24 saat.
   // Kurulumda varsayılan; lig kurulduktan sonra yönetici uygulamayı açınca lig/ayar'a bir kez yazılır (Firestore kuralları buna bakar)
   degisiklikHakki: 999, beklemeSaat: 24,
+  // Kullanıcı 2026-12-04: sezon 10. haftayla başlar ama transferler (serbest oyuncu, talep, takas) Pazartesi açılır
+  transferAcilis: '2026-12-07T00:00:00+03:00',
   ayarGuncelle: { faHakki: 999, degisiklikHakki: 999, beklemeSaat: 24 },
   // Lisansı düşen yabancının yerine aynı takıma gelen yabancı fantezi takımına otomatik GEÇMEZ (TBL'de geçiyor)
   otomatikYerine: false,

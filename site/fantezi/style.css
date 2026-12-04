@@ -122,6 +122,8 @@ label.secenek { display: inline-flex; gap: 6px; align-items: center; cursor: poi
 .sekmeler { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
 .sekmeler button { border: 1px solid var(--cizgi); background: var(--kart); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .sekmeler button.aktif { background: var(--vurgu); color: var(--vurgu-uzeri); border-color: var(--vurgu); }
+.sekmeler.sik { gap: 4px; align-items: center; }
+.sekmeler.sik button { padding: 4px 10px; min-width: 34px; font-size: .9em; }
 
 .tablo-kap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 table { width: 100%; border-collapse: collapse; }

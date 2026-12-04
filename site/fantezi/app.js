@@ -334,6 +334,11 @@ async function jsonGetir(yol) {
 }
 
 // Bir kadro değişikliğinin geçerli olacağı hafta
+// Sezon öncesi (kadro) As–Yedek değişikliği, puanlamanın ilk haftasının ilk maçı başlayınca kapanır: sezon sonradan
+// başlatılsa da o haftanın dizilişi geriye dönük değişmesin (kullanıcı 2026-12-04: transferler Pazartesi açılacak)
+const ilkHaftaMaci = () => S.index?.haftalar?.find(h => h.hafta === S.ayar?.baslangicHaftasi)?.ilkMac;
+const kadroKilitli = () => asama() === 'kadro' && !!ilkHaftaMaci() && new Date(ilkHaftaMaci()).getTime() <= simdi();
+
 function etkinHafta() {
   const h = C.etkinHafta(S.index, S.ayar.baslangicHaftasi, simdi());
   return Math.max(h, S.durum?.aktifHafta ?? 0);
@@ -1940,9 +1945,9 @@ function gorunumKadrom() {
   // Draft bitti, sezon başlamadı: TBL'deki gibi saha görünümü; As–Yedek değişikliği sınırsız, hak harcanmaz (kullanıcı 2026-12-04)
   if (asama() === 'kadro') {
     const kutu = `<div class="kart"><h3>As–Yedek dizilişi</h3>
-      <p style="margin:0 0 10px">${S.ui.degisimModu ? '<span class="kucuk soluk">Sahadan bir As’a ve kulübeden bir Yedeğe dokun.</span>'
+      <p style="margin:0 0 10px">${kadroKilitli() ? `<span class="kucuk soluk">${S.ayar.baslangicHaftasi}. hafta başladı; As–Yedek değişikliği sezon başlayınca açılır.</span>` : S.ui.degisimModu ? '<span class="kucuk soluk">Sahadan bir As’a ve kulübeden bir Yedeğe dokun.</span>'
         : '<button class="btn ana" data-is="degisim-modu">⇄ As–Yedek değişikliği yap</button>'}</p>
-      <p class="kucuk" style="margin:0">Sezon başlayana kadar istediğin kadar değiştirebilirsin, hak harcanmaz. As ${kural().asOn} Ön + ${kural().asArka} Arka; As'ta ve Yedekte en az 1'er Türk.</p>
+      <p class="kucuk" style="margin:0">${ilkHaftaMaci() ? `${gunSaat(ilkHaftaMaci())}'e (${S.ayar.baslangicHaftasi}. haftanın ilk maçı) kadar` : 'Sezon başlayana kadar'} istediğin kadar değiştirebilirsin, hak harcanmaz. As ${kural().asOn} Ön + ${kural().asArka} Arka; As'ta ve Yedekte en az 1'er Türk.</p>
       <p class="kucuk" style="margin:10px 0 0"><a href="#/bostakiler">Boştaki oyuncular ›</a>${LIG.kupa ? ' · <a href="#/kupa">Kupa ›</a>' : ''}</p></div>`;
     return `<div class="kadrom-duzen"><div>${sahaKarti(tid, k, true)}</div><div>${kutu}${varsayilanAdMi(t?.ad) ? '' : takimAdiKarti(false)}</div></div>`;
   }
@@ -3090,6 +3095,7 @@ async function eylem(is, id, el) {
       const turkHata = dizilisSorunu({ as: kk.as.map(p => (p === asP ? yP : p)), yedek: kk.yedek.map(p => (p === yP ? asP : p)) });
       if (turkHata) return bildir(`Bu değişiklik olmaz: ${turkHata}.`, true);
       if (asama() === 'kadro') { // sezon öncesi: diziliş serbest, hak harcanmaz
+        if (kadroKilitli()) return bildir(`${S.ayar.baslangicHaftasi}. hafta başladı; As–Yedek değişikliği sezon başlayınca açılır.`, true);
         await D.dizilisKaydet(benimTakimim(), kk.as.map(p => (p === asP ? yP : p)), kk.yedek.map(p => (p === yP ? asP : p)));
         S.ui.secAs = null; S.ui.secYedek = null; S.ui.degisimModu = false;
         return bildir('Diziliş kaydedildi');

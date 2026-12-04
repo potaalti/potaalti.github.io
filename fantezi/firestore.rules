@@ -19,6 +19,9 @@ service cloud.firestore {
     }
     function durum() { return get(/databases/$(database)/documents/lig/durum).data; }
     function ayar() { return get(/databases/$(database)/documents/lig/ayar).data; }
+    // Transferler (serbest oyuncu, takas teklifi) lig/ayar.transferAcilisMs'den önce açılmaz (2026-12-05: eski önbellekteki
+    // uygulamadan kapalı dönemde serbest oyuncu alındı; kapı artık sunucuda da)
+    function transferAcik() { return request.time >= timestamp.value(ayar().get('transferAcilisMs', 0)); }
     function kadro(tid) { return get(/databases/$(database)/documents/kadrolar/$(tid)).data; }
     function kadroSonra(tid) { return getAfter(/databases/$(database)/documents/kadrolar/$(tid)).data; }
     function oyunculari(k) { return k.as.concat(k.yedek); }
@@ -224,7 +227,7 @@ service cloud.firestore {
       let eskiSet = oyunculari(eski).toSet();
       let yeniSet = oyunculari(yeni).toSet();
       let alinan = /databases/$(database)/documents/alinan/$(yeni.sonFa);
-      return uye() && benimTakim() == tid && durum().asama == 'sezon'
+      return uye() && benimTakim() == tid && durum().asama == 'sezon' && transferAcik()
         && yeni.diff(eski).affectedKeys().hasOnly(['as', 'yedek', 'fa', 'sonFa', 'gecmis'])
         && ((yeni.fa == eski.fa + 1 && yeni.fa <= ayar().faHakki)
             || (yeni.fa == eski.fa && eskiSet.difference(yeniSet).hasOnly(lisanssizListe())))
@@ -273,7 +276,7 @@ service cloud.firestore {
     // ---------- Takas teklifleri ----------
     match /teklifler/{id} {
       allow read: if true;
-      allow create: if uye() && durum().asama == 'sezon' && teklifGecerli(request.resource.data);
+      allow create: if uye() && durum().asama == 'sezon' && transferAcik() && teklifGecerli(request.resource.data);
       allow update: if yonetici() || teklifYaniti() || teklifIptali();
       allow delete: if yonetici(); // draftı sıfırlama
     }
@@ -294,7 +297,7 @@ service cloud.firestore {
       return uye() && benimTakim() == resource.data.alan && resource.data.durum == 'bekliyor'
         && t.diff(resource.data).affectedKeys().hasOnly(['durum', 'yanitZamani'])
         && t.yanitZamani == request.time
-        && (t.durum == 'red' || (t.durum == 'onay' && durum().asama == 'sezon'));
+        && (t.durum == 'red' || (t.durum == 'onay' && durum().asama == 'sezon' && transferAcik()));
     }
 
     function teklifIptali() {

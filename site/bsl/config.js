@@ -26,7 +26,8 @@ export const lig = {
     metin: 'Transfer dönemi: Boştakilerden istediğin oyuncuya şimdiden <b>talep</b> verebilirsin (kazanırsan bırakacağın oyuncuyu seç). Talepler <b>Pazartesi 22.00</b>’de kurayla sonuçlanır; o saate kadar transfer ve takas yok, sadece As–Yedek değişikliği yapılabilir.' }],
   // Kullanıcı 2026-12-04: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka olabilir (takım seçer); As'ta en az 1 Türk
   esnekDizilis: true,
-  ayarGuncelle: { faHakki: 999, degisiklikHakki: 999, beklemeSaat: 24 },
+  // transferAcilisMs: Firestore kurallarının transfer kapısı (transferAcilis'in milisaniyesi; ikisi birlikte değişmeli)
+  ayarGuncelle: { faHakki: 999, degisiklikHakki: 999, beklemeSaat: 24, transferAcilisMs: 1796670000000 },
   // Lisansı düşen yabancının yerine aynı takıma gelen yabancı fantezi takımına otomatik GEÇMEZ (TBL'de geçiyor)
   otomatikYerine: false,
   // Kulübün veda ettiği (TBF lisansı henüz düşmeyen) ve fantezi ligden çıkarılan oyuncular: takımlarından çıkarılmış sayılır,

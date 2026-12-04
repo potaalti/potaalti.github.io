@@ -665,6 +665,7 @@ function menuOgeleri() {
     ['maclar', 'Maçlar', '📅'],
     ['takimlar', 'Takımlar', '👥'],
     benimTakimim() && ['kadro', 'sezon'].includes(a) && ['kadrom', 'Takımım', '📋'],
+    ['kadro', 'sezon'].includes(a) && ['bostakiler', 'Boştakiler', '🧺'],
     LIG.kupa && ['kupa', 'Kupa', '🥇'],
     ['kurallar', 'Kurallar', '📖'],
     ...yonetim,
@@ -774,7 +775,7 @@ function gorunum() {
     case 'takim': return gorunumTakim(p1);
     case 'mac': return gorunumMac(Number(p1));
     case 'oyuncu': return `<div class="dar">${gorunumOyuncu(decodeURIComponent(p1 ?? ''))}</div>`;
-    case 'kadrom': return asama() === 'sezon' ? gorunumKadrom() : `<div class="dar">${gorunumKadrom()}</div>`;
+    case 'kadrom': return ['sezon', 'kadro'].includes(asama()) ? gorunumKadrom() : `<div class="dar">${gorunumKadrom()}</div>`;
     case 'takas': return LIG.takas ? gorunumTakas() : '<p class="bos">Bu ligde takas yok.</p>';
     case 'serbest':
     case 'bostakiler': return gorunumSerbest();
@@ -1884,7 +1885,7 @@ function sahaKarti(tid, kGuncel, secilebilir) {
     cubuk = `<div class="degisim-cubugu">
       <span>${asP ? `<b>${esc(oyuncu(asP).ad)}</b> yedeğe` : 'Yedeğe geçecek As\'ı seç'} ⇄ ${yP ? `<b>${esc(oyuncu(yP).ad)}</b> As'a` : 'As\'a geçecek Yedeği seç'}</span>
       ${sorun ? `<span class="kirmizi-yazi kucuk">Olmaz: ${esc(sorun)}</span>` : ''}
-      <span class="satir"><button class="btn ana" data-is="degistir" ${asP && yP && !sorun ? '' : 'disabled'}>Değiştir${ortakHak() && !faSinirsiz() ? ' (1 hak)' : ''}</button><button class="btn" data-is="sec-temizle">Vazgeç</button></span></div>`;
+      <span class="satir"><button class="btn ana" data-is="degistir" ${asP && yP && !sorun ? '' : 'disabled'}>Değiştir${asama() === 'sezon' && ortakHak() && !faSinirsiz() ? ' (1 hak)' : ''}</button><button class="btn" data-is="sec-temizle">Vazgeç</button></span></div>`;
   }
   const hd = hafta && C.haftaDurumu(hafta);
   const ok = (yon, h) => `<button class="hafta-ok" data-is="saha-hafta" data-id="${h ?? ''}" ${h == null || secimModu ? 'disabled' : ''} aria-label="${yon === '‹' ? 'Önceki' : 'Sonraki'} hafta">${yon}</button>`;
@@ -1934,18 +1935,14 @@ function gorunumKadrom() {
   if (!k) return '<p class="bos">Yükleniyor…</p>'; // sayfa yenilenince kadrolar bir an sonra gelir
   const t = S.takimlar[tid];
   let ana = '';
+  // Draft bitti, sezon başlamadı: TBL'deki gibi saha görünümü; As–Yedek değişikliği sınırsız, hak harcanmaz (kullanıcı 2026-12-04)
   if (asama() === 'kadro') {
-    if (!S.ui.dizilis) S.ui.dizilis = new Set(k.as);
-    const secili = S.ui.dizilis;
-    const tum = [...k.as, ...k.yedek];
-    const sorun = secili.size === S.ayar.asSayisi
-      ? dizilisSorunu({ as: tum.filter(p => secili.has(p)), yedek: tum.filter(p => !secili.has(p)) }) : null;
-    ana = `<div class="kart"><h3>As/Yedek dizilişi</h3>
-      <p>Sezon başlayana kadar dizilişini serbestçe değiştirebilirsin. <b>5 As</b> seç (${kural().asOn} Ön + ${kural().asArka} Arka), kalan 2 oyuncu Yedek olur. As'ta en az 1, Yedekte en az 1 Türk oyuncu olmalı.</p>
-      <div>${tum.map(p => `<button class="secim-chip ${secili.has(p) ? 'secili' : ''}" data-is="dizilis" data-id="${p}">${oyuncuAdi(p)}</button>`).join('')}</div>
-      <p class="soluk kucuk">${secili.size}/5 As seçili</p>
-      ${sorun ? `<div class="hata-kutu kucuk">${sorun}</div>` : ''}
-      <button class="btn ana" data-is="dizilis-kaydet" ${secili.size === S.ayar.asSayisi && !sorun ? '' : 'disabled'}>Dizilişi kaydet</button></div>`;
+    const kutu = `<div class="kart"><h3>As–Yedek dizilişi</h3>
+      <p style="margin:0 0 10px">${S.ui.degisimModu ? '<span class="kucuk soluk">Sahadan bir As’a ve kulübeden bir Yedeğe dokun.</span>'
+        : '<button class="btn ana" data-is="degisim-modu">⇄ As–Yedek değişikliği yap</button>'}</p>
+      <p class="kucuk" style="margin:0">Sezon başlayana kadar istediğin kadar değiştirebilirsin, hak harcanmaz. As ${kural().asOn} Ön + ${kural().asArka} Arka; As'ta ve Yedekte en az 1'er Türk.</p>
+      <p class="kucuk" style="margin:10px 0 0"><a href="#/bostakiler">Boştaki oyuncular ›</a>${LIG.kupa ? ' · <a href="#/kupa">Kupa ›</a>' : ''}</p></div>`;
+    return `<div class="kadrom-duzen"><div>${sahaKarti(tid, k, true)}</div><div>${kutu}${varsayilanAdMi(t?.ad) ? '' : takimAdiKarti(false)}</div></div>`;
   }
   if (asama() !== 'sezon') return `${takimKarti(tid)}${ana}${tid === benimTakimim() && !varsayilanAdMi(S.takimlar[tid]?.ad) ? takimAdiKarti(false) : ''}`;
   const hak = ortakHak() ? S.ayar.faHakki - k.fa : S.ayar.degisiklikHakki - k.degisiklik;
@@ -3090,6 +3087,11 @@ async function eylem(is, id, el) {
       const kk = S.kadrolar[benimTakimim()];
       const turkHata = dizilisSorunu({ as: kk.as.map(p => (p === asP ? yP : p)), yedek: kk.yedek.map(p => (p === yP ? asP : p)) });
       if (turkHata) return bildir(`Bu değişiklik olmaz: ${turkHata}.`, true);
+      if (asama() === 'kadro') { // sezon öncesi: diziliş serbest, hak harcanmaz
+        await D.dizilisKaydet(benimTakimim(), kk.as.map(p => (p === asP ? yP : p)), kk.yedek.map(p => (p === yP ? asP : p)));
+        S.ui.secAs = null; S.ui.secYedek = null; S.ui.degisimModu = false;
+        return bildir('Diziliş kaydedildi');
+      }
       const h = etkinHafta();
       if (!confirm(`${oyuncu(asP).ad} yedeğe, ${oyuncu(yP).ad} As'a geçecek (${hf(h)}. haftadan itibaren). ${ortakHak() ? (faSinirsiz() ? '' : 'Transfer hakkından 1 kullanılacak. ') : S.ayar.degisiklikHakki >= 99 ? '' : 'As–Yedek değişikliği hakkından 1 kullanılacak. '}Onaylıyor musun?`)) return;
       await D.asYedekDegistir(benimTakimim(), asP, yP, h);

@@ -546,3 +546,5 @@ body.yayin-kamera .ys-kart { width: 74vw; }
 .kp-cubuk i { position: absolute; left: 0; right: 0; border-radius: 3px; }
 .kp-cubuk i.art { bottom: 50%; background: var(--yesil); max-height: 50%; }
 .kp-cubuk i.eks { top: 50%; background: var(--kirmizi); max-height: 50%; }
+.yayin-secenek { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 12px 0; border-top: 1px solid var(--cizgi); }
+.yayin-secenek code { display: block; margin-top: 4px; font-size: .78rem; color: var(--soluk); word-break: break-all; }

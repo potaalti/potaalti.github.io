@@ -640,7 +640,7 @@ function menuOgeleri() {
   const gelen = Object.values(S.teklifler).filter(t => t.durum === 'bekliyor' && t.alan === benimTakimim()).length
     + (yonetici() ? onayBekleyen().length : 0);
   const yonetim = [(yonetici() || benimTakimim()) && ['bildirimler', 'Bildirimler', '🔔', bildirimSayisi()],
-    yonetici() && ['yonetici', 'Yönetici', '⚙️'], LIG.mevki && yonetici() && ['mevkiler', 'Mevkiler', '🧭']];
+    yonetici() && ['yonetici', 'Yönetici', '⚙️'], yonetici() && LIG.draft && ['yayin', 'Yayın ekranı', '📺'], LIG.mevki && yonetici() && ['mevkiler', 'Mevkiler', '🧭']];
   const zorunlu = benimTakimim() ? zorunluBekleyen(benimTakimim()).length : 0;
   return (ligEkrani() ? [
     benimTakimim() && ['kadrom', 'Takımım', '📋'],
@@ -780,6 +780,7 @@ function gorunum() {
     case 'diger': return gorunumDiger();
     case 'maclar': return `<div class="dar">${gorunumMaclar(Number(p1))}</div>`;
     case 'yonetici': return yonetici() ? `<div class="dar">${gorunumYonetici()}</div>` : '<p class="bos">Bu sayfa yönetici içindir.</p>';
+    case 'yayin': return yonetici() ? gorunumYayin() : '<p class="bos">Bu sayfa yönetici içindir.</p>';
     case 'mevkiler': return yonetici() ? gorunumMevkiler() : '<p class="bos">Bu sayfa yönetici içindir.</p>';
     case 'bildirimler': return yonetici() || benimTakimim()
       ? `<div class="dar">${benimTakimim() ? menajerBildirimKarti() : ''}${yonetici() ? gorunumBildirimler() : ''}</div>` : '<p class="bos">Bildirimler için takımınla giriş yap.</p>';
@@ -2572,6 +2573,18 @@ function gorunumYonetici() {
 }
 
 // ---------- Yönetici: mevkiler ----------
+// Yayın ekranı seçenekleri (yönetici): OBS'de Tarayıcı kaynağı olarak eklenecek adresler
+function gorunumYayin() {
+  const kok = location.origin + location.pathname;
+  const secenekler = [[0, 'Kamerasız', 'Tahta tam ekran, son seçimler görünür'], [1, '1 kamera', 'Sol altta bir kamera yeri'], [2, '2 kamera', 'Sol altta iki kamera yeri']];
+  return `<div class="kart"><h2>📺 Yayın ekranı</h2>
+    <p class="soluk kucuk">OBS → Kaynak ekle → <b>Tarayıcı</b>, boyut 1920×1080, adresi yapıştır.</p>
+    ${secenekler.map(([k, ad, alt]) => {
+      const url = `${kok}?yayin=1${k ? `&kamera=${k}` : ''}#/draft`;
+      return `<div class="yayin-secenek"><div><b>${ad}</b> <span class="soluk kucuk">${alt}</span><code>${esc(url)}</code></div>
+        <div class="satir"><a class="btn kucuk ana" href="${esc(url)}" target="_blank" rel="noopener">Aç</a><button class="btn kucuk" data-is="kopyala" data-metin="${esc(url)}">Kopyala</button></div></div>`;
+    }).join('')}</div>`;
+}
 function gorunumMevkiler() {
   const ara = aramaNorm(S.ui.ara);
   const tum = [...S.rehber.values()].filter(o => o.aktif);

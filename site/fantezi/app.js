@@ -510,7 +510,7 @@ function yayinEkrani() {
     const acilan = kupaAcilan();
     const ad = t => t ? esc(takimAdi(t)) : 'HAFTANIN ORTALAMASI';
     return `<div class="ye">${baslikHtml}<div class="ye-orta"><div class="ye-dev">${esc(LIG.kupa?.ad ?? 'Kupa').toLocaleUpperCase('tr')}</div>
-      <div class="ye-etiket ye-kupa-alt">${hf(ilk)}. HAFTA EŞLEŞMELERİ</div>
+      <div class="ye-etiket ye-kupa-alt">1. HAFTA EŞLEŞMELERİ</div>
       <div class="ye-kupa">${plan.eslesme(ilk).map(([a, b], i) => `<div class="ye-mac ${i < acilan ? 'acik' : ''}">${i < acilan
         ? `<span>${ad(a)}</span><b>VS</b><span>${ad(b)}</span>` : '<span>?</span><b>VS</b><span>?</span>'}</div>`).join('')}</div></div></div>`;
   }
@@ -2361,6 +2361,9 @@ function kupaAcilan() {
   if (asama() === 'sezon' || !t?.toMillis) return 99;
   return Math.max(0, Math.floor((simdi() - t.toMillis()) / KUPA_ARALIK_MS) + 1);
 }
+// Kupa haftası 1'den sayılır (kullanıcı 2026-12-04): kupanın 1. haftası puanlamanın başladığı lig haftası
+const kh = n => n - (S.ayar?.baslangicHaftasi ?? 1) + 1;
+const khEtiket = n => `${kh(n)}. hafta${LIG.fanteziHaftasi ? '' : ` <span class="soluk kucuk">(${LIG.kisa} ${n}. hafta)</span>`}`;
 function kupaPlani() {
   // Fikstür kura sırasından kurulur (kullanıcı 2026-12-04: eşleşmeler önceden bilinmesin); kura yoksa takım sırası
   const tum = takimlar().map(t => t.id);
@@ -2427,14 +2430,14 @@ function gorunumKupa(secilen) {
   if (asama() !== 'sezon' || !puanHaftalari().length) {
     if (asama() === 'sezon' && !S.haftalarYuklendi) eksikHaftalariTamamla();
     const ilk = plan.tk.duzenli[0];
-    return `<div class="kart">${baslik}<h3>${hf(ilk)}. hafta eşleşmeleri</h3><div class="tablo-kap"><table class="kupa-tablo"><tbody>${plan.eslesme(ilk)
+    return `<div class="kart">${baslik}<h3>${khEtiket(ilk)} eşleşmeleri</h3><div class="tablo-kap"><table class="kupa-tablo"><tbody>${plan.eslesme(ilk)
       .map(([a, b]) => `<tr class="${[a, b].includes(benimTakimim()) ? 'ben' : ''}"><td>${esc(takimAdi(a))}</td><td class="sayi soluk">–</td><td style="text-align:right">${b ? esc(takimAdi(b)) : '<i>Haftanın ortalaması</i>'}</td></tr>`).join('')}</tbody></table></div>
-      <p class="soluk kucuk">Kupa ${hf(ilk)}. haftada başlar.</p></div>`;
+      <p class="soluk kucuk">Kupa ${LIG.kisa}'nin ${ilk}. haftasında başlar.</p></div>`;
   }
   const k = kupaDurumu();
   const haftalar = [...k.plan.tk.duzenli, k.plan.tk.yariFinal, ...k.plan.tk.final].filter(h => k.oynanan.has(h));
   const h = haftalar.includes(secilen) ? secilen : haftalar.at(-1);
-  const etiket = x => (x === k.plan.tk.yariFinal ? 'Yarı final' : k.plan.tk.final.includes(x) ? 'Final' : `${hf(x)}. hafta`);
+  const etiket = x => (x === k.plan.tk.yariFinal ? 'Yarı final' : k.plan.tk.final.includes(x) ? 'Final' : `${kh(x)}. hafta`);
   let maclar;
   if (h === k.plan.tk.yariFinal) maclar = k.yariSonuc.map((s, i) => kupaEslesme(s, `y${i}`)).join('');
   else if (k.plan.tk.final.includes(h)) maclar = k.finalSonuc ? kupaEslesme(k.finalSonuc, 'f', `${k.plan.tk.final.filter(x => k.oynanan.has(x)).length > 1 ? 'iki haftanın toplamı' : '1. hafta'}`) : '';
@@ -2454,7 +2457,7 @@ function gorunumKupa(secilen) {
     <tbody>${k.tablo.map(x => `<tr class="tikla ${x.id === benimTakimim() ? 'ben' : ''} ${x.sira === 4 ? 'playoff-cizgi' : ''}" data-is="git" data-yol="#/takim/${x.id}">
       <td class="sayi"><span class="madalya m${x.sira}">${x.sira}</span></td><td><b>${esc(takimAdi(x.id))}</b></td>
       <td class="sayi" style="white-space:nowrap">${x.kg}-${x.km}-${x.kb}</td><td class="sayi" style="white-space:nowrap">${x.g}-${x.m}${x.b ? `-${x.b}` : ''}</td></tr>`).join('')}</tbody></table></div>
-    <p class="soluk kucuk ipucu">Kategori ve maç: galibiyet-mağlubiyet-beraberlik. İlk 4 play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}: ${hf(k.plan.tk.yariFinal)}. hafta yarı final (1–4, 2–3), ${hf(k.plan.tk.final[0])}–${hf(k.plan.tk.final[1])}. hafta final.</p></div>`;
+    <p class="soluk kucuk ipucu">Kategori ve maç: galibiyet-mağlubiyet-beraberlik. İlk 4 play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}: ${kh(k.plan.tk.yariFinal)}. hafta yarı final (1–4, 2–3), ${kh(k.plan.tk.final[0])}–${kh(k.plan.tk.final[1])}. hafta final.</p></div>`;
   return `<div class="kart">${baslik}
     <div class="sekmeler">${haftalar.map(x => `<button data-is="git" data-yol="#/kupa/${x}" class="${x === h ? 'aktif' : ''}">${etiket(x)}</button>`).join('')}</div>
     ${sampiyon ? `<div class="uyari-kutu">🏆 Şampiyon: <b>${esc(takimAdi(sampiyon))}</b></div>` : ''}
@@ -2467,9 +2470,9 @@ function kupaKurallari() {
       <li>Her hafta iki takım kafa kafaya oynar: ${C.KUPA_KATEGORILERI.map(k => k.ad).join(', ')}. Her kategoride üstün olan o kategoriyi alır (top kaybında az olan); skor aldıkları kategori sayısıdır (ör. 6-3).</li>
       <li>Takımın ${LIG.kupa.sayilan} oyuncusu sayılır: süre alan As'ların hepsi, kalan yerlere o hafta en çok VP alan (süre alan) yedekler.</li>
       <li>Saha içi % ve serbest atış %, sayılan oyuncuların haftalık toplam isabet ve denemesinden hesaplanır; hiç denemesi olmayan takım o kategoriyi kaybeder.</li>
-      <li>Fikstürde herkes herkesle bir kez karşılaşır (${p.turlar.length} hafta), sonra fikstür baştan başlar. Düzenli sezon ${hf(p.tk.duzenli[0])}.–${hf(p.tk.duzenli.at(-1))}. hafta.</li>
+      <li>Fikstürde herkes herkesle bir kez karşılaşır (${p.turlar.length} hafta), sonra fikstür baştan başlar. Kupanın 1. haftası ${LIG.kisa}'nin ${p.tk.duzenli[0]}. haftasıdır; düzenli sezon ${kh(p.tk.duzenli[0])}.–${kh(p.tk.duzenli.at(-1))}. hafta (${LIG.kisa} ${p.tk.duzenli[0]}–${p.tk.duzenli.at(-1)}).</li>
       <li>Sıralama kategori galibiyet oranına göredir (beraberlik yarım sayılır); eşitlikte maç galibiyeti, sonra alınan kategori sayısı.</li>
-      <li>Düzenli sezonun ilk 4'ü play-off oynar: ${hf(p.tk.yariFinal)}. hafta yarı final (1–4, 2–3), ${hf(p.tk.final[0])}. ve ${hf(p.tk.final[1])}. haftaların toplamıyla final. Eşitlikte düzenli sezonda üstteki takım kazanır.</li>
+      <li>Düzenli sezonun ilk 4'ü play-off oynar: ${kh(p.tk.yariFinal)}. hafta yarı final (1–4, 2–3), ${kh(p.tk.final[0])}. ve ${kh(p.tk.final[1])}. haftaların toplamıyla final (${LIG.kisa} ${p.tk.yariFinal}, ${p.tk.final[0]}–${p.tk.final[1]}). Eşitlikte düzenli sezonda üstteki takım kazanır.</li>
     </ul>`;
 }
 

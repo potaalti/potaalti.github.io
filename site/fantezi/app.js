@@ -1627,6 +1627,13 @@ async function oyuncuMaclariniYukle(pid) {
   ciz();
 }
 
+// Hafta hafta tablosunda VP'den sonraki hücreler: sayı, ribaund, asist, top çalma, blok, top kaybı, saha içi, üçlük, serbest atış
+const macHucreleri = x => {
+  const ia = a => (Array.isArray(a) ? `${a[0]}/${a[1]}` : '');
+  return [x.sayi, x.rib, x.ast, x.tc, x.blk, x.tk].map(v => `<td class="sayi">${v ?? ''}</td>`).join('')
+    + [x.sah, x.uc, x.sa].map(a => `<td class="sayi soluk">${ia(a)}</td>`).join('');
+};
+
 function gorunumOyuncu(pid) {
   const o = S.rehber.get(pid) ?? S.havuzMap.get(pid);
   if (!o) return '<div class="kart"><p class="bos">Oyuncu bulunamadı.</p></div>';
@@ -1656,18 +1663,24 @@ function gorunumOyuncu(pid) {
         ${td.evre === 'kura' && yonetici() ? `<button class="btn ana" data-is="talep-kura" data-id="${esc(pid)}">🎲 Kurayı şimdi çek</button>` : ''}
       </div></div>` : '';
   const secim = Object.values(S.secimler).find(s => s.oyuncu === pid);
-  const istatistik = [['Maç', o.mac], ['VP', sayi(o.vpOrt)], ['Sayı', sayi(o.sayiOrt)], ['Ribaund', sayi(o.ribOrt)], ['Asist', sayi(o.astOrt)], ['Süre', o.sureOrt ?? '-']];
-  // Maç maç istatistikler (TBL Fantezi Ligi'nin yayınladığı BSL oyuncu dosyası); gelmezse haftalık VP ve süre
+  // Maç maç istatistikler (TBL Fantezi Ligi'nin yayınladığı BSL oyuncu dosyası + sitenin oyuncu dosyası); gelmezse haftalık veri
   if (S.oyuncuMaclari[pid] === undefined) oyuncuMaclariniYukle(pid);
   const macMac = S.oyuncuMaclari[pid];
+  // Sezon ortalamaları: kupa kategorileri dahil (kullanıcı 2026-12-04); atış yüzdeleri sezon toplamından
+  const oz = macMac?.ozet;
+  const yuzde = x => (x?.[1] ? `%${sayi((100 * x[0]) / x[1])}` : '–');
+  const isabet = x => (x?.[1] ? `${x[0]}/${x[1]}` : '');
+  const si = oz?.iki && oz?.uc ? [oz.iki[0] + oz.uc[0], oz.iki[1] + oz.uc[1]] : null;
+  const istatistik = [['Maç', o.mac], ['Süre', o.sureOrt ?? '-'], ['VP', sayi(o.vpOrt)], ['Sayı', sayi(o.sayiOrt)], ['Ribaund', sayi(o.ribOrt)], ['Asist', sayi(o.astOrt)],
+    ...(oz ? [['Top çalma', sayi(oz.tc)], ['Blok', sayi(oz.blk)], ['Top kaybı', sayi(oz.tk)], ['Faul', sayi(oz.faul)], ['+/-', sayi(oz.pmOrt)]] : [])];
+  const atis = oz ? [['Saha içi', si], ['İkilik', oz.iki], ['Üçlük', oz.uc], ['Serbest atış', oz.sa]] : [];
   const kutuk = macMac?.length ? [...macMac].sort((a, b) => b.hafta - a.hafta || String(b.tarih).localeCompare(String(a.tarih))).map(x => {
     const oynadi = sureSn(x.sure) > 0;
     const sonuc = x.durum === 'canli' ? '<span class="canli-yazi">canlı</span>' : x.skor != null
       ? `<span class="${Number(x.skor) > Number(x.rakipSkor) ? 'yesil-yazi' : 'kirmizi-yazi'}">${Number(x.skor) > Number(x.rakipSkor) ? 'G' : 'M'}</span> ${x.skor}-${x.rakipSkor}` : '';
     return `<tr class="tikla ${oynadi ? '' : 'oynamadi'}" data-is="git" data-yol="#/mac/${x.mac}"><td>${x.hafta}.</td>
       <td class="kucuk">${x.evde ? '' : '@ '}${esc(baslik(x.rakip))}<div class="soluk">${sonuc}</div></td>
-      <td class="sayi">${oynadi ? x.sure.split(':')[0] : '—'}</td><td class="sayi">${oynadi ? x.sayi : ''}</td><td class="sayi">${oynadi ? x.rib : ''}</td>
-      <td class="sayi">${oynadi ? x.ast : ''}</td><td class="sayi"><b>${oynadi ? x.vp : ''}</b></td></tr>`;
+      <td class="sayi">${oynadi ? x.sure.split(':')[0] : '—'}</td><td class="sayi"><b>${oynadi ? x.vp : ''}</b></td>${oynadi ? macHucreleri({ ...x, sah: x.iki && x.uc ? [x.iki[0] + x.uc[0], x.iki[1] + x.uc[1]] : null }) : '<td colspan="9"></td>'}</tr>`;
   }) : Object.values(S.haftalar).filter(h => h.oyuncular?.[pid]).sort((a, b) => b.hafta - a.hafta).map(h => {
     const v = h.oyuncular[pid];
     const m = h.maclar.find(x => x.evId === v.takimId || x.depId === v.takimId);
@@ -1677,7 +1690,7 @@ function gorunumOyuncu(pid) {
     const onlar = m && Number(ev ? m.depSkor : m.evSkor);
     const sonuc = m && m.durum === 'bitti' ? `<span class="${biz > onlar ? 'yesil-yazi' : 'kirmizi-yazi'}">${biz > onlar ? 'G' : 'M'}</span> ${biz}-${onlar}` : m?.durum === 'canli' ? 'canlı' : '';
     return `<tr><td>${h.hafta}.</td><td class="kucuk">${ev ? '' : '@ '}${esc(baslik(rakip))}<div class="soluk">${sonuc}</div></td>
-      <td class="sayi">${v.saniye ? Math.floor(v.saniye / 60) : '—'}</td><td></td><td></td><td></td><td class="sayi"><b>${sayi(v.vp)}</b></td></tr>`;
+      <td class="sayi">${v.saniye ? Math.floor(v.saniye / 60) : '—'}</td><td class="sayi"><b>${sayi(v.vp)}</b></td>${v.saniye ? macHucreleri(v) : '<td colspan="9"></td>'}</tr>`;
   });
   const gelecek = Object.values(S.maclar).flat().filter(m => m && m.durum !== 'bitti' && (m.evId === o.takimId || m.depId === o.takimId))
     .sort((a, b) => String(a.tarih).localeCompare(String(b.tarih))).slice(0, 3);
@@ -1693,9 +1706,10 @@ function gorunumOyuncu(pid) {
         ${yonetici() && asama() === 'sezon' && !sahip && !td && o.aktif !== false ? `<button class="btn kucuk" data-is="bekleme-baslat" data-id="${esc(pid)}" style="margin-top:6px">⏳ ${beklemeSaati()} saat talep süresi başlat</button>` : ''}
       </div></div>
     ${talepKarti}
-    <div class="kart"><h3>Sezon ortalamaları</h3><div class="istatistik">${istatistik.map(([ad, d]) => `<div><b>${d}</b><span>${ad}</span></div>`).join('')}</div></div>
-    <div class="kart"><h3>Hafta hafta</h3>${kutuk.length ? `<div class="tablo-kap"><table class="mac-mac">
-      <thead><tr><th>Hf</th><th>Rakip</th><th class="sayi">Dk</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi">VP</th></tr></thead>
+    <div class="kart"><h3>Sezon ortalamaları</h3><div class="istatistik">${istatistik.map(([ad, d]) => `<div><b>${d}</b><span>${ad}</span></div>`).join('')}</div>
+      ${atis.length ? `<h4 class="istatistik-ara">Atış</h4><div class="istatistik">${atis.map(([ad, x]) => `<div><b>${yuzde(x)}</b><span>${ad}</span><small>${isabet(x)}</small></div>`).join('')}</div>` : ''}</div>
+    <div class="kart"><h3>Hafta hafta</h3>${kutuk.length ? `<div class="tablo-kap"><table class="mac-mac genis">
+      <thead><tr><th>Hf</th><th>Rakip</th><th class="sayi">Dk</th><th class="sayi">VP</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi" title="Top çalma">TÇ</th><th class="sayi" title="Blok">Bl</th><th class="sayi" title="Top kaybı">TK</th><th class="sayi" title="Saha içi isabet/deneme">Sİ</th><th class="sayi" title="Üçlük isabet/deneme">3S</th><th class="sayi" title="Serbest atış isabet/deneme">SA</th></tr></thead>
       <tbody>${kutuk.join('')}</tbody></table></div>`
       : `<p class="soluk" style="margin:0">${S.tumHaftalarYuklendi && macMac !== undefined ? 'Bu sezon henüz maçı yok.' : 'Yükleniyor…'}</p>`}
       ${gelecek.length ? `<h4>Sıradaki maçlar</h4>${gelecek.map(m => `<div class="kucuk">${tarih(m.tarih)} · ${m.evId === o.takimId ? `${takimLinki(m.dep)} (iç saha)` : `@ ${takimLinki(m.ev)}`}</div>`).join('')}` : ''}</div>
@@ -3591,7 +3605,15 @@ const VERI = LIG.kod !== 'tbl' ? {
   rehber: () => jsonGetir('data/oyuncular.json'),
   hafta: n => jsonGetir(`data/hafta/${n}.json`),
   maclar: async n => (await jsonGetir(`data/maclar/${n}.json`)).maclar,
-  oyuncuMaclari: async pid => (await jsonGetir(`${TBL_VERI}/bsl-oyuncu/${pid}.json`)).maclar ?? [],
+  // Maçlar TBL kaynağından (canlıda en güncel); atış (2'lik/3'lük/SA), faul, +/- ve sezon özeti sitenin kendi oyuncu dosyasından eklenir
+  oyuncuMaclari: async pid => {
+    const [kaynak, ana] = await Promise.all([jsonGetir(`${TBL_VERI}/bsl-oyuncu/${pid}.json`).catch(() => null), jsonGetir(`../data/${LIG.kod}/oyuncu/${pid}.json`).catch(() => null)]);
+    if (!kaynak && !ana) throw new Error('oyuncu dosyası yok');
+    const tam = new Map((ana?.maclar ?? []).map(m => [String(m.mac), m]));
+    const maclar = kaynak?.maclar ? kaynak.maclar.map(m => ({ ...tam.get(String(m.mac)), ...m })) : (ana.maclar ?? []);
+    maclar.ozet = ana?.ozet ?? null;
+    return maclar;
+  },
   hareketler: () => jsonGetir('data/bsl_hareketleri.json'),
   mevkiler: () => jsonGetir('data/mevkiler.json'),
 } : {

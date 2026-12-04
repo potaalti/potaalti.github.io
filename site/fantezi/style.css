@@ -296,6 +296,9 @@ a.takim-link:hover { color: var(--vurgu); text-decoration: underline; }
 .istatistik div { background: var(--zemin); border-radius: 8px; padding: 8px; text-align: center; }
 .istatistik b { display: block; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
 .istatistik span { color: var(--soluk); font-size: .75rem; }
+.istatistik small { display: block; color: var(--soluk); font-size: .68rem; }
+.istatistik-ara { margin: 14px 0 8px; font-size: .8rem; color: var(--soluk); letter-spacing: .08em; text-transform: uppercase; }
+table.mac-mac.genis th, table.mac-mac.genis td { white-space: nowrap; }
 .kirmizi-yazi { color: var(--kirmizi); font-weight: 700; }
 .yesil-yazi { color: var(--yesil); font-weight: 700; }
 .yonetici-araclari h4 { margin: 14px 0 6px; font-size: .9rem; }

@@ -2202,7 +2202,10 @@ function gorunumKurallar() {
 // Hesap site/fantezi/core.js'te (kupa*): haftalık kafa kafaya 9 kategori, 7 oyuncu sayılır, düzenli sezonun ilk 4'ü play-off.
 // Fikstür takım sırasından (no) üretilir, veritabanına bir şey yazılmaz.
 function kupaPlani() {
-  const ids = takimlar().map(t => t.id);
+  // Fikstür kura sırasından kurulur (kullanıcı 2026-12-04: eşleşmeler önceden bilinmesin); kura yoksa takım sırası
+  const tum = takimlar().map(t => t.id);
+  const kura = S.durum?.sira;
+  const ids = kura?.length === tum.length && tum.every(id => kura.includes(id)) ? [...kura] : tum;
   const son = Math.max(...(S.index?.haftalar ?? []).map(h => h.hafta), S.ayar.baslangicHaftasi + 4);
   const tk = C.kupaTakvimi(S.ayar.baslangicHaftasi, son);
   const turlar = C.kupaTurlari(ids);
@@ -2257,6 +2260,9 @@ function gorunumKupa(secilen) {
   if (!S.ayar || !S.index) return '<p class="bos">Yükleniyor…</p>';
   const baslik = `<div class="baslik-satir"><h2>🥇 ${esc(LIG.kupa.ad)}</h2><a href="#/kurallar">Kurallar ›</a></div>
     <p class="soluk kucuk ipucu">Her hafta bir rakip, 9 kategori; takımın ${LIG.kupa.sayilan} oyuncusu sayılır. İlk 4 play-off.</p>`;
+  if (!['kadro', 'sezon'].includes(asama())) {
+    return `<div class="kart">${baslik}<p class="bos">Eşleşmeler draft bitince açıklanır.</p></div>`;
+  }
   const plan = kupaPlani();
   if (asama() !== 'sezon' || !puanHaftalari().length) {
     if (asama() === 'sezon' && !S.haftalarYuklendi) eksikHaftalariTamamla();

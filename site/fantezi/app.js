@@ -2556,6 +2556,7 @@ function gorunumYonetici() {
       <label for="ay-sure">Seçim süresi (saniye)</label><input type="number" id="ay-sure" min="5" max="600" value="${S.ayar.secimSuresi}">
       ${LIG.draft ? `<label for="ay-hazirlik">Draft öncesi hazırlık (saniye, 0 = yok)</label><input type="number" id="ay-hazirlik" min="0" max="900" value="${hazirlikSuresi()}">` : ''}
       ${LIG.draft ? `<label for="ay-yedek">Yedek sayısı (As ${S.ayar.asSayisi})</label><input type="number" id="ay-yedek" min="1" max="5" value="${S.ayar.yedekSayisi}" ${a === 'kurulum' ? '' : 'disabled title="Kura çekildikten sonra değişmez"'}>` : ''}
+      ${LIG.draft && LIG.mevki ? `<label for="ay-dizilis">As dizilişi</label><select id="ay-dizilis" ${['kadro', 'sezon'].includes(a) ? 'disabled title="Draft bitince değişmez"' : ''}>${[[3, 2], [2, 3]].map(([on, ar]) => `<option value="${on}-${ar}" ${(S.ayar.asOn ?? 3) === on ? 'selected' : ''}>${on} Ön + ${ar} Arka</option>`).join('')}</select>` : ''}
       <label for="ay-hafta">Puanlamanın başlayacağı ${LIG.kisa} haftası</label><input type="number" id="ay-hafta" min="1" max="40" value="${S.ayar.baslangicHaftasi}" ${a === 'sezon' ? 'disabled' : ''}>
     </div><p><button class="btn" data-is="ayar-kaydet">Ayarları kaydet</button></p></div>`);
   const akis = [];
@@ -3344,6 +3345,16 @@ async function eylem(is, id, el) {
       if (!(yedek >= 1 && yedek <= 5)) return bildir('Yedek sayısı 1 ile 5 arasında olmalı.', true);
       if (yedek !== S.ayar.yedekSayisi && S.havuz.length < takimlar().length * (S.ayar.asSayisi + yedek)) return bildir('Havuzdaki oyuncu bu kadro boyuna yetmiyor.', true);
       if (yedek !== S.ayar.yedekSayisi) await D.yedekSayisiniKaydet(yedek);
+      // As dizilişi (kullanıcı 2026-12-04: draft sürerken 3 Ön + 2 Arka → 2 Ön + 3 Arka)
+      const dz = LIG.draft && LIG.mevki && !['kadro', 'sezon'].includes(asama()) ? deger('ay-dizilis') : '';
+      if (dz) {
+        const [on, arka] = dz.split('-').map(Number);
+        if (on !== (S.ayar.asOn ?? 3)) {
+          if (!confirm(`As dizilişi ${on} Ön + ${arka} Arka olacak. Herkesin kadrosu yeni kurala göre yeniden yerleşir. Devam edilsin mi?`)) return;
+          const k = { ...kural(), asOn: on, asArka: arka };
+          await D.mevkiDuzeniniKaydet(on, arka, ids => C.dizilisOner(ids.map(havuzBilgi), k));
+        }
+      }
       await D.ayarlariKaydet({ secimSuresi, hazirlikSuresi: hazirlik, ...(asama() === 'sezon' ? {} : { baslangicHaftasi }) });
       if (asama() !== 'sezon' && S.durum.aktifHafta !== baslangicHaftasi) await D.aktifHaftayiKaydet(baslangicHaftasi);
       return bildir('Ayarlar kaydedildi');

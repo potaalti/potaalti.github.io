@@ -1,7 +1,7 @@
 // Firestore işlemleri. Firebase modülü dışarıdan verilir (tarayıcıda CDN'den, testlerde npm'den).
 import {
   yilanSirasi, secimBilgisi, takimId, yeniKod, karistir, takasKadrolari, yerineKoy,
-  kadroTablosu, varsayilanKural, tipi, bosTip,
+  kadroTablosu, varsayilanKural, tipi, bosTip, tipAnahtari,
 } from './core.js';
 
 let F, db;
@@ -394,6 +394,33 @@ export async function yedekSayisiniKaydet(yedek) {
     tx.update(yol('lig', 'ayar'), { yedekSayisi: yedek });
     tx.set(yol('lig', 'kadroKurali'), { gecerli: kadroTablosu(k) });
     tx.update(yol('lig', 'durum'), { toplamSecim: ayar.takimSayisi * (ayar.asSayisi + yedek) });
+  });
+}
+
+// Yönetici As dizilişini değiştirir (ör. 3 Ön + 2 Arka → 2 Ön + 3 Arka; kullanıcı 2026-12-04, draft sürerken).
+// Ayar, sunucunun kadro kuralı tablosu ve her takımın As/Yedek yerleşimi tek işlemde güncellenir.
+// dizilis(idler) -> { as, yedek }: yeni kurala göre yerleşim. Kadrosu yeni kurala uymayan takım varsa hiçbir şey değişmez.
+export async function mevkiDuzeniniKaydet(asOn, asArka, dizilis) {
+  return F.runTransaction(db, async tx => {
+    const ayar = (await tx.get(yol('lig', 'ayar'))).data();
+    const d = (await tx.get(yol('lig', 'durum'))).data();
+    if (['kadro', 'sezon'].includes(d.asama)) throw new Hata('As dizilişi sadece draft bitmeden değiştirilebilir.');
+    if (asOn + asArka !== ayar.asSayisi) throw new Hata(`As ${ayar.asSayisi} kişi olmalı.`);
+    const tablo = kadroTablosu({ asOn, asArka, yedek: ayar.yedekSayisi });
+    const takimlar = (await F.getDocs(koleksiyon('takimlar'))).docs.map(x => x.id);
+    const kadrolar = [];
+    for (const tid of takimlar) {
+      const s = await tx.get(yol('kadrolar', tid));
+      if (s.exists()) kadrolar.push([tid, s.data()]);
+    }
+    const uymayan = kadrolar.filter(([, k]) => !tablo[tipAnahtari({ ...bosTip(), ...(k.tip ?? {}) })]).map(([tid]) => tid);
+    if (uymayan.length) throw new Hata(`Bu takımların kadrosu yeni kurala uymuyor: ${uymayan.join(', ')}`);
+    tx.update(yol('lig', 'ayar'), { asOn, asArka });
+    tx.set(yol('lig', 'kadroKurali'), { gecerli: tablo });
+    for (const [tid, k] of kadrolar) {
+      const y = dizilis([...(k.as ?? []), ...(k.yedek ?? [])]);
+      tx.update(yol('kadrolar', tid), { as: y.as, yedek: y.yedek });
+    }
   });
 }
 

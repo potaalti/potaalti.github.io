@@ -20,7 +20,7 @@
    "durum": "canli",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
-   "evSkor": "48",
+   "evSkor": "50",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "56",
@@ -1000,10 +1000,10 @@
    "ad": "Olivier Hanlan",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 7,
+   "vp": 9,
    "saniye": 683,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 11,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -1018,8 +1018,8 @@
     4
    ],
    "sa": [
-    1,
-    2
+    3,
+    4
    ]
   },
   "450046": {

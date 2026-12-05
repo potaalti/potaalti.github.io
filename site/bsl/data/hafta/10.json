@@ -10,7 +10,7 @@
    "evSkor": "82",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "84",
+   "depSkor": "85",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
@@ -480,10 +480,10 @@
    "ad": "Rashard Kelly",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 4,
+   "vp": 5,
    "saniye": 1686,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 10,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -498,8 +498,8 @@
     7
    ],
    "sa": [
-    5,
-    5
+    6,
+    6
    ]
   },
   "254789": {

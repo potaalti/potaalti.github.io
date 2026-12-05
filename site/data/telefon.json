@@ -1,10 +1,9 @@
 {
- "zaman": "2026-12-05T09:01:07",
- "tblDongu": false,
- "tblKayitYasi": 35268,
+ "zaman": "2026-12-05T10:08:25",
+ "tblDongu": true,
+ "tblKayitYasi": 24,
  "tblSonCommit": "2026-12-04 23:01:00 +0300 Veriler güncellendi (pc)",
  "tblKayit": [
-  "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 9: 8/8 maç bitti, 190 oyuncu",
   "  Hafta 10: 8/8 maç bitti, 189 oyuncu",
   "  Hafta 11: 8/8 maç bitti, 189 oyuncu",
@@ -28,6 +27,7 @@
   "Oyuncu rehberi: 263 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
   "=== 2026-12-04 23:13 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı."
+  "Bilgisayar çekiyor; telefon bu turu atladı.",
+  "=== 10:08 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
  ]
 }

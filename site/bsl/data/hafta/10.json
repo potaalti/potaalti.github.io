@@ -15,7 +15,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 2,
-    "saat": "08:03",
+    "saat": "08:02",
     "uzatma": false
    }
   },
@@ -402,7 +402,7 @@
    "ad": "Muhsin Yaşar",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 11,
+   "vp": 10,
    "saniye": 353,
    "mac": 1,
    "sayi": 7,
@@ -421,7 +421,7 @@
    ],
    "sa": [
     3,
-    3
+    4
    ]
   },
   "573226": {
@@ -610,11 +610,11 @@
    "ad": "Hakan Sayılı",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 0,
+   "vp": 1,
    "saniye": 249,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,

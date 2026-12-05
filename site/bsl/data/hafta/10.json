@@ -17,7 +17,7 @@
   {
    "id": 346346,
    "tarih": "2026-12-05T15:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
    "evSkor": "86",
@@ -25,12 +25,7 @@
    "depId": 265991,
    "depSkor": "91",
    "salon": "Enka Spor Salonu",
-   "yayin": "beINSports",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "yayin": "beINSports"
   },
   {
    "id": 346352,

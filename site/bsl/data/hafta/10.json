@@ -454,12 +454,12 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 19,
+   "vp": 20,
    "saniye": 1616,
    "mac": 1,
    "sayi": 22,
    "rib": 0,
-   "ast": 4,
+   "ast": 5,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -532,10 +532,10 @@
    "ad": "Steven Enoch",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 21,
+   "vp": 22,
    "saniye": 1400,
    "mac": 1,
-   "sayi": 15,
+   "sayi": 16,
    "rib": 6,
    "ast": 3,
    "tc": 0,
@@ -550,8 +550,8 @@
     9
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "228502": {

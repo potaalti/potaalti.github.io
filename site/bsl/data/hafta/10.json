@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "16",
+   "evSkor": "19",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "26",
@@ -2022,10 +2022,10 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 5,
+   "vp": 7,
    "saniye": 600,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 1,
    "ast": 0,
    "tc": 1,
@@ -2040,8 +2040,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "732657": {
@@ -2256,10 +2256,10 @@
    "ad": "Chasson Jermar Randle",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 2,
+   "vp": 3,
    "saniye": 308,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 4,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -2274,8 +2274,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "197570": {

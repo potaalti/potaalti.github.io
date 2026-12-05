@@ -15,7 +15,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 4,
-    "saat": "00:23",
+    "saat": "00:11",
     "uzatma": false
    }
   },
@@ -117,7 +117,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 25,
-   "saniye": 1837,
+   "saniye": 1849,
    "mac": 1,
    "sayi": 18,
    "rib": 2,
@@ -143,7 +143,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 11,
-   "saniye": 1317,
+   "saniye": 1330,
    "mac": 1,
    "sayi": 13,
    "rib": 4,
@@ -169,7 +169,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 10,
-   "saniye": 1566,
+   "saniye": 1579,
    "mac": 1,
    "sayi": 3,
    "rib": 8,
@@ -247,7 +247,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 14,
-   "saniye": 1316,
+   "saniye": 1328,
    "mac": 1,
    "sayi": 18,
    "rib": 1,
@@ -403,7 +403,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 18,
-   "saniye": 1264,
+   "saniye": 1277,
    "mac": 1,
    "sayi": 11,
    "rib": 6,
@@ -481,7 +481,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 8,
-   "saniye": 1867,
+   "saniye": 1879,
    "mac": 1,
    "sayi": 13,
    "rib": 2,
@@ -533,10 +533,10 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 24,
-   "saniye": 1699,
+   "saniye": 1711,
    "mac": 1,
    "sayi": 17,
-   "rib": 7,
+   "rib": 8,
    "ast": 3,
    "tc": 0,
    "blk": 0,
@@ -547,7 +547,7 @@
    ],
    "sah": [
     7,
-    9
+    10
    ],
    "sa": [
     3,
@@ -559,7 +559,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 7,
-   "saniye": 1344,
+   "saniye": 1356,
    "mac": 1,
    "sayi": 7,
    "rib": 5,
@@ -584,8 +584,8 @@
    "ad": "Xavier Munford",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 7,
-   "saniye": 1193,
+   "vp": 6,
+   "saniye": 1206,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -599,7 +599,7 @@
    ],
    "sah": [
     2,
-    5
+    6
    ],
    "sa": [
     3,
@@ -689,7 +689,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 4,
-   "saniye": 507,
+   "saniye": 519,
    "mac": 1,
    "sayi": 4,
    "rib": 0,

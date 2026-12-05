@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "8",
+   "evSkor": "13",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "7",
@@ -15,7 +15,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:02",
+    "saat": "06:23",
     "uzatma": false
    }
   },
@@ -116,44 +116,18 @@
    "ad": "Keye Van Der Vuurst",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 3,
-   "saniye": 178,
+   "vp": 7,
+   "saniye": 217,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 0,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
-   ],
-   "sah": [
     1,
     1
-   ],
-   "sa": [
-    0,
-    0
-   ]
-  },
-  "606624": {
-   "ad": "Mike Davis Jr.",
-   "takim": "ESENLER EROKSPOR",
-   "takimId": 266024,
-   "vp": 4,
-   "saniye": 178,
-   "mac": 1,
-   "sayi": 4,
-   "rib": 0,
-   "ast": 0,
-   "tc": 0,
-   "blk": 0,
-   "tk": 0,
-   "uc": [
-    0,
-    0
    ],
    "sah": [
     2,
@@ -164,15 +138,41 @@
     0
    ]
   },
+  "606624": {
+   "ad": "Mike Davis Jr.",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 6,
+   "saniye": 217,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
   "667498": {
    "ad": "James Webb Iii",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 2,
-   "saniye": 178,
+   "vp": 3,
+   "saniye": 217,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 1,
    "tc": 1,
    "blk": 0,
@@ -194,12 +194,12 @@
    "ad": "Kevin Yebo",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 3,
-   "saniye": 178,
+   "vp": 4,
+   "saniye": 217,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -221,7 +221,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 0,
-   "saniye": 178,
+   "saniye": 217,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -429,7 +429,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": -1,
-   "saniye": 178,
+   "saniye": 217,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -454,8 +454,8 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 1,
-   "saniye": 178,
+   "vp": 0,
+   "saniye": 217,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -469,7 +469,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -481,7 +481,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 1,
-   "saniye": 178,
+   "saniye": 217,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -507,7 +507,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 1,
-   "saniye": 178,
+   "saniye": 217,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -533,7 +533,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 6,
-   "saniye": 178,
+   "saniye": 217,
    "mac": 1,
    "sayi": 5,
    "rib": 0,

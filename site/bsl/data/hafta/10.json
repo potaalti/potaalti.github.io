@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "29",
+   "evSkor": "30",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "21",
@@ -223,7 +223,7 @@
    "vp": 11,
    "saniye": 686,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 11,
    "rib": 1,
    "ast": 0,
    "tc": 1,
@@ -238,8 +238,8 @@
     4
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "359434": {
@@ -350,12 +350,12 @@
    "ad": "Yunus Emre Sonsırma",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": -2,
+   "vp": -1,
    "saniye": 202,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 1,

@@ -233,7 +233,7 @@ function gununMaclari() {
   liste.sort((x, y) => x.tarih.localeCompare(y.tarih));
   const canli = liste.filter(x => x.m.durum === 'canli').length, bitti = liste.filter(x => x.m.durum === 'bitti').length;
   const ozet = liste.length ? `${liste.length} maç · ${bitti} bitti${canli ? ` · ${canli} canlı` : ''}` : '';
-  return `<div class="hafta-secici"><span></span><div class="baslik"><strong>${gun === bugun ? 'Bugün' : 'Sıradaki maç günü'} · ${esc(gunBasligi(`${gun}T12:00:00`))}</strong><small>${ozet || (yukleniyor ? 'Yükleniyor…' : 'Maç yok')}</small></div><span></span></div>
+  return `<div class="hafta-secici"><span style="visibility:hidden"></span><div class="baslik"><strong>${gun === bugun ? 'Bugün' : 'Sıradaki maç günü'} · ${esc(gunBasligi(`${gun}T12:00:00`))}</strong><small>${ozet || (yukleniyor ? 'Yükleniyor…' : 'Maç yok')}</small></div><span style="visibility:hidden"></span></div>
     ${liste.length ? `<section class="kart mac-gun">${liste.map(x => x.html()).join('')}</section>` : yukleniyor ? '<p class="bos">Yükleniyor…</p>' : '<p class="bos">Bu gün maç yok.</p>'}`;
 }
 // Ligin hafta hafta fikstürü (Maçlar sayfası ve lig sayfasındaki Fikstür sekmesi): taban, okların gittiği adres

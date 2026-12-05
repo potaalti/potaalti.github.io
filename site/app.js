@@ -164,10 +164,15 @@ function gorunum() {
 
 // ---------- Maçlar ----------
 
+// Canlı maçta hücumdaki takımın skoruna * (kullanıcı 2026-12-05: 45*-35); çeyrek arası, devre arası ve maç sonunda yok.
+// Hücum telefonun canlı betiğinin (fetch_tbf.py fiba_hucum) son güncellemesinden gelir
+const hucumIsareti = (m, taraf) => (m.durum === 'canli' && m.canliDurum?.hucum === taraf && m.canliDurum.saat && m.canliDurum.saat !== '00:00' ? '*' : '');
+const skorYazisi = (m, ayrac = ' - ') => `${m.evSkor ?? 0}${hucumIsareti(m, 'ev')}${ayrac}${m.depSkor ?? 0}${hucumIsareti(m, 'dep')}`;
+
 function macSatiri(lig, m) {
   const orta = m.durum === 'oynanmadi'
     ? `<strong>${saatYazisi(m.tarih)}</strong>${m.yayin ? `<small>${esc(m.yayin)}</small>` : ''}`
-    : `<strong>${m.evSkor ?? 0} - ${m.depSkor ?? 0}</strong><small>${m.durum === 'canli' ? `<span class="canli-yazi">${canliYazisi(m)}</span>` : 'MS'}</small>`;
+    : `<strong>${skorYazisi(m)}</strong><small>${m.durum === 'canli' ? `<span class="canli-yazi">${canliYazisi(m)}</span>` : 'MS'}</small>`;
   return `<a class="mac" href="#/mac/${lig}/${m.id}">
     <span class="${kazananSinifi(m, 'ev')}">${esc(baslik(m.ev))}</span><span class="skor">${orta}</span>
     <span class="dep ${kazananSinifi(m, 'dep')}">${esc(baslik(m.dep))}</span></a>`;
@@ -285,7 +290,7 @@ function gorunumMac(lig, id) {
   const ust = `<a class="geri" href="#/maclar/${lig}/${hafta}">‹ ${LIGLER[lig].kisa} ${hafta}. hafta maçları</a>
     <div class="kart mac-baslik"><div class="mac-takimlar">
       <a class="${kazananSinifi(m, 'ev')}" href="#/takim/${lig}/${takimAnahtari(m.ev)}">${esc(baslik(m.ev))}</a>
-      <div class="mac-skor"><strong>${m.durum === 'oynanmadi' ? '–' : `${m.evSkor ?? 0} - ${m.depSkor ?? 0}`}</strong><small>${durum}</small></div>
+      <div class="mac-skor"><strong>${m.durum === 'oynanmadi' ? '–' : skorYazisi(m)}</strong><small>${durum}</small></div>
       <a class="${kazananSinifi(m, 'dep')}" href="#/takim/${lig}/${takimAnahtari(m.dep)}">${esc(baslik(m.dep))}</a></div>
       <p class="soluk kucuk" style="margin:10px 0 0;text-align:center"><span class="lig-etiket">${LIGLER[lig].kisa}</span> ${hafta}. hafta · ${bilgi}</p></div>`;
   const yayin = macYayini(lig, m);

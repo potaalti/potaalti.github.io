@@ -23,7 +23,7 @@
    "evSkor": "16",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "20",
+   "depSkor": "21",
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
@@ -1182,10 +1182,10 @@
    "ad": "Marcquise Reed",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": -1,
+   "vp": 0,
    "saniye": 128,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -1200,8 +1200,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "776935": {

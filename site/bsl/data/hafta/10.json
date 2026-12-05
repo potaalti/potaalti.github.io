@@ -36,7 +36,7 @@
    "evSkor": "18",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "16",
+   "depSkor": "17",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
@@ -1728,10 +1728,10 @@
    "ad": "Will Cummings",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 6,
+   "vp": 7,
    "saniye": 399,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -1746,8 +1746,8 @@
     3
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "303549": {

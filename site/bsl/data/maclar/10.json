@@ -33,7 +33,7 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "24",
+   "evSkor": "27",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "29",
@@ -41,7 +41,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 2,
-    "saat": "10:00",
+    "saat": "09:16",
     "uzatma": false
    }
   },

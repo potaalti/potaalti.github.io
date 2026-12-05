@@ -41,7 +41,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 2,
-    "saat": "00:02",
+    "saat": "00:00",
     "uzatma": false
    }
   },
@@ -1364,7 +1364,7 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 9,
+   "vp": 8,
    "saniye": 1091,
    "mac": 1,
    "sayi": 6,
@@ -1379,7 +1379,7 @@
    ],
    "sah": [
     3,
-    5
+    6
    ],
    "sa": [
     0,
@@ -1495,7 +1495,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 14,
-   "saniye": 460,
+   "saniye": 461,
    "mac": 1,
    "sayi": 14,
    "rib": 0,
@@ -1599,7 +1599,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 602,
+   "saniye": 603,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1677,7 +1677,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 1,
-   "saniye": 736,
+   "saniye": 737,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -1885,7 +1885,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 9,
-   "saniye": 514,
+   "saniye": 515,
    "mac": 1,
    "sayi": 7,
    "rib": 1,

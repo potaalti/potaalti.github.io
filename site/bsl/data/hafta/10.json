@@ -38,7 +38,7 @@
    "evSkor": "95",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "93",
+   "depSkor": "94",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963388",
@@ -1892,10 +1892,10 @@
    "ad": "Ömer Can İlyasoğlu",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 13,
+   "vp": 14,
    "saniye": 1337,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 12,
    "rib": 4,
    "ast": 3,
    "tc": 1,
@@ -1910,8 +1910,8 @@
     8
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "778459": {

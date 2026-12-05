@@ -12,7 +12,8 @@
    "depId": 265994,
    "depSkor": null,
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   },
   {
    "id": 346403,
@@ -25,7 +26,8 @@
    "depId": 266027,
    "depSkor": null,
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   },
   {
    "id": 346404,
@@ -38,7 +40,8 @@
    "depId": 266176,
    "depSkor": null,
    "salon": "Ankara Spor Salonu",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   },
   {
    "id": 346405,
@@ -51,7 +54,8 @@
    "depId": 265992,
    "depSkor": null,
    "salon": "Hayri Gür Spor Salonu",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   },
   {
    "id": 346406,
@@ -64,7 +68,8 @@
    "depId": 265993,
    "depSkor": null,
    "salon": "Turkcell Basketbol Gelişim Merkezi",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   },
   {
    "id": 346407,
@@ -77,7 +82,8 @@
    "depId": 266028,
    "depSkor": null,
    "salon": "Tofaş Spor Salonu",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   },
   {
    "id": 346408,
@@ -90,7 +96,8 @@
    "depId": 266024,
    "depSkor": null,
    "salon": "Enka Spor Salonu",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   },
   {
    "id": 346409,
@@ -103,7 +110,8 @@
    "depId": 266025,
    "depSkor": null,
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
-   "yayin": ""
+   "yayin": "",
+   "fiba": null
   }
  ]
 }

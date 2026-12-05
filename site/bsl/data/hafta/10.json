@@ -46,7 +46,7 @@
   {
    "id": 346347,
    "tarih": "2026-12-05T20:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "TOFAŞ",
    "evId": 265995,
    "evSkor": "59",
@@ -55,12 +55,7 @@
    "depSkor": "68",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963389",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963389"
   },
   {
    "id": 346349,
@@ -2019,7 +2014,7 @@
    ]
   },
   "485299": {
-   "ad": "Terrell Carter Ii",
+   "ad": "Terrell Carter II",
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 15,
@@ -2149,7 +2144,7 @@
    ]
   },
   "508900": {
-   "ad": "Jamuni Mcneace",
+   "ad": "Jamuni McNeace",
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 1,
@@ -2253,7 +2248,7 @@
    ]
   },
   "790524": {
-   "ad": "Chasson Jermar Randle",
+   "ad": "CHASSON JERMAR RANDLE",
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 3,
@@ -2591,7 +2586,7 @@
    ]
   },
   "781548": {
-   "ad": "Kj Simpson",
+   "ad": "KJ Simpson",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 18,

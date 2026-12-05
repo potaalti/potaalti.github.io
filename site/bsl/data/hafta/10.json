@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "55",
+   "evSkor": "56",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "47",
@@ -171,7 +171,7 @@
    "vp": 7,
    "saniye": 943,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 3,
    "rib": 4,
    "ast": 2,
    "tc": 1,
@@ -186,20 +186,20 @@
     4
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "776570": {
    "ad": "Kevin Yebo",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 5,
+   "vp": 6,
    "saniye": 641,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
-   "ast": 3,
+   "ast": 4,
    "tc": 0,
    "blk": 0,
    "tk": 1,

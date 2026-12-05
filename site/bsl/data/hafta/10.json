@@ -10,7 +10,7 @@
    "evSkor": "76",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "79",
+   "depSkor": "81",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
@@ -532,10 +532,10 @@
    "ad": "Steven Enoch",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 22,
+   "vp": 23,
    "saniye": 1400,
    "mac": 1,
-   "sayi": 16,
+   "sayi": 17,
    "rib": 6,
    "ast": 3,
    "tc": 0,
@@ -550,8 +550,8 @@
     9
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "228502": {

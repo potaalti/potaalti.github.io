@@ -13,7 +13,7 @@
    "depSkor": "92",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": 2963386
+   "fiba": "2963386"
   },
   {
    "id": 346346,
@@ -27,7 +27,7 @@
    "depSkor": "91",
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
-   "fiba": 2963387
+   "fiba": "2963387"
   },
   {
    "id": 346352,
@@ -41,10 +41,10 @@
    "depSkor": "88",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": 2963388,
+   "fiba": "2963388",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:08",
+    "saat": "01:52",
     "uzatma": false
    }
   },
@@ -60,7 +60,7 @@
    "depSkor": null,
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
-   "fiba": 2963389
+   "fiba": "2963389"
   },
   {
    "id": 346349,
@@ -74,7 +74,7 @@
    "depSkor": null,
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
-   "fiba": 2963390
+   "fiba": "2963390"
   },
   {
    "id": 346348,
@@ -88,7 +88,7 @@
    "depSkor": null,
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": 2963391
+   "fiba": "2963391"
   },
   {
    "id": 346350,
@@ -102,7 +102,7 @@
    "depSkor": null,
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
-   "fiba": 2963392
+   "fiba": "2963392"
   },
   {
    "id": 346353,
@@ -116,7 +116,7 @@
    "depSkor": null,
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": 2963393
+   "fiba": "2963393"
   }
  ]
 }

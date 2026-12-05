@@ -10,7 +10,7 @@
    "evSkor": "84",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "88",
+   "depSkor": "90",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
@@ -480,10 +480,10 @@
    "ad": "Rashard Kelly",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 7,
+   "vp": 8,
    "saniye": 1750,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -498,8 +498,8 @@
     8
    ],
    "sa": [
-    6,
-    6
+    7,
+    7
    ]
   },
   "254789": {
@@ -584,10 +584,10 @@
    "ad": "Xavier Munford",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 6,
+   "vp": 7,
    "saniye": 1089,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 1,
    "ast": 1,
    "tc": 0,
@@ -602,8 +602,8 @@
     4
    ],
    "sa": [
-    2,
-    3
+    3,
+    4
    ]
   },
   "218536": {

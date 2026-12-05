@@ -143,7 +143,7 @@ function gorunum() {
   const lig = LIGLER[a] ? a : 'bsl';
   switch (s) {
     case undefined: return gorunumAna();
-    case 'maclar': return `<div class="dar">${gorunumMaclar(LIGLER[a] || a === 'avrupa' ? a : null, b ?? null)}</div>`;
+    case 'maclar': return `<div class="dar">${gorunumMaclar(LIGLER[a] || a === 'avrupa' || a === 'bugun' ? a : null, b ?? null)}</div>`;
     case 'mac': return `<div class="dar">${gorunumMac(lig, Number(b))}</div>`;
     case 'lig': return gorunumLig(lig, b ?? 'tablo', rota()[3]);
     case 'takim': return `<div class="dar">${gorunumTakim(lig, b)}</div>`;
@@ -169,10 +169,11 @@ function gorunum() {
 const hucumIsareti = (m, taraf) => (m.durum === 'canli' && m.canliDurum?.hucum === taraf && m.canliDurum.saat && m.canliDurum.saat !== '00:00' ? '*' : '');
 const skorYazisi = (m, ayrac = ' - ') => `${m.evSkor ?? 0}${hucumIsareti(m, 'ev')}${ayrac}${m.depSkor ?? 0}${hucumIsareti(m, 'dep')}`;
 
-function macSatiri(lig, m) {
+function macSatiri(lig, m, etiket = false) {
+  const et = etiket ? `<span class="lig-etiket">${LIGLER[lig].kisa}</span> ` : '';
   const orta = m.durum === 'oynanmadi'
-    ? `<strong>${saatYazisi(m.tarih)}</strong>${m.yayin ? `<small>${esc(m.yayin)}</small>` : ''}`
-    : `<strong>${skorYazisi(m)}</strong><small>${m.durum === 'canli' ? `<span class="canli-yazi">${canliYazisi(m)}</span>` : 'MS'}</small>`;
+    ? `<strong>${saatYazisi(m.tarih)}</strong>${m.yayin || et ? `<small>${et}${esc(m.yayin ?? '')}</small>` : ''}`
+    : `<strong>${skorYazisi(m)}</strong><small>${et}${m.durum === 'canli' ? `<span class="canli-yazi">${canliYazisi(m)}</span>` : 'MS'}</small>`;
   return `<a class="mac" href="#/mac/${lig}/${m.id}">
     <span class="${kazananSinifi(m, 'ev')}">${esc(baslik(m.ev))}</span><span class="skor">${orta}</span>
     <span class="dep ${kazananSinifi(m, 'dep')}">${esc(baslik(m.dep))}</span></a>`;
@@ -194,12 +195,46 @@ function haftaDurumu(maclar) {
   return `${bitti}/${maclar.length} maç bitti${maclar.some(m => m.durum === 'canli') ? ' · canlı maç var' : ''}`;
 }
 
+// Bugün sekmesi (kullanıcı 2026-12-05): BSL, TBL ve Avrupa'daki temsilcilerimizin günün bütün maçları tek listede, saat sırasıyla.
+// Maç günü Maçlar sayfası bununla açılır; bugün maç yoksa sıradaki maç günü gösterilir
+const bugunIso = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+const bugunMacVar = () => (S.index?.macSaatleri ?? []).some(m => m.tarih.slice(0, 10) === bugunIso());
 function gorunumMaclar(istenenLig, istenenHafta) {
-  const lig = istenenLig ?? (S.ui.sonLig || 'bsl');
+  const lig = istenenLig ?? (bugunMacVar() ? 'bugun' : S.ui.sonLig || 'bsl');
   S.ui.sonLig = lig;
-  const ligSec = `<div class="secenekler">${[...Object.entries(LIGLER).map(([l, b]) => [l, b.kisa]), ['avrupa', 'Avrupa']]
+  const ligSec = `<div class="secenekler">${[['bugun', 'Bugün'], ...Object.entries(LIGLER).map(([l, b]) => [l, b.kisa]), ['avrupa', 'Avrupa']]
     .map(([l, ad]) => `<a class="secenek ${l === lig ? 'aktif' : ''}" href="#/maclar/${l}">${ad}</a>`).join('')}</div>`;
-  return `${ligSec}${lig === 'avrupa' ? avrupaFiksturu(istenenHafta) : haftaFiksturu(lig, Number(istenenHafta) || null, `#/maclar/${lig}`)}`;
+  const icerik = lig === 'bugun' ? gununMaclari() : lig === 'avrupa' ? avrupaFiksturu(istenenHafta) : haftaFiksturu(lig, Number(istenenHafta) || null, `#/maclar/${lig}`);
+  return `${ligSec}${icerik}`;
+}
+function gununMaclari() {
+  const bugun = bugunIso();
+  const saatler = S.index?.macSaatleri ?? [];
+  // Gösterilecek gün: bugün maç varsa bugün, yoksa sıradaki maç günü (BSL / TBL)
+  const gun = saatler.some(m => m.tarih.slice(0, 10) === bugun) ? bugun
+    : saatler.map(m => m.tarih.slice(0, 10)).filter(g => g > bugun).sort()[0] ?? bugun;
+  const liste = [];
+  let yukleniyor = false;
+  for (const lig of Object.keys(LIGLER)) {
+    const b = S.index?.maclar?.[lig];
+    const haftalar = [...new Set([b?.guncel, b?.siradaki?.hafta, varsayilanHafta(lig)].filter(Boolean))];
+    for (const h of haftalar) {
+      const ml = macListesi(lig, h);
+      if (!ml) { yukleniyor = true; continue; }
+      for (const m of ml) if (m.tarih.slice(0, 10) === gun && !liste.some(x => x.m.id === m.id)) liste.push({ tarih: m.tarih, html: () => macSatiri(lig, m, true), m });
+    }
+  }
+  // Avrupa: yüklüyse o günün maçları
+  const idx = av('index');
+  for (const k of idx?.kupalar ?? []) {
+    const d = av(k.kod);
+    for (const m of d?.maclar ?? []) if (m.tarih?.slice(0, 10) === gun) liste.push({ tarih: m.tarih, html: () => avMacSatiri(k.kod, d, m, k.kisa), m });
+  }
+  liste.sort((x, y) => x.tarih.localeCompare(y.tarih));
+  const canli = liste.filter(x => x.m.durum === 'canli').length, bitti = liste.filter(x => x.m.durum === 'bitti').length;
+  const ozet = liste.length ? `${liste.length} maç · ${bitti} bitti${canli ? ` · ${canli} canlı` : ''}` : '';
+  return `<div class="hafta-secici"><span></span><div class="baslik"><strong>${gun === bugun ? 'Bugün' : 'Sıradaki maç günü'} · ${esc(gunBasligi(`${gun}T12:00:00`))}</strong><small>${ozet || (yukleniyor ? 'Yükleniyor…' : 'Maç yok')}</small></div><span></span></div>
+    ${liste.length ? `<section class="kart mac-gun">${liste.map(x => x.html()).join('')}</section>` : yukleniyor ? '<p class="bos">Yükleniyor…</p>' : '<p class="bos">Bu gün maç yok.</p>'}`;
 }
 // Ligin hafta hafta fikstürü (Maçlar sayfası ve lig sayfasındaki Fikstür sekmesi): taban, okların gittiği adres
 function haftaFiksturu(lig, istenenHafta, taban) {
@@ -2860,7 +2895,7 @@ async function canliYenile() {
   }
   if (rota()[0] === 'durum') { durumYukle(true); degisti = true; }
   // Avrupa: maç saatindeki (canlı ya da başlamak üzere) kupaların dosyası yenilenir (GitHub'da 10 dakikada bir güncellenir)
-  if (rota()[0] === 'avrupa') {
+  if (rota()[0] === 'avrupa' || (rota()[0] === 'maclar' && (rota()[1] ?? 'bugun') === 'bugun')) {
     for (const [k, v] of Object.entries(S.avrupa)) {
       if (k.includes('/') || !v?.maclar?.some(m => m.durum === 'canli' || (m.durum === 'oynanmadi' && m.tarih
         && simdi >= new Date(m.tarih).getTime() - 10 * 60000 && simdi <= new Date(m.tarih).getTime() + 3 * 3600000))) continue;

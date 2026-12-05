@@ -1996,10 +1996,10 @@
    "ad": "Yiğitcan Saybir",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 1,
+   "vp": 2,
    "saniye": 679,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 3,
    "rib": 2,
    "ast": 0,
    "tc": 0,
@@ -2014,8 +2014,8 @@
     4
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "485299": {

@@ -1,10 +1,9 @@
 {
- "zaman": "2026-12-05T19:32:59",
+ "zaman": "2026-12-05T19:41:19",
  "tblDongu": true,
- "tblKayitYasi": 20,
- "tblSonCommit": "2026-12-05 19:02:12 +0300 Veriler güncellendi (telefon)",
+ "tblKayitYasi": 65,
+ "tblSonCommit": "2026-12-05 19:39:29 +0300 TBF çökünce canlı skor durmasın: hafta/maç listeleri yedekten (cache/tbf-yedek), canlı maçlar FIBA'dan; TBF'ye o turda tekrar gidilmez",
  "tblKayit": [
-  "    response = meth(req, response)",
   "  File \"/data/data/com.termux/files/usr/lib/python3.14/urllib/request.py\", line 602, in http_response",
   "    response = self.parent.error(",
   "        'http', request, response, code, msg, hdrs)",
@@ -28,6 +27,7 @@
   "  File \"/data/data/com.termux/files/home/tbl-fantezi/fetch_tbf.py\", line 68, in api",
   "    raise RuntimeError(f\"TBF isteği başarısız: {yol} ({e})\") from e",
   "RuntimeError: TBF isteği başarısız: /League/get-league-weeks?leagueId=22215&seasonId=174 (HTTP Error 522: <none>)",
-  "HATA: TBF canlı verisi alınamadı (fetch_tbf.py)"
+  "HATA: TBF canlı verisi alınamadı (fetch_tbf.py)",
+  "=== 2026-12-05 19:40 ==="
  ]
 }

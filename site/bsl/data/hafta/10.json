@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "30",
+   "evSkor": "32",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "41",
@@ -58,7 +58,7 @@
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 3,
-    "saat": "05:40",
+    "saat": "05:11",
     "uzatma": false
    }
   },
@@ -2023,7 +2023,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 11,
-   "saniye": 988,
+   "saniye": 1017,
    "mac": 1,
    "sayi": 8,
    "rib": 4,
@@ -2074,12 +2074,12 @@
    "ad": "Efe Postel",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 7,
-   "saniye": 1000,
+   "vp": 8,
+   "saniye": 1029,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
-   "ast": 1,
+   "ast": 2,
    "tc": 1,
    "blk": 0,
    "tk": 0,
@@ -2100,10 +2100,10 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": -3,
-   "saniye": 978,
+   "vp": -1,
+   "saniye": 1007,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -2114,8 +2114,8 @@
     0
    ],
    "sah": [
-    0,
-    7
+    1,
+    8
    ],
    "sa": [
     0,
@@ -2126,13 +2126,13 @@
    "ad": "Sadık Kabaca",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 10,
-   "saniye": 852,
+   "vp": 11,
+   "saniye": 881,
    "mac": 1,
    "sayi": 7,
    "rib": 5,
    "ast": 1,
-   "tc": 0,
+   "tc": 1,
    "blk": 1,
    "tk": 1,
    "uc": [
@@ -2179,7 +2179,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": -1,
-   "saniye": 667,
+   "saniye": 696,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -2309,7 +2309,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 11,
-   "saniye": 888,
+   "saniye": 917,
    "mac": 1,
    "sayi": 10,
    "rib": 2,
@@ -2334,8 +2334,8 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 5,
-   "saniye": 1092,
+   "vp": 4,
+   "saniye": 1121,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -2345,11 +2345,11 @@
    "tk": 1,
    "uc": [
     2,
-    2
+    3
    ],
    "sah": [
     2,
-    4
+    5
    ],
    "sa": [
     0,
@@ -2387,14 +2387,14 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 10,
-   "saniye": 1021,
+   "saniye": 1050,
    "mac": 1,
    "sayi": 6,
-   "rib": 5,
+   "rib": 6,
    "ast": 2,
    "tc": 2,
    "blk": 0,
-   "tk": 2,
+   "tk": 3,
    "uc": [
     0,
     3
@@ -2413,7 +2413,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 6,
-   "saniye": 864,
+   "saniye": 893,
    "mac": 1,
    "sayi": 3,
    "rib": 4,
@@ -2595,7 +2595,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 8,
-   "saniye": 755,
+   "saniye": 784,
    "mac": 1,
    "sayi": 5,
    "rib": 3,

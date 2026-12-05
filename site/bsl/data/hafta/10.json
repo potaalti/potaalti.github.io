@@ -15,7 +15,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 4,
-    "saat": "09:41",
+    "saat": "09:40",
     "uzatma": false
    }
   },
@@ -220,8 +220,8 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 19,
-   "saniye": 1408,
+   "vp": 18,
+   "saniye": 1410,
    "mac": 1,
    "sayi": 16,
    "rib": 3,
@@ -231,11 +231,11 @@
    "tk": 1,
    "uc": [
     3,
-    3
+    4
    ],
    "sah": [
     6,
-    6
+    7
    ],
    "sa": [
     1,
@@ -247,7 +247,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 6,
-   "saniye": 758,
+   "saniye": 760,
    "mac": 1,
    "sayi": 9,
    "rib": 0,
@@ -273,7 +273,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 3,
-   "saniye": 705,
+   "saniye": 707,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -299,10 +299,10 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 0,
-   "saniye": 105,
+   "saniye": 107,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -313,7 +313,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -403,7 +403,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 17,
-   "saniye": 1042,
+   "saniye": 1044,
    "mac": 1,
    "sayi": 11,
    "rib": 5,
@@ -429,7 +429,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 16,
-   "saniye": 1255,
+   "saniye": 1257,
    "mac": 1,
    "sayi": 12,
    "rib": 2,
@@ -481,7 +481,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 4,
-   "saniye": 1310,
+   "saniye": 1312,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -533,7 +533,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 17,
-   "saniye": 1142,
+   "saniye": 1144,
    "mac": 1,
    "sayi": 13,
    "rib": 4,
@@ -559,7 +559,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 6,
-   "saniye": 786,
+   "saniye": 788,
    "mac": 1,
    "sayi": 4,
    "rib": 4,
@@ -585,7 +585,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 5,
-   "saniye": 802,
+   "saniye": 804,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -714,11 +714,11 @@
    "ad": "Cyril Langevine",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 6,
+   "vp": 7,
    "saniye": 677,
    "mac": 1,
    "sayi": 2,
-   "rib": 6,
+   "rib": 7,
    "ast": 0,
    "tc": 0,
    "blk": 0,

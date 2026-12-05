@@ -33,7 +33,7 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "18",
+   "evSkor": "19",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "22",
@@ -41,7 +41,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 1,
-    "saat": "02:20",
+    "saat": "01:49",
     "uzatma": false
    }
   },
@@ -1365,7 +1365,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 482,
+   "saniye": 491,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1391,7 +1391,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 1,
-   "saniye": 482,
+   "saniye": 491,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -1416,11 +1416,11 @@
    "ad": "John Meeks",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 7,
-   "saniye": 482,
+   "vp": 8,
+   "saniye": 491,
    "mac": 1,
-   "sayi": 5,
-   "rib": 0,
+   "sayi": 6,
+   "rib": 1,
    "ast": 4,
    "tc": 0,
    "blk": 0,
@@ -1434,16 +1434,16 @@
     3
    ],
    "sa": [
-    3,
-    3
+    4,
+    5
    ]
   },
   "411597": {
    "ad": "Isaiah Miles",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 5,
-   "saniye": 482,
+   "vp": 4,
+   "saniye": 491,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -1453,11 +1453,11 @@
    "tk": 0,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     2,
-    2
+    3
    ],
    "sa": [
     0,
@@ -1651,7 +1651,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 83,
+   "saniye": 92,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1703,7 +1703,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 2,
-   "saniye": 482,
+   "saniye": 491,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1806,8 +1806,8 @@
    "ad": "Micheal Moore",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
-   "saniye": 83,
+   "vp": -1,
+   "saniye": 92,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1817,11 +1817,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -1885,7 +1885,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 4,
-   "saniye": 83,
+   "saniye": 92,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -1910,11 +1910,11 @@
    "ad": "Warren Washington",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 2,
-   "saniye": 83,
+   "vp": 3,
+   "saniye": 92,
    "mac": 1,
    "sayi": 2,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1963,7 +1963,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 83,
+   "saniye": 92,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

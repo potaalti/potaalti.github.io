@@ -58,7 +58,7 @@
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 2,
-    "saat": "04:34",
+    "saat": "03:45",
     "uzatma": false
    }
   },
@@ -1996,8 +1996,8 @@
    "ad": "Yiğitcan Saybir",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": -2,
-   "saniye": 404,
+   "vp": -3,
+   "saniye": 455,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2007,11 +2007,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    2
+    3
    ],
    "sa": [
     0,
@@ -2022,11 +2022,11 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 10,
-   "saniye": 678,
+   "vp": 11,
+   "saniye": 729,
    "mac": 1,
    "sayi": 8,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -2049,7 +2049,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 1,
-   "saniye": 317,
+   "saniye": 368,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -2075,7 +2075,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 4,
-   "saniye": 483,
+   "saniye": 534,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -2257,7 +2257,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 2,
-   "saniye": 386,
+   "saniye": 437,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -2334,11 +2334,11 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 1,
-   "saniye": 682,
+   "vp": 2,
+   "saniye": 733,
    "mac": 1,
    "sayi": 3,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2386,8 +2386,8 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 8,
-   "saniye": 486,
+   "vp": 7,
+   "saniye": 537,
    "mac": 1,
    "sayi": 6,
    "rib": 3,
@@ -2397,11 +2397,11 @@
    "tk": 1,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     3,
-    5
+    6
    ],
    "sa": [
     0,
@@ -2413,7 +2413,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 5,
-   "saniye": 347,
+   "saniye": 398,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -2569,7 +2569,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 2,
-   "saniye": 522,
+   "saniye": 573,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -2595,7 +2595,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 8,
-   "saniye": 656,
+   "saniye": 707,
    "mac": 1,
    "sayi": 5,
    "rib": 3,

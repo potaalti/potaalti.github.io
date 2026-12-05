@@ -666,6 +666,14 @@ export async function kayitDuzelt({ takim, secim, eski, yeni }) {
 
 // Kadro düzeltme (config: kadroDuzelt): takımın o haftaki As/Yedek dizilişi, son değişiklik hiç yapılmamış gibi geri kurulur;
 // hareket/bildirim yok, hak düşmez. Yalnız kadro hâlâ 'eski' dizilişteyse uygulanır
+// Hareket silme (config: hareketSil): verilen hareket kayıtları bir kez silinir (yönetici)
+export async function hareketSil(id) {
+  const ref = yol('hareketler', id);
+  if (!(await F.getDoc(ref)).exists()) return false;
+  await F.deleteDoc(ref);
+  return true;
+}
+
 export async function kadroDuzelt({ takim, hafta, eski, yeni }) {
   const ayni = (a, b) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
   return F.runTransaction(db, async tx => {

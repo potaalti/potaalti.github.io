@@ -3706,6 +3706,11 @@ function beklemeleriEsitle() {
     S.beklemeYazilan.add(`kd-${kd.yeni.id}`);
     D.kayitDuzelt(kd).then(y => console.log('kayitDuzelt', kd.yeni.id, y)).catch(e => console.warn(e));
   }
+  for (const id of LIG.hareketSil ?? []) {
+    if (S.beklemeYazilan.has(`hs-${id}`)) continue;
+    S.beklemeYazilan.add(`hs-${id}`);
+    D.hareketSil(id).then(y => console.log('hareketSil', id, y)).catch(e => console.warn(e));
+  }
   for (const kd of LIG.kadroDuzelt ?? []) {
     if (S.beklemeYazilan.has(`kad-${kd.takim}-${kd.hafta}`)) continue;
     S.beklemeYazilan.add(`kad-${kd.takim}-${kd.hafta}`);

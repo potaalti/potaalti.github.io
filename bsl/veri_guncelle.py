@@ -55,7 +55,18 @@ STAT_LISTELERI = (("homeTopFive", "ev"), ("homeBenchPlayers", "ev"),
                   ("awayTopFive", "dep"), ("awayBenchPlayers", "dep"))
 
 
+# TBF sitesi çöktüğünde (2026-12-05, HTTP 522) canlı skor durmasın: ilk başarısız istekten sonra TBF'ye o turda
+# tekrar gidilmez; fikstür sitedeki son veriden (data/maclar) okunur, başlamış maçlar FIBA'dan izlenir.
+TBF_KAPALI = False
+# Sitedeki eski maç kayıtlarında FIBA numarası yok (2026-12-05'te fiba alanı eklendi); 10. haftanınkiler elle
+FIBA_YEDEK = {346351: 2963386, 346346: 2963387, 346352: 2963388, 346347: 2963389,
+              346349: 2963390, 346348: 2963391, 346350: 2963392, 346353: 2963393}
+
+
 def api(yol, deneme=3):
+    global TBF_KAPALI
+    if TBF_KAPALI:
+        raise RuntimeError(f"TBF kapalı: {yol}")
     for i in range(deneme):
         try:
             req = urllib.request.Request(API + yol, headers=HEADERS)
@@ -65,6 +76,7 @@ def api(yol, deneme=3):
             return veri["data"]
         except Exception as e:  # noqa: BLE001 - ağ hatalarında yeniden dene
             if i == deneme - 1:
+                TBF_KAPALI = True
                 raise RuntimeError(f"TBF isteği başarısız: {yol} ({e})") from e
             time.sleep(2 * (i + 1))
 
@@ -102,6 +114,8 @@ def onbellekli(ad, yol, sakla):
     cache_yol = CACHE / ad
     if cache_yol.exists():
         return json.loads(cache_yol.read_text(encoding="utf-8"))
+    if TBF_KAPALI:
+        return None
     veri = api(yol)
     if sakla(veri):
         json_yaz(cache_yol, veri)
@@ -111,6 +125,11 @@ def onbellekli(ad, yol, sakla):
 def hafta_maclari(hafta, guncel):
     """Haftanın maç listesi; bütün maçları bitmiş geçmiş haftalar önbellekten okunur."""
     yol = f"/Match/get-all-matches-for-filter?ActivityId={LIG_ID}&WeekFilter={hafta}&Page=1&PageSize=-1"
+    if TBF_KAPALI:
+        cache_yol = CACHE / f"hafta-{hafta}.json"
+        if hafta < guncel and cache_yol.exists():
+            return json.loads(cache_yol.read_text(encoding="utf-8")) or []
+        return site_yedegi(hafta)
     if hafta >= guncel:
         return api(yol) or []
     return onbellekli(f"hafta-{hafta}.json", yol,
@@ -132,8 +151,34 @@ def kategori_ekle(k, o):
         k[alan] = [eski[0] + sum(n(a) for a in isabet), eski[1] + sum(n(a) for a in deneme)]
 
 
+def site_yedegi(hafta):
+    """TBF kapalıyken haftanın maç listesi sitedeki son veriden, TBF biçiminde."""
+    yol = DATA / "maclar" / f"{hafta}.json"
+    if not yol.exists():
+        return []
+    durumlar = {"bitti": DURUM_BITTI, "oynanmadi": DURUM_OYNANMADI}
+    return [{"matchId": m["id"], "matchDate": m["tarih"], "matchStatusId": durumlar.get(m["durum"], 2),
+             "homeTeam": {"name": m["ev"], "id": m["evId"], "score": m.get("evSkor")},
+             "awayTeam": {"name": m["dep"], "id": m["depId"], "score": m.get("depSkor")},
+             "salonAdi": m.get("salon"), "broadcastChannel": m.get("yayin"),
+             "genuisId": m.get("fiba") or FIBA_YEDEK.get(m["id"])}
+            for m in json.loads(yol.read_text(encoding="utf-8"))["maclar"]]
+
+
+def tbf_haftalari():
+    """Sezonun haftaları; TBF kapalıysa sitedeki son index.json'dan."""
+    try:
+        return api(f"/League/get-league-weeks?leagueId={LIG_ID}&seasonId={SEZON_ID}")
+    except RuntimeError as e:
+        index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
+        print(f"TBF'ye ulaşılamıyor ({e}); fikstür sitedeki son veriden, canlı skor FIBA'dan")
+        return [{"sezon_Hafta": h["hafta"], "isCurrentWeek": h["hafta"] == index["guncelHafta"]} for h in index["haftalar"]]
+
+
 def mac_istatistik(mac_id, bitti):
     yol = f"/Match/mac-istatistik?matchId={mac_id}"
+    if TBF_KAPALI and not bitti:
+        return {}
     if not bitti:
         return api(yol) or {}
     # TBF maçı "bitti" yapıp istatistikleri birkaç dakika geç yayınlayabiliyor: boş veriyi saklama
@@ -192,6 +237,19 @@ def fiba_istatistik(d, mac, kimlik):
     return stat, str(d["tm"]["1"].get("score", 0)), str(d["tm"]["2"].get("score", 0)), durum
 
 
+def fiba_takimlari_tutuyor(d, mac):
+    """FIBA'daki ev ve deplasman adı maçın takımlarıyla en az bir ortak ayırt edici kelime (4+ harf, spor/basketbol gibi genel
+    kelimeler sayılmaz) paylaşıyor mu (TBF kapalıyken FIBA numarası tahminle verilmiş olabilir)."""
+    genel = {"spor", "basket", "basketbol", "belediye", "belediyesi", "belediyespor", "buyuksehir", "kulubu", "gelisim", "genclik"}
+    kelime = lambda ad: {k for k in ad_anahtari(ad).split() if len(k) >= 4 and k not in genel}  # noqa: E731
+    tm = d.get("tm") or {}
+    return all(kelime((tm.get(n) or {}).get("name", "")) & kelime(mac[t]) for n, t in (("1", "ev"), ("2", "dep")))
+
+
+def basladi(tarih):
+    return not tarih.endswith("T00:00:00") and datetime.fromisoformat(tarih) <= datetime.now(TURKIYE).replace(tzinfo=None)
+
+
 def mac_saatinde(tarih, simdi=None):
     """Maç başlamak üzere ya da oynanıyor/kesinleşmedi mi (başlamadan 10 dk önce - 6 saat sonra)."""
     if tarih.endswith("T00:00:00"):  # TBF saati belli olmayan maçı 00:00 verir
@@ -222,7 +280,7 @@ def mac_kaydi(m):
         "id": m["matchId"], "tarih": m["matchDate"], "durum": durum_adi(m["matchStatusId"]),
         "ev": takim_adi(m["homeTeam"]["name"]), "evId": m["homeTeam"]["id"], "evSkor": m["homeTeam"]["score"] or None,
         "dep": takim_adi(m["awayTeam"]["name"]), "depId": m["awayTeam"]["id"], "depSkor": m["awayTeam"]["score"] or None,
-        "salon": m.get("salonAdi"), "yayin": m.get("broadcastChannel"),
+        "salon": m.get("salonAdi"), "yayin": m.get("broadcastChannel"), "fiba": m.get("genuisId"),
     }
 
 
@@ -306,7 +364,7 @@ def main():
 
 def guncelle(akilli):
     print(f"{datetime.now(TURKIYE):%d.%m.%Y %H:%M} {'maç saati güncellemesi' if akilli else 'tam güncelleme'}")
-    tbf_haftalar = api(f"/League/get-league-weeks?leagueId={LIG_ID}&seasonId={SEZON_ID}")
+    tbf_haftalar = tbf_haftalari()
     tum = sorted(int(h["sezon_Hafta"]) for h in tbf_haftalar)
     guncel = next((int(h["sezon_Hafta"]) for h in tbf_haftalar if h["isCurrentWeek"]), 1)
     print(f"Güncel BSL haftası: {guncel}")
@@ -316,7 +374,7 @@ def guncelle(akilli):
         onceki_index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
     onceki_takvim = {h["hafta"]: h for h in onceki_index.get("haftalar", [])}
     # Maç saati güncellemesinde TBF kadroları yeniden çekilmez (günde 2 tam güncelleme yeter)
-    if akilli and (DATA / "oyuncular.json").exists():
+    if (akilli or TBF_KAPALI) and (DATA / "oyuncular.json").exists():
         rehber = {o["id"]: o for o in json.loads((DATA / "oyuncular.json").read_text(encoding="utf-8")) if o.get("aktif")}
     else:
         rehber = kadrolar()
@@ -340,12 +398,20 @@ def guncelle(akilli):
         oyuncular = {}
         for mac, m in zip(maclar, ham):
             stat = None
-            # Başlamış ama TBF'de henüz bitmemiş maç: canlı veri FIBA LiveStats'ten
-            if mac["durum"] != "bitti" and m.get("genuisId") and mac_saatinde(mac["tarih"]):
+            # Başlamış ama TBF'de henüz bitmemiş maç: canlı veri FIBA LiveStats'ten. TBF kapalıyken başlamış her maç
+            # (istatistiği önbellekte olmayan bitmiş maç da) FIBA'dan okunur
+            fiba = m.get("genuisId") and (
+                (mac["durum"] != "bitti" and mac_saatinde(mac["tarih"]))
+                or (TBF_KAPALI and basladi(mac["tarih"])
+                    and not (mac["durum"] == "bitti" and (CACHE / f"mac-{mac['id']}.json").exists())))
+            if fiba:
                 d = fiba_canli(m["genuisId"])
-                if d and fiba_basladi(d):
+                if d and fiba_basladi(d) and TBF_KAPALI and not fiba_takimlari_tutuyor(d, mac):
+                    print(f"  FIBA {m['genuisId']} bu maç değil ({mac['ev']} - {mac['dep']}), atlandı")
+                elif d and fiba_basladi(d):
                     stat, ev, dep, durum = fiba_istatistik(d, mac, kimlik)
-                    mac.update(durum="canli", evSkor=ev, depSkor=dep, canliDurum=durum)
+                    if mac["durum"] != "bitti":
+                        mac.update(durum="canli", evSkor=ev, depSkor=dep, canliDurum=durum)
             if stat is None:
                 if mac["durum"] == "oynanmadi":
                     continue
@@ -400,7 +466,7 @@ def guncelle(akilli):
         o["astOrt"] = round(s["ast"] / s["mac"], 1) if s and s["mac"] else 0
 
     liste = sorted(rehber.values(), key=lambda o: (-o["vpOrt"], -o["mac"], o["ad"]))
-    if eski and not akilli:
+    if eski and not akilli and not TBF_KAPALI:
         kadro_hareketleri(eski, rehber)
     json_yaz(DATA / "oyuncular.json", liste)
     json_yaz(DATA / "index.json", {

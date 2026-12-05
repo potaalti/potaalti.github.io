@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "2",
+   "evSkor": "4",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "5",
@@ -58,7 +58,7 @@
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:17",
+    "saat": "07:05",
     "uzatma": false
    }
   },
@@ -1996,8 +1996,8 @@
    "ad": "Yiğitcan Saybir",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 103,
+   "vp": -1,
+   "saniye": 184,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2011,7 +2011,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2023,7 +2023,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 3,
-   "saniye": 103,
+   "saniye": 184,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2049,7 +2049,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": -1,
-   "saniye": 103,
+   "saniye": 184,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2074,11 +2074,11 @@
    "ad": "Efe Postel",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 103,
+   "vp": 3,
+   "saniye": 184,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
+   "sayi": 2,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2088,8 +2088,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -2101,7 +2101,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 103,
+   "saniye": 184,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2308,8 +2308,8 @@
    "ad": "Jerome Robinson Jr.",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 3,
-   "saniye": 103,
+   "vp": 2,
+   "saniye": 184,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -2323,7 +2323,7 @@
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -2335,7 +2335,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": -1,
-   "saniye": 103,
+   "saniye": 184,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2360,11 +2360,11 @@
    "ad": "Aleksej Nikolic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 1,
-   "saniye": 103,
+   "vp": 2,
+   "saniye": 184,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -2386,11 +2386,11 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 2,
-   "saniye": 103,
+   "vp": 3,
+   "saniye": 184,
    "mac": 1,
    "sayi": 2,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -2413,13 +2413,13 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 1,
-   "saniye": 103,
+   "saniye": 184,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
@@ -2427,7 +2427,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,

@@ -17,15 +17,20 @@
   {
    "id": 346346,
    "tarih": "2026-12-05T15:30:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
-   "evSkor": null,
+   "evSkor": "2",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Enka Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:40",
+    "uzatma": false
+   }
   },
   {
    "id": 346352,

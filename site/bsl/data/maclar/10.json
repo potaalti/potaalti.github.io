@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "17",
+   "evSkor": "21",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "12",
@@ -15,7 +15,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 1,
-    "saat": "03:15",
+    "saat": "02:12",
     "uzatma": false
    }
   },

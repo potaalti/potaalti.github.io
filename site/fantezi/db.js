@@ -637,6 +637,33 @@ export async function yoneticiOyuncuDegistir(tid, birak, al, hafta) {
   });
 }
 
+// Kayıt düzeltme (config: kayitDuzelt): draft seçimindeki oyuncu baştan değiştirilmiş gibi yazılır; hareket/bildirim yok,
+// kadro geçmişinde de eski oyuncunun yerine yeni oyuncu geçer (değişiklik geçmiş haftalardan itibaren geçerli olur)
+export async function kayitDuzelt({ takim, secim, eski, yeni }) {
+  return F.runTransaction(db, async tx => {
+    const kRef = yol('kadrolar', takim), sRef = yol('secimler', String(secim));
+    const k = (await tx.get(kRef)).data();
+    const s = (await tx.get(sRef)).data();
+    const bekleme = await tx.get(yol('bekleme', yeni.id));
+    if (!k || !s || s.oyuncu !== eski || ![...k.as, ...k.yedek].includes(eski)) return false;
+    if ((await tx.get(yol('alinan', yeni.id))).exists()) return false;
+    const degis = l => l.map(p => (p === eski ? yeni.id : p));
+    const eskiTip = tipi(s.mevki, s.turk), yeniTip = tipi(yeni.mevki, yeni.turk);
+    const tip = { ...k.tip, [eskiTip]: k.tip[eskiTip] - 1 };
+    tip[yeniTip] = (tip[yeniTip] ?? 0) + 1;
+    tx.update(kRef, { as: degis(k.as), yedek: degis(k.yedek), tip,
+      gecmis: (k.gecmis ?? []).map(g => ({ ...g, as: degis(g.as), yedek: degis(g.yedek) })) });
+    tx.update(sRef, { oyuncu: yeni.id, ad: yeni.ad, bslTakim: yeni.bslTakim, turk: !!yeni.turk, mevki: yeni.mevki });
+    tx.delete(yol('alinan', eski));
+    tx.set(yol('alinan', yeni.id), { takim, secim });
+    if (bekleme.exists()) {
+      tx.set(yol('bekleme', eski), { zaman: bekleme.data().zaman });
+      tx.delete(yol('bekleme', yeni.id));
+    }
+    return true;
+  });
+}
+
 // As/Yedek dizilişini doğrudan kurar (hak kullanılmaz)
 export async function yoneticiDizilis(tid, as, yedek, hafta) {
   return F.runTransaction(db, async tx => {

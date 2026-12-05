@@ -3701,6 +3701,11 @@ function beklemeleriEsitle() {
       .then(() => bildir(`Geri alındı: ${oyuncu(ga.al).ad} ${takimAdi(ga.takim)} takımına döndü, ${oyuncu(ga.birak).ad} boşa çıktı`))
       .catch(hataGoster);
   }
+  for (const kd of LIG.kayitDuzelt ?? []) {
+    if (S.beklemeYazilan.has(`kd-${kd.yeni.id}`)) continue;
+    S.beklemeYazilan.add(`kd-${kd.yeni.id}`);
+    D.kayitDuzelt(kd).then(y => console.log('kayitDuzelt', kd.yeni.id, y)).catch(e => console.warn(e));
+  }
   // Toplu talep: boştaki her oyuncunun talep süresi transfer açılışında biter (talepler korunur; süre yalnızca uzatılır).
   // Lisansı yeni çıkan oyuncu kendi 24 saatini doldurur (TBL'deki gibi), sonra boştaysa o da toplu talebe girer
   if (topluTalepAcik() && S.ayar && Object.keys(S.kadrolar).length) {

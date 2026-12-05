@@ -49,16 +49,16 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "4",
+   "evSkor": "7",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "5",
+   "depSkor": "7",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:05",
+    "saat": "06:34",
     "uzatma": false
    }
   },

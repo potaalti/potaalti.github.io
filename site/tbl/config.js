@@ -31,7 +31,5 @@ export const lig = {
   vedaEdenler: ['777504'], // Christian Alexander Bradford (Balıkesir) -> yerine Tavian Dunn-Martin
   // Tek seferlik istisna: Alp Karahan'ın talep süresi 31 Ekim 17:35'te biter (önce 15:35'e indirildi, sonra 2 saat uzatıldı); kurayı
   // kazanan onu bu hafta (TBL 9. hafta) kullanır. Sadece talep süresi baslangic'taki zamanlardan biriyle duruyorsa uygulanır.
-  kadroDuzelt: [{ takim: 't03', hafta: 14, eski: { as: ['665900', '510615', '214552', '117624', '196982'], yedek: ['222696', '55533'] },
-    yeni: { as: ['665900', '510615', '214552', '117624', '222696'], yedek: ['196982', '55533'] } }],
   talepIstisnalari: { 123649: { baslangic: ['2026-10-31T10:35:14.455Z', '2026-10-30T12:35:14.455Z'], bitis: '2026-10-31T14:35:14.455Z', hafta: 9 } },
 };

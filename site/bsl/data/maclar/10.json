@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "45",
+   "evSkor": "47",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "54",
@@ -58,7 +58,7 @@
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 4,
-    "saat": "06:59",
+    "saat": "06:23",
     "uzatma": false
    }
   },

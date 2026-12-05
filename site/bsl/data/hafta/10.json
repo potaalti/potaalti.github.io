@@ -49,16 +49,16 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "19",
+   "evSkor": "21",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "26",
+   "depSkor": "28",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 2,
-    "saat": "05:31",
+    "saat": "04:34",
     "uzatma": false
    }
   },
@@ -1997,7 +1997,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": -2,
-   "saniye": 348,
+   "saniye": 404,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2022,11 +2022,11 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 7,
-   "saniye": 622,
+   "vp": 10,
+   "saniye": 678,
    "mac": 1,
-   "sayi": 6,
-   "rib": 1,
+   "sayi": 8,
+   "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -2036,8 +2036,8 @@
     0
    ],
    "sah": [
-    2,
-    2
+    3,
+    3
    ],
    "sa": [
     2,
@@ -2048,8 +2048,8 @@
    "ad": "Mantas Rubstavicius",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 2,
-   "saniye": 261,
+   "vp": 1,
+   "saniye": 317,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -2063,7 +2063,7 @@
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -2075,7 +2075,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 4,
-   "saniye": 427,
+   "saniye": 483,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -2256,8 +2256,8 @@
    "ad": "Chasson Jermar Randle",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 3,
-   "saniye": 330,
+   "vp": 2,
+   "saniye": 386,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -2271,7 +2271,7 @@
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     1,
@@ -2335,7 +2335,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 1,
-   "saniye": 626,
+   "saniye": 682,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -2387,7 +2387,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 8,
-   "saniye": 430,
+   "saniye": 486,
    "mac": 1,
    "sayi": 6,
    "rib": 3,
@@ -2412,11 +2412,11 @@
    "ad": "Oumar Ballo",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 1,
-   "saniye": 291,
+   "vp": 5,
+   "saniye": 347,
    "mac": 1,
-   "sayi": 0,
-   "rib": 1,
+   "sayi": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 1,
@@ -2426,8 +2426,8 @@
     0
    ],
    "sah": [
-    0,
-    1
+    1,
+    2
    ],
    "sa": [
     0,
@@ -2568,11 +2568,11 @@
    "ad": "Dyshawn Pierre",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 3,
-   "saniye": 466,
+   "vp": 2,
+   "saniye": 522,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2594,8 +2594,8 @@
    "ad": "Kj Simpson",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 9,
-   "saniye": 600,
+   "vp": 8,
+   "saniye": 656,
    "mac": 1,
    "sayi": 5,
    "rib": 3,
@@ -2609,7 +2609,7 @@
    ],
    "sah": [
     2,
-    3
+    4
    ],
    "sa": [
     1,

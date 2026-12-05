@@ -4905,9 +4905,9 @@
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/d9713276-10fa-4c99-b4e0-65bac34b608e_6264.jpg",
   "boy": null,
-  "mevkiTahmini": "on",
+  "mevkiTahmini": "arka",
   "ribOrt": 0.5,
-  "astOrt": 0.0
+  "astOrt": 0.5
  },
  {
   "id": "404462",

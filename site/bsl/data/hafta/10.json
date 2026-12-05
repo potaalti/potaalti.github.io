@@ -10,7 +10,7 @@
    "evSkor": "82",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "83",
+   "depSkor": "84",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
@@ -428,12 +428,12 @@
    "ad": "Briante Weber",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 21,
+   "vp": 22,
    "saniye": 1631,
    "mac": 1,
    "sayi": 14,
    "rib": 3,
-   "ast": 6,
+   "ast": 7,
    "tc": 1,
    "blk": 0,
    "tk": 2,
@@ -480,10 +480,10 @@
    "ad": "Rashard Kelly",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 3,
+   "vp": 4,
    "saniye": 1686,
    "mac": 1,
-   "sayi": 8,
+   "sayi": 9,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -498,8 +498,8 @@
     7
    ],
    "sa": [
-    4,
-    4
+    5,
+    5
    ]
   },
   "254789": {

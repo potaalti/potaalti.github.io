@@ -10,12 +10,12 @@
    "evSkor": "84",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "86",
+   "depSkor": "88",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:50",
+    "saat": "02:21",
     "uzatma": false
    }
   },
@@ -117,7 +117,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 23,
-   "saniye": 1690,
+   "saniye": 1719,
    "mac": 1,
    "sayi": 16,
    "rib": 2,
@@ -169,7 +169,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 7,
-   "saniye": 1420,
+   "saniye": 1449,
    "mac": 1,
    "sayi": 3,
    "rib": 5,
@@ -221,7 +221,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 20,
-   "saniye": 1819,
+   "saniye": 1848,
    "mac": 1,
    "sayi": 19,
    "rib": 4,
@@ -246,8 +246,8 @@
    "ad": "Errick Mccollum",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 14,
-   "saniye": 1169,
+   "vp": 13,
+   "saniye": 1198,
    "mac": 1,
    "sayi": 15,
    "rib": 1,
@@ -257,11 +257,11 @@
    "tk": 2,
    "uc": [
     2,
-    6
+    7
    ],
    "sah": [
     6,
-    12
+    13
    ],
    "sa": [
     1,
@@ -299,7 +299,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 516,
+   "saniye": 545,
    "mac": 1,
    "sayi": 2,
    "rib": 4,
@@ -428,11 +428,11 @@
    "ad": "Briante Weber",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 22,
-   "saniye": 1666,
+   "vp": 23,
+   "saniye": 1695,
    "mac": 1,
    "sayi": 15,
-   "rib": 3,
+   "rib": 4,
    "ast": 7,
    "tc": 1,
    "blk": 0,
@@ -480,10 +480,10 @@
    "ad": "Rashard Kelly",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 5,
-   "saniye": 1721,
+   "vp": 7,
+   "saniye": 1750,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 12,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -494,8 +494,8 @@
     2
    ],
    "sah": [
-    2,
-    7
+    3,
+    8
    ],
    "sa": [
     6,
@@ -533,7 +533,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 23,
-   "saniye": 1553,
+   "saniye": 1582,
    "mac": 1,
    "sayi": 17,
    "rib": 6,
@@ -559,7 +559,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 8,
-   "saniye": 1197,
+   "saniye": 1226,
    "mac": 1,
    "sayi": 7,
    "rib": 5,
@@ -585,7 +585,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 7,
-   "saniye": 1060,
+   "saniye": 1089,
    "mac": 1,
    "sayi": 7,
    "rib": 1,

@@ -23,7 +23,7 @@
    "evSkor": "12",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "17",
+   "depSkor": "18",
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
@@ -1156,10 +1156,10 @@
    "ad": "Kenan Sipahi",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 3,
+   "vp": 4,
    "saniye": 346,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 3,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -1174,8 +1174,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "609095": {

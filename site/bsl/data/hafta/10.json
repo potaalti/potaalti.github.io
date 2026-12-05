@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "32",
+   "evSkor": "34",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "41",
@@ -58,7 +58,7 @@
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:55",
+    "saat": "03:57",
     "uzatma": false
    }
   },
@@ -2075,7 +2075,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 8,
-   "saniye": 1049,
+   "saniye": 1103,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
@@ -2101,7 +2101,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": -1,
-   "saniye": 1027,
+   "saniye": 1081,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -2127,7 +2127,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 12,
-   "saniye": 901,
+   "saniye": 955,
    "mac": 1,
    "sayi": 7,
    "rib": 6,
@@ -2153,7 +2153,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 267,
+   "saniye": 321,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2178,10 +2178,10 @@
    "ad": "Zach Nutall",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": -1,
-   "saniye": 716,
+   "vp": 1,
+   "saniye": 770,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -2192,8 +2192,8 @@
     1
    ],
    "sah": [
-    1,
-    5
+    2,
+    6
    ],
    "sa": [
     0,
@@ -2308,8 +2308,8 @@
    "ad": "Jerome Robinson Jr.",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 11,
-   "saniye": 937,
+   "vp": 10,
+   "saniye": 991,
    "mac": 1,
    "sayi": 10,
    "rib": 2,
@@ -2319,11 +2319,11 @@
    "tk": 0,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     4,
-    6
+    7
    ],
    "sa": [
     1,
@@ -2334,11 +2334,11 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 3,
-   "saniye": 1141,
+   "vp": 4,
+   "saniye": 1195,
    "mac": 1,
    "sayi": 6,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2387,7 +2387,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 10,
-   "saniye": 1070,
+   "saniye": 1124,
    "mac": 1,
    "sayi": 6,
    "rib": 6,
@@ -2491,7 +2491,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 3,
-   "saniye": 598,
+   "saniye": 652,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -2595,7 +2595,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 8,
-   "saniye": 804,
+   "saniye": 858,
    "mac": 1,
    "sayi": 5,
    "rib": 3,

@@ -23,12 +23,12 @@
    "evSkor": "59",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "62",
+   "depSkor": "65",
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 3,
-    "saat": "03:17",
+    "saat": "02:09",
     "uzatma": false
    }
   },
@@ -766,11 +766,11 @@
    "ad": "Keandre Cook",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 5,
-   "saniye": 954,
+   "vp": 6,
+   "saniye": 1022,
    "mac": 1,
    "sayi": 5,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 1,
    "blk": 0,
@@ -793,14 +793,14 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 13,
-   "saniye": 878,
+   "saniye": 946,
    "mac": 1,
    "sayi": 12,
-   "rib": 0,
+   "rib": 1,
    "ast": 1,
    "tc": 1,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     0,
     0
@@ -818,8 +818,8 @@
    "ad": "Max Abmas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 1,
-   "saniye": 608,
+   "vp": 0,
+   "saniye": 676,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -833,7 +833,7 @@
    ],
    "sah": [
     1,
-    4
+    5
    ],
    "sa": [
     0,
@@ -845,7 +845,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 14,
-   "saniye": 1297,
+   "saniye": 1365,
    "mac": 1,
    "sayi": 11,
    "rib": 2,
@@ -922,8 +922,8 @@
    "ad": "Vrenz Bleijenbergh",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 8,
-   "saniye": 877,
+   "vp": 7,
+   "saniye": 945,
    "mac": 1,
    "sayi": 0,
    "rib": 5,
@@ -937,7 +937,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -1182,13 +1182,13 @@
    "ad": "Marcquise Reed",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 2,
-   "saniye": 551,
+   "vp": 3,
+   "saniye": 619,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
    "ast": 1,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -1208,22 +1208,22 @@
    "ad": "Aleksa Avramovic",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 2,
-   "saniye": 374,
+   "vp": 5,
+   "saniye": 442,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 0,
    "ast": 0,
    "tc": 1,
    "blk": 1,
    "tk": 1,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    1,
-    2
+    2,
+    3
    ],
    "sa": [
     0,
@@ -1261,11 +1261,11 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 3,
-   "saniye": 608,
+   "saniye": 676,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -1275,7 +1275,7 @@
    ],
    "sah": [
     3,
-    7
+    8
    ],
    "sa": [
     0,
@@ -1286,14 +1286,14 @@
    "ad": "Furkan Haltalı",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 4,
-   "saniye": 362,
+   "vp": 5,
+   "saniye": 430,
    "mac": 1,
    "sayi": 0,
    "rib": 4,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
@@ -1338,11 +1338,11 @@
    "ad": "Mateusz Ponitka",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 5,
-   "saniye": 1024,
+   "vp": 6,
+   "saniye": 1092,
    "mac": 1,
    "sayi": 5,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 2,
    "blk": 0,

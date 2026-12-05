@@ -20,7 +20,7 @@
    "durum": "canli",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
-   "evSkor": "57",
+   "evSkor": "59",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "62",
@@ -740,12 +740,12 @@
    "ad": "Khyri Thomas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 8,
+   "vp": 9,
    "saniye": 1282,
    "mac": 1,
    "sayi": 8,
    "rib": 2,
-   "ast": 4,
+   "ast": 5,
    "tc": 1,
    "blk": 0,
    "tk": 2,
@@ -792,10 +792,10 @@
    "ad": "Chris Horton",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 11,
+   "vp": 13,
    "saniye": 878,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 12,
    "rib": 0,
    "ast": 1,
    "tc": 1,
@@ -810,8 +810,8 @@
     5
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "778246": {

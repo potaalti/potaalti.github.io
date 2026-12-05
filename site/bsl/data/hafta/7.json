@@ -12,7 +12,8 @@
    "depId": 265993,
    "depSkor": "78",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948630"
   },
   {
    "id": 346324,
@@ -25,7 +26,8 @@
    "depId": 268222,
    "depSkor": "82",
    "salon": "Ankara Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948631"
   },
   {
    "id": 346325,
@@ -38,7 +40,8 @@
    "depId": 266048,
    "depSkor": "91",
    "salon": "Hayri Gür Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948632"
   },
   {
    "id": 346329,
@@ -51,7 +54,8 @@
    "depId": 266025,
    "depSkor": "78",
    "salon": "Tofaş Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948633"
   },
   {
    "id": 346322,
@@ -64,7 +68,8 @@
    "depId": 266028,
    "depSkor": "86",
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948634"
   },
   {
    "id": 346326,
@@ -77,7 +82,8 @@
    "depId": 265995,
    "depSkor": "93",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948635"
   },
   {
    "id": 346323,
@@ -90,7 +96,8 @@
    "depId": 266024,
    "depSkor": "81",
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948636"
   },
   {
    "id": 346328,
@@ -103,7 +110,8 @@
    "depId": 265992,
    "depSkor": "83",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948637"
   }
  ],
  "oyuncular": {
@@ -2500,7 +2508,7 @@
    ]
   },
   "785063": {
-   "ad": "DWIGHT HARLAN POWELL",
+   "ad": "Dwight Powell",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 12,
@@ -3748,7 +3756,7 @@
    ]
   },
   "732657": {
-   "ad": "MANTAS RUBSTAVICIUS",
+   "ad": "Mantas Rubstavicius",
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 8,

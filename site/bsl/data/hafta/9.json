@@ -12,7 +12,8 @@
    "depId": 266028,
    "depSkor": "79",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948646"
   },
   {
    "id": 346340,
@@ -25,7 +26,8 @@
    "depId": 265995,
    "depSkor": "78",
    "salon": "Ankara Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948647"
   },
   {
    "id": 346338,
@@ -38,7 +40,8 @@
    "depId": 268222,
    "depSkor": "78",
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948648"
   },
   {
    "id": 346344,
@@ -51,7 +54,8 @@
    "depId": 265993,
    "depSkor": "89",
    "salon": "Tofaş Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948649"
   },
   {
    "id": 346342,
@@ -64,7 +68,8 @@
    "depId": 266024,
    "depSkor": "78",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948650"
   },
   {
    "id": 346341,
@@ -77,7 +82,8 @@
    "depId": 265990,
    "depSkor": "77",
    "salon": "Hayri Gür Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948651"
   },
   {
    "id": 346339,
@@ -90,7 +96,8 @@
    "depId": 266048,
    "depSkor": "64",
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948652"
   },
   {
    "id": 346345,
@@ -103,7 +110,8 @@
    "depId": 266025,
    "depSkor": "88",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2948653"
   }
  ],
  "oyuncular": {

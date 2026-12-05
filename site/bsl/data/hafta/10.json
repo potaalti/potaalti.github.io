@@ -12,7 +12,8 @@
    "depId": 266027,
    "depSkor": "92",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963386
   },
   {
    "id": 346346,
@@ -25,7 +26,8 @@
    "depId": 265991,
    "depSkor": "91",
    "salon": "Enka Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963387
   },
   {
    "id": 346352,
@@ -33,15 +35,16 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "50",
+   "evSkor": "81",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "54",
+   "depSkor": "82",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
+   "fiba": 2963388,
    "canliDurum": {
-    "periyot": 2,
-    "saat": "00:00",
+    "periyot": 4,
+    "saat": "05:54",
     "uzatma": false
    }
   },
@@ -56,7 +59,8 @@
    "depId": 266026,
    "depSkor": null,
    "salon": "Tofaş Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963389
   },
   {
    "id": 346349,
@@ -69,7 +73,8 @@
    "depId": 266029,
    "depSkor": null,
    "salon": "Ülker Spor ve Etkinlik Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963390
   },
   {
    "id": 346348,
@@ -82,7 +87,8 @@
    "depId": 266030,
    "depSkor": null,
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963391
   },
   {
    "id": 346350,
@@ -95,7 +101,8 @@
    "depId": 265994,
    "depSkor": null,
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963392
   },
   {
    "id": 346353,
@@ -108,7 +115,8 @@
    "depId": 265992,
    "depSkor": null,
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963393
   }
  ],
  "oyuncular": {
@@ -1364,22 +1372,22 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 8,
-   "saniye": 1091,
+   "vp": 28,
+   "saniye": 1861,
    "mac": 1,
-   "sayi": 6,
-   "rib": 2,
-   "ast": 5,
-   "tc": 0,
+   "sayi": 19,
+   "rib": 5,
+   "ast": 8,
+   "tc": 2,
    "blk": 0,
-   "tk": 2,
+   "tk": 3,
    "uc": [
-    0,
-    1
+    3,
+    4
    ],
    "sah": [
-    3,
-    6
+    8,
+    11
    ],
    "sa": [
     0,
@@ -1390,22 +1398,22 @@
    "ad": "Victor Bailey Jr.",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 6,
-   "saniye": 690,
+   "vp": 3,
+   "saniye": 1100,
    "mac": 1,
    "sayi": 9,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 1,
    "uc": [
     1,
-    4
+    6
    ],
    "sah": [
     2,
-    5
+    9
    ],
    "sa": [
     4,
@@ -1416,48 +1424,48 @@
    "ad": "John Meeks",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 8,
-   "saniye": 830,
+   "vp": 13,
+   "saniye": 1676,
    "mac": 1,
-   "sayi": 8,
-   "rib": 2,
+   "sayi": 18,
+   "rib": 3,
    "ast": 4,
    "tc": 0,
    "blk": 0,
    "tk": 1,
    "uc": [
     0,
-    3
-   ],
-   "sah": [
-    1,
     5
    ],
+   "sah": [
+    2,
+    12
+   ],
    "sa": [
-    6,
-    7
+    14,
+    15
    ]
   },
   "411597": {
    "ad": "Isaiah Miles",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 4,
-   "saniye": 861,
+   "vp": 6,
+   "saniye": 1707,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 11,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    1,
-    2
+    2,
+    6
    ],
    "sah": [
-    2,
-    3
+    4,
+    8
    ],
    "sa": [
     1,
@@ -1468,34 +1476,34 @@
    "ad": "Mahir Ağva",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 11,
-   "saniye": 803,
+   "vp": 13,
+   "saniye": 1649,
    "mac": 1,
-   "sayi": 6,
-   "rib": 5,
+   "sayi": 9,
+   "rib": 6,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
-   "tk": 0,
+   "blk": 1,
+   "tk": 2,
    "uc": [
     2,
     2
    ],
    "sah": [
-    2,
-    2
+    3,
+    4
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "779011": {
    "ad": "Jhonathan Dunn",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 14,
-   "saniye": 461,
+   "vp": 13,
+   "saniye": 543,
    "mac": 1,
    "sayi": 14,
    "rib": 0,
@@ -1505,11 +1513,11 @@
    "tk": 0,
    "uc": [
     4,
-    4
+    5
    ],
    "sah": [
     5,
-    6
+    7
    ],
    "sa": [
     0,
@@ -1598,13 +1606,13 @@
    "ad": "Ty  Brewer",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
-   "saniye": 603,
+   "vp": 4,
+   "saniye": 1033,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
-   "ast": 1,
-   "tc": 0,
+   "rib": 3,
+   "ast": 2,
+   "tc": 1,
    "blk": 1,
    "tk": 0,
    "uc": [
@@ -1676,22 +1684,22 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 1,
-   "saniye": 737,
+   "vp": 8,
+   "saniye": 1583,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 13,
    "rib": 1,
    "ast": 0,
-   "tc": 0,
+   "tc": 2,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
-    1,
-    1
+    3,
+    5
    ],
    "sah": [
-    2,
-    5
+    5,
+    10
    ],
    "sa": [
     0,
@@ -1702,63 +1710,63 @@
    "ad": "Brandon Taylor",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 14,
-   "saniye": 1032,
+   "vp": 22,
+   "saniye": 1641,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 18,
    "rib": 1,
-   "ast": 4,
-   "tc": 1,
+   "ast": 6,
+   "tc": 2,
    "blk": 0,
-   "tk": 0,
+   "tk": 2,
    "uc": [
-    1,
-    1
+    3,
+    5
    ],
    "sah": [
-    3,
-    4
+    6,
+    9
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "411169": {
    "ad": "Will Cummings",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 16,
-   "saniye": 999,
+   "vp": 17,
+   "saniye": 1643,
    "mac": 1,
-   "sayi": 9,
-   "rib": 2,
-   "ast": 7,
+   "sayi": 10,
+   "rib": 3,
+   "ast": 12,
    "tc": 1,
    "blk": 0,
-   "tk": 1,
+   "tk": 3,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     2,
-    4
+    7
    ],
    "sa": [
-    5,
-    5
+    6,
+    7
    ]
   },
   "303549": {
    "ad": "Buğra Çal",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 7,
-   "saniye": 688,
+   "vp": 10,
+   "saniye": 1026,
    "mac": 1,
    "sayi": 8,
-   "rib": 1,
+   "rib": 4,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -1780,11 +1788,11 @@
    "ad": "Martynas Sajus",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 9,
-   "saniye": 688,
+   "vp": 14,
+   "saniye": 1136,
    "mac": 1,
-   "sayi": 6,
-   "rib": 3,
+   "sayi": 11,
+   "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -1794,26 +1802,26 @@
     0
    ],
    "sah": [
-    2,
-    2
+    4,
+    4
    ],
    "sa": [
-    2,
-    3
+    3,
+    5
    ]
   },
   "736260": {
    "ad": "Micheal Moore",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 5,
-   "saniye": 482,
+   "vp": 6,
+   "saniye": 820,
    "mac": 1,
    "sayi": 6,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     2,
@@ -1821,7 +1829,7 @@
    ],
    "sah": [
     2,
-    4
+    5
    ],
    "sa": [
     0,
@@ -1884,22 +1892,22 @@
    "ad": "Ömer Can İlyasoğlu",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 9,
-   "saniye": 515,
+   "vp": 11,
+   "saniye": 1099,
    "mac": 1,
-   "sayi": 7,
-   "rib": 1,
-   "ast": 2,
+   "sayi": 10,
+   "rib": 3,
+   "ast": 3,
    "tc": 1,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
-    1,
-    2
+    2,
+    6
    ],
    "sah": [
-    3,
-    4
+    4,
+    8
    ],
    "sa": [
     0,
@@ -1910,22 +1918,22 @@
    "ad": "Warren Washington",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 9,
-   "saniye": 512,
+   "vp": 16,
+   "saniye": 910,
    "mac": 1,
-   "sayi": 4,
-   "rib": 6,
+   "sayi": 6,
+   "rib": 10,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
     0
    ],
    "sah": [
-    2,
-    3
+    3,
+    4
    ],
    "sa": [
     0,
@@ -1963,7 +1971,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": -1,
-   "saniye": 347,
+   "saniye": 372,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

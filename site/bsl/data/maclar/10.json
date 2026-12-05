@@ -12,7 +12,8 @@
    "depId": 266027,
    "depSkor": "92",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963386
   },
   {
    "id": 346346,
@@ -25,7 +26,8 @@
    "depId": 265991,
    "depSkor": "91",
    "salon": "Enka Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963387
   },
   {
    "id": 346352,
@@ -33,15 +35,16 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "50",
+   "evSkor": "81",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "54",
+   "depSkor": "82",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
+   "fiba": 2963388,
    "canliDurum": {
-    "periyot": 2,
-    "saat": "00:00",
+    "periyot": 4,
+    "saat": "05:54",
     "uzatma": false
    }
   },
@@ -56,7 +59,8 @@
    "depId": 266026,
    "depSkor": null,
    "salon": "Tofaş Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963389
   },
   {
    "id": 346349,
@@ -69,7 +73,8 @@
    "depId": 266029,
    "depSkor": null,
    "salon": "Ülker Spor ve Etkinlik Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963390
   },
   {
    "id": 346348,
@@ -82,7 +87,8 @@
    "depId": 266030,
    "depSkor": null,
    "salon": "Sinan Erdem Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963391
   },
   {
    "id": 346350,
@@ -95,7 +101,8 @@
    "depId": 265994,
    "depSkor": null,
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963392
   },
   {
    "id": 346353,
@@ -108,7 +115,8 @@
    "depId": 265992,
    "depSkor": null,
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": 2963393
   }
  ]
 }

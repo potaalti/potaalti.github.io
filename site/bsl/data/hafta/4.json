@@ -12,7 +12,8 @@
    "depId": 265994,
    "depSkor": "79",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939271"
   },
   {
    "id": 346300,
@@ -25,7 +26,8 @@
    "depId": 266030,
    "depSkor": "66",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939366"
   },
   {
    "id": 346298,
@@ -38,7 +40,8 @@
    "depId": 265991,
    "depSkor": "90",
    "salon": "Tofaş Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939390"
   },
   {
    "id": 346303,
@@ -51,7 +54,8 @@
    "depId": 265995,
    "depSkor": "71",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939429"
   },
   {
    "id": 346301,
@@ -64,7 +68,8 @@
    "depId": 266029,
    "depSkor": "75",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939483"
   },
   {
    "id": 346304,
@@ -77,7 +82,8 @@
    "depId": 266048,
    "depSkor": "82",
    "salon": "Ülker Spor ve Etkinlik Salonu",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939522"
   },
   {
    "id": 346299,
@@ -90,7 +96,8 @@
    "depId": 266026,
    "depSkor": "80",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939551"
   },
   {
    "id": 346302,
@@ -103,7 +110,8 @@
    "depId": 265990,
    "depSkor": "70",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
-   "yayin": "beINSports"
+   "yayin": "beINSports",
+   "fiba": "2939554"
   }
  ],
  "oyuncular": {

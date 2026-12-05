@@ -52,7 +52,7 @@
    "evSkor": "49",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "58",
+   "depSkor": "60",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963389",
@@ -2594,10 +2594,10 @@
    "ad": "Kj Simpson",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 13,
+   "vp": 15,
    "saniye": 1390,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 9,
    "rib": 4,
    "ast": 5,
    "tc": 2,
@@ -2612,8 +2612,8 @@
     7
    ],
    "sa": [
-    3,
-    3
+    5,
+    5
    ]
   }
  }

@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "30",
+   "evSkor": "31",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "21",
@@ -402,10 +402,10 @@
    "ad": "Muhsin Yaşar",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 10,
+   "vp": 11,
    "saniye": 353,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 3,
    "ast": 1,
    "tc": 0,
@@ -420,8 +420,8 @@
     2
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "573226": {

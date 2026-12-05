@@ -23,7 +23,7 @@
    "evSkor": "16",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "21",
+   "depSkor": "23",
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
@@ -1338,10 +1338,10 @@
    "ad": "Mateusz Ponitka",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
+   "vp": 2,
    "saniye": 157,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -1356,8 +1356,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   }
  }

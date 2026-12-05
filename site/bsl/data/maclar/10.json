@@ -7,15 +7,15 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "4",
+   "evSkor": "6",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "2",
+   "depSkor": "4",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:53",
+    "saat": "08:03",
     "uzatma": false
    }
   },

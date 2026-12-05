@@ -36,12 +36,12 @@
    "evSkor": "22",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "24",
+   "depSkor": "27",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 1,
-    "saat": "01:10",
+    "saat": "00:18",
     "uzatma": false
    }
   },
@@ -1390,8 +1390,8 @@
    "ad": "Victor Bailey Jr.",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 4,
-   "saniye": 530,
+   "vp": 3,
+   "saniye": 581,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -1401,11 +1401,11 @@
    "tk": 0,
    "uc": [
     1,
-    3
+    4
    ],
    "sah": [
     1,
-    3
+    4
    ],
    "sa": [
     2,
@@ -1417,7 +1417,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 7,
-   "saniye": 530,
+   "saniye": 581,
    "mac": 1,
    "sayi": 6,
    "rib": 1,
@@ -1495,7 +1495,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 39,
+   "saniye": 90,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1547,7 +1547,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 2,
-   "saniye": 39,
+   "saniye": 90,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1651,7 +1651,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 131,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1703,7 +1703,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 2,
-   "saniye": 530,
+   "saniye": 581,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1807,7 +1807,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": -1,
-   "saniye": 131,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1884,22 +1884,22 @@
    "ad": "Ömer Can İlyasoğlu",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 5,
-   "saniye": 131,
+   "vp": 8,
+   "saniye": 182,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 1,
    "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
-   ],
-   "sah": [
     1,
     1
+   ],
+   "sah": [
+    2,
+    2
    ],
    "sa": [
     0,
@@ -1910,11 +1910,11 @@
    "ad": "Warren Washington",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 6,
-   "saniye": 131,
+   "vp": 7,
+   "saniye": 182,
    "mac": 1,
    "sayi": 4,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1963,7 +1963,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 131,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

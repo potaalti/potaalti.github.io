@@ -52,13 +52,13 @@
    "evSkor": "21",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "30",
+   "depSkor": "33",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963389",
    "canliDurum": {
     "periyot": 2,
-    "saat": "03:35",
+    "saat": "03:18",
     "uzatma": false
    }
   },
@@ -1997,7 +1997,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": -3,
-   "saniye": 464,
+   "saniye": 481,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2049,7 +2049,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 1,
-   "saniye": 377,
+   "saniye": 394,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -2075,7 +2075,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 4,
-   "saniye": 543,
+   "saniye": 560,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -2100,8 +2100,8 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": -1,
-   "saniye": 503,
+   "vp": -2,
+   "saniye": 520,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2115,7 +2115,7 @@
    ],
    "sah": [
     0,
-    3
+    4
    ],
    "sa": [
     0,
@@ -2127,7 +2127,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 6,
-   "saniye": 377,
+   "saniye": 394,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -2308,10 +2308,10 @@
    "ad": "Jerome Robinson Jr.",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 3,
-   "saniye": 413,
+   "vp": 6,
+   "saniye": 430,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 8,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -2322,12 +2322,12 @@
     2
    ],
    "sah": [
-    2,
-    4
+    3,
+    5
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "250129": {
@@ -2335,7 +2335,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 2,
-   "saniye": 742,
+   "saniye": 759,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -2361,7 +2361,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 2,
-   "saniye": 279,
+   "saniye": 296,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2386,12 +2386,12 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 7,
-   "saniye": 546,
+   "vp": 9,
+   "saniye": 563,
    "mac": 1,
    "sayi": 6,
-   "rib": 3,
-   "ast": 0,
+   "rib": 4,
+   "ast": 1,
    "tc": 2,
    "blk": 0,
    "tk": 1,
@@ -2413,7 +2413,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 5,
-   "saniye": 407,
+   "saniye": 424,
    "mac": 1,
    "sayi": 2,
    "rib": 3,

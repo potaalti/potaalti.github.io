@@ -563,3 +563,14 @@ body.kamera-2 .ye-yan { padding-bottom: calc(2 * 19vw * 9 / 16 + 3.4vh); }
 /* Boştakiler: talip olan takımlar ve talip sayısı (2026-12-05) */
 .talipler { display: block; font-size: 12px; font-weight: 600; color: var(--turuncu); margin-top: 2px; }
 .rozet.talip-sayisi { background: var(--turuncu); color: #fff; text-decoration: none; }
+/* Kupa maç sayfası ve box score (2026-12-05) */
+.kupa-skor { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 6px 0 4px; font-size: 1.05rem; }
+.kupa-skor b { font-size: 1.8rem; white-space: nowrap; }
+.kupa-skor span:last-child { text-align: right; }
+.kupa-skor .kazanan { font-weight: 800; }
+.kupa-kutu td, .kupa-kutu th { white-space: nowrap; padding: 6px 7px; }
+.kupa-kutu tr.sayilmadi td { opacity: .45; }
+.kupa-kutu tr.toplam td { font-weight: 700; border-top: 2px solid var(--cizgi); }
+.kupa-durum { font-weight: 500; margin-top: 2px; }
+.gizli-menu summary { cursor: pointer; padding: 6px 2px; }
+

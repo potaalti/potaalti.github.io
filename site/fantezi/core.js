@@ -463,8 +463,8 @@ export function kupaTablosu(idler, haftaSonuclari) {
       if (y) { y[fark < 0 ? 'g' : fark > 0 ? 'm' : 'b'] += 1; y.son.push(fark < 0 ? 'G' : fark > 0 ? 'M' : 'B'); }
     }
   }
-  // Puan: kazanılan her kategori 1 puan (kullanıcı 2026-12-04); eşitlikte maç galibiyeti, sonra az maç mağlubiyeti
-  const liste = [...t.values()].sort((x, y) => y.kg - x.kg || y.g - x.g || x.m - y.m);
+  // Puan: kazanılan her kategori 1 puan (kullanıcı 2026-12-04); eşitlikte maç galibiyeti, sonra beraberlik (2026-12-05), sonra az mağlubiyet
+  const liste = [...t.values()].sort((x, y) => y.kg - x.kg || y.g - x.g || y.b - x.b || x.m - y.m);
   liste.forEach((x, i) => { x.puan = x.kg; x.sira = i + 1; });
   return liste;
 }

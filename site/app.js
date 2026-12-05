@@ -105,14 +105,8 @@ function menuCiz() {
   // Telefonun alt menüsü 5 düğme (kullanıcı 2026-12-04): Avrupa ve Yayın ana sayfadan ve yan menüden açılır
   $('#alt-menu').innerHTML = MENU.filter(([y]) => y !== 'yayin').map(bag).join('');
 }
-// Fantezi düğmesi (kullanıcı 2026-12-04): son girilen fantezi ligi (fantezi/app.js yazar), yoksa giriş yapılan lig, yoksa ligler sayfası
+// Fantezi düğmesi her zaman lig seçimine (BSL / TBL) gider (kullanıcı 2026-12-05)
 function fanteziAdresi() {
-  try {
-    const son = localStorage.getItem('potaAltiSonFantezi');
-    if (['bsl', 'tbl'].includes(son)) return `${son}/`;
-    const girilen = ['bsl', 'tbl'].filter(l => localStorage.getItem(`potaAltiTakimim-${l}`));
-    if (girilen.length) return `${girilen[0]}/`;
-  } catch { /* gizli pencere */ }
   return '#/fantezi';
 }
 

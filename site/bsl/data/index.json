@@ -1,5 +1,5 @@
 {
- "guncelHafta": 9,
+ "guncelHafta": 10,
  "haftalar": [
   {
    "hafta": 1,
@@ -182,5 +182,5 @@
    "bitti": false
   }
  ],
- "guncelleme": "2026-12-05T12:14:45+00:00"
+ "guncelleme": "2026-12-05T12:15:17+00:00"
 }

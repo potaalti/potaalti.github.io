@@ -4,7 +4,7 @@
   {
    "id": 346351,
    "tarih": "2026-12-05T13:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
    "evSkor": "89",
@@ -12,12 +12,7 @@
    "depId": 266027,
    "depSkor": "92",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
-   "yayin": "beINSports",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "yayin": "beINSports"
   },
   {
    "id": 346346,
@@ -113,7 +108,7 @@
  ],
  "oyuncular": {
   "470574": {
-   "ad": "Keye Van Der Vuurst",
+   "ad": "Keye Van der Vuurst",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 25,
@@ -165,7 +160,7 @@
    ]
   },
   "667498": {
-   "ad": "James Webb Iii",
+   "ad": "James Webb III",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 9,
@@ -243,7 +238,7 @@
    ]
   },
   "359434": {
-   "ad": "Errick Mccollum",
+   "ad": "Errick McCollum",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 14,
@@ -481,7 +476,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 11,
-   "saniye": 1891,
+   "saniye": 1890,
    "mac": 1,
    "sayi": 15,
    "rib": 2,

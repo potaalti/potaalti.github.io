@@ -4,7 +4,7 @@
   {
    "id": 346351,
    "tarih": "2026-12-05T13:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
    "evSkor": "89",
@@ -12,12 +12,7 @@
    "depId": 266027,
    "depSkor": "92",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
-   "yayin": "beINSports",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "yayin": "beINSports"
   },
   {
    "id": 346346,

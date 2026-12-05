@@ -756,7 +756,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 3.3,
-  "astOrt": 4.2
+  "astOrt": 4.3
  },
  {
   "id": "779255",
@@ -2008,7 +2008,7 @@
   "foto": "https://tbf.org.tr/res/b67dcc06-3560-4dec-b373-7136b1b0d76d_karyaka_0002_3.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 0.3,
+  "ribOrt": 0.7,
   "astOrt": 1.3
  },
  {
@@ -2481,8 +2481,8 @@
   "foto": "https://tbf.org.tr/res/9e62c1b3-185e-4792-8ae2-9c20dd8948e6_karyaka_0004_1.webp",
   "boy": 196,
   "mevkiTahmini": "on",
-  "ribOrt": 3.6,
-  "astOrt": 0.8
+  "ribOrt": 3.2,
+  "astOrt": 0.7
  },
  {
   "id": "54659",

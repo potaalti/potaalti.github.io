@@ -23,12 +23,12 @@
    "evSkor": "72",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "83",
+   "depSkor": "84",
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 4,
-    "saat": "03:41",
+    "saat": "03:31",
     "uzatma": false
    }
   },
@@ -741,7 +741,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 8,
-   "saniye": 1633,
+   "saniye": 1643,
    "mac": 1,
    "sayi": 8,
    "rib": 4,
@@ -819,9 +819,9 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 4,
-   "saniye": 1047,
+   "saniye": 1057,
    "mac": 1,
-   "sayi": 8,
+   "sayi": 9,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -836,8 +836,8 @@
     7
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "310250": {
@@ -845,7 +845,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 16,
-   "saniye": 1653,
+   "saniye": 1663,
    "mac": 1,
    "sayi": 12,
    "rib": 3,
@@ -923,7 +923,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 6,
-   "saniye": 1239,
+   "saniye": 1249,
    "mac": 1,
    "sayi": 1,
    "rib": 6,
@@ -1001,7 +1001,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 18,
-   "saniye": 1259,
+   "saniye": 1269,
    "mac": 1,
    "sayi": 17,
    "rib": 3,
@@ -1052,10 +1052,10 @@
    "ad": "Malachi Flynn",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 16,
-   "saniye": 1285,
+   "vp": 17,
+   "saniye": 1295,
    "mac": 1,
-   "sayi": 18,
+   "sayi": 19,
    "rib": 0,
    "ast": 4,
    "tc": 0,
@@ -1070,8 +1070,8 @@
     12
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "776656": {
@@ -1079,7 +1079,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 8,
-   "saniye": 1064,
+   "saniye": 1074,
    "mac": 1,
    "sayi": 5,
    "rib": 4,
@@ -1131,7 +1131,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 18,
-   "saniye": 1278,
+   "saniye": 1288,
    "mac": 1,
    "sayi": 10,
    "rib": 9,
@@ -1209,7 +1209,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 6,
-   "saniye": 950,
+   "saniye": 960,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -1339,7 +1339,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 6,
-   "saniye": 1152,
+   "saniye": 1162,
    "mac": 1,
    "sayi": 5,
    "rib": 2,

@@ -10,7 +10,7 @@
    "evSkor": "79",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "81",
+   "depSkor": "83",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
@@ -454,10 +454,10 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 20,
+   "vp": 22,
    "saniye": 1681,
    "mac": 1,
-   "sayi": 22,
+   "sayi": 24,
    "rib": 0,
    "ast": 5,
    "tc": 0,
@@ -472,8 +472,8 @@
     14
    ],
    "sa": [
-    2,
-    3
+    4,
+    5
    ]
   },
   "500079": {

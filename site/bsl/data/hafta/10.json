@@ -32,7 +32,7 @@
   {
    "id": 346352,
    "tarih": "2026-12-05T18:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
    "evSkor": "96",
@@ -41,12 +41,7 @@
    "depSkor": "94",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963388",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963388"
   },
   {
    "id": 346347,

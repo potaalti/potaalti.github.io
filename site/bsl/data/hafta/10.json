@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "64",
+   "evSkor": "66",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "68",
@@ -15,7 +15,7 @@
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 3,
-    "saat": "01:47",
+    "saat": "01:26",
     "uzatma": false
    }
   },
@@ -142,10 +142,10 @@
    "ad": "Mike Davis Jr.",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 9,
-   "saniye": 1093,
+   "vp": 11,
+   "saniye": 1114,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 13,
    "rib": 3,
    "ast": 3,
    "tc": 0,
@@ -156,8 +156,8 @@
     4
    ],
    "sah": [
-    5,
-    10
+    6,
+    11
    ],
    "sa": [
     0,
@@ -221,7 +221,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 19,
-   "saniye": 1347,
+   "saniye": 1368,
    "mac": 1,
    "sayi": 16,
    "rib": 3,
@@ -246,13 +246,13 @@
    "ad": "Errick Mccollum",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 1,
-   "saniye": 632,
+   "vp": 4,
+   "saniye": 653,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 6,
    "rib": 0,
-   "ast": 2,
-   "tc": 0,
+   "ast": 3,
+   "tc": 1,
    "blk": 0,
    "tk": 2,
    "uc": [
@@ -264,8 +264,8 @@
     6
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "502518": {
@@ -273,7 +273,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 3,
-   "saniye": 579,
+   "saniye": 600,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -403,7 +403,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 17,
-   "saniye": 1002,
+   "saniye": 1023,
    "mac": 1,
    "sayi": 11,
    "rib": 5,
@@ -455,7 +455,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 19,
-   "saniye": 1474,
+   "saniye": 1495,
    "mac": 1,
    "sayi": 22,
    "rib": 0,
@@ -481,7 +481,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 3,
-   "saniye": 1222,
+   "saniye": 1243,
    "mac": 1,
    "sayi": 6,
    "rib": 1,
@@ -558,15 +558,15 @@
    "ad": "Muhaymin Mustafa",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 7,
-   "saniye": 660,
+   "vp": 6,
+   "saniye": 681,
    "mac": 1,
    "sayi": 4,
    "rib": 4,
    "ast": 2,
    "tc": 0,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     1,
     1
@@ -585,7 +585,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 5,
-   "saniye": 676,
+   "saniye": 697,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -715,7 +715,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 5,
-   "saniye": 570,
+   "saniye": 591,
    "mac": 1,
    "sayi": 2,
    "rib": 5,

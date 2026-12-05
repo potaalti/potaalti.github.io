@@ -10,7 +10,7 @@
    "evSkor": "70",
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "70",
+   "depSkor": "71",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "canliDurum": {
@@ -428,10 +428,10 @@
    "ad": "Briante Weber",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 16,
+   "vp": 17,
    "saniye": 1257,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 2,
    "ast": 5,
    "tc": 0,
@@ -446,8 +446,8 @@
     5
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "779071": {

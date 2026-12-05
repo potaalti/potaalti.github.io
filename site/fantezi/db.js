@@ -664,6 +664,26 @@ export async function kayitDuzelt({ takim, secim, eski, yeni }) {
   });
 }
 
+// Kadro düzeltme (config: kadroDuzelt): takımın o haftaki As/Yedek dizilişi, son değişiklik hiç yapılmamış gibi geri kurulur;
+// hareket/bildirim yok, hak düşmez. Yalnız kadro hâlâ 'eski' dizilişteyse uygulanır
+export async function kadroDuzelt({ takim, hafta, eski, yeni }) {
+  const ayni = (a, b) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
+  return F.runTransaction(db, async tx => {
+    const ref = yol('kadrolar', takim);
+    const k = (await tx.get(ref)).data();
+    if (!k || !ayni(k.as, eski.as) || !ayni(k.yedek, eski.yedek)) return false;
+    const gecmis = [...(k.gecmis ?? [])];
+    const son = gecmis.at(-1);
+    if (son && son.hafta === hafta && ayni(son.as, eski.as)) {
+      const once = gecmis.at(-2);
+      if (once && ayni(once.as, yeni.as) && ayni(once.yedek, yeni.yedek)) gecmis.pop();
+      else gecmis[gecmis.length - 1] = { ...son, as: yeni.as, yedek: yeni.yedek };
+    }
+    tx.update(ref, { as: yeni.as, yedek: yeni.yedek, gecmis });
+    return true;
+  });
+}
+
 // As/Yedek dizilişini doğrudan kurar (hak kullanılmaz)
 export async function yoneticiDizilis(tid, as, yedek, hafta) {
   return F.runTransaction(db, async tx => {

@@ -10,6 +10,7 @@ import * as D from './db.js';
 import * as ME from '../mac-ek.js';
 import * as Oynatici from '../oynatici.js';
 import { puanGorseli } from './puan-gorsel.js';
+import { kupaHaftaGorseli, kupaTabloGorseli } from './kupa-gorsel.js';
 // TBL verisi (eski TBL sitesi): Pages ya da depo, hangisi yeniyse (../ortak.js kaynakSec); TBL_VERI canlı bağ, her an güncel
 import { KAYNAK as TBL_VERI, kaynakSec } from '../ortak.js';
 
@@ -1539,6 +1540,7 @@ const paylasDugmeleri = (tur, n = '') => !yonetici() ? '' : `<span class="satir"
 // Görsel verisi (puan-gorsel.js, kullanıcı 2026-11-17 yeni tasarım): genelde puan, VP, sıra değişimi ve haftalık puanlar;
 // haftalıkta VP, kazanılan puan ve takımın haftanın yıldızı (sayılan oyuncularından en yüksek VP)
 async function gorselVerisi(tur, n) {
+  if (tur === 'kupa' || tur === 'kupatablo') return kupaGorselVerisi(tur, n);
   const enCokPuan = Math.max(...C.PUAN_TABLOSU);
   if (tur === 'genel') {
     const haftalar = puanHaftalari();
@@ -1574,6 +1576,42 @@ async function gorselVerisi(tur, n) {
   };
 }
 
+// Kupa görselleri (kupa-gorsel.js, kullanıcı 2026-12-05): 'kupa' n haftasının eşleşmeleri (play-off'ta turun ilk haftası), 'kupatablo' puan durumu
+function kupaGorselVerisi(tur, n) {
+  const k = kupaDurumu();
+  const ust = `${LIG.kupa.ad} · ${LIG.kisa} Fantezi`.toLocaleUpperCase('tr');
+  const takim = id => (id ? { ad: takimAdi(id), menajer: S.takimlar[id]?.menajer ?? '' } : null);
+  const durumSeridi = h => {
+    const hd = S.haftalar[h] ? C.haftaDurumu(S.haftalar[h]) : null;
+    return hd && !hd.tamamlandi ? `ARA SONUÇ · ${hd.bitti}/${hd.toplam} MAÇ BİTTİ` : '';
+  };
+  if (tur === 'kupatablo') {
+    const son = k.sonuclar.at(-1)?.h;
+    const surdu = son && durumSeridi(son);
+    return {
+      dosyaAdi: `pota-alti-${LIG.kod}-kupa-puan-durumu.png`,
+      bilgi: {
+        tur, lig: LIG.kod, ust, baslik: 'PUAN DURUMU', paylasimBaslik: LIG.kupa.ad, playoff: k.plan.tk.boyut,
+        serit: son ? `${kh(son)}. HAFTA ${surdu ? 'SÜRÜYOR' : 'SONU'}` : '',
+        not: 'Puan: kazanılan kategori · Eşitlikte galibiyet, sonra beraberlik',
+        satirlar: k.tablo.map(x => ({ sira: x.sira, ad: takimAdi(x.id), menajer: S.takimlar[x.id]?.menajer ?? '', puan: x.puan, g: x.g, b: x.b, m: x.m, son: x.son })),
+      },
+    };
+  }
+  const po = k.playoff.find(t => t.haftalar.includes(n));
+  const sonuc = po ? po.sonuc ?? [] : k.sonuclar.find(x => x.h === n)?.s ?? [];
+  const hd = po ? po.oy.at(-1) : n;
+  return {
+    dosyaAdi: `pota-alti-${LIG.kod}-kupa-${po ? po.ad.toLocaleLowerCase('tr').replace(/\s+/g, '-') : `${kh(n)}-hafta`}.png`,
+    bilgi: {
+      tur, lig: LIG.kod, ust, baslik: po ? po.ad : `${kh(n)}. HAFTA`, paylasimBaslik: LIG.kupa.ad,
+      serit: durumSeridi(hd),
+      not: po && po.haftalar.length > 1 ? (po.oy.length > 1 ? 'İki haftanın toplamı · 9 kategori' : '1. hafta sonucu · iki haftanın toplamı sayılır') : `${LIG.kisa} ${n}. hafta · 9 kategori, takımın ${LIG.kupa.sayilan} oyuncusu`,
+      maclar: sonuc.map(s => ({ ev: takim(s.ev), dep: takim(s.dep), a: s.a, b: s.b, berabere: s.berabere })),
+    },
+  };
+}
+
 function gorseliIndir(dosya) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(dosya);
@@ -1594,7 +1632,7 @@ async function siralamayiPaylas(dugme, tur, n, indir = false) {
     if (!hazir) {
       dugme.textContent = '…';
       const { bilgi, dosyaAdi } = await gorselVerisi(tur, n);
-      const blob = await puanGorseli(bilgi);
+      const blob = await (bilgi.tur === 'kupa' ? kupaHaftaGorseli(bilgi) : bilgi.tur === 'kupatablo' ? kupaTabloGorseli(bilgi) : puanGorseli(bilgi));
       hazir = hazirGorsel = { anahtar, zaman: Date.now(), dosya: new File([blob], dosyaAdi, { type: 'image/png' }), bilgi };
     }
     const { dosya, bilgi } = hazir;
@@ -2559,8 +2597,8 @@ function gorunumKupaMac(h, i) {
     ${kupaKutuTablosu(s.ev, haftalar, s.ta)}${s.dep ? kupaKutuTablosu(s.dep, haftalar, s.tb) : ''}</div>`;
 }
 // Kupa puan durumu: kazanılan her kategori 1 puan (kullanıcı 2026-12-04); sezon başlamadan da sıfırlarla görünür
-function kupaTabloHtml(tablo, tk, duzenliBitti) {
-  return `<div class="kart"><h3>Puan durumu</h3><div class="tablo-kap"><table class="kupa-tablo">
+function kupaTabloHtml(tablo, tk, duzenliBitti, gorsel = false) {
+  return `<div class="kart"><div class="baslik-satir"><h3>Puan durumu</h3>${gorsel ? paylasDugmeleri('kupatablo') : ''}</div><div class="tablo-kap"><table class="kupa-tablo">
     <thead><tr><th class="sayi">#</th><th>Takım</th><th class="sayi">Puan</th><th class="sayi" title="Galibiyet">G</th><th class="sayi" title="Beraberlik">B</th><th class="sayi" title="Mağlubiyet">M</th></tr></thead>
     <tbody>${tablo.map(x => `<tr class="tikla ${x.id === benimTakimim() ? 'ben' : ''} ${x.sira === tk.boyut ? 'playoff-cizgi' : ''}" data-is="git" data-yol="#/takim/${x.id}">
       <td class="sayi"><span class="madalya m${x.sira}">${x.sira}</span></td><td><b>${esc(takimAdi(x.id))}</b></td>
@@ -2619,11 +2657,11 @@ function gorunumKupa(secilen) {
   const finalBitti = f && fTur.haftalar.every(x => S.haftalar[x] && C.haftaDurumu(S.haftalar[x]).tamamlandi);
   const sampiyon = finalBitti ? (f.b > f.a ? f.dep : f.ev) : null;
   const duzenliBitti = k.plan.tk.duzenli.every(x => k.oynanan.has(x));
-  const tablo = kupaTabloHtml(k.tablo, k.plan.tk, duzenliBitti);
+  const tablo = kupaTabloHtml(k.tablo, k.plan.tk, duzenliBitti, true);
   return `<div class="kart">${baslik}
     ${sekmeler(tumHaftalar, h, kisaEtiket)}
     ${sampiyon ? `<div class="uyari-kutu">🏆 Şampiyon: <b>${esc(takimAdi(sampiyon))}</b></div>` : ''}
-    <h3>${poPlan(h) ? poPlan(h).ad : khEtiket(h)}</h3>
+    <div class="baslik-satir"><h3>${poPlan(h) ? poPlan(h).ad : khEtiket(h)}</h3>${oynanmadi ? '' : paylasDugmeleri('kupa', h)}</div>
     ${oynanmadi ? (poPlan(h) ? poBekliyor(poPlan(h)) : fikstur(h)) : `${hd ? `<p class="soluk kucuk">${hd.bitti}/${hd.toplam} maç bitti${hd.canli ? ' · canlı maç var' : ''}</p>` : ''}
     <div class="tablo-kap"><table class="kupa-tablo"><tbody>${maclar || '<tr><td class="bos">Eşleşme yok</td></tr>'}</tbody></table></div>`}</div>${tablo}`;
 }

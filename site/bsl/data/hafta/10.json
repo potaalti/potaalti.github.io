@@ -20,15 +20,15 @@
    "durum": "canli",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
-   "evSkor": "4",
+   "evSkor": "8",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "5",
+   "depSkor": "10",
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:31",
+    "saat": "06:57",
     "uzatma": false
    }
   },
@@ -740,10 +740,10 @@
    "ad": "Khyri Thomas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 2,
-   "saniye": 89,
+   "vp": 4,
+   "saniye": 182,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -754,8 +754,8 @@
     0
    ],
    "sah": [
-    1,
-    1
+    2,
+    2
    ],
    "sa": [
     0,
@@ -767,7 +767,33 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 2,
-   "saniye": 89,
+   "saniye": 182,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778279": {
+   "ad": "Chris Horton",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 2,
+   "saniye": 182,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -788,38 +814,12 @@
     0
    ]
   },
-  "778279": {
-   "ad": "Chris Horton",
-   "takim": "ALİAĞA PETKİM SPOR",
-   "takimId": 266048,
-   "vp": 0,
-   "saniye": 89,
-   "mac": 1,
-   "sayi": 0,
-   "rib": 0,
-   "ast": 0,
-   "tc": 0,
-   "blk": 0,
-   "tk": 0,
-   "uc": [
-    0,
-    0
-   ],
-   "sah": [
-    0,
-    0
-   ],
-   "sa": [
-    0,
-    0
-   ]
-  },
   "778246": {
    "ad": "Max Abmas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 0,
-   "saniye": 89,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -845,7 +845,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 0,
-   "saniye": 89,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1052,12 +1052,12 @@
    "ad": "Malachi Flynn",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 5,
-   "saniye": 89,
+   "vp": 6,
+   "saniye": 182,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -1078,12 +1078,12 @@
    "ad": "Isiaha Mike",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 89,
+   "vp": 1,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -1104,22 +1104,22 @@
    "ad": "Tyler Cavanaugh",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 89,
+   "vp": 5,
+   "saniye": 182,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 5,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    0
+    2,
+    2
    ],
    "sa": [
     0,
@@ -1130,11 +1130,11 @@
    "ad": "Trevion Williams",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 89,
+   "vp": 1,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1157,7 +1157,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 0,
-   "saniye": 89,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

@@ -91,16 +91,16 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "5",
+   "evSkor": "9",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": "2",
+   "depSkor": "5",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963392",
    "canliDurum": {
     "periyot": 1,
-    "saat": "06:31",
+    "saat": "05:28",
     "uzatma": false
    }
   },
@@ -3869,7 +3869,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 4,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -3895,7 +3895,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 0,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3920,10 +3920,10 @@
    "ad": "Matt Mitchell",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": -1,
-   "saniye": 209,
+   "vp": 3,
+   "saniye": 272,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -3934,12 +3934,12 @@
     0
    ],
    "sah": [
-    0,
-    1
+    1,
+    2
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "397073": {
@@ -3947,7 +3947,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 0,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3973,7 +3973,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 4,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 0,
    "rib": 3,
@@ -4181,7 +4181,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": -1,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4207,21 +4207,21 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 0,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 1,
    "tk": 0,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -4232,22 +4232,22 @@
    "ad": "Enes Berkay Taşkıran",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": -1,
-   "saniye": 209,
+   "vp": 3,
+   "saniye": 272,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
+   "sayi": 3,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    1
+    1,
+    2
    ],
    "sa": [
     0,
@@ -4259,10 +4259,10 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 4,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 1,
@@ -4273,7 +4273,7 @@
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -4285,7 +4285,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 0,
-   "saniye": 209,
+   "saniye": 272,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

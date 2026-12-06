@@ -525,6 +525,8 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
         atis = {a: [sum(x[a][0] for x in biten), sum(x[a][1] for x in biten)] for a in ("iki", "uc", "sa")}
         p["ozet"] = {
             "id": p["id"], "ad": p["ad"], "no": p.get("no", ""), "takim": p["takim"], "mac": n,
+            # kadro: kutu skorda adı olan biten maçlar (süre almasa da); Oyuncular sekmesinde maç yüzdesi şartı için
+            "kadro": sum(1 for x in p["maclar"] if x["durum"] == "bitti"),
             "ilk5": sum(1 for x in biten if x["ilk5"]),
             "dk": ort(top["sn"] / 60, n), **{a: ort(top[a], n) for a in ALANLAR}, "pm": top["pm"], "pmOrt": ort(top["pm"], n),
             "iki": atis["iki"], "uc": atis["uc"], "sa": atis["sa"],

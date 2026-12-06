@@ -1624,6 +1624,10 @@ const OYUNCU_SIRALARI = [['vp', 'VP'], ['sayi', 'Sayı'], ['rib', 'Ribaund'], ['
 const OYUNCU_ATIS_ENAZ = { iki: 3, uc: 2.5, sa: 2 };
 const oyuncuSiraDegeri = (o, k) => (k === 'ucm' ? o.uc[0] / o.mac : k in OYUNCU_ATIS_ENAZ ? (o[k][1] ? o[k][0] / o[k][1] : -1) : o[k]);
 const oyuncuAtisYeter = (o, k) => !(k in OYUNCU_ATIS_ENAZ) || o[k][1] / o.mac >= OYUNCU_ATIS_ENAZ[k];
+// Sıralamaya girmek için takımının biten maçlarının en az üçte birinde kadroda (kutu skorda) olmak (kullanıcı 2026-12-06: "kadroya
+// girmesi de yeterli"; %60 Euroleague takımlarının yabancı rotasyonu yüzünden fazla geldi, %40'tan sonra kullanıcı 1/3 dedi: 9 maçta 3); altındakiler
+// listenin sonuna iner. kadro alanı yoksa (eski veri) süre aldığı maç sayılır.
+const OYUNCU_MAC_BOLEN = 3; // maçların 1/3'ü
 // Sabit sütunlar dışındaki bir istatistiğe göre sıralanınca o sütun da eklenir
 const OYUNCU_EK_SUTUN = {
   tc: ['Tç', o => sayi(o.tc)], blk: ['Bl', o => sayi(o.blk)], tk: ['Tk', o => sayi(o.tk)], hr: ['HRb', o => sayi(o.hr)],
@@ -1638,8 +1642,10 @@ function oyuncularKarti(lig) {
   const ara = metin.split(',').some(a => aramaNorm(a).trim().length >= 2);
   const sirala = OYUNCU_SIRALARI.some(([k]) => k === S.ui.oyuncuSirala) ? S.ui.oyuncuSirala : 'vp';
   const eslesme = o => bul([o.ad, takimAdi(lig, o.takim), takimKisa(lig, o.takim)]);
+  const takimMac = Object.fromEntries((ligVerisi(lig, 'takimlar')?.takimlar ?? []).map(t => [t.id, t.kutuMac ?? 0]));
+  const yeter = o => (o.kadro ?? o.mac) >= Math.ceil((takimMac[o.takim] ?? 0) / OYUNCU_MAC_BOLEN) && oyuncuAtisYeter(o, sirala);
   const secili = liste.filter(o => o.mac > 0 && (!ara || eslesme(o)))
-    .sort((a, b) => oyuncuAtisYeter(b, sirala) - oyuncuAtisYeter(a, sirala) || oyuncuSiraDegeri(b, sirala) - oyuncuSiraDegeri(a, sirala));
+    .sort((a, b) => yeter(b) - yeter(a) || oyuncuSiraDegeri(b, sirala) - oyuncuSiraDegeri(a, sirala));
   // Sıralanan istatistik adın hemen yanında (telefonda tablonun sağı ekrana sığmıyor)
   const sutunlar = [...(OYUNCU_EK_SUTUN[sirala] ? [[sirala, ...OYUNCU_EK_SUTUN[sirala]]] : []), ['dk', 'Dk', o => sayi(o.dk)], ['sayi', 'Sy', o => sayi(o.sayi)],
     ['rib', 'Rb', o => sayi(o.rib)], ['ast', 'As', o => sayi(o.ast)], ['pm', '+/-', o => isaretli(o.pm)], ['vp', 'VP', o => sayi(o.vp)], ['mac', 'M', o => o.mac]]
@@ -1650,8 +1656,8 @@ function oyuncularKarti(lig) {
       <thead><tr><th>Oyuncu</th>${sutunlar.map(([, ad]) => `<th class="sayi">${ad}</th>`).join('')}</tr></thead>
       <tbody>${secili.slice(0, 150).map(o => `<tr class="tikla ${kiyas ? KIYAS_SINIF[eslesme(o)] : ''}" onclick="location.hash='#/oyuncu/${lig}/${o.id}'">
         <td><b>${esc(o.ad)}</b><div class="soluk kucuk">${esc(takimAdi(lig, o.takim))}</div></td>
-        ${sutunlar.map(([k, , f]) => `<td class="sayi">${k !== sirala ? f(o) : oyuncuAtisYeter(o, k) ? `<b>${f(o)}</b>` : `<span class="soluk">${f(o)}</span>`}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${sutunlar.length + 1}" class="bos">Oyuncu bulunamadı</td></tr>`}</tbody></table></div></div>
-    <p class="soluk kucuk">Maç başı ortalamalar (+/-: sezon toplamı).${sirala in OYUNCU_ATIS_ENAZ ? ` Yüzdede sıraya girmek için maç başı en az ${String(OYUNCU_ATIS_ENAZ[sirala]).replace('.', ',')} deneme gerekir.` : ''} ${secili.length > 150 ? `İlk 150 oyuncu gösteriliyor; aramayla daralt.` : ''}</p>`;
+        ${sutunlar.map(([k, , f]) => `<td class="sayi">${k !== sirala ? f(o) : yeter(o) ? `<b>${f(o)}</b>` : `<span class="soluk">${f(o)}</span>`}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${sutunlar.length + 1}" class="bos">Oyuncu bulunamadı</td></tr>`}</tbody></table></div></div>
+    <p class="soluk kucuk">Maç başı ortalamalar (+/-: sezon toplamı). Sıraya girmek için takımının maçlarının en az üçte birinde kadroda olmak gerekir.${sirala in OYUNCU_ATIS_ENAZ ? ` Yüzdede sıraya girmek için maç başı en az ${String(OYUNCU_ATIS_ENAZ[sirala]).replace('.', ',')} deneme gerekir.` : ''} ${secili.length > 150 ? `İlk 150 oyuncu gösteriliyor; aramayla daralt.` : ''}</p>`;
 }
 
 // ---------- Takım sayfası ----------

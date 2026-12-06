@@ -80,7 +80,7 @@
    "evSkor": "74",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "61",
+   "depSkor": "62",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
@@ -3660,12 +3660,12 @@
    "ad": "Shaquille Mckissic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 10,
+   "vp": 11,
    "saniye": 1432,
    "mac": 1,
    "sayi": 13,
    "rib": 4,
-   "ast": 2,
+   "ast": 3,
    "tc": 1,
    "blk": 0,
    "tk": 1,
@@ -3816,10 +3816,10 @@
    "ad": "Kris Bankston",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 8,
+   "vp": 9,
    "saniye": 902,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 4,
    "ast": 1,
    "tc": 0,
@@ -3834,8 +3834,8 @@
     3
    ],
    "sa": [
-    0,
-    1
+    1,
+    2
    ]
   },
   "272903": {

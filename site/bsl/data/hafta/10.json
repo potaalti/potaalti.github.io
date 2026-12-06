@@ -66,7 +66,7 @@
    "evSkor": "55",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "35",
+   "depSkor": "37",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2963390",
@@ -2958,10 +2958,10 @@
    "ad": "Brandon Boston Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 2,
+   "vp": 4,
    "saniye": 834,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 3,
    "ast": 2,
    "tc": 2,
@@ -2976,8 +2976,8 @@
     4
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "133530": {

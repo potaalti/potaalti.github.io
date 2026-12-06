@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "31",
+   "evSkor": "33",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "29",
@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 2,
-    "saat": "04:11",
+    "saat": "03:52",
     "uzatma": false
    }
   },
@@ -3323,7 +3323,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 4,
-   "saniye": 782,
+   "saniye": 809,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -3401,7 +3401,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 5,
-   "saniye": 220,
+   "saniye": 247,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -3426,8 +3426,8 @@
    "ad": "Pj Dozier",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 5,
-   "saniye": 517,
+   "vp": 4,
+   "saniye": 544,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -3437,11 +3437,11 @@
    "tk": 0,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     0,
-    4
+    5
    ],
    "sa": [
     2,
@@ -3478,11 +3478,11 @@
    "ad": "Collin Malcolm",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": -1,
-   "saniye": 571,
+   "vp": 2,
+   "saniye": 598,
    "mac": 1,
-   "sayi": 2,
-   "rib": 0,
+   "sayi": 4,
+   "rib": 1,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -3492,8 +3492,8 @@
     3
    ],
    "sah": [
-    1,
-    5
+    2,
+    6
    ],
    "sa": [
     0,
@@ -3505,7 +3505,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 0,
-   "saniye": 220,
+   "saniye": 247,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3557,7 +3557,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 9,
-   "saniye": 658,
+   "saniye": 685,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -3583,7 +3583,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 425,
+   "saniye": 452,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3739,7 +3739,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 5,
-   "saniye": 549,
+   "saniye": 576,
    "mac": 1,
    "sayi": 7,
    "rib": 1,
@@ -3765,7 +3765,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 4,
-   "saniye": 626,
+   "saniye": 653,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -3817,7 +3817,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 5,
-   "saniye": 401,
+   "saniye": 428,
    "mac": 1,
    "sayi": 4,
    "rib": 2,

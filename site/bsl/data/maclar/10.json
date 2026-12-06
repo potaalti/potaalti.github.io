@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "24",
+   "evSkor": "27",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "23",
@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 2,
-    "saat": "06:33",
+    "saat": "06:03",
     "uzatma": false
    }
   },

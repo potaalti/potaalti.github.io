@@ -66,7 +66,7 @@
    "evSkor": "73",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "49",
+   "depSkor": "50",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2963390",
@@ -3010,10 +3010,10 @@
    "ad": "Emanuel Terry",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 10,
+   "vp": 12,
    "saniye": 1003,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 5,
    "ast": 0,
    "tc": 2,
@@ -3028,8 +3028,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "590409": {

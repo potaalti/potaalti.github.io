@@ -80,7 +80,7 @@
    "evSkor": "80",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "62",
+   "depSkor": "64",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
@@ -3556,10 +3556,10 @@
    "ad": "Jerrick Harding",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 12,
+   "vp": 14,
    "saniye": 1738,
    "mac": 1,
-   "sayi": 16,
+   "sayi": 18,
    "rib": 2,
    "ast": 4,
    "tc": 2,
@@ -3574,8 +3574,8 @@
     15
    ],
    "sa": [
-    1,
-    1
+    3,
+    3
    ]
   },
   "410568": {

@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "49",
+   "evSkor": "50",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "35",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 3,
-    "saat": "09:46",
+    "saat": "09:45",
     "uzatma": false
    }
   },
@@ -2620,12 +2620,12 @@
    "ad": "Talen Horton-Tucker",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 2,
+   "vp": 3,
    "saniye": 579,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
-   "ast": 2,
+   "ast": 3,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -2649,7 +2649,7 @@
    "vp": 3,
    "saniye": 533,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 4,
    "ast": 0,
    "tc": 0,
@@ -2664,8 +2664,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "144725": {
@@ -3192,11 +3192,11 @@
    "ad": "Tyler Calvin Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 9,
+   "vp": 10,
    "saniye": 654,
    "mac": 1,
    "sayi": 9,
-   "rib": 3,
+   "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 0,

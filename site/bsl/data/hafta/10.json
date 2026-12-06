@@ -3634,7 +3634,7 @@
    "ad": "Göktuğ Baş",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 1,
+   "vp": 0,
    "saniye": 587,
    "mac": 1,
    "sayi": 1,
@@ -3642,7 +3642,7 @@
    "ast": 0,
    "tc": 1,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0

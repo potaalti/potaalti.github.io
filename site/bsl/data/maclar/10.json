@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "59",
+   "evSkor": "60",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
    "depSkor": "66",
@@ -100,7 +100,7 @@
    "fiba": "2963392",
    "canliDurum": {
     "periyot": 3,
-    "saat": "00:55",
+    "saat": "00:45",
     "uzatma": false
    }
   },

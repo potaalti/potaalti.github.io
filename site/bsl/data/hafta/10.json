@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "10",
+   "evSkor": "11",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "8",
@@ -3270,12 +3270,12 @@
    "ad": "Jordan Loyd",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 4,
+   "vp": 5,
    "saniye": 224,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
-   "ast": 2,
+   "ast": 3,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -3351,7 +3351,7 @@
    "vp": 0,
    "saniye": 224,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -3366,8 +3366,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "509422": {

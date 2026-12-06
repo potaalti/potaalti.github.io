@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 4,
-    "saat": "06:41",
+    "saat": "05:43",
     "uzatma": false
    }
   },
@@ -3297,7 +3297,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 22,
-   "saniye": 1239,
+   "saniye": 1277,
    "mac": 1,
    "sayi": 21,
    "rib": 8,
@@ -3322,8 +3322,8 @@
    "ad": "Cameron Payne",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 16,
-   "saniye": 1717,
+   "vp": 15,
+   "saniye": 1755,
    "mac": 1,
    "sayi": 14,
    "rib": 2,
@@ -3333,11 +3333,11 @@
    "tk": 3,
    "uc": [
     2,
-    7
+    8
    ],
    "sah": [
     4,
-    11
+    12
    ],
    "sa": [
     4,
@@ -3426,11 +3426,11 @@
    "ad": "Pj Dozier",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 5,
-   "saniye": 1009,
+   "vp": 7,
+   "saniye": 1047,
    "mac": 1,
    "sayi": 2,
-   "rib": 3,
+   "rib": 5,
    "ast": 5,
    "tc": 1,
    "blk": 1,
@@ -3478,8 +3478,8 @@
    "ad": "Collin Malcolm",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 7,
-   "saniye": 1164,
+   "vp": 6,
+   "saniye": 1202,
    "mac": 1,
    "sayi": 8,
    "rib": 2,
@@ -3489,11 +3489,11 @@
    "tk": 0,
    "uc": [
     0,
-    3
+    4
    ],
    "sah": [
     4,
-    8
+    9
    ],
    "sa": [
     0,
@@ -3531,7 +3531,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 13,
-   "saniye": 905,
+   "saniye": 943,
    "mac": 1,
    "sayi": 8,
    "rib": 6,
@@ -3557,7 +3557,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 14,
-   "saniye": 1531,
+   "saniye": 1569,
    "mac": 1,
    "sayi": 16,
    "rib": 2,
@@ -3583,7 +3583,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 2,
-   "saniye": 1308,
+   "saniye": 1346,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -3660,8 +3660,8 @@
    "ad": "Shaquille Mckissic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 11,
-   "saniye": 1360,
+   "vp": 10,
+   "saniye": 1398,
    "mac": 1,
    "sayi": 13,
    "rib": 4,
@@ -3671,11 +3671,11 @@
    "tk": 1,
    "uc": [
     2,
-    6
+    7
    ],
    "sah": [
     4,
-    12
+    13
    ],
    "sa": [
     3,
@@ -3765,7 +3765,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 5,
-   "saniye": 1342,
+   "saniye": 1380,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -3816,11 +3816,11 @@
    "ad": "Kris Bankston",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 8,
-   "saniye": 830,
+   "vp": 9,
+   "saniye": 868,
    "mac": 1,
    "sayi": 6,
-   "rib": 3,
+   "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 0,

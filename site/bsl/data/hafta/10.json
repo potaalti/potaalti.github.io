@@ -80,13 +80,13 @@
    "evSkor": "24",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "20",
+   "depSkor": "21",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 2,
-    "saat": "09:23",
+    "saat": "09:13",
     "uzatma": false
    }
   },
@@ -3660,12 +3660,12 @@
    "ad": "Shaquille Mckissic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 9,
+   "vp": 10,
    "saniye": 459,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -3738,10 +3738,10 @@
    "ad": "Uros Trifunovic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": -1,
+   "vp": 0,
    "saniye": 235,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -3756,8 +3756,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "129216": {

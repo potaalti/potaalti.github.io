@@ -4849,8 +4849,8 @@
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/d0e8fa2e-0aa5-48be-98bf-e0b5d8934399_cook.jpg",
   "boy": null,
-  "mevkiTahmini": null,
-  "ribOrt": 0.0,
+  "mevkiTahmini": "on",
+  "ribOrt": 1.0,
   "astOrt": 0.0
  },
  {

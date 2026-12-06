@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:15",
+    "saat": "04:14",
     "uzatma": false
    }
   },
@@ -2698,7 +2698,7 @@
    "ad": "Will Clyburn",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 11,
+   "vp": 10,
    "saniye": 932,
    "mac": 1,
    "sayi": 13,
@@ -2717,7 +2717,7 @@
    ],
    "sa": [
     3,
-    3
+    4
    ]
   },
   "777705": {
@@ -3036,11 +3036,11 @@
    "ad": "Brady Manek",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 1,
+   "vp": 2,
    "saniye": 793,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
+   "rib": 2,
    "ast": 2,
    "tc": 0,
    "blk": 0,

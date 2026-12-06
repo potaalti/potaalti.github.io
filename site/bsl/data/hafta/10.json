@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 3,
-    "saat": "03:00",
+    "saat": "02:49",
     "uzatma": false
    }
   },
@@ -3192,7 +3192,7 @@
    "ad": "Tyler Calvin Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 10,
+   "vp": 9,
    "saniye": 738,
    "mac": 1,
    "sayi": 9,
@@ -3200,7 +3200,7 @@
    "ast": 1,
    "tc": 0,
    "blk": 0,
-   "tk": 2,
+   "tk": 3,
    "uc": [
     0,
     0

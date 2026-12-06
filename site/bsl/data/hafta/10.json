@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "47",
+   "evSkor": "49",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "33",
+   "depSkor": "35",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 2,
-    "saat": "00:41",
+    "saat": "00:00",
     "uzatma": false
    }
   },
@@ -2620,12 +2620,12 @@
    "ad": "Talen Horton-Tucker",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 1,
-   "saniye": 524,
+   "vp": 2,
+   "saniye": 565,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -2672,8 +2672,8 @@
    "ad": "Onuralp Bitim",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 4,
-   "saniye": 554,
+   "vp": 3,
+   "saniye": 595,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
@@ -2691,7 +2691,7 @@
    ],
    "sa": [
     1,
-    1
+    2
    ]
   },
   "386832": {
@@ -2699,7 +2699,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 3,
-   "saniye": 546,
+   "saniye": 587,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -2802,10 +2802,10 @@
    "ad": "Sertaç Şanlı",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 5,
-   "saniye": 640,
+   "vp": 7,
+   "saniye": 681,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 5,
    "rib": 1,
    "ast": 1,
    "tc": 1,
@@ -2816,8 +2816,8 @@
     1
    ],
    "sah": [
-    1,
-    1
+    2,
+    2
    ],
    "sa": [
     0,
@@ -2881,7 +2881,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 515,
+   "saniye": 556,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2985,7 +2985,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": -3,
-   "saniye": 693,
+   "saniye": 734,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3062,8 +3062,8 @@
    "ad": "Yiğit Arslan",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 9,
-   "saniye": 637,
+   "vp": 8,
+   "saniye": 678,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -3077,7 +3077,7 @@
    ],
    "sah": [
     2,
-    2
+    3
    ],
    "sa": [
     0,
@@ -3114,11 +3114,11 @@
    "ad": "Royce Hamm Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": -1,
-   "saniye": 488,
+   "vp": 0,
+   "saniye": 529,
    "mac": 1,
    "sayi": 2,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -3192,11 +3192,11 @@
    "ad": "Tyler Calvin Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 6,
-   "saniye": 599,
+   "vp": 9,
+   "saniye": 640,
    "mac": 1,
-   "sayi": 7,
-   "rib": 2,
+   "sayi": 9,
+   "rib": 3,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -3206,8 +3206,8 @@
     0
    ],
    "sah": [
-    3,
-    4
+    4,
+    5
    ],
    "sa": [
     1,
@@ -3219,7 +3219,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 229,
+   "saniye": 270,
    "mac": 1,
    "sayi": 0,
    "rib": 1,

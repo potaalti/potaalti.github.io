@@ -1858,7 +1858,7 @@
   "boy": 194,
   "mevkiTahmini": "arka",
   "ribOrt": 3.0,
-  "astOrt": 2.0
+  "astOrt": 2.1
  },
  {
   "id": "163489",
@@ -3979,7 +3979,7 @@
   "boy": null,
   "mevkiTahmini": "on",
   "ribOrt": 2.0,
-  "astOrt": 0.5
+  "astOrt": 1.0
  },
  {
   "id": "127089",

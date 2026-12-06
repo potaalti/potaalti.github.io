@@ -3660,10 +3660,10 @@
    "ad": "Shaquille Mckissic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 8,
+   "vp": 9,
    "saniye": 1235,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 11,
    "rib": 4,
    "ast": 2,
    "tc": 1,
@@ -3678,8 +3678,8 @@
     12
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "202579": {

@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 4,
-    "saat": "08:57",
+    "saat": "08:47",
     "uzatma": false
    }
   },
@@ -3556,7 +3556,7 @@
    "ad": "Jerrick Harding",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 16,
+   "vp": 15,
    "saniye": 1385,
    "mac": 1,
    "sayi": 16,
@@ -3564,7 +3564,7 @@
    "ast": 4,
    "tc": 2,
    "blk": 0,
-   "tk": 2,
+   "tk": 3,
    "uc": [
     3,
     3

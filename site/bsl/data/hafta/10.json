@@ -66,13 +66,13 @@
    "evSkor": "98",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "65",
+   "depSkor": "66",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:29",
+    "saat": "02:19",
     "uzatma": false
    }
   },
@@ -3062,10 +3062,10 @@
    "ad": "Yiğit Arslan",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 6,
+   "vp": 7,
    "saniye": 1350,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 6,
    "rib": 1,
    "ast": 2,
    "tc": 0,
@@ -3080,8 +3080,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "512899": {

@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 2,
-    "saat": "03:11",
+    "saat": "03:10",
     "uzatma": false
    }
   },
@@ -3530,11 +3530,11 @@
    "ad": "Erkan Yılmaz",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 3,
+   "vp": 4,
    "saniye": 351,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -3764,7 +3764,7 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 6,
+   "vp": 4,
    "saniye": 674,
    "mac": 1,
    "sayi": 4,
@@ -3783,7 +3783,7 @@
    ],
    "sa": [
     0,
-    0
+    2
    ]
   },
   "778726": {

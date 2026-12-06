@@ -130,7 +130,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 3.8,
-  "astOrt": 2.5
+  "astOrt": 2.6
  },
  {
   "id": "609083",
@@ -262,7 +262,7 @@
   "foto": "https://tbf.org.tr/res/1db13ae3-37af-4001-be1d-aa4448ad566d_BrandonElliottBostonJr.jpeg",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.2,
+  "ribOrt": 3.4,
   "astOrt": 1.6
  },
  {
@@ -4851,7 +4851,7 @@
   "boy": null,
   "mevkiTahmini": "on",
   "ribOrt": 2.0,
-  "astOrt": 0.0
+  "astOrt": 1.0
  },
  {
   "id": "198380",

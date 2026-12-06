@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 4,
-    "saat": "00:35",
+    "saat": "00:12",
     "uzatma": false
    }
   },
@@ -2751,7 +2751,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 10,
-   "saniye": 1111,
+   "saniye": 1135,
    "mac": 1,
    "sayi": 10,
    "rib": 0,
@@ -2829,7 +2829,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 11,
-   "saniye": 1089,
+   "saniye": 1113,
    "mac": 1,
    "sayi": 11,
    "rib": 2,
@@ -2855,7 +2855,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 8,
-   "saniye": 564,
+   "saniye": 588,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -2881,7 +2881,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 10,
-   "saniye": 1203,
+   "saniye": 1226,
    "mac": 1,
    "sayi": 8,
    "rib": 3,
@@ -2906,8 +2906,8 @@
    "ad": "Demircan Demir",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 3,
-   "saniye": 141,
+   "vp": 2,
+   "saniye": 164,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -2921,7 +2921,7 @@
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -2959,7 +2959,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 5,
-   "saniye": 1534,
+   "saniye": 1557,
    "mac": 1,
    "sayi": 8,
    "rib": 4,
@@ -3010,11 +3010,11 @@
    "ad": "Emanuel Terry",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 18,
-   "saniye": 1349,
+   "vp": 20,
+   "saniye": 1372,
    "mac": 1,
-   "sayi": 10,
-   "rib": 7,
+   "sayi": 11,
+   "rib": 8,
    "ast": 0,
    "tc": 2,
    "blk": 0,
@@ -3028,8 +3028,8 @@
     5
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "590409": {
@@ -3063,7 +3063,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 10,
-   "saniye": 1454,
+   "saniye": 1477,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -3089,7 +3089,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 2,
-   "saniye": 739,
+   "saniye": 762,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -3219,7 +3219,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": -2,
-   "saniye": 1008,
+   "saniye": 1032,
    "mac": 1,
    "sayi": 1,
    "rib": 2,

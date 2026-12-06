@@ -94,13 +94,13 @@
    "evSkor": "19",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": "22",
+   "depSkor": "27",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963392",
    "canliDurum": {
     "periyot": 2,
-    "saat": "08:50",
+    "saat": "08:17",
     "uzatma": false
    }
   },
@@ -3894,8 +3894,8 @@
    "ad": "Johnny Davis",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 1,
-   "saniye": 470,
+   "vp": 0,
+   "saniye": 503,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3909,7 +3909,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -3999,7 +3999,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": -1,
-   "saniye": 70,
+   "saniye": 103,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4103,7 +4103,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 1,
-   "saniye": 270,
+   "saniye": 303,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -4129,7 +4129,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 2,
-   "saniye": 213,
+   "saniye": 246,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -4154,8 +4154,8 @@
    "ad": "Filip Barna",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": -1,
-   "saniye": 270,
+   "vp": -2,
+   "saniye": 303,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4165,11 +4165,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -4180,12 +4180,12 @@
    "ad": "Jordon Crawford",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 7,
-   "saniye": 621,
+   "vp": 8,
+   "saniye": 654,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
-   "ast": 4,
+   "ast": 5,
    "tc": 1,
    "blk": 0,
    "tk": 2,
@@ -4284,22 +4284,22 @@
    "ad": "Michal Sokolowski",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 0,
-   "saniye": 479,
+   "vp": 5,
+   "saniye": 512,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
-   "ast": 0,
+   "sayi": 3,
+   "rib": 1,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -4363,7 +4363,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 4,
-   "saniye": 270,
+   "saniye": 303,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -4388,11 +4388,11 @@
    "ad": "Jeremy Simmons",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 5,
-   "saniye": 270,
+   "vp": 6,
+   "saniye": 303,
    "mac": 1,
    "sayi": 2,
-   "rib": 3,
+   "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -4414,10 +4414,10 @@
    "ad": "Canberk Kuş",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 3,
-   "saniye": 270,
+   "vp": 5,
+   "saniye": 303,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -4428,8 +4428,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     2,

@@ -54,7 +54,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 2.8,
-  "astOrt": 7.4
+  "astOrt": 7.5
  },
  {
   "id": "778184",
@@ -432,7 +432,7 @@
   "foto": "https://tbf.org.tr/res/6f51ca2a-9b1b-499d-b988-595545c5946e_cayrova_0004_11.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.3,
+  "ribOrt": 5.4,
   "astOrt": 1.5
  },
  {
@@ -2481,8 +2481,8 @@
   "foto": "https://tbf.org.tr/res/fb07939e-34e0-46df-ab31-04a5b13bdbd4_cayrova_0001_24.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.0,
-  "astOrt": 0.9
+  "ribOrt": 2.1,
+  "astOrt": 1.0
  },
  {
   "id": "589830",

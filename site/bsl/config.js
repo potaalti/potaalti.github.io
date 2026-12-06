@@ -39,6 +39,8 @@ export const lig = {
   vedaEdenler: [],
   // Pota Altı Kupası (kullanıcı 2026-12-04): 9 kategoride haftalık kafa kafaya; takımın 7 oyuncusu sayılır; herkesle bir kez, sonra play-off (sığarsa ilk 8)
   kupa: { ad: 'Pota Altı Kupası', sayilan: 7 },
+  // Haftalık lig puanı, 16 takımda (kullanıcı 2026-12-06): 4 puanı 3 takım alır → 1-3: 5, 4-6: 4, 7-10: 3, 11-13: 2, 14-16: 1
+  puanTablosu: { 16: [5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1] },
   // Draftta önerilen seçim yalnız bu takıma (kullanıcı 2026-12-04: kurucunun takımı; diğer yönetici takımında yok)
   oneriTakimi: 't01',
   haricOyuncular: [],

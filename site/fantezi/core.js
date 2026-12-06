@@ -4,7 +4,11 @@
 export const PUAN_TABLOSU = [5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1];
 // Takım sayısına göre haftalık puan tablosu: 17 takımdaki dağılımın oranıyla (3×5, 4×4, 4×3, 3×2, 3×1); 17'de aynı tablo.
 // BSL Fantezi'de takım sayısı belirsiz (en az 16, 20 de olabilir): 18. ve sonrası 0 almasın (kullanıcı 2026-11-26)
+// Ligin kendi tablosu (config.js puanTablosu: { takımSayısı: [puanlar] }); o takım sayısında hesaplanan tablonun yerine geçer
+let OZEL_TABLOLAR = {};
+export function puanTablosuAyarla(tablolar) { OZEL_TABLOLAR = tablolar || {}; }
 export function puanTablosuOlustur(n) {
+  if (n && Array.isArray(OZEL_TABLOLAR[n]) && OZEL_TABLOLAR[n].length === n) return OZEL_TABLOLAR[n];
   if (!n || n === PUAN_TABLOSU.length) return PUAN_TABLOSU;
   const sinir = [3, 7, 11, 14, 17].map(k => Math.round((k * n) / 17));
   return Array.from({ length: n }, (_, i) => 5 - sinir.findIndex(b => i < b));

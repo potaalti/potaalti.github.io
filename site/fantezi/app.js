@@ -6,6 +6,7 @@ import * as F from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestor
 // Lig ayarı ve Firebase projesi her ligin kendi klasöründeki config.js'tedir (sayfadaki import map: 'lig-ayar')
 import { firebaseConfig, lig as LIG_AYARI } from 'lig-ayar';
 import * as C from './core.js';
+C.puanTablosuAyarla(LIG_AYARI.puanTablosu);
 import * as D from './db.js';
 import * as ME from '../mac-ek.js';
 import * as Oynatici from '../oynatici.js';

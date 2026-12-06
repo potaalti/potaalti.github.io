@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "82",
+   "evSkor": "85",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "58",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 4,
-    "saat": "07:05",
+    "saat": "06:28",
     "uzatma": false
    }
   },

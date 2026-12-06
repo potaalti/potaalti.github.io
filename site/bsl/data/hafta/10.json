@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "90",
+   "evSkor": "92",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
    "depSkor": "82",
@@ -4024,10 +4024,10 @@
    "ad": "Berk Can Akın",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 4,
+   "vp": 5,
    "saniye": 1332,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 2,
    "ast": 2,
    "tc": 1,
@@ -4042,8 +4042,8 @@
     5
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "217226": {

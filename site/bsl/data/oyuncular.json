@@ -129,8 +129,8 @@
   "foto": "https://tbf.org.tr/res/83901d08-556e-470e-9bce-37f70a75d4ac_8web.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 4.0,
-  "astOrt": 2.9
+  "ribOrt": 3.5,
+  "astOrt": 2.5
  },
  {
   "id": "609083",
@@ -262,8 +262,8 @@
   "foto": "https://tbf.org.tr/res/1db13ae3-37af-4001-be1d-aa4448ad566d_BrandonElliottBostonJr.jpeg",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.5,
-  "astOrt": 1.5
+  "ribOrt": 2.8,
+  "astOrt": 1.2
  },
  {
   "id": "666871",
@@ -736,8 +736,8 @@
   "foto": "https://tbf.org.tr/res/9bfa0ec3-06e7-4679-82c2-f2d51eb0fb83_marcuskeene.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.2,
-  "astOrt": 5.7
+  "ribOrt": 2.0,
+  "astOrt": 5.1
  },
  {
   "id": "666515",
@@ -793,8 +793,8 @@
   "foto": "https://tbf.org.tr/res/2db2a74d-b4bc-4a1a-b4a1-6c732380edde_6794.png",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.3,
-  "astOrt": 2.0
+  "ribOrt": 3.2,
+  "astOrt": 1.5
  },
  {
   "id": "411597",
@@ -964,8 +964,8 @@
   "foto": "https://tbf.org.tr/res/caefe816-95e5-41d0-80f8-1e23d8d8fe30_fb31shavon.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.6,
-  "astOrt": 0.8
+  "ribOrt": 3.8,
+  "astOrt": 0.7
  },
  {
   "id": "501381",
@@ -1515,8 +1515,8 @@
   "foto": "https://tbf.org.tr/res/cf96960e-eacc-4140-996f-d8cafed33513_45.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.6,
-  "astOrt": 1.1
+  "ribOrt": 3.2,
+  "astOrt": 1.0
  },
  {
   "id": "128768",
@@ -2046,7 +2046,7 @@
   "foto": "https://tbf.org.tr/res/9bfbe604-de46-4547-8b66-5323f707ce97_33.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.0,
+  "ribOrt": 3.6,
   "astOrt": 0.4
  },
  {
@@ -2160,8 +2160,8 @@
   "foto": "https://tbf.org.tr/res/52ee205d-f08b-4732-82ab-8b31c72a5a66_21web.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.2,
-  "astOrt": 1.0
+  "ribOrt": 2.7,
+  "astOrt": 0.9
  },
  {
   "id": "778461",
@@ -2898,8 +2898,8 @@
   "foto": "https://tbf.org.tr/res/a092e28b-eb56-4c24-98ee-1c4ddf332668_17web.webp",
   "boy": 197,
   "mevkiTahmini": "on",
-  "ribOrt": 1.9,
-  "astOrt": 0.8
+  "ribOrt": 1.7,
+  "astOrt": 0.7
  },
  {
   "id": "192987",
@@ -3580,8 +3580,8 @@
   "foto": "https://tbf.org.tr/res/4c383817-caae-4e47-8574-6c7e667e64bb_8.webp",
   "boy": 206,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.0,
-  "astOrt": 1.8
+  "ribOrt": 0.9,
+  "astOrt": 1.6
  },
  {
   "id": "408785",

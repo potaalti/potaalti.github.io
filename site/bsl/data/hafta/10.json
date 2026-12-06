@@ -3816,7 +3816,7 @@
    "ad": "Kris Bankston",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 6,
+   "vp": 5,
    "saniye": 327,
    "mac": 1,
    "sayi": 4,
@@ -3824,7 +3824,7 @@
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0

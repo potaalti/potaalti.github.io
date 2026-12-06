@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "65",
+   "evSkor": "67",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "47",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:47",
+    "saat": "04:15",
     "uzatma": false
    }
   },
@@ -2621,7 +2621,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 8,
-   "saniye": 878,
+   "saniye": 910,
    "mac": 1,
    "sayi": 8,
    "rib": 3,
@@ -2672,11 +2672,11 @@
    "ad": "Onuralp Bitim",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 6,
-   "saniye": 908,
+   "vp": 7,
+   "saniye": 940,
    "mac": 1,
    "sayi": 6,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 1,
@@ -2698,10 +2698,10 @@
    "ad": "Will Clyburn",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 9,
-   "saniye": 900,
+   "vp": 11,
+   "saniye": 932,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 13,
    "rib": 2,
    "ast": 0,
    "tc": 1,
@@ -2712,8 +2712,8 @@
     5
    ],
    "sah": [
-    3,
-    7
+    4,
+    8
    ],
    "sa": [
     3,
@@ -2803,7 +2803,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 7,
-   "saniye": 681,
+   "saniye": 713,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -2881,7 +2881,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 556,
+   "saniye": 588,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2958,8 +2958,8 @@
    "ad": "Brandon Boston Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 5,
-   "saniye": 1044,
+   "vp": 4,
+   "saniye": 1076,
    "mac": 1,
    "sayi": 4,
    "rib": 4,
@@ -2969,11 +2969,11 @@
    "tk": 4,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     1,
-    6
+    7
    ],
    "sa": [
     2,
@@ -3011,7 +3011,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 9,
-   "saniye": 809,
+   "saniye": 841,
    "mac": 1,
    "sayi": 4,
    "rib": 5,
@@ -3063,7 +3063,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 7,
-   "saniye": 991,
+   "saniye": 1023,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -3115,7 +3115,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 6,
-   "saniye": 720,
+   "saniye": 752,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -3219,7 +3219,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 270,
+   "saniye": 302,
    "mac": 1,
    "sayi": 0,
    "rib": 1,

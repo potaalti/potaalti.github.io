@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "27",
+   "evSkor": "29",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "15",
@@ -2776,10 +2776,10 @@
    "ad": "Wade Baldwin Iv",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 10,
+   "vp": 12,
    "saniye": 426,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 7,
    "rib": 2,
    "ast": 4,
    "tc": 0,
@@ -2794,8 +2794,8 @@
     3
    ],
    "sa": [
-    1,
-    1
+    3,
+    3
    ]
   },
   "54659": {

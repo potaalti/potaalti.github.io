@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "80",
+   "evSkor": "82",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "72",
@@ -3322,10 +3322,10 @@
    "ad": "Cameron Payne",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 19,
+   "vp": 21,
    "saniye": 2015,
    "mac": 1,
-   "sayi": 16,
+   "sayi": 18,
    "rib": 3,
    "ast": 11,
    "tc": 1,
@@ -3340,8 +3340,8 @@
     13
    ],
    "sa": [
-    4,
-    4
+    6,
+    6
    ]
   },
   "735850": {

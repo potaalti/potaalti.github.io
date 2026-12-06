@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "92",
+   "evSkor": "93",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "61",
@@ -2672,10 +2672,10 @@
    "ad": "Onuralp Bitim",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 12,
+   "vp": 14,
    "saniye": 1410,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 13,
    "rib": 5,
    "ast": 0,
    "tc": 0,
@@ -2690,8 +2690,8 @@
     7
    ],
    "sa": [
-    3,
-    4
+    5,
+    6
    ]
   },
   "386832": {

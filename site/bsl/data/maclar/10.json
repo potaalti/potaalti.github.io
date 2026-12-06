@@ -77,16 +77,16 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "40",
+   "evSkor": "42",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "33",
+   "depSkor": "36",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 2,
-    "saat": "02:21",
+    "saat": "01:46",
     "uzatma": false
    }
   },

@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 2,
-    "saat": "06:03",
+    "saat": "05:31",
     "uzatma": false
    }
   },
@@ -3323,7 +3323,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 3,
-   "saniye": 658,
+   "saniye": 690,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -3400,11 +3400,11 @@
    "ad": "Georgios Papagiannis",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 4,
-   "saniye": 96,
+   "vp": 5,
+   "saniye": 128,
    "mac": 1,
    "sayi": 3,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -3427,7 +3427,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 1,
-   "saniye": 393,
+   "saniye": 425,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -3478,8 +3478,8 @@
    "ad": "Collin Malcolm",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": -2,
-   "saniye": 447,
+   "vp": -3,
+   "saniye": 479,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3489,11 +3489,11 @@
    "tk": 0,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     0,
-    3
+    4
    ],
    "sa": [
     0,
@@ -3505,7 +3505,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 0,
-   "saniye": 96,
+   "saniye": 128,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3557,7 +3557,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 9,
-   "saniye": 534,
+   "saniye": 566,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -3609,7 +3609,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 3,
-   "saniye": 510,
+   "saniye": 542,
    "mac": 1,
    "sayi": 0,
    "rib": 4,
@@ -3635,7 +3635,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 361,
+   "saniye": 393,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3661,21 +3661,21 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 6,
-   "saniye": 649,
+   "saniye": 681,
    "mac": 1,
    "sayi": 8,
-   "rib": 1,
+   "rib": 2,
    "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
     2,
-    4
+    5
    ],
    "sah": [
     3,
-    8
+    9
    ],
    "sa": [
     0,
@@ -3739,7 +3739,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": -1,
-   "saniye": 425,
+   "saniye": 457,
    "mac": 1,
    "sayi": 1,
    "rib": 1,

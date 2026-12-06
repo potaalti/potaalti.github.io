@@ -60,7 +60,7 @@
   {
    "id": 346349,
    "tarih": "2026-12-06T13:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
    "evSkor": "105",
@@ -69,12 +69,7 @@
    "depSkor": "74",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
-   "fiba": "2963390",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963390"
   },
   {
    "id": 346348,
@@ -2773,7 +2768,7 @@
    ]
   },
   "667814": {
-   "ad": "Wade Baldwin Iv",
+   "ad": "Wade Baldwin IV",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 22,
@@ -3189,7 +3184,7 @@
    ]
   },
   "668986": {
-   "ad": "Tyler Calvin Cook",
+   "ad": "TYLER CALVIN COOK",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 11,

@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "55",
+   "evSkor": "57",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "37",
@@ -2698,10 +2698,10 @@
    "ad": "Will Clyburn",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 6,
+   "vp": 9,
    "saniye": 709,
    "mac": 1,
-   "sayi": 8,
+   "sayi": 11,
    "rib": 2,
    "ast": 0,
    "tc": 1,
@@ -2716,8 +2716,8 @@
     7
    ],
    "sa": [
-    0,
-    0
+    3,
+    3
    ]
   },
   "777705": {

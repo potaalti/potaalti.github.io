@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "0",
+   "evSkor": "1",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "3",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:26",
+    "saat": "07:56",
     "uzatma": false
    }
   },
@@ -2621,36 +2621,36 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 0,
-   "saniye": 103,
+   "saniye": 124,
    "mac": 1,
-   "sayi": 0,
-   "rib": 1,
+   "sayi": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "785063": {
    "ad": "Dwight Powell",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 1,
-   "saniye": 103,
+   "vp": 2,
+   "saniye": 124,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2672,11 +2672,11 @@
    "ad": "Onuralp Bitim",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 0,
-   "saniye": 103,
+   "vp": 1,
+   "saniye": 124,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2698,8 +2698,8 @@
    "ad": "Will Clyburn",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": -2,
-   "saniye": 103,
+   "vp": -3,
+   "saniye": 124,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2713,7 +2713,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -2725,7 +2725,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": -1,
-   "saniye": 103,
+   "saniye": 124,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2933,7 +2933,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 1,
-   "saniye": 103,
+   "saniye": 124,
    "mac": 1,
    "sayi": 1,
    "rib": 1,
@@ -2959,7 +2959,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": -1,
-   "saniye": 103,
+   "saniye": 124,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2985,7 +2985,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 103,
+   "saniye": 124,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3010,8 +3010,8 @@
    "ad": "Emanuel Terry",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 3,
-   "saniye": 103,
+   "vp": 2,
+   "saniye": 124,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3025,7 +3025,7 @@
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -3037,7 +3037,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 1,
-   "saniye": 103,
+   "saniye": 124,
    "mac": 1,
    "sayi": 0,
    "rib": 1,

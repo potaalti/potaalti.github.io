@@ -66,7 +66,7 @@
    "evSkor": "58",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "37",
+   "depSkor": "41",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2963390",
@@ -2932,38 +2932,38 @@
    "ad": "Marcus Keene",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 12,
+   "vp": 16,
    "saniye": 1075,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 15,
    "rib": 2,
    "ast": 2,
    "tc": 2,
    "blk": 0,
    "tk": 1,
    "uc": [
-    2,
-    3
+    3,
+    4
    ],
    "sah": [
-    4,
-    7
+    5,
+    8
    ],
    "sa": [
-    1,
-    2
+    2,
+    3
    ]
   },
   "735812": {
    "ad": "Brandon Boston Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 4,
+   "vp": 5,
    "saniye": 876,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
-   "ast": 2,
+   "ast": 3,
    "tc": 2,
    "blk": 0,
    "tk": 4,

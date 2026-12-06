@@ -94,7 +94,7 @@
    "evSkor": "24",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": "31",
+   "depSkor": "33",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963392",
@@ -4180,7 +4180,7 @@
    "ad": "Jordon Crawford",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 9,
+   "vp": 8,
    "saniye": 807,
    "mac": 1,
    "sayi": 4,
@@ -4199,7 +4199,7 @@
    ],
    "sa": [
     4,
-    4
+    5
    ]
   },
   "666080": {
@@ -4362,10 +4362,10 @@
    "ad": "Rasheed Sulaimon",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 4,
+   "vp": 6,
    "saniye": 456,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 5,
    "rib": 1,
    "ast": 1,
    "tc": 0,
@@ -4380,8 +4380,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "500074": {

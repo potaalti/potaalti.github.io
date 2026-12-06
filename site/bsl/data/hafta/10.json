@@ -100,7 +100,7 @@
    "fiba": "2963392",
    "canliDurum": {
     "periyot": 2,
-    "saat": "09:30",
+    "saat": "09:20",
     "uzatma": false
    }
   },
@@ -4181,7 +4181,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 4,
-   "saniye": 591,
+   "saniye": 592,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -4310,15 +4310,15 @@
    "ad": "Kartal Özmızrak",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 0,
-   "saniye": 41,
+   "vp": -1,
+   "saniye": 40,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0

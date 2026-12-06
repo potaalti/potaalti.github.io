@@ -80,7 +80,7 @@
    "evSkor": "80",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "64",
+   "depSkor": "65",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
@@ -3686,10 +3686,10 @@
    "ad": "Ata Kahraman",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 1,
+   "vp": 3,
    "saniye": 87,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -3704,8 +3704,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "112715": {

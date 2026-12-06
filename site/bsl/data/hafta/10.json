@@ -80,7 +80,7 @@
    "evSkor": "68",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "60",
+   "depSkor": "61",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
@@ -3660,10 +3660,10 @@
    "ad": "Shaquille Mckissic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 10,
+   "vp": 11,
    "saniye": 1271,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 4,
    "ast": 2,
    "tc": 1,
@@ -3678,8 +3678,8 @@
     12
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "202579": {

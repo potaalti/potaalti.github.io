@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 3,
-    "saat": "02:44",
+    "saat": "02:24",
     "uzatma": false
    }
   },
@@ -3608,7 +3608,7 @@
    "ad": "Ismael Bako",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 8,
+   "vp": 7,
    "saniye": 1016,
    "mac": 1,
    "sayi": 2,
@@ -3616,7 +3616,7 @@
    "ast": 0,
    "tc": 0,
    "blk": 2,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0

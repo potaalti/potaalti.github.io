@@ -86,7 +86,7 @@
    "fiba": "2963391",
    "canliDurum": {
     "periyot": 3,
-    "saat": "03:37",
+    "saat": "03:01",
     "uzatma": false
    }
   },
@@ -3245,21 +3245,21 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 5,
-   "saniye": 771,
+   "saniye": 808,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 2,
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     0,
@@ -3271,7 +3271,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 6,
-   "saniye": 1067,
+   "saniye": 1104,
    "mac": 1,
    "sayi": 6,
    "rib": 0,
@@ -3297,7 +3297,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 15,
-   "saniye": 961,
+   "saniye": 998,
    "mac": 1,
    "sayi": 13,
    "rib": 8,
@@ -3323,7 +3323,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 8,
-   "saniye": 1365,
+   "saniye": 1402,
    "mac": 1,
    "sayi": 9,
    "rib": 2,
@@ -3349,7 +3349,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 7,
-   "saniye": 978,
+   "saniye": 1015,
    "mac": 1,
    "sayi": 3,
    "rib": 9,
@@ -3556,11 +3556,11 @@
    "ad": "Jerrick Harding",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 15,
-   "saniye": 1252,
+   "vp": 16,
+   "saniye": 1289,
    "mac": 1,
    "sayi": 16,
-   "rib": 1,
+   "rib": 2,
    "ast": 4,
    "tc": 2,
    "blk": 0,
@@ -3609,7 +3609,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 8,
-   "saniye": 941,
+   "saniye": 978,
    "mac": 1,
    "sayi": 2,
    "rib": 5,
@@ -3739,7 +3739,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 8,
-   "saniye": 897,
+   "saniye": 934,
    "mac": 1,
    "sayi": 10,
    "rib": 2,
@@ -3765,7 +3765,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 7,
-   "saniye": 974,
+   "saniye": 1011,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -3790,8 +3790,8 @@
    "ad": "Anthony Lamb",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": -1,
-   "saniye": 562,
+   "vp": -2,
+   "saniye": 599,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3801,11 +3801,11 @@
    "tk": 0,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,

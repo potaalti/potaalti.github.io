@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "60",
+   "evSkor": "61",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "44",
+   "depSkor": "46",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 3,
-    "saat": "06:26",
+    "saat": "06:14",
     "uzatma": false
    }
   },

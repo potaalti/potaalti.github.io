@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "52",
+   "evSkor": "53",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
    "depSkor": "61",
@@ -3920,10 +3920,10 @@
    "ad": "Matt Mitchell",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 16,
+   "vp": 17,
    "saniye": 1290,
    "mac": 1,
-   "sayi": 16,
+   "sayi": 17,
    "rib": 2,
    "ast": 3,
    "tc": 0,
@@ -3938,8 +3938,8 @@
     8
    ],
    "sa": [
-    4,
-    6
+    5,
+    7
    ]
   },
   "397073": {

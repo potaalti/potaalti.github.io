@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "94",
+   "evSkor": "96",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "63",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 4,
-    "saat": "03:38",
+    "saat": "03:26",
     "uzatma": false
    }
   },
@@ -2750,10 +2750,10 @@
    "ad": "Marcus Bingham Jr.",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 8,
+   "vp": 9,
    "saniye": 941,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 8,
    "rib": 0,
    "ast": 0,
    "tc": 2,
@@ -2764,12 +2764,12 @@
     0
    ],
    "sah": [
-    2,
-    3
+    3,
+    4
    ],
    "sa": [
     2,
-    2
+    3
    ]
   },
   "667814": {

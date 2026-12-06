@@ -94,7 +94,7 @@
    "evSkor": "76",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": "71",
+   "depSkor": "73",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963392",
@@ -4206,10 +4206,10 @@
    "ad": "Fabian White Jr.",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 15,
+   "vp": 17,
    "saniye": 1441,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 14,
    "rib": 8,
    "ast": 1,
    "tc": 1,
@@ -4224,8 +4224,8 @@
     15
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "160245": {
@@ -4285,7 +4285,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 7,
-   "saniye": 1302,
+   "saniye": 1303,
    "mac": 1,
    "sayi": 3,
    "rib": 3,
@@ -4363,7 +4363,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 18,
-   "saniye": 1209,
+   "saniye": 1208,
    "mac": 1,
    "sayi": 19,
    "rib": 3,

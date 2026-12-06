@@ -80,7 +80,7 @@
    "evSkor": "51",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "47",
+   "depSkor": "49",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
@@ -3608,10 +3608,10 @@
    "ad": "Ismael Bako",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 5,
+   "vp": 7,
    "saniye": 855,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 5,
    "ast": 0,
    "tc": 0,
@@ -3626,8 +3626,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "277894": {

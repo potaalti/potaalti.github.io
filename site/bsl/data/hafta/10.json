@@ -80,7 +80,7 @@
    "evSkor": "80",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "68",
+   "depSkor": "69",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
@@ -3816,10 +3816,10 @@
    "ad": "Kris Bankston",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 12,
+   "vp": 13,
    "saniye": 950,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 10,
    "rib": 5,
    "ast": 1,
    "tc": 0,
@@ -3834,8 +3834,8 @@
     4
    ],
    "sa": [
-    1,
-    2
+    2,
+    3
    ]
   },
   "272903": {

@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "12",
+   "evSkor": "14",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "11",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 1,
-    "saat": "02:38",
+    "saat": "01:51",
     "uzatma": false
    }
   },
@@ -2751,7 +2751,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 0,
-   "saniye": 15,
+   "saniye": 62,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2776,22 +2776,22 @@
    "ad": "Wade Baldwin Iv",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 1,
-   "saniye": 184,
+   "vp": 3,
+   "saniye": 231,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
+   "sayi": 2,
+   "rib": 1,
    "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
-    0,
-    0
+    1,
+    2
    ],
    "sa": [
     0,
@@ -2803,14 +2803,14 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 184,
+   "saniye": 231,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 1,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0
@@ -2829,7 +2829,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 0,
-   "saniye": 15,
+   "saniye": 62,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2881,7 +2881,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 154,
+   "saniye": 201,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3063,7 +3063,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 2,
-   "saniye": 108,
+   "saniye": 155,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3089,7 +3089,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 15,
+   "saniye": 62,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3115,7 +3115,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 2,
-   "saniye": 258,
+   "saniye": 305,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3192,8 +3192,8 @@
    "ad": "Tyler Calvin Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 1,
-   "saniye": 184,
+   "vp": 0,
+   "saniye": 231,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3207,7 +3207,7 @@
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -3219,7 +3219,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 15,
+   "saniye": 62,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

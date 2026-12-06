@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "35",
+   "evSkor": "39",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "25",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 2,
-    "saat": "05:54",
+    "saat": "05:07",
     "uzatma": false
    }
   },
@@ -2647,7 +2647,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 2,
-   "saniye": 333,
+   "saniye": 372,
    "mac": 1,
    "sayi": 0,
    "rib": 3,
@@ -2724,10 +2724,10 @@
    "ad": "Shavon Shields",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 9,
-   "saniye": 597,
+   "vp": 11,
+   "saniye": 636,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 11,
    "rib": 2,
    "ast": 0,
    "tc": 1,
@@ -2738,8 +2738,8 @@
     2
    ],
    "sah": [
-    3,
-    5
+    4,
+    6
    ],
    "sa": [
     2,
@@ -2751,7 +2751,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 2,
-   "saniye": 427,
+   "saniye": 466,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2776,11 +2776,11 @@
    "ad": "Wade Baldwin Iv",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 14,
-   "saniye": 596,
+   "vp": 17,
+   "saniye": 635,
    "mac": 1,
-   "sayi": 7,
-   "rib": 3,
+   "sayi": 9,
+   "rib": 4,
    "ast": 5,
    "tc": 0,
    "blk": 0,
@@ -2790,8 +2790,8 @@
     1
    ],
    "sah": [
-    2,
-    3
+    3,
+    4
    ],
    "sa": [
     3,
@@ -2829,7 +2829,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 6,
-   "saniye": 427,
+   "saniye": 466,
    "mac": 1,
    "sayi": 6,
    "rib": 0,
@@ -2932,8 +2932,8 @@
    "ad": "Marcus Keene",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 15,
-   "saniye": 744,
+   "vp": 14,
+   "saniye": 783,
    "mac": 1,
    "sayi": 11,
    "rib": 2,
@@ -2943,11 +2943,11 @@
    "tk": 0,
    "uc": [
     2,
-    2
+    3
    ],
    "sah": [
     4,
-    5
+    6
    ],
    "sa": [
     1,
@@ -2959,7 +2959,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 504,
+   "saniye": 543,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3011,7 +3011,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 7,
-   "saniye": 454,
+   "saniye": 493,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -3037,7 +3037,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": -1,
-   "saniye": 380,
+   "saniye": 419,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3063,7 +3063,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 3,
-   "saniye": 520,
+   "saniye": 559,
    "mac": 1,
    "sayi": 2,
    "rib": 0,

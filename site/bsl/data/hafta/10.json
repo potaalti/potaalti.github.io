@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "22",
+   "evSkor": "25",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "15",
@@ -72,7 +72,7 @@
    "fiba": "2963390",
    "canliDurum": {
     "periyot": 2,
-    "saat": "10:00",
+    "saat": "09:13",
     "uzatma": false
    }
   },
@@ -2751,7 +2751,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 173,
+   "saniye": 221,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2776,12 +2776,12 @@
    "ad": "Wade Baldwin Iv",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 7,
-   "saniye": 342,
+   "vp": 9,
+   "saniye": 390,
    "mac": 1,
    "sayi": 5,
-   "rib": 1,
-   "ast": 2,
+   "rib": 2,
+   "ast": 3,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -2802,22 +2802,22 @@
    "ad": "Sertaç Şanlı",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 2,
-   "saniye": 342,
+   "vp": 5,
+   "saniye": 390,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 3,
    "rib": 1,
    "ast": 1,
    "tc": 1,
    "blk": 0,
    "tk": 1,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -2829,7 +2829,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 3,
-   "saniye": 173,
+   "saniye": 221,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -2881,7 +2881,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 3,
-   "saniye": 312,
+   "saniye": 360,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2933,7 +2933,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 6,
-   "saniye": 490,
+   "saniye": 538,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -3063,7 +3063,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 2,
-   "saniye": 266,
+   "saniye": 314,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3089,7 +3089,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 173,
+   "saniye": 221,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3114,8 +3114,8 @@
    "ad": "Royce Hamm Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 1,
-   "saniye": 416,
+   "vp": -1,
+   "saniye": 464,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3125,11 +3125,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    2
+    4
    ],
    "sa": [
     0,
@@ -3193,7 +3193,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 4,
-   "saniye": 342,
+   "saniye": 390,
    "mac": 1,
    "sayi": 6,
    "rib": 1,

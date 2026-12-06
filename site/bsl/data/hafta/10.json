@@ -80,7 +80,7 @@
    "evSkor": "44",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "46",
+   "depSkor": "47",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963391",
@@ -3582,12 +3582,12 @@
    "ad": "Tony Taylor",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 1,
+   "vp": 2,
    "saniye": 751,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 1,
    "blk": 0,
    "tk": 0,
@@ -3634,10 +3634,10 @@
    "ad": "Göktuğ Baş",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 0,
+   "vp": 1,
    "saniye": 524,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 0,
    "ast": 0,
    "tc": 1,
@@ -3652,8 +3652,8 @@
     0
    ],
    "sa": [
-    0,
-    1
+    1,
+    2
    ]
   },
   "386159": {

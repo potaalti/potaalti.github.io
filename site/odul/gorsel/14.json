@@ -1,0 +1,95 @@
+{
+ "hafta": 14,
+ "guncelleme": "2026-12-06T20:58:54.597Z",
+ "notlar": [
+  "Alihan Deniz Genç (Yalova Harem Spor): formalı fotoğrafı yok, TBF'de vesikalık var",
+  "Erbey Kemal Paltacı (MKE Ankaragücü): formalı fotoğrafı yok, TBF'de vesikalık var"
+ ],
+ "gorseller": [
+  {
+   "dosya": "01-14-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "14. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-brandon-jefferson.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Brandon Jefferson",
+   "takim": "KİPAŞ K.B.B.",
+   "vp": 34
+  },
+  {
+   "dosya": "03-yerli-mvp-mert-celep.jpg",
+   "tur": "yerli",
+   "baslik": "Yerli MVP",
+   "oyuncu": "Mert Celep",
+   "takim": "GAZİANTEP BASKETBOL",
+   "vp": 25
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-jaquan-scott.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Jaquan Scott",
+   "takim": "BALIKESİR BÜYÜKŞEHİR BELEDİYE SPOR",
+   "vp": 31
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-umut-gecen.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Umut Geçen",
+   "takim": "CEDİ OSMAN BASKETBOL",
+   "vp": 26
+  },
+  {
+   "dosya": "06-yerli-5.jpg",
+   "tur": "besli",
+   "baslik": "Yerli 5",
+   "oyuncular": [
+    "Can Uğur Öğüt",
+    "Burak Gözeneli",
+    "Deniz Genç",
+    "Mert Celep",
+    "Gökay Hacıoğlu"
+   ]
+  },
+  {
+   "dosya": "07-yabanci-5.jpg",
+   "tur": "besli",
+   "baslik": "Yabancı 5",
+   "oyuncular": [
+    "Jordan Barnes",
+    "Brandon Jefferson",
+    "Erik Pratt",
+    "Justyn Hamilton",
+    "Eric Buckner"
+   ]
+  },
+  {
+   "dosya": "08-mansiyon-5-i-i.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – I",
+   "oyuncular": [
+    "Mithat Can Özalp",
+    "Robert Smith",
+    "Erbey Paltacı",
+    "İnanç Mert Hotamış",
+    "Kruize Pinkins"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5-i-ii.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – II",
+   "oyuncular": [
+    "Ali Efe Barış",
+    "Arda Berk Kaya",
+    "Cengizhan İvedi",
+    "Kendall Munson",
+    "Ike Nweke"
+   ]
+  }
+ ]
+}

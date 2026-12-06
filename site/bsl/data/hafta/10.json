@@ -74,7 +74,7 @@
   {
    "id": 346348,
    "tarih": "2026-12-06T15:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "ANADOLU EFES",
    "evId": 265990,
    "evSkor": "86",
@@ -83,12 +83,7 @@
    "depSkor": "79",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963391",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963391"
   },
   {
    "id": 346350,
@@ -3423,7 +3418,7 @@
    ]
   },
   "689440": {
-   "ad": "Pj Dozier",
+   "ad": "PJ Dozier",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 10,
@@ -3657,7 +3652,7 @@
    ]
   },
   "386159": {
-   "ad": "Shaquille Mckissic",
+   "ad": "Shaquille McKissic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 11,

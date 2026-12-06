@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "62",
+   "evSkor": "64",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "56",
@@ -3296,10 +3296,10 @@
    "ad": "Dario Saric",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 21,
+   "vp": 23,
    "saniye": 1146,
    "mac": 1,
-   "sayi": 19,
+   "sayi": 21,
    "rib": 8,
    "ast": 0,
    "tc": 0,
@@ -3314,8 +3314,8 @@
     9
    ],
    "sa": [
-    3,
-    3
+    5,
+    5
    ]
   },
   "782949": {

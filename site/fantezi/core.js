@@ -454,7 +454,7 @@ export function kupaHaftaSonuclari(eslesmeler, toplamlar) {
   });
 }
 
-// Düzenli sezon tablosu: kategori G-M-B toplamı; sıralama kategori yüzdesine göre (beraberlik yarım), sonra maç galibiyeti
+// Düzenli sezon tablosu: maçların G-B-M'si ve kategori toplamları
 export function kupaTablosu(idler, haftaSonuclari) {
   const t = new Map(idler.map(id => [id, { id, kg: 0, km: 0, kb: 0, g: 0, m: 0, b: 0, son: [] }]));
   for (const sonuclar of haftaSonuclari) {
@@ -467,8 +467,8 @@ export function kupaTablosu(idler, haftaSonuclari) {
       if (y) { y[fark < 0 ? 'g' : fark > 0 ? 'm' : 'b'] += 1; y.son.push(fark < 0 ? 'G' : fark > 0 ? 'M' : 'B'); }
     }
   }
-  // Puan: kazanılan her kategori 1 puan (kullanıcı 2026-12-04); eşitlikte maç galibiyeti, sonra beraberlik (2026-12-05), sonra az mağlubiyet
-  const liste = [...t.values()].sort((x, y) => y.kg - x.kg || y.g - x.g || y.b - x.b || x.m - y.m);
+  // Sıralama maç sonucuna göre (kullanıcı 2026-12-07): çok galibiyet, sonra çok beraberlik, az mağlubiyet; eşitlikte kazanılan kategori
+  const liste = [...t.values()].sort((x, y) => y.g - x.g || y.b - x.b || x.m - y.m || y.kg - x.kg || x.km - y.km);
   liste.forEach((x, i) => { x.puan = x.kg; x.sira = i + 1; });
   return liste;
 }

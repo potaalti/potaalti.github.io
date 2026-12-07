@@ -1458,8 +1458,8 @@
   "foto": "https://tbf.org.tr/res/bf951fc2-94f2-4b33-9fac-dc5b99f91649_LonnieWalker.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.7,
-  "astOrt": 0.7
+  "ribOrt": 2.0,
+  "astOrt": 0.5
  },
  {
   "id": "359434",
@@ -2065,8 +2065,8 @@
   "foto": "https://tbf.org.tr/res/4998e7e6-f47a-45f5-be67-2365f904ff7b_BJK20WEB.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.9,
-  "astOrt": 2.6
+  "ribOrt": 2.6,
+  "astOrt": 2.3
  },
  {
   "id": "410568",
@@ -2670,8 +2670,8 @@
   "foto": "https://tbf.org.tr/res/8255d026-1540-4955-b79c-00ba56fa317b_Maxhuni.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.8,
-  "astOrt": 2.0
+  "ribOrt": 1.5,
+  "astOrt": 1.7
  },
  {
   "id": "778079",

@@ -30,7 +30,7 @@ export const lig = {
   // Kullanıcı 2026-12-04: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka olabilir (takım seçer); As'ta en az 1 Türk
   esnekDizilis: true,
   // transferAcilisMs: Firestore kurallarının transfer kapısı (transferAcilis'in milisaniyesi; ikisi birlikte değişmeli)
-  ayarGuncelle: { faHakki: 999, degisiklikHakki: 999, beklemeSaat: 24, transferAcilisMs: 1796670000000 },
+  ayarGuncelle: { faHakki: 999, degisiklikHakki: 999, beklemeSaat: 24, transferAcilisMs: 1796670000000, esitsizTakas: true },
   // Lisansı düşen yabancının yerine aynı takıma gelen yabancı fantezi takımına otomatik GEÇMEZ (TBL'de geçiyor)
   otomatikYerine: false,
   // Kulübün veda ettiği (TBF lisansı henüz düşmeyen) ve fantezi ligden çıkarılan oyuncular: takımlarından çıkarılmış sayılır,
@@ -41,6 +41,10 @@ export const lig = {
   kupa: { ad: 'Pota Altı Kupası', sayilan: 7 },
   // Haftalık lig puanı, 16 takımda (kullanıcı 2026-12-06): 4 puanı 3 takım alır → 1-3: 5, 4-6: 4, 7-10: 3, 11-13: 2, 14-16: 1
   puanTablosu: { 16: [5, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1] },
+  // Kullanıcı 2026-12-07: takasta iki tarafın oyuncu sayısı farklı olabilir (1–3). Eksik kalan boştakilerden kimseyi bırakmadan
+  // ekler; fazla kalan takasın geçtiği haftanın ilk maçına kadar 8'e iner, inmezse yönetici ekranı takastan önce de kadroda olan
+  // yedeklerden VP ortalaması en düşüğünü bırakır. Takas her zaman yönetici onayıyla gerçekleşir.
+  esitsizTakas: true,
   // Draftta önerilen seçim yalnız bu takıma (kullanıcı 2026-12-04: kurucunun takımı; diğer yönetici takımında yok)
   oneriTakimi: 't01',
   haricOyuncular: [],

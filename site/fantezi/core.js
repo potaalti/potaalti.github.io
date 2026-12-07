@@ -168,15 +168,34 @@ export function yerineKoy(kadro, cikan, giren) {
   };
 }
 
-// Takas: veren takımın i. oyuncusu alan takımın i. oyuncusunun yerine geçer (ve tersi)
+// Takas: veren takımın i. oyuncusu alan takımın i. oyuncusunun yerine geçer (ve tersi).
+// Sayılar eşit değilse (BSL, kullanıcı 2026-12-07): gelenler önce gidenlerin As'taki yerlerine, sonra Yedekteki yerlerine
+// geçer; fazla gelen Yedeğin sonuna eklenir, karşılığı gelmeyen gidenin yeri boşalır (kadro eksik kalır).
 export function takasKadrolari(verenKadro, alanKadro, verilen, alinan) {
-  let v = { as: verenKadro.as, yedek: verenKadro.yedek };
-  let a = { as: alanKadro.as, yedek: alanKadro.yedek };
-  verilen.forEach((pid, i) => {
-    v = yerineKoy(v, pid, alinan[i]);
-    a = yerineKoy(a, alinan[i], pid);
-  });
-  return { veren: v, alan: a };
+  const tasi = (k, giden, gelenler, diger) => {
+    const esit = giden.length === gelenler.length;
+    const asOnce = (l, kk) => [...l].sort((x, y) => kk.yedek.includes(x) - kk.yedek.includes(y));
+    // Eşit değilse: gidenlerin As yerleri önce dolar, gelenlerden eski takımında As olanlar önce yerleşir
+    const sira = esit ? giden : asOnce(giden, k);
+    const gelen = esit ? gelenler : asOnce(gelenler, diger);
+    let y = { as: k.as, yedek: k.yedek };
+    sira.forEach((p, i) => {
+      y = i < gelen.length ? yerineKoy(y, p, gelen[i]) : { as: y.as.filter(x => x !== p), yedek: y.yedek.filter(x => x !== p) };
+    });
+    return { as: y.as, yedek: [...y.yedek, ...gelen.slice(sira.length)] };
+  };
+  return { veren: tasi(verenKadro, verilen, alinan, alanKadro), alan: tasi(alanKadro, alinan, verilen, verenKadro) };
+}
+
+// Takasla fazla oyuncusu olan takımın süre dolunca bırakılacak oyuncusu (kullanıcı 2026-12-07: "5-6-7'den birini"):
+// takastan önce de kadroda olan Yedeklerden (gelenler: takasla gelen oyuncular, onlara dokunulmaz) VP ortalaması en düşük olan;
+// kontrol(yeniKadro) kural hatası verirse sıradaki. Hiçbiri uymazsa yine en düşük VP'li.
+export function fazlaBirakilacak(kadro, gelenler, vpOrt, kontrol = () => null) {
+  const sirala = l => l.sort((a, b) => vpOrt(a) - vpOrt(b));
+  const ilk = sirala(kadro.yedek.filter(p => !gelenler.includes(p)));
+  const kalan = sirala(kadro.yedek.filter(p => gelenler.includes(p)));
+  const uyan = [...ilk, ...kalan].find(p => !kontrol({ as: kadro.as, yedek: kadro.yedek.filter(x => x !== p) }));
+  return uyan ?? ilk[0] ?? kalan[0] ?? null;
 }
 
 

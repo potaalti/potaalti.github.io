@@ -74,7 +74,8 @@ export async function kupaHaftaGorseli({ lig = 'bsl', baslik, ust, serit, not, m
   let y = baslikCiz(g, L, { ust, baslik, serit }) + 24;
   const x = 50, w = G - 100, skorW = 250, cx = G / 2;
   for (const m of maclar) {
-    const evK = m.a > m.b, depK = m.b > m.a;
+    const fikstur = m.a == null; // oynanmamış hafta: skor yerine VS
+    const evK = !fikstur && m.a > m.b, depK = !fikstur && m.b > m.a;
     g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
     yuvarlak(g, x, y, w, kartH, 22); g.fillStyle = degrade(g, x, y, x, y + kartH, ['rgba(255,255,255,0.11)', 'rgba(255,255,255,0.04)']); g.fill();
     g.restore();
@@ -104,9 +105,12 @@ export async function kupaHaftaGorseli({ lig = 'bsl', baslik, ust, serit, not, m
     const sy = orta - (m.berabere ? 10 : 0);
     g.save(); yuvarlak(g, cx - skorW / 2 + 30, sy - 38, skorW - 60, 76, 38); g.fillStyle = 'rgba(0,0,0,0.32)'; g.fill(); g.restore();
     const renk = k => (k ? ALTIN[0] : 'rgba(255,255,255,0.7)');
-    yaz(g, String(m.a), cx - 26, sy + 3, { font: '58px Anton', renk: renk(evK), hiza: 'right' });
-    yaz(g, '–', cx, sy + 1, { font: '44px Anton', renk: 'rgba(255,255,255,0.45)', hiza: 'center' });
-    yaz(g, String(m.b), cx + 26, sy + 3, { font: '58px Anton', renk: renk(depK), hiza: 'left' });
+    if (fikstur) yaz(g, 'VS', cx, sy + 3, { font: '48px Anton', renk: 'rgba(255,255,255,0.7)', hiza: 'center' });
+    else {
+      yaz(g, String(m.a), cx - 26, sy + 3, { font: '58px Anton', renk: renk(evK), hiza: 'right' });
+      yaz(g, '–', cx, sy + 1, { font: '44px Anton', renk: 'rgba(255,255,255,0.45)', hiza: 'center' });
+      yaz(g, String(m.b), cx + 26, sy + 3, { font: '58px Anton', renk: renk(depK), hiza: 'left' });
+    }
     if (m.berabere) yaz(g, `${m.berabere} BERABERE`, cx, sy + 52, { font: '600 16px Oswald', renk: 'rgba(255,255,255,0.5)', hiza: 'center' });
     y += kartH + 14;
   }

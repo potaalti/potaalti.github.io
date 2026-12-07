@@ -25,6 +25,8 @@ service cloud.firestore {
     function kadro(tid) { return get(/databases/$(database)/documents/kadrolar/$(tid)).data; }
     function kadroSonra(tid) { return getAfter(/databases/$(database)/documents/kadrolar/$(tid)).data; }
     function oyunculari(k) { return k.as.concat(k.yedek); }
+    // Tam kadro (As + Yedek). Eşit olmayan takastan sonra kadro eksik ya da fazla kalabilir (kullanıcı 2026-12-07)
+    function tamKadro() { return ayar().asSayisi + ayar().yedekSayisi; }
 
     // Ligi yalnızca kurucu kurabilir (2026-11-25: uygulama herkese açıkken başkası "Ligi kur" deyip yönetici olmasın).
     // KURUCU_EPOSTA kurallar Firebase konsoluna yapıştırılırken kurucunun Gmail adresiyle değiştirilir (depoya yazılmaz);
@@ -147,7 +149,9 @@ service cloud.firestore {
       let tid = request.resource.data.takim;
       return uye() && tid == benimTakim() && durum().asama == 'sezon'
         && kadroSonra(tid).sonFa == pid
-        && (kadroSonra(tid).fa == kadro(tid).fa + 1 || (kadroSonra(tid).fa == kadro(tid).fa && lisanssizDegisim(tid)))
+        && (kadroSonra(tid).fa == kadro(tid).fa + 1 || (kadroSonra(tid).fa == kadro(tid).fa && lisanssizDegisim(tid))
+            || (kadroSonra(tid).fa == kadro(tid).fa && oyunculari(kadro(tid)).size() < tamKadro()
+                && oyunculari(kadroSonra(tid)).size() == oyunculari(kadro(tid)).size() + 1))
         && request.resource.data.keys().hasOnly(['takim', 'fa']);
     }
 
@@ -155,7 +159,9 @@ service cloud.firestore {
       let tid = resource.data.takim;
       return uye() && tid == benimTakim() && durum().asama == 'sezon'
         && !(pid in oyunculari(kadroSonra(tid)))
-        && (kadroSonra(tid).fa == kadro(tid).fa + 1 || pid in lisanssizListe());
+        && (kadroSonra(tid).fa == kadro(tid).fa + 1 || pid in lisanssizListe()
+            || (oyunculari(kadro(tid)).size() > tamKadro()
+                && oyunculari(kadroSonra(tid)).size() == oyunculari(kadro(tid)).size() - 1));
     }
 
     // ---------- Fantezi takım kadroları ----------
@@ -164,11 +170,13 @@ service cloud.firestore {
       allow create: if kurulumda() || yonetici();
       allow delete: if yonetici() && durum().asama == 'kurulum'; // kura öncesi takım çıkarma
       allow update: if yonetici() || kadroDraft(tid) || dizilisKurulumu(tid)
-        || asYedekDegisikligi(tid) || serbestOyuncu(tid);
+        || asYedekDegisikligi(tid) || serbestOyuncu(tid) || eksikTamamlama(tid) || fazlaBirakma(tid);
     }
 
+    // As tam olmalı (kadro eksikken As'ta boş yer olabilir); Yedek, takasla en fazla 3 fazla olabilir
     function kadroDuzgun(k) {
-      return k.as.size() == ayar().asSayisi && k.yedek.size() == ayar().yedekSayisi
+      return (k.as.size() == ayar().asSayisi || (k.as.size() < ayar().asSayisi && oyunculari(k).size() < tamKadro()))
+        && oyunculari(k).size() <= tamKadro() + 3
         && oyunculari(k).toSet().size() == oyunculari(k).size();
     }
 
@@ -238,6 +246,34 @@ service cloud.firestore {
         && gecmisEklendi(eski, yeni);
     }
 
+    // Takasla kadrosu eksik kalan takım boştakilerden kimseyi bırakmadan oyuncu ekler (hak kullanmaz)
+    function eksikTamamlama(tid) {
+      let eski = resource.data;
+      let yeni = request.resource.data;
+      let alinan = /databases/$(database)/documents/alinan/$(yeni.sonFa);
+      return uye() && benimTakim() == tid && durum().asama == 'sezon' && transferAcik()
+        && yeni.diff(eski).affectedKeys().hasOnly(['as', 'yedek', 'sonFa', 'gecmis'])
+        && oyunculari(eski).size() < tamKadro() && oyunculari(yeni).size() == oyunculari(eski).size() + 1
+        && oyunculari(yeni).toSet() == oyunculari(eski).toSet().union([yeni.sonFa].toSet())
+        && kadroDuzgun(yeni)
+        && !exists(alinan) && getAfter(alinan).data.takim == tid
+        && beklemeBitti(yeni.sonFa)
+        && gecmisEklendi(eski, yeni);
+    }
+
+    // Takasla kadrosu fazla olan takım bir oyuncusunu bırakır (kimseyi almadan)
+    function fazlaBirakma(tid) {
+      let eski = resource.data;
+      let yeni = request.resource.data;
+      return uye() && benimTakim() == tid && durum().asama == 'sezon'
+        && yeni.diff(eski).affectedKeys().hasOnly(['as', 'yedek', 'gecmis'])
+        && oyunculari(eski).size() > tamKadro() && oyunculari(yeni).size() == oyunculari(eski).size() - 1
+        && oyunculari(eski).toSet().difference(oyunculari(yeni).toSet()).size() == 1
+        && oyunculari(yeni).toSet().difference(oyunculari(eski).toSet()).size() == 0
+        && kadroDuzgun(yeni)
+        && gecmisEklendi(eski, yeni);
+    }
+
     // ---------- Bekleme ve talep: serbest kalan ya da lige yeni gelen oyuncu beklemeSaat (yoksa 36) saat alınamaz ----------
     // Bu sürede takımlar talepte bulunur (talepler: { takım: bırakacağı oyuncu }). Süre bitince yöneticinin ekranı
     // talip olanlar arasında kura çeker ve belgeyi siler; talep yoksa oyuncu süre bitince boştakilere düşer.
@@ -286,7 +322,9 @@ service cloud.firestore {
         && t.veren == benimTakim() && t.alan != t.veren
         && exists(/databases/$(database)/documents/takimlar/$(t.alan))
         && t.durum == 'bekliyor' && t.zaman == request.time
-        && t.verilen.size() >= 1 && t.verilen.size() <= 3 && t.verilen.size() == t.alinan.size()
+        && t.verilen.size() >= 1 && t.verilen.size() <= 3 && t.alinan.size() >= 1 && t.alinan.size() <= 3
+        // BSL (lig/ayar.esitsizTakas, kullanıcı 2026-12-07): iki tarafın oyuncu sayısı farklı olabilir
+        && (t.verilen.size() == t.alinan.size() || ayar().get('esitsizTakas', false) == true)
         && (!('not' in t) || (t['not'] is string && t['not'].size() <= 200));
     }
 

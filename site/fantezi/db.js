@@ -527,6 +527,53 @@ export async function serbestAl(tid, birak, al, hafta, zorunlu = false) {
   });
 }
 
+// ---------- Eşit olmayan takas sonrası (BSL, kullanıcı 2026-12-07) ----------
+const kadroSay = k => k.as.length + k.yedek.length;
+
+// Kadrosu eksik kalan takım boştakilerden kimseyi bırakmadan oyuncu ekler (hak kullanmaz). As'ta boş yer varsa As'a,
+// yoksa Yedeğe girer. kontrol(yeniKadro): kural hatası varsa mesaj
+export async function eksikTamamla(tid, al, hafta, kontrol) {
+  return F.runTransaction(db, async tx => {
+    const ref = yol('kadrolar', tid);
+    const k = (await tx.get(ref)).data();
+    const ayar = (await tx.get(yol('lig', 'ayar'))).data();
+    const alS = await tx.get(yol('alinan', al.id));
+    const bS = await tx.get(yol('bekleme', al.id));
+    if (kadroSay(k) >= ayar.asSayisi + ayar.yedekSayisi) throw new Hata('Kadron eksik değil.');
+    if (alS.exists()) throw new Hata(`${al.ad} artık serbest değil.`);
+    if (beklemede(bS.data())) throw new Hata(`${al.ad} talep süresinde, henüz alınamaz.`);
+    const yeni = k.as.length < ayar.asSayisi ? { as: [...k.as, al.id], yedek: k.yedek } : { as: k.as, yedek: [...k.yedek, al.id] };
+    const sorun = kontrol?.(yeni);
+    if (sorun) throw new Hata(sorun);
+    tx.update(ref, { ...yeni, sonFa: al.id, gecmis: [...k.gecmis, { hafta, ...yeni, tur: 'ekleme' }] });
+    tx.set(yol('alinan', al.id), { takim: tid, fa: true });
+    hareket(tx, { tur: 'ekleme', takim: tid, alinan: al.id, hafta });
+  });
+}
+
+// Kadrosu fazla olan takım bir oyuncu bırakır (bırakılanın talep süresi başlar).
+// otomatik (yönetici ekranı, süre dolunca): oyuncu hafta'dan itibaren (takasın geçerli olduğu hafta) hiç kadroda
+// sayılmasın diye o haftadan sonraki kadro geçmişinden de çıkarılır.
+export async function fazlaBirak(tid, pid, hafta, { otomatik = false, kontrol } = {}) {
+  return F.runTransaction(db, async tx => {
+    const ref = yol('kadrolar', tid);
+    const k = (await tx.get(ref)).data();
+    const ayar = (await tx.get(yol('lig', 'ayar'))).data();
+    if (kadroSay(k) <= ayar.asSayisi + ayar.yedekSayisi) throw new Hata('Kadron fazla değil.');
+    if (![...k.as, ...k.yedek].includes(pid)) throw new Hata('Kadro değişmiş, sayfayı yenile.');
+    const cikar = x => ({ as: x.as.filter(p => p !== pid), yedek: x.yedek.filter(p => p !== pid) });
+    const yeni = cikar(k);
+    const sorun = kontrol?.(yeni);
+    if (sorun) throw new Hata(sorun);
+    const gecmis = otomatik ? k.gecmis.map(g => (g.hafta >= hafta ? { ...g, ...cikar(g) } : g))
+      : [...k.gecmis, { hafta, ...yeni, tur: 'birakma' }];
+    tx.update(ref, { ...yeni, gecmis });
+    tx.delete(yol('alinan', pid));
+    tx.set(yol('bekleme', pid), { zaman: simdi() });
+    hareket(tx, { tur: 'birakma', takim: tid, birakilan: pid, hafta, otomatik });
+  });
+}
+
 // ---------- Bekleme ve talep: bırakılan ya da lige yeni gelen oyuncu belli bir süre (lig ayarı beklemeSaat, yoksa 36 saat)
 // kimse tarafından alınamaz ----------
 // Bu sürede takımlar talepte bulunur; süre bitince yöneticinin ekranı talip olanlar arasında kura çeker.

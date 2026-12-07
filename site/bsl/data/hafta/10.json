@@ -108,13 +108,13 @@
    "evSkor": "68",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "69",
+   "depSkor": "70",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 4,
-    "saat": "05:54",
+    "saat": "05:36",
     "uzatma": false
    }
   }
@@ -4778,10 +4778,10 @@
    "ad": "Devon Dotson",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 15,
+   "vp": 17,
    "saniye": 1178,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 11,
    "rib": 5,
    "ast": 3,
    "tc": 2,
@@ -4796,8 +4796,8 @@
     7
    ],
    "sa": [
-    2,
-    2
+    4,
+    4
    ]
   },
   "777634": {

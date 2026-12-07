@@ -704,12 +704,33 @@ function rota() {
   return parcalar.length ? parcalar : [!ligEkrani() ? 'draft' : benimTakimim() && asama() === 'sezon' ? 'kadrom' : 'haftalik'];
 }
 
+// Teklifimin sonucu (kullanıcı 2026-12-07): reddedildi / yönetici reddetti / onaylandı; Takas sayfası bir kez açılınca görülmüş sayılır
+const takasGorulduAnahtari = () => `${LIG.kod}TakasGoruldu-${benimTakimim()}`;
+function takasGoruldu() {
+  // Hiç açılmadıysa son 3 gün (eski takasların hepsi birden düşmesin)
+  const varsayilan = Date.now() - 3 * 864e5;
+  try { return Number(localStorage.getItem(takasGorulduAnahtari()) ?? varsayilan); } catch { return varsayilan; }
+}
+function takasSonuclari() {
+  const tid = benimTakimim();
+  if (!tid) return [];
+  const gor = takasGoruldu();
+  return Object.values(S.teklifler).map(t => {
+    if (t.veren !== tid && t.alan !== tid) return null;
+    const karsi = takimAdi(t.veren === tid ? t.alan : t.veren);
+    if (t.durum === 'red' && t.veren === tid) return { z: ms(t.yanitZamani), ikon: '❌', metin: `${karsi} takas teklifini reddetti.`, t };
+    if (t.durum === 'yonetici-red') return { z: ms(t.onayZamani), ikon: '⛔', metin: `${karsi} ile takasınızı yönetici onaylamadı.`, t };
+    if (t.durum === 'kabul') return { z: ms(t.onayZamani), ikon: '✅', metin: `${karsi} ile takasınız onaylandı.`, t };
+    return null;
+  }).filter(x => x && x.z > gor).sort((a, b) => b.z - a.z);
+}
+
 // Menü öğeleri: [sayfa, ad, ikon, rozet]. Lig ekranı: draft bittikten sonra yönetici açınca. Draft ekranı: kura ve canlı draft.
 function menuOgeleri() {
   if (!S.hazir || S.ligYok || S.hataMesaji) return [];
   const a = asama();
   const gelen = Object.values(S.teklifler).filter(t => t.durum === 'bekliyor' && t.alan === benimTakimim()).length
-    + (yonetici() ? onayBekleyen().length : 0);
+    + (yonetici() ? onayBekleyen().length : 0) + takasSonuclari().length;
   const yonetim = [(yonetici() || benimTakimim()) && ['bildirimler', 'Bildirimler', '🔔', bildirimSayisi()],
     yonetici() && ['yonetici', 'Yönetici', '⚙️'], yonetici() && LIG.draft && ligEkrani() && ['yayin', 'Yayın ekranı', '📺', 0, 'gizli'],
     yonetici() && LIG.draft && !ligEkrani() && ['yayin', 'Yayın ekranı', '📺'], LIG.mevki && yonetici() && ['mevkiler', 'Mevkiler', '🧭']];
@@ -2411,6 +2432,13 @@ function teklifKarti(t, butonlar = '') {
 
 function gorunumTakas() {
   if (!transferAcik()) return `<div class="kart"><p class="bos">${transferKapaliMetni()}</p></div>`;
+  // Yeni sonuçlar bu ziyarette görünür, rozet hemen düşer
+  if (!S.ui.takasYeni) {
+    S.ui.takasYeni = takasSonuclari();
+    try { if (benimTakimim()) localStorage.setItem(takasGorulduAnahtari(), String(Date.now())); } catch { /* gizli sekme */ }
+    if (S.ui.takasYeni.length) setTimeout(ciz, 0); // menü rozeti
+  }
+  const sonucHtml = S.ui.takasYeni.length ? `<div class="kart sira-sende">${S.ui.takasYeni.map(x => `<p style="margin:4px 0">${x.ikon} ${esc(x.metin)} <span class="soluk kucuk">${x.t.verilen.map(p => esc(oyuncu(p).ad)).join(', ')} ⇄ ${x.t.alinan.map(p => esc(oyuncu(p).ad)).join(', ')}</span></p>`).join('')}</div>` : '';
   const tid = benimTakimim();
   const hepsi = Object.values(S.teklifler).sort((a, b) => (b.zaman?.toMillis?.() ?? 0) - (a.zaman?.toMillis?.() ?? 0));
   const gelen = hepsi.filter(t => t.durum === 'bekliyor' && t.alan === tid);
@@ -2460,8 +2488,8 @@ function gorunumTakas() {
   const gidenHtml = giden.length ? `<div class="kart"><h3>Gönderdiğin teklifler</h3>${giden.map(t => teklifKarti(t, `<button class="btn" data-is="teklif-iptal" data-id="${t.id}">Geri çek</button>`)).join('')}</div>` : '';
   const ligHtml = `<div class="kart"><h3>Ligdeki takaslar</h3>${biten.length ? biten.map(t => teklifKarti(t)).join('') : '<p class="soluk" style="margin:0">Henüz takas yapılmadı.</p>'}</div>`;
   const giris = tid ? '' : '<div class="kart"><p style="margin:0">Takas teklif etmek için menajer linkinle gir.</p></div>';
-  if (genis()) return `${giris}<div class="iki-sutun"><div>${yeni}${gidenHtml}</div><div>${onayHtml}${gelenHtml}${ligHtml}</div></div>`;
-  return `${giris}${onayHtml}${gelenHtml}${yeni}${gidenHtml}${ligHtml}`;
+  if (genis()) return `${giris}${sonucHtml}<div class="iki-sutun"><div>${yeni}${gidenHtml}</div><div>${onayHtml}${gelenHtml}${ligHtml}</div></div>`;
+  return `${giris}${sonucHtml}${onayHtml}${gelenHtml}${yeni}${gidenHtml}${ligHtml}`;
 }
 
 // ---------- Hareketler ----------
@@ -3294,6 +3322,7 @@ TELEFON.addEventListener('change', () => ciz());
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.ui.panel) { S.ui.panel = null; ciz(); } });
 
 window.addEventListener('hashchange', () => {
+  if (rota()[0] !== 'takas') S.ui.takasYeni = null;
   S.ui.panel = null;
   S.ui.kutuSirala = null;
   S.ui.kutuDonem = null;

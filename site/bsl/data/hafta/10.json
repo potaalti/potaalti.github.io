@@ -108,13 +108,13 @@
    "evSkor": "65",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "63",
+   "depSkor": "66",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 4,
-    "saat": "08:24",
+    "saat": "07:32",
     "uzatma": false
    }
   }
@@ -4519,7 +4519,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 3,
-   "saniye": 584,
+   "saniye": 636,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -4571,7 +4571,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 13,
-   "saniye": 1793,
+   "saniye": 1845,
    "mac": 1,
    "sayi": 18,
    "rib": 4,
@@ -4623,7 +4623,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 10,
-   "saniye": 819,
+   "saniye": 871,
    "mac": 1,
    "sayi": 12,
    "rib": 0,
@@ -4648,8 +4648,8 @@
    "ad": "Kadir Bayram",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 4,
-   "saniye": 335,
+   "vp": 3,
+   "saniye": 387,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -4663,7 +4663,7 @@
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     2,
@@ -4727,7 +4727,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 2,
-   "saniye": 814,
+   "saniye": 866,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -4779,7 +4779,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 14,
-   "saniye": 1010,
+   "saniye": 1062,
    "mac": 1,
    "sayi": 9,
    "rib": 4,
@@ -4805,7 +4805,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 2,
-   "saniye": 862,
+   "saniye": 914,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -4830,22 +4830,22 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 15,
-   "saniye": 1446,
+   "vp": 18,
+   "saniye": 1498,
    "mac": 1,
-   "sayi": 17,
+   "sayi": 20,
    "rib": 2,
    "ast": 2,
    "tc": 2,
    "blk": 0,
    "tk": 3,
    "uc": [
-    4,
-    7
+    5,
+    8
    ],
    "sah": [
-    5,
-    10
+    6,
+    11
    ],
    "sa": [
     3,
@@ -4857,21 +4857,21 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": -1,
-   "saniye": 1344,
+   "saniye": 1396,
    "mac": 1,
    "sayi": 2,
    "rib": 5,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 3,
    "uc": [
     0,
-    5
+    6
    ],
    "sah": [
     1,
-    7
+    8
    ],
    "sa": [
     0,
@@ -4882,11 +4882,11 @@
    "ad": "Ante Zizic",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 18,
-   "saniye": 1140,
+   "vp": 19,
+   "saniye": 1192,
    "mac": 1,
    "sayi": 12,
-   "rib": 7,
+   "rib": 8,
    "ast": 1,
    "tc": 0,
    "blk": 0,

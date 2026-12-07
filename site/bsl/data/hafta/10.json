@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "47",
+   "evSkor": "51",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
    "depSkor": "55",
@@ -114,7 +114,7 @@
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:31",
+    "saat": "04:12",
     "uzatma": false
    }
   }
@@ -4466,12 +4466,12 @@
    "ad": "Ty Gordon",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 6,
-   "saniye": 1276,
+   "vp": 8,
+   "saniye": 1296,
    "mac": 1,
    "sayi": 10,
-   "rib": 0,
-   "ast": 2,
+   "rib": 1,
+   "ast": 3,
    "tc": 2,
    "blk": 0,
    "tk": 2,
@@ -4544,10 +4544,10 @@
    "ad": "Zach Hankins",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 12,
-   "saniye": 958,
+   "vp": 14,
+   "saniye": 978,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 11,
    "rib": 5,
    "ast": 2,
    "tc": 1,
@@ -4558,8 +4558,8 @@
     0
    ],
    "sah": [
-    3,
-    5
+    4,
+    6
    ],
    "sa": [
     3,
@@ -4571,7 +4571,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 9,
-   "saniye": 1426,
+   "saniye": 1446,
    "mac": 1,
    "sayi": 13,
    "rib": 2,
@@ -4623,7 +4623,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 6,
-   "saniye": 452,
+   "saniye": 472,
    "mac": 1,
    "sayi": 7,
    "rib": 0,
@@ -4674,10 +4674,10 @@
    "ad": "Berk Demir",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 2,
-   "saniye": 652,
+   "vp": 4,
+   "saniye": 672,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 2,
    "ast": 0,
    "tc": 0,
@@ -4692,8 +4692,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "85925": {
@@ -4831,7 +4831,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 14,
-   "saniye": 1226,
+   "saniye": 1246,
    "mac": 1,
    "sayi": 17,
    "rib": 2,
@@ -4883,7 +4883,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 15,
-   "saniye": 773,
+   "saniye": 793,
    "mac": 1,
    "sayi": 10,
    "rib": 5,
@@ -4908,8 +4908,8 @@
    "ad": "Lonnie Walker Iv",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 3,
-   "saniye": 468,
+   "vp": 2,
+   "saniye": 488,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -4919,11 +4919,11 @@
    "tk": 1,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     0,
-    2
+    3
    ],
    "sa": [
     3,
@@ -5039,7 +5039,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": -2,
-   "saniye": 476,
+   "saniye": 496,
    "mac": 1,
    "sayi": 1,
    "rib": 1,
@@ -5065,7 +5065,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 7,
-   "saniye": 763,
+   "saniye": 783,
    "mac": 1,
    "sayi": 6,
    "rib": 3,

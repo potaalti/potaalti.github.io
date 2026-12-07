@@ -108,13 +108,13 @@
    "evSkor": "6",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "9",
+   "depSkor": "10",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:21",
+    "saat": "05:07",
     "uzatma": false
    }
   }
@@ -4830,10 +4830,10 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 1,
+   "vp": 2,
    "saniye": 293,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -4848,8 +4848,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "501381": {

@@ -106,7 +106,10 @@ export async function haftaGorseli({ maclar, tur, aralik }) {
       // arasında: ortadaki çizgi (sonuçta skorun çizgisi) bütün satırlarda aynı hizada (kullanıcı 2026-11-17); ev sahibi çizgiye
       // sağdan, deplasman soldan yaslanır, sığmayan ad kendi yarısına daraltılır.
       const lr = Math.min(36, h / 2 - 4);
-      const sagLogo = sonuc ? G - 178 : G - 196;  // sağ logonun merkezi
+      // Programda sağ logo saatin solunda, saatin genişliği kadar içeride (kullanıcı 2026-12-07: saat logoyla çakışıyordu)
+      const saatFont = `${Math.round(Math.min(50, h * 0.58))}px Anton`;
+      g.font = saatFont;
+      const sagLogo = sonuc ? G - 178 : G - 76 - g.measureText('00:00').width - 16 - lr;  // sağ logonun merkezi
       const [le, ld] = [logolar[2 * i], logolar[2 * i + 1]];
       if (le) logoDaire(g, le, 200, orta, lr);
       if (ld) logoDaire(g, ld, sagLogo, orta, lr);
@@ -141,7 +144,7 @@ export async function haftaGorseli({ maclar, tur, aralik }) {
         }
       } else {
         const saat = new Date(m.tarih).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
-        yaz(g, saat, G - 76, orta + 2, { font: `${Math.round(Math.min(54, h * 0.62))}px Anton`, renk: RENK.vurgu, hiza: 'right' });
+        yaz(g, saat, G - 76, orta + 2, { font: saatFont, renk: RENK.vurgu, hiza: 'right' });
       }
       y += h + satirAra;
     }

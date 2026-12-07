@@ -114,7 +114,7 @@
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 2,
-    "saat": "06:57",
+    "saat": "06:24",
     "uzatma": false
    }
   }
@@ -4466,15 +4466,15 @@
    "ad": "Ty Gordon",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 9,
-   "saniye": 727,
+   "vp": 8,
+   "saniye": 760,
    "mac": 1,
    "sayi": 8,
    "rib": 0,
    "ast": 2,
    "tc": 2,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     0,
     1
@@ -4545,7 +4545,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 4,
-   "saniye": 372,
+   "saniye": 405,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -4571,7 +4571,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 729,
+   "saniye": 762,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4622,8 +4622,8 @@
    "ad": "Edon Maxhuni",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 7,
-   "saniye": 311,
+   "vp": 6,
+   "saniye": 344,
    "mac": 1,
    "sayi": 7,
    "rib": 0,
@@ -4633,11 +4633,11 @@
    "tk": 0,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     4,
@@ -4675,7 +4675,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 2,
-   "saniye": 408,
+   "saniye": 441,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -4779,7 +4779,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 5,
-   "saniye": 346,
+   "saniye": 379,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -4830,13 +4830,13 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 6,
-   "saniye": 480,
+   "vp": 7,
+   "saniye": 513,
    "mac": 1,
    "sayi": 9,
    "rib": 0,
    "ast": 0,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 1,
    "uc": [
@@ -4857,7 +4857,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": -1,
-   "saniye": 480,
+   "saniye": 513,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4883,7 +4883,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 5,
-   "saniye": 301,
+   "saniye": 334,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -5065,7 +5065,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 7,
-   "saniye": 445,
+   "saniye": 478,
    "mac": 1,
    "sayi": 6,
    "rib": 2,

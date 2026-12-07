@@ -114,7 +114,7 @@
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 4,
-    "saat": "05:03",
+    "saat": "04:08",
     "uzatma": false
    }
   }
@@ -4519,7 +4519,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 6,
-   "saniye": 785,
+   "saniye": 839,
    "mac": 1,
    "sayi": 0,
    "rib": 5,
@@ -4544,8 +4544,8 @@
    "ad": "Zach Hankins",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 14,
-   "saniye": 1193,
+   "vp": 13,
+   "saniye": 1247,
    "mac": 1,
    "sayi": 11,
    "rib": 6,
@@ -4559,7 +4559,7 @@
    ],
    "sah": [
     4,
-    7
+    8
    ],
    "sa": [
     3,
@@ -4571,7 +4571,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 12,
-   "saniye": 1994,
+   "saniye": 2048,
    "mac": 1,
    "sayi": 18,
    "rib": 4,
@@ -4623,7 +4623,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 11,
-   "saniye": 1020,
+   "saniye": 1074,
    "mac": 1,
    "sayi": 15,
    "rib": 0,
@@ -4648,8 +4648,8 @@
    "ad": "Kadir Bayram",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 3,
-   "saniye": 536,
+   "vp": 2,
+   "saniye": 590,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -4659,11 +4659,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    3
+    4
    ],
    "sa": [
     2,
@@ -4779,7 +4779,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 17,
-   "saniye": 1211,
+   "saniye": 1265,
    "mac": 1,
    "sayi": 11,
    "rib": 5,
@@ -4830,11 +4830,11 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 21,
-   "saniye": 1647,
+   "vp": 22,
+   "saniye": 1701,
    "mac": 1,
    "sayi": 23,
-   "rib": 2,
+   "rib": 3,
    "ast": 2,
    "tc": 2,
    "blk": 0,
@@ -4883,7 +4883,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 20,
-   "saniye": 1289,
+   "saniye": 1343,
    "mac": 1,
    "sayi": 12,
    "rib": 8,
@@ -4908,11 +4908,11 @@
    "ad": "Lonnie Walker Iv",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 5,
-   "saniye": 888,
+   "vp": 6,
+   "saniye": 942,
    "mac": 1,
    "sayi": 6,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 1,
    "blk": 0,
@@ -5038,15 +5038,15 @@
    "ad": "Eugene Omoruyi",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 0,
-   "saniye": 719,
+   "vp": -1,
+   "saniye": 773,
    "mac": 1,
    "sayi": 3,
    "rib": 3,
    "ast": 1,
    "tc": 0,
    "blk": 0,
-   "tk": 3,
+   "tk": 4,
    "uc": [
     0,
     1

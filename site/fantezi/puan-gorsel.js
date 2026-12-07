@@ -83,12 +83,12 @@ export async function puanGorseli({ lig = 'tbl', tur, baslik, serit, satirlar, e
 
   // ---- Başlık
   logoCiz(g, 92, 92, 56);
-  const ox = G / 2 + 40;
+  const ox = G / 2; // başlık kürsüyle aynı eksende (kullanıcı 2026-12-07)
   yaz(g, L.ad, ox, 56, { font: '700 26px Oswald', renk: L.vurgu, hiza: 'center' });
-  yaz(g, buyuk(baslik), ox, 134, { font: '100px Anton', hiza: 'center', gen: 800, golge: true });
+  yaz(g, buyuk(baslik), ox, 134, { font: '100px Anton', hiza: 'center', gen: 700, golge: true });
   if (serit) {
     g.font = '700 25px Oswald';
-    const ew = Math.min(820, g.measureText(serit).width + 60);
+    const ew = Math.min(700, g.measureText(serit).width + 60);
     yuvarlak(g, ox - ew / 2, 196, ew, 46, 23); g.fillStyle = L.vurgu; g.fill();
     yaz(g, serit, ox, 220, { font: '700 25px Oswald', renk: L.zemin1, hiza: 'center', gen: ew - 40 });
   }

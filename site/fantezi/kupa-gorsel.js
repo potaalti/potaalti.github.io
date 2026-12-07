@@ -173,3 +173,88 @@ export async function kupaTabloGorseli({ lig = 'bsl', baslik, ust, serit, satirl
   sosyalCiz(g, G / 2, Y - 42, 32);
   return blob(c);
 }
+
+// Tek kupa maçı (kullanıcı 2026-12-07: herkes maçını paylaşabilsin): skor, 9 kategori (kazanan altın), iki takımın box score'u.
+// ev/dep: { ad, menajer } (dep null: haftanın ortalaması); kategoriler: [{ ad, ev, dep, kazanan: 1 | -1 | 0 }] (ev/dep yazı);
+// kutular: [{ ad, durum, oyuncular: [{ ad, yedek, sayildi, durum, d: [DK, SY, RB, AS, TÇ, BL, TK, 3S, SH, SA, VP] }], toplam: [...] }]
+export async function kupaMacGorseli({ lig = 'bsl', baslik, ust, serit, not, ev, dep, a, b, berabere, kategoriler, kutular }) {
+  const L = GORSEL_LIGLERI[lig] ?? GORSEL_LIGLERI.bsl;
+  await Promise.all([yaziTipleri(), markaYazilari()]);
+  const basY = serit ? 262 : 212, katH = 46, satirH = 38;
+  const kutuH = k => 64 + 34 + (k.oyuncular.length + 1) * satirH + 20;
+  const Y = Math.max(YMIN, Math.ceil(basY + 24 + 150 + kategoriler.length * katH + 30 + kutular.reduce((t, k) => t + kutuH(k) + 18, 0) + (not ? 120 : 92)));
+  const c = tuval(Y), g = c.getContext('2d');
+  zemin(g, L, Y);
+  let y = baslikCiz(g, L, { ust, baslik, serit }) + 24;
+  const x = 50, w = G - 100, cx = G / 2;
+  const kart = (yy, hh) => {
+    g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
+    yuvarlak(g, x, yy, w, hh, 22); g.fillStyle = degrade(g, x, yy, x, yy + hh, ['rgba(255,255,255,0.11)', 'rgba(255,255,255,0.04)']); g.fill(); g.restore();
+    g.save(); yuvarlak(g, x + 1, yy + 1, w - 2, hh - 2, 21); g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,255,255,0.10)'; g.stroke(); g.restore();
+  };
+  // Skor ve kategoriler tek kartta
+  const ustH = 150 + kategoriler.length * katH + 10;
+  kart(y, ustH);
+  const evK = a > b, depK = b > a, adGen = 330;
+  const takim = (t, sag, kazandi, kaybetti) => {
+    const tx = sag ? x + w - 34 : x + 34, hiza = sag ? 'right' : 'left', orta = y + 62;
+    const renk = kaybetti ? 'rgba(255,255,255,0.55)' : '#ffffff';
+    if (!t) { yaz(g, 'HAFTANIN ORTALAMASI', tx, orta, { font: 'italic 600 26px Oswald', renk: SOLUK, hiza, gen: adGen }); return; }
+    yaz(g, buyuk(t.ad), tx, orta - (t.menajer ? 12 : 0), { font: `${kazandi ? 40 : 36}px Anton`, renk, hiza, gen: adGen, golge: kazandi });
+    if (t.menajer) yaz(g, t.menajer, tx, orta + 28, { font: '500 18px Montserrat', renk: 'rgba(255,255,255,0.45)', hiza, gen: adGen });
+  };
+  takim(ev, false, evK, depK); takim(dep, true, depK, evK);
+  const sy = y + 62, renk = k => (k ? ALTIN[0] : 'rgba(255,255,255,0.7)');
+  g.save(); yuvarlak(g, cx - 95, sy - 40, 190, 80, 40); g.fillStyle = 'rgba(0,0,0,0.32)'; g.fill(); g.restore();
+  yaz(g, String(a), cx - 26, sy + 3, { font: '62px Anton', renk: renk(evK), hiza: 'right' });
+  yaz(g, '–', cx, sy + 1, { font: '46px Anton', renk: 'rgba(255,255,255,0.45)', hiza: 'center' });
+  yaz(g, String(b), cx + 26, sy + 3, { font: '62px Anton', renk: renk(depK), hiza: 'left' });
+  if (berabere) yaz(g, `${berabere} KATEGORİ BERABERE`, cx, sy + 62, { font: '600 16px Oswald', renk: 'rgba(255,255,255,0.5)', hiza: 'center' });
+  let ky = y + 150;
+  kategoriler.forEach((k, i) => {
+    const orta = ky + katH / 2;
+    if (i % 2 === 0) { g.save(); yuvarlak(g, x + 24, ky + 3, w - 48, katH - 6, 12); g.fillStyle = 'rgba(255,255,255,0.045)'; g.fill(); g.restore(); }
+    const deger = (v, xx, hiza, kazandi) => yaz(g, v, xx, orta + 1, { font: kazandi ? '700 26px Oswald' : '600 24px Oswald', renk: kazandi ? ALTIN[0] : 'rgba(255,255,255,0.75)', hiza });
+    deger(k.ev, cx - 150, 'right', k.kazanan > 0);
+    yaz(g, k.ad.toLocaleUpperCase('tr'), cx, orta + 1, { font: '600 18px Oswald', renk: 'rgba(255,255,255,0.5)', hiza: 'center' });
+    deger(k.dep, cx + 150, 'left', k.kazanan < 0);
+    if (k.kazanan) { g.beginPath(); g.arc(k.kazanan > 0 ? cx - 112 : cx + 112, orta, 5, 0, Math.PI * 2); g.fillStyle = ALTIN[0]; g.fill(); }
+    ky += katH;
+  });
+  y += ustH + 18;
+  // Box score'lar
+  const BAS = ['DK', 'SY', 'RB', 'AS', 'TÇ', 'BL', 'TK', '3S', 'SH', 'SA', 'VP'];
+  const adX = x + 28, ilkSut = x + 330, sutW = (x + w - 28 - ilkSut) / BAS.length;
+  const sutX = j => ilkSut + sutW * (j + 0.5);
+  for (const k of kutular) {
+    const hh = kutuH(k);
+    kart(y, hh);
+    yaz(g, buyuk(k.ad), adX, y + 36, { font: '32px Anton', gen: 560 });
+    if (k.durum) yaz(g, k.durum, x + w - 28, y + 38, { font: '500 18px Montserrat', renk: 'rgba(255,255,255,0.5)', hiza: 'right' });
+    let yy = y + 64;
+    yaz(g, 'OYUNCU', adX, yy + 17, { font: '600 16px Oswald', renk: 'rgba(255,255,255,0.45)' });
+    BAS.forEach((t, j) => yaz(g, t, sutX(j), yy + 17, { font: '600 16px Oswald', renk: 'rgba(255,255,255,0.45)', hiza: 'center' }));
+    yy += 34;
+    for (const o of k.oyuncular) {
+      const r = o.sayildi ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.35)';
+      const aw = yaz(g, o.ad, adX, yy + satirH / 2 + 1, { font: '600 21px Oswald', renk: r, gen: 250 });
+      const ek = o.yedek ? 'Y' : '';
+      if (ek) {
+        const ex = adX + aw + 10;
+        g.save(); g.beginPath(); g.arc(ex + 10, yy + satirH / 2, 10, 0, Math.PI * 2); g.fillStyle = o.sayildi ? `${L.vurgu}` : 'rgba(255,255,255,0.18)'; g.fill(); g.restore();
+        yaz(g, ek, ex + 10, yy + satirH / 2 + 1, { font: '700 13px Oswald', renk: L.zemin1, hiza: 'center' });
+      }
+      if (o.durum) yaz(g, o.durum, adX + aw + (ek ? 36 : 10), yy + satirH / 2 + 1, { font: '500 15px Montserrat', renk: o.durum === '● canlı' ? KIRMIZI : 'rgba(255,255,255,0.4)' });
+      o.d.forEach((v, j) => yaz(g, String(v), sutX(j), yy + satirH / 2 + 1, { font: j === BAS.length - 1 ? '700 22px Oswald' : '600 20px Oswald', renk: j === BAS.length - 1 && o.sayildi ? L.vurgu : r, hiza: 'center' }));
+      yy += satirH;
+    }
+    // Sayılanların toplamı
+    g.save(); g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(adX, yy + 2); g.lineTo(x + w - 28, yy + 2); g.stroke(); g.restore();
+    yaz(g, k.toplamAd ?? 'SAYILAN', adX, yy + satirH / 2 + 3, { font: '700 20px Oswald', renk: ALTIN[0] });
+    (k.toplam ?? []).forEach((v, j) => v !== '' && yaz(g, String(v), sutX(j), yy + satirH / 2 + 3, { font: '700 20px Oswald', renk: ALTIN[0], hiza: 'center' }));
+    y += hh + 18;
+  }
+  if (not) yaz(g, not, G / 2, Y - 96, { font: '500 18px Montserrat', renk: 'rgba(255,255,255,0.5)', hiza: 'center', gen: G - 120 });
+  sosyalCiz(g, G / 2, Y - 42, 32);
+  return blob(c);
+}

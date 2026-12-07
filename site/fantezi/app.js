@@ -11,7 +11,7 @@ import * as D from './db.js';
 import * as ME from '../mac-ek.js';
 import * as Oynatici from '../oynatici.js';
 import { puanGorseli } from './puan-gorsel.js';
-import { kupaHaftaGorseli, kupaTabloGorseli } from './kupa-gorsel.js';
+import { kupaHaftaGorseli, kupaTabloGorseli, kupaMacGorseli } from './kupa-gorsel.js';
 // TBL verisi (eski TBL sitesi): Pages ya da depo, hangisi yeniyse (../ortak.js kaynakSec); TBL_VERI canlı bağ, her an güncel
 import { KAYNAK as TBL_VERI, kaynakSec } from '../ortak.js';
 
@@ -1541,7 +1541,7 @@ const paylasDugmeleri = (tur, n = '') => !yonetici() ? '' : `<span class="satir"
 // Görsel verisi (puan-gorsel.js, kullanıcı 2026-11-17 yeni tasarım): genelde puan, VP, sıra değişimi ve haftalık puanlar;
 // haftalıkta VP, kazanılan puan ve takımın haftanın yıldızı (sayılan oyuncularından en yüksek VP)
 async function gorselVerisi(tur, n) {
-  if (tur === 'kupa' || tur === 'kupatablo') return kupaGorselVerisi(tur, n);
+  if (tur === 'kupa' || tur === 'kupatablo' || tur === 'kupamac') return kupaGorselVerisi(tur, n);
   const enCokPuan = Math.max(...C.PUAN_TABLOSU);
   if (tur === 'genel') {
     const haftalar = puanHaftalari();
@@ -1586,6 +1586,7 @@ function kupaGorselVerisi(tur, n) {
     const hd = S.haftalar[h] ? C.haftaDurumu(S.haftalar[h]) : null;
     return hd && !hd.tamamlandi ? `ARA SONUÇ · ${hd.bitti}/${hd.toplam} MAÇ BİTTİ` : '';
   };
+  if (tur === 'kupamac') return kupaMacVerisi(k, n, ust, takim, durumSeridi);
   if (tur === 'kupatablo') {
     const son = k.sonuclar.at(-1)?.h;
     const surdu = son && durumSeridi(son);
@@ -1613,6 +1614,42 @@ function kupaGorselVerisi(tur, n) {
   };
 }
 
+// Kupa maçı görseli: n = '<hafta>-<eşleşme>' (maç sayfasının adresiyle aynı)
+function kupaMacVerisi(k, n, ust, takim, durumSeridi) {
+  const [h, i] = String(n).split('-').map(Number);
+  const po = k.playoff.find(t => t.haftalar.includes(h));
+  const s = po ? po.sonuc?.[i] : k.sonuclar.find(x => x.h === h)?.s?.[i];
+  if (!s) throw new Error('Maç bulunamadı');
+  const haftalar = po ? po.oy : [h];
+  const kesir = (t, kt) => (kt.yuzde && t[kt.k]?.[1] ? ` (${t[kt.k].map(v => sayi(v)).join('/')})` : '');
+  const atis = v => (v ? `${v[0]}/${v[1]}` : '–');
+  const kutu = id => {
+    const liste = kupaKutusu(id, haftalar);
+    const durum = o => (o.macDurumu === 'canli' ? '● canlı' : o.macDurumu === 'oynanmadi' ? 'bekliyor' : o.macDurumu === 'bay' ? 'bay' : '');
+    const t = id === s.ev ? s.ta : s.tb;
+    return {
+      ad: takimAdi(id), durum: oyuncuDurumOzeti(liste).replace(/<[^>]+>/g, ''), toplamAd: `SAYILAN ${LIG.kupa.sayilan}`,
+      oyuncular: liste.map(o => ({
+        ad: kisaAd(oyuncu(o.id).ad), yedek: o.rol === 'yedek', sayildi: o.sayildi, durum: durum(o),
+        d: [o.saniye ? Math.round(o.saniye / 60) : '–', ...KUTU_SAYI.map(a => (o.stat ? o.stat[a] : '–')), ...KUTU_ATIS.map(a => (o.stat ? atis(o.stat[a]) : '–')), o.stat || o.vp ? sayi(o.vp) : '–'],
+      })),
+      toplam: t ? ['', ...KUTU_SAYI.map(a => t[a]), ...KUTU_ATIS.map(a => atis(t[a])), ''] : [],
+    };
+  };
+  const ad = id => takimAdi(id).toLocaleLowerCase('tr').replace(/[çğıöşü]/g, h => 'cgiosu'['çğıöşü'.indexOf(h)]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return {
+    dosyaAdi: `pota-alti-${LIG.kod}-kupa-${kh(h)}-hafta-${ad(s.ev)}${s.dep ? `-${ad(s.dep)}` : ''}.png`,
+    bilgi: {
+      tur: 'kupamac', lig: LIG.kod, ust, baslik: po ? po.ad : `${kh(h)}. HAFTA`, paylasimBaslik: LIG.kupa.ad,
+      serit: durumSeridi(po ? po.oy.at(-1) : h),
+      not: `${LIG.kisa} ${haftalar.join('–')}. hafta · 9 kategori, takımın ${LIG.kupa.sayilan} oyuncusu · soluk: sayılmayan`,
+      ev: takim(s.ev), dep: takim(s.dep), a: s.a, b: s.b, berabere: s.berabere,
+      kategoriler: C.KUPA_KATEGORILERI.map((kt, j) => ({ ad: kt.ad, ev: kupaDeger(s.ta, kt) + kesir(s.ta, kt), dep: kupaDeger(s.tb, kt) + kesir(s.tb, kt), kazanan: Math.sign(s.sonuclar[j]) })),
+      kutular: [s.ev, s.dep].filter(Boolean).map(kutu),
+    },
+  };
+}
+
 function gorseliIndir(dosya) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(dosya);
@@ -1633,7 +1670,8 @@ async function siralamayiPaylas(dugme, tur, n, indir = false) {
     if (!hazir) {
       dugme.textContent = '…';
       const { bilgi, dosyaAdi } = await gorselVerisi(tur, n);
-      const blob = await (bilgi.tur === 'kupa' ? kupaHaftaGorseli(bilgi) : bilgi.tur === 'kupatablo' ? kupaTabloGorseli(bilgi) : puanGorseli(bilgi));
+      const blob = await (bilgi.tur === 'kupa' ? kupaHaftaGorseli(bilgi) : bilgi.tur === 'kupatablo' ? kupaTabloGorseli(bilgi)
+        : bilgi.tur === 'kupamac' ? kupaMacGorseli(bilgi) : puanGorseli(bilgi));
       hazir = hazirGorsel = { anahtar, zaman: Date.now(), dosya: new File([blob], dosyaAdi, { type: 'image/png' }), bilgi };
     }
     const { dosya, bilgi } = hazir;
@@ -2586,13 +2624,17 @@ function gorunumKupaMac(h, i) {
   const po = k.playoff.find(t => t.haftalar.includes(h));
   const s = po ? po.sonuc?.[i] : k.sonuclar.find(x => x.h === h)?.s?.[i];
   const geri = `<a href="#/kupa/${h}" class="kucuk">‹ ${esc(LIG.kupa.ad)}</a>`;
+  // Maçın görseli herkese açık: Paylaş + ⬇ (kullanıcı 2026-12-07)
+  const dugmeler = `<span class="satir" style="flex-wrap:nowrap">
+    <button class="btn kucuk" data-is="paylas" data-tur="kupamac" data-id="${h}-${i}">📤 Paylaş</button>
+    <button class="btn kucuk" data-is="paylas" data-tur="kupamac" data-id="${h}-${i}" data-islem="indir" title="Görseli indir">⬇</button></span>`;
   if (!s) return `<div class="dar">${geri}<div class="kart"><p class="bos">Bu maç henüz oynanmadı.</p></div></div>`;
   const haftalar = po ? po.oy : [h];
   // Yüzdelerin yanında parantez içinde isabet/deneme (kullanıcı 2026-12-07)
   const kesir = (t, kt) => (kt.yuzde && t[kt.k]?.[1] ? ` <span class="soluk kucuk">(${t[kt.k].map(v => sayi(v)).join('/')})</span>` : '');
   const kat = C.KUPA_KATEGORILERI.map((kt, j) => `<tr><td class="sayi ${s.sonuclar[j] > 0 ? 'kazanan' : ''}">${kupaDeger(s.ta, kt)}${kesir(s.ta, kt)}</td>
       <td class="soluk kucuk" style="text-align:center">${kt.ad}</td><td class="${s.sonuclar[j] < 0 ? 'kazanan' : ''}">${kupaDeger(s.tb, kt)}${kesir(s.tb, kt)}</td></tr>`).join('');
-  return `<div class="dar">${geri}
+  return `<div class="dar"><div class="baslik-satir">${geri}${dugmeler}</div>
     <div class="kart kupa-mac-bas"><div class="soluk kucuk">${po ? `${po.ad}${po.oy.length > 1 ? ' · iki haftanın toplamı' : ''}` : khEtiket(h)}</div>
       <div class="kupa-skor"><span class="${s.a > s.b ? 'kazanan' : ''}">${kupaTakimAdi(s.ev)}</span><b>${s.a} – ${s.b}</b><span class="${s.b > s.a ? 'kazanan' : ''}">${kupaTakimAdi(s.dep)}</span></div>
       ${s.berabere ? `<div class="soluk kucuk">${s.berabere} kategori berabere</div>` : ''}
@@ -3334,7 +3376,9 @@ async function eylem(is, id, el) {
     case 'menajer-gordum':
       try { localStorage.setItem(menajerGoruldAnahtari(), String(simdi())); } catch { /* gizli pencere */ }
       return ciz();
-    case 'paylas': if (!yonetici()) return; return siralamayiPaylas(el, el.dataset.tur, Number(id), el.dataset.islem === 'indir');
+    // Kupa maçı görseli herkese açık (kullanıcı 2026-12-07); diğer görseller yönetici
+    case 'paylas': if (!yonetici() && el.dataset.tur !== 'kupamac') return;
+      return siralamayiPaylas(el, el.dataset.tur, el.dataset.tur === 'kupamac' ? id : Number(id), el.dataset.islem === 'indir');
     case 'talep-git': S.ui.faAlSonraki = id; location.hash = '#/bostakiler'; return;
     case 'talep-onayla': {
       const birak = deger('fa-birak');

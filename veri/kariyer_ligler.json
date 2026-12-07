@@ -1,0 +1,956 @@
+[
+{
+"id": 4533,
+"sezon": "1992-93",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4534,
+"sezon": "1993-94",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4535,
+"sezon": "1994-95",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4536,
+"sezon": "1995-96",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4537,
+"sezon": "1996-97",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4538,
+"sezon": "1997-98",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4539,
+"sezon": "1998-99",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4540,
+"sezon": "1999-00",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4541,
+"sezon": "2000-01",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4542,
+"sezon": "2001-02",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4543,
+"sezon": "2002-03",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4544,
+"sezon": "2003-04",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4545,
+"sezon": "2004-05",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4546,
+"sezon": "2005-06",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4589,
+"sezon": "2005-06",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4547,
+"sezon": "2006-07",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4590,
+"sezon": "2006-07",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4609,
+"sezon": "2006-07",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 4548,
+"sezon": "2007-08",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4591,
+"sezon": "2007-08",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4610,
+"sezon": "2007-08",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 4549,
+"sezon": "2008-09",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4592,
+"sezon": "2008-09",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4611,
+"sezon": "2008-09",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 4550,
+"sezon": "2009-10",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4593,
+"sezon": "2009-10",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4612,
+"sezon": "2009-10",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 4553,
+"sezon": "2010-11",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4594,
+"sezon": "2010-11",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4613,
+"sezon": "2010-11",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 4554,
+"sezon": "2011-12",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4595,
+"sezon": "2011-12",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4614,
+"sezon": "2011-12",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 4555,
+"sezon": "2012-13",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4596,
+"sezon": "2012-13",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4615,
+"sezon": "2012-13",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 4556,
+"sezon": "2013-14",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 4597,
+"sezon": "2013-14",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 4616,
+"sezon": "2013-14",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 5474,
+"sezon": "2014-15",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 5476,
+"sezon": "2014-15",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 5486,
+"sezon": "2014-15",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 7177,
+"sezon": "2015-16",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 7179,
+"sezon": "2015-16",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 7189,
+"sezon": "2015-16",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 7267,
+"sezon": "2016-17",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 8014,
+"sezon": "2016-17",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 8012,
+"sezon": "2016-17",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 7270,
+"sezon": "2016-17",
+"lig": "Adana Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 7596,
+"sezon": "2016-17",
+"lig": "Gaziantep Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 7739,
+"sezon": "2016-17",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 7803,
+"sezon": "2016-17",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 8791,
+"sezon": "2017-18",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 8793,
+"sezon": "2017-18",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 8795,
+"sezon": "2017-18",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 10405,
+"sezon": "2017-18",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 9542,
+"sezon": "2017-18",
+"lig": "Samsun Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 9692,
+"sezon": "2017-18",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 9753,
+"sezon": "2017-18",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 9813,
+"sezon": "2017-18",
+"lig": "İzmir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 9893,
+"sezon": "2017-18",
+"lig": "Gaziantep Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 10114,
+"sezon": "2017-18",
+"lig": "Aydın Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 10215,
+"sezon": "2017-18",
+"lig": "Adana Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 10986,
+"sezon": "2018-19",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 11862,
+"sezon": "2018-19",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 11861,
+"sezon": "2018-19",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 11115,
+"sezon": "2018-19",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 10921,
+"sezon": "2018-19",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 11003,
+"sezon": "2018-19",
+"lig": "Bursa Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 11199,
+"sezon": "2018-19",
+"lig": "Gaziantep Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 11327,
+"sezon": "2018-19",
+"lig": "İzmir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 11425,
+"sezon": "2018-19",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 11523,
+"sezon": "2018-19",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 11539,
+"sezon": "2018-19",
+"lig": "Kütahya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 11619,
+"sezon": "2018-19",
+"lig": "Mersin Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 11764,
+"sezon": "2018-19",
+"lig": "Samsun Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 13310,
+"sezon": "2019-20",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 13312,
+"sezon": "2019-20",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 13311,
+"sezon": "2019-20",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 12371,
+"sezon": "2019-20",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 12291,
+"sezon": "2019-20",
+"lig": "Aydın Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 12634,
+"sezon": "2019-20",
+"lig": "Eskişehir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 12650,
+"sezon": "2019-20",
+"lig": "Gaziantep Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 12778,
+"sezon": "2019-20",
+"lig": "İzmir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 12876,
+"sezon": "2019-20",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 12958,
+"sezon": "2019-20",
+"lig": "Kocaeli Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 12974,
+"sezon": "2019-20",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 13559,
+"sezon": "2020-21",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 13561,
+"sezon": "2020-21",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 13565,
+"sezon": "2020-21",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 13566,
+"sezon": "2020-21",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 14919,
+"sezon": "2021-22",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 14921,
+"sezon": "2021-22",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 14925,
+"sezon": "2021-22",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 14923,
+"sezon": "2021-22",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 14927,
+"sezon": "2021-22",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 15200,
+"sezon": "2021-22",
+"lig": "Bursa Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 15408,
+"sezon": "2021-22",
+"lig": "Ankara Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 15709,
+"sezon": "2021-22",
+"lig": "İstanbul Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 15725,
+"sezon": "2021-22",
+"lig": "İzmir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 15821,
+"sezon": "2021-22",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 16018,
+"sezon": "2021-22",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 16354,
+"sezon": "2022-23",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 16356,
+"sezon": "2022-23",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 16360,
+"sezon": "2022-23",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 16358,
+"sezon": "2022-23",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 16362,
+"sezon": "2022-23",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 16495,
+"sezon": "2022-23",
+"lig": "Trabzon Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 16636,
+"sezon": "2022-23",
+"lig": "Bursa Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 17145,
+"sezon": "2022-23",
+"lig": "İstanbul Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 17161,
+"sezon": "2022-23",
+"lig": "İzmir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 17257,
+"sezon": "2022-23",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 17438,
+"sezon": "2022-23",
+"lig": "Kocaeli Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 17454,
+"sezon": "2022-23",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 17550,
+"sezon": "2022-23",
+"lig": "Mersin Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 17820,
+"sezon": "2023-24",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 17822,
+"sezon": "2023-24",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 17826,
+"sezon": "2023-24",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 17824,
+"sezon": "2023-24",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 17828,
+"sezon": "2023-24",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 18326,
+"sezon": "2023-24",
+"lig": "Antalya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 18499,
+"sezon": "2023-24",
+"lig": "Gaziantep Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 18611,
+"sezon": "2023-24",
+"lig": "İstanbul Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 18904,
+"sezon": "2023-24",
+"lig": "Kocaeli Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 18920,
+"sezon": "2023-24",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 19016,
+"sezon": "2023-24",
+"lig": "Mersin Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 19284,
+"sezon": "2024-25",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 19285,
+"sezon": "2024-25",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 19281,
+"sezon": "2024-25",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 19287,
+"sezon": "2024-25",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 19289,
+"sezon": "2024-25",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 19302,
+"sezon": "2024-25",
+"lig": "Samsun Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 19555,
+"sezon": "2024-25",
+"lig": "Bursa Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 19779,
+"sezon": "2024-25",
+"lig": "Antalya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 19824,
+"sezon": "2024-25",
+"lig": "Aydın Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 19952,
+"sezon": "2024-25",
+"lig": "Gaziantep Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 20080,
+"sezon": "2024-25",
+"lig": "İzmir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 20176,
+"sezon": "2024-25",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 20357,
+"sezon": "2024-25",
+"lig": "Kocaeli Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 20373,
+"sezon": "2024-25",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 20469,
+"sezon": "2024-25",
+"lig": "Mersin Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 20728,
+"sezon": "2025-26",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 20727,
+"sezon": "2025-26",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 20725,
+"sezon": "2025-26",
+"lig": "TB2L",
+"sira": 3
+},
+{
+"id": 20726,
+"sezon": "2025-26",
+"lig": "EBBL",
+"sira": 4
+},
+{
+"id": 22101,
+"sezon": "2025-26",
+"lig": "BGL",
+"sira": 5
+},
+{
+"id": 20895,
+"sezon": "2025-26",
+"lig": "Antalya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21103,
+"sezon": "2025-26",
+"lig": "Bursa Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21167,
+"sezon": "2025-26",
+"lig": "Denizli Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21215,
+"sezon": "2025-26",
+"lig": "Edirne Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21423,
+"sezon": "2025-26",
+"lig": "İzmir Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21519,
+"sezon": "2025-26",
+"lig": "Kayseri Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21599,
+"sezon": "2025-26",
+"lig": "Kocaeli Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21615,
+"sezon": "2025-26",
+"lig": "Konya Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21711,
+"sezon": "2025-26",
+"lig": "Mersin Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 21855,
+"sezon": "2025-26",
+"lig": "Samsun Büyük Erkekler",
+"sira": 6
+},
+{
+"id": 22214,
+"sezon": "2026-27",
+"lig": "BSL",
+"sira": 1
+},
+{
+"id": 22215,
+"sezon": "2026-27",
+"lig": "TBL",
+"sira": 2
+},
+{
+"id": 22223,
+"sezon": "2026-27",
+"lig": "TB2L",
+"sira": 3
+}
+]

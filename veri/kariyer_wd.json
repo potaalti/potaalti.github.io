@@ -1,0 +1,6433 @@
+{
+ "443749": {
+  "qid": "Q135353590",
+  "wad": "Aldın Türkoğlu",
+  "puan": 0.82,
+  "kulupler": []
+ },
+ "512899": {
+  "qid": "Q88568038",
+  "wad": "Akwasi Yeboah",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Saint-Chamond Basket",
+    "tq": "Q3461946",
+    "bas": "2021-01-01",
+    "bit": "",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Saint-Quentin Basket-Ball",
+    "tq": "Q3463255",
+    "bas": "2020-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Rutgers Scarlet Knights men's basketball",
+    "tq": "Q7382804",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Stony Brook Seawolves men's basketball",
+    "tq": "Q7619513",
+    "bas": "2016-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "776935": {
+  "qid": "Q22003230",
+  "wad": "Aleksa Avramović",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "KK Borac Čačak",
+    "tq": "Q685422",
+    "bas": "",
+    "bit": "",
+    "ulke": "Sırbistan"
+   }
+  ]
+ },
+ "502492": {
+  "qid": "Q17794024",
+  "wad": "Aleksej Nikolić",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Brose Baskets Bamberg",
+    "tq": "Q700366",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Baunach Young Pikes",
+    "tq": "Q16830217",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "OKK Spars Sarajevo",
+    "tq": "Q19760104",
+    "bas": "",
+    "bit": "",
+    "ulke": "Bosna Hersek"
+   }
+  ]
+ },
+ "779278": {
+  "qid": "Q61787946",
+  "wad": "Alen Smailagić",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Golden State Warriors",
+    "tq": "Q157376",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "441857": {
+  "qid": "Q39075867",
+  "wad": "Alex Pérez",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Maccabi Haifa B.C.",
+    "tq": "Q2565235",
+    "bas": "",
+    "bit": "",
+    "ulke": "İsrail"
+   }
+  ]
+ },
+ "778182": {
+  "qid": "Q100910251",
+  "wad": "Alex Reese",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Alabama Crimson Tide men's basketball",
+    "tq": "Q4705230",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "222914": {
+  "qid": "Q4725675",
+  "wad": "Alican Güney",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "397073": {
+  "qid": "Q135261981",
+  "wad": "Altan Çamoğlu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "778079": {
+  "qid": "Q100925348",
+  "wad": "Amadou Sow",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Niners Chemnitz",
+    "tq": "Q797164",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "UC Santa Barbara Gauchos men's basketball",
+    "tq": "Q7864190",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "397202": {
+  "qid": "Q19662887",
+  "wad": "Ante Žižić",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Cleveland Cavaliers",
+    "tq": "Q162990",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "KK Split",
+    "tq": "Q264461",
+    "bas": "",
+    "bit": "",
+    "ulke": "Hırvatistan"
+   }
+  ]
+ },
+ "501381": {
+  "qid": "Q20440606",
+  "wad": "Anthony Brown",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Los Angeles Lakers",
+    "tq": "Q121783",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Coachella Valley Lakers",
+    "tq": "Q1781055",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Stanford Cardinal men's basketball",
+    "tq": "Q7598726",
+    "bas": "2010-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "675128": {
+  "qid": "Q17517305",
+  "wad": "Anžejs Pasečņiks",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BK VEF Rīga",
+    "tq": "Q796201",
+    "bas": "",
+    "bit": "",
+    "ulke": "Letonya"
+   }
+  ]
+ },
+ "408785": {
+  "qid": "Q134520379",
+  "wad": "Anıl Alyanak",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "202579": {
+  "qid": "Q130469591",
+  "wad": "Ata Kahraman",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "327095": {
+  "qid": "Q130753349",
+  "wad": "Ataberk Aksu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "217226": {
+  "qid": "Q135262181",
+  "wad": "Atahan Demirtaş",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "368413": {
+  "qid": "Q136626839",
+  "wad": "Batu Bircan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "419874": {
+  "qid": "Q135262085",
+  "wad": "Berk Can Akın",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "109611": {
+  "qid": "Q27825322",
+  "wad": "Berk Demir",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "2016-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Pertevniyal Basketbol Takımı",
+    "tq": "Q12811379",
+    "bas": "2011-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "114257": {
+  "qid": "Q16239837",
+  "wad": "Berk Uğurlu",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "128768": {
+  "qid": "Q30077638",
+  "wad": "Berkan Durmaz",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "2023-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Karşıyaka (basketbol takımı)",
+    "tq": "Q1734764",
+    "bas": "2021-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "2015-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "100880": {
+  "qid": "Q4891950",
+  "wad": "Berkay Candan",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Eskişehir Basket SK",
+    "tq": "Q2614345",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "778181": {
+  "qid": "Q100764668",
+  "wad": "Boo Buie III",
+  "puan": 0.8,
+  "kulupler": [
+   {
+    "takim": "Northwestern Wildcats men's basketball",
+    "tq": "Q7060415",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "448888": {
+  "qid": "Q141156962",
+  "wad": "Bora Tahmaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "512379": {
+  "qid": "Q96813286",
+  "wad": "Boubacar Toure",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Club Baloncesto Breogán",
+    "tq": "Q273733",
+    "bas": "2025-01-01",
+    "bit": "2025-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Chorale Roanne Basket",
+    "tq": "Q1076356",
+    "bas": "2020-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Liaoning Flying Leopards",
+    "tq": "Q2628340",
+    "bas": "2024-01-01",
+    "bit": "2025-01-01",
+    "ulke": "Çin Halk Cumhuriyeti"
+   },
+   {
+    "takim": "Eastern Michigan Eagles men's basketball",
+    "tq": "Q5330297",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Valencia BC",
+    "tq": "Q54940",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Grand Canyon Antelopes men's basketball",
+    "tq": "Q5594343",
+    "bas": "2014-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Sendai 89ers",
+    "tq": "Q7450169",
+    "bas": "2025-01-01",
+    "bit": "",
+    "ulke": "Japonya"
+   }
+  ]
+ },
+ "590409": {
+  "qid": "Q98380043",
+  "wad": "Brady Manek",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Oklahoma Sooners men's basketball",
+    "tq": "Q7082332",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778996": {
+  "qid": "Q100812421",
+  "wad": "Brae Ivey",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Würzburg Baskets",
+    "tq": "Q480478",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "San Jose State Spartans men's basketball",
+    "tq": "Q7414487",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Hamburg Towers",
+    "tq": "Q17324838",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "735812": {
+  "qid": "Q85889241",
+  "wad": "Brandon Boston Jr.",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Kentucky Wildcats men's basketball",
+    "tq": "Q6392428",
+    "bas": "2020-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778460": {
+  "qid": "Q99304238",
+  "wad": "Brandon Taylor",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Utah Utes men's basketball",
+    "tq": "Q7902515",
+    "bas": "2012-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777675": {
+  "qid": "Q63069483",
+  "wad": "Braxton Key",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Philadelphia 76ers",
+    "tq": "Q138089",
+    "bas": "2022-01-05",
+    "bit": "2022-01-15",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Virginia Cavaliers men's basketball",
+    "tq": "Q4112016",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Alabama Crimson Tide men's basketball",
+    "tq": "Q4705230",
+    "bas": "2016-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Delaware Blue Coats",
+    "tq": "Q12415759",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "573226": {
+  "qid": "Q18157421",
+  "wad": "Briante Weber",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Memphis Grizzlies",
+    "tq": "Q165529",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Miami Heat",
+    "tq": "Q169138",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Sioux Falls Skyforce",
+    "tq": "Q2060261",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "VCU Rams men's basketball",
+    "tq": "Q7906653",
+    "bas": "2011-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778422": {
+  "qid": "Q47006274",
+  "wad": "Bruno Fernando",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Maryland Terrapins men's basketball",
+    "tq": "Q15055268",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "502519": {
+  "qid": "Q55606062",
+  "wad": "Bryce Brown",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Ratiopharm Ulm",
+    "tq": "Q266588",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "2022-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Maine Red Claws",
+    "tq": "Q935157",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "JL Bourg",
+    "tq": "Q1630650",
+    "bas": "2023-01-01",
+    "bit": "",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Auburn Tigers",
+    "tq": "Q4819312",
+    "bas": "2015-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Westchester Knicks",
+    "tq": "Q15927936",
+    "bas": "2020-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Wilki Morskie Szczecin",
+    "tq": "Q17515284",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Polonya"
+   },
+   {
+    "takim": "Long Island Nets",
+    "tq": "Q21412534",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778401": {
+  "qid": "Q97012762",
+  "wad": "Bryce Jones",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Murray State Racers men's basketball",
+    "tq": "Q6939475",
+    "bas": "2015-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "137459": {
+  "qid": "Q76805349",
+  "wad": "Burak Can Yıldızlı",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "303549": {
+  "qid": "Q135261974",
+  "wad": "Buğra Çal",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "54128": {
+  "qid": "Q63441826",
+  "wad": "Buğrahan Tuncer",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Eskişehir Basket SK",
+    "tq": "Q2614345",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Mersin SK",
+    "tq": "Q2677455",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Aliağa GSK",
+    "tq": "Q2756875",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Yeşilgiresun Belediyespor",
+    "tq": "Q18643433",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "782949": {
+  "qid": "Q20268371",
+  "wad": "Cameron Payne",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Oklahoma City Thunder",
+    "tq": "Q180950",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Murray State Racers men's basketball",
+    "tq": "Q6939475",
+    "bas": "2013-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "221447": {
+  "qid": "Q5029073",
+  "wad": "Can Korkmaz",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Uşak Sportif",
+    "tq": "Q14624949",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "122136": {
+  "qid": "Q100873446",
+  "wad": "Canberk Kuş",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Arkansas State Red Wolves men's basketball",
+    "tq": "Q4791872",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "790524": {
+  "qid": "Q18706030",
+  "wad": "Chasson Randle",
+  "puan": 0.8,
+  "kulupler": [
+   {
+    "takim": "ČEZ Basketball Nymburk",
+    "tq": "Q336793",
+    "bas": "",
+    "bit": "",
+    "ulke": "Çekya"
+   },
+   {
+    "takim": "Stanford Cardinal men's basketball",
+    "tq": "Q7598726",
+    "bas": "2011-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "779275": {
+  "qid": "Q52004832",
+  "wad": "Chimezie Metu",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "San Antonio Spurs",
+    "tq": "Q159729",
+    "bas": "2018-09-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Phoenix Suns",
+    "tq": "Q164177",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Sacramento Kings",
+    "tq": "Q166105",
+    "bas": "2020-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Detroit Pistons",
+    "tq": "Q169661",
+    "bas": "2024-03-01",
+    "bit": "2024-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Austin Spurs",
+    "tq": "Q781184",
+    "bas": "2018-10-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Nijerya Millî Basketbol Takımı",
+    "tq": "Q1298873",
+    "bas": "2019-01-01",
+    "bit": "",
+    "ulke": "Nijerya"
+   },
+   {
+    "takim": "USC Trojans men's basketball",
+    "tq": "Q7866372",
+    "bas": "2015-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "FC Barcelona Basket",
+    "tq": "Q54893",
+    "bas": "2024-07-01",
+    "bit": "2025-01-01",
+    "ulke": "İspanya"
+   }
+  ]
+ },
+ "778279": {
+  "qid": "Q48348037",
+  "wad": "Chris Horton",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Alba Fehérvár",
+    "tq": "Q576200",
+    "bas": "",
+    "bit": "",
+    "ulke": "Macaristan"
+   },
+   {
+    "takim": "Austin Peay Governors men's basketball",
+    "tq": "Q4823226",
+    "bas": "2012-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "589830": {
+  "qid": "Q55801617",
+  "wad": "Conor Morgan",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Kanada Millî Basketbol Takımı",
+    "tq": "Q783548",
+    "bas": "2017-01-01",
+    "bit": "",
+    "ulke": "Kanada"
+   },
+   {
+    "takim": "Śląsk Wrocław",
+    "tq": "Q2638139",
+    "bas": "2022-01-01",
+    "bit": "",
+    "ulke": "Polonya"
+   },
+   {
+    "takim": "Southland Sharks",
+    "tq": "Q3492338",
+    "bas": "2017-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Yeni Zelanda"
+   },
+   {
+    "takim": "BC Andorra",
+    "tq": "Q43973",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Andorra"
+   },
+   {
+    "takim": "Joventut Badalona",
+    "tq": "Q54908",
+    "bas": "2018-01-01",
+    "bit": "2021-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "UBC Thunderbirds",
+    "tq": "Q7863809",
+    "bas": "2013-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Kanada"
+   }
+  ]
+ },
+ "786430": {
+  "qid": "Q100874415",
+  "wad": "Cyril Langevine",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Rhode Island Rams men's basketball",
+    "tq": "Q7320948",
+    "bas": "2016-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778080": {
+  "qid": "Q26132146",
+  "wad": "Dallas Moore",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "North Florida Ospreys men's basketball",
+    "tq": "Q7055360",
+    "bas": "2013-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "776654": {
+  "qid": "Q16236789",
+  "wad": "Damien Inglis",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Milwaukee Bucks",
+    "tq": "Q169637",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Cleveland Charge",
+    "tq": "Q1033853",
+    "bas": "2015-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Chorale Roanne Basket",
+    "tq": "Q1076356",
+    "bas": "2013-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Fransa"
+   }
+  ]
+ },
+ "667625": {
+  "qid": "Q100828225",
+  "wad": "Damien Jefferson",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Niners Chemnitz",
+    "tq": "Q797164",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Creighton Bluejays men's basketball",
+    "tq": "Q5183999",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "New Mexico Lobos men's basketball",
+    "tq": "Q7010200",
+    "bas": "2016-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777634": {
+  "qid": "Q70520489",
+  "wad": "DaQuan Jeffries",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Sacramento Kings",
+    "tq": "Q166105",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Stockton Kings",
+    "tq": "Q600353",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Oral Roberts Golden Eagles men's basketball",
+    "tq": "Q7099371",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Tulsa Golden Hurricane men's basketball",
+    "tq": "Q7852335",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "333434": {
+  "qid": "Q2526170",
+  "wad": "Dario Šarić",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Philadelphia 76ers",
+    "tq": "Q138089",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "KK Zagreb",
+    "tq": "Q656406",
+    "bas": "",
+    "bit": "",
+    "ulke": "Hırvatistan"
+   },
+   {
+    "takim": "KK Cibona",
+    "tq": "Q916967",
+    "bas": "",
+    "bit": "",
+    "ulke": "Hırvatistan"
+   },
+   {
+    "takim": "KK Dubrava",
+    "tq": "Q1718758",
+    "bas": "",
+    "bit": "",
+    "ulke": "Hırvatistan"
+   },
+   {
+    "takim": "KK Zrinjevac",
+    "tq": "Q3500769",
+    "bas": "",
+    "bit": "",
+    "ulke": "Hırvatistan"
+   }
+  ]
+ },
+ "697020": {
+  "qid": "Q100776967",
+  "wad": "David DeJulius",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BG Göttingen",
+    "tq": "Q34376",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Cincinnati Bearcats men's basketball",
+    "tq": "Q5120215",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Michigan Wolverines men's basketball",
+    "tq": "Q6837797",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "776655": {
+  "qid": "Q96830820",
+  "wad": "David DiLeo",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Central Michigan Chippewas men's basketball",
+    "tq": "Q5061429",
+    "bas": "2016-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "281408": {
+  "qid": "Q106818097",
+  "wad": "Sarper David Mutaf",
+  "puan": 0.76,
+  "kulupler": [
+   {
+    "takim": "CB Gran Canaria",
+    "tq": "Q54906",
+    "bas": "2021-01-01",
+    "bit": "",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Minnesota Golden Gophers men's basketball",
+    "tq": "Q6868278",
+    "bas": "2020-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "318204": {
+  "qid": "Q135262068",
+  "wad": "Demircan Demir",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "735336": {
+  "qid": "Q58091131",
+  "wad": "Devon Dotson",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Joventut Badalona",
+    "tq": "Q54908",
+    "bas": "2024-07-01",
+    "bit": "",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Kansas Jayhawks men's basketball",
+    "tq": "Q6365002",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "450016": {
+  "qid": "Q142203523",
+  "wad": "Doruk Alp Yancı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "425130": {
+  "qid": "Q136628101",
+  "wad": "Doruk Toprak Karadag",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "354404": {
+  "qid": "Q131412846",
+  "wad": "Doğan Bozveli",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "129216": {
+  "qid": "Q26253763",
+  "wad": "Doğuş Özdemiroğlu",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "2014-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Yeşilgiresun Belediyespor",
+    "tq": "Q18643433",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Acıbadem Üniversitesi SK",
+    "tq": "Q20474016",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "785063": {
+  "qid": "Q17294972",
+  "wad": "Dwight Powell",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Boston Celtics",
+    "tq": "Q131371",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Dallas Mavericks",
+    "tq": "Q132893",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Texas Legends",
+    "tq": "Q168506",
+    "bas": "2014-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Maine Red Claws",
+    "tq": "Q935157",
+    "bas": "2014-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Stanford Cardinal men's basketball",
+    "tq": "Q7598726",
+    "bas": "2010-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "500054": {
+  "qid": "Q16235733",
+  "wad": "Dyshawn Pierre",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Phantoms Braunschweig",
+    "tq": "Q532269",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Dayton Flyers men's basketball",
+    "tq": "Q5243530",
+    "bas": "2012-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "704476": {
+  "qid": "Q22916868",
+  "wad": "Edon Maxhuni",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Crailsheim Merlins",
+    "tq": "Q1138755",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Long Beach State Beach men's basketball",
+    "tq": "Q16969843",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "389934": {
+  "qid": "Q135357890",
+  "wad": "Efe Postel",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "2023-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "358964": {
+  "qid": "Q135262201",
+  "wad": "Efe Sarıca",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "363559": {
+  "qid": "Q135358455",
+  "wad": "Efe Mert Şekeroğlu",
+  "puan": 0.84,
+  "kulupler": []
+ },
+ "129295": {
+  "qid": "Q18031214",
+  "wad": "Ege Arar",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Galatasaray Erkek Basketbol Takımı",
+    "tq": "Q1420393",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "120437": {
+  "qid": "Q20949034",
+  "wad": "Egehan Arna",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "124128": {
+  "qid": "Q17486522",
+  "wad": "Egemen Güven",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Karşıyaka (basketbol takımı)",
+    "tq": "Q1734764",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "444058": {
+  "qid": "Q135262098",
+  "wad": "Egemen Yapıcı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "473256": {
+  "qid": "Q56073240",
+  "wad": "Emanuel Terry",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Cleveland Cavaliers",
+    "tq": "Q162990",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Lincoln Memorial Railsplitters men's basketball",
+    "tq": "Q108303343",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "367110": {
+  "qid": "Q135355776",
+  "wad": "Emin Kara",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "112715": {
+  "qid": "Q17364602",
+  "wad": "Emircan Koşut",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "2011-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "2017-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Yeşilgiresun Belediyespor",
+    "tq": "Q18643433",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "434482": {
+  "qid": "Q135353562",
+  "wad": "Emirhan Serbest",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "160245": {
+  "qid": "Q55281373",
+  "wad": "Enes Taşkıran",
+  "puan": 0.79,
+  "kulupler": [
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "370740": {
+  "qid": "Q109544933",
+  "wad": "Ercan Osmani",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "127089": {
+  "qid": "Q31189503",
+  "wad": "Erdi Gülaslan",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Trabzonspor Basketbol",
+    "tq": "Q2128426",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "509422": {
+  "qid": "Q135352863",
+  "wad": "Erdinç Koyun",
+  "puan": 0.83,
+  "kulupler": []
+ },
+ "247547": {
+  "qid": "Q61076797",
+  "wad": "Ergi Tırpancı",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "157002": {
+  "qid": "Q100234691",
+  "wad": "Erkan Yılmaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "359434": {
+  "qid": "Q16228365",
+  "wad": "Errick McCollum",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Elitzur Maccabi Netanya",
+    "tq": "Q2402571",
+    "bas": "",
+    "bit": "",
+    "ulke": "İsrail"
+   },
+   {
+    "takim": "Goshen Maple Leafs men's basketball",
+    "tq": "Q108302982",
+    "bas": "2006-01-01",
+    "bit": "2010-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "278617": {
+  "qid": "Q100794718",
+  "wad": "Erten Gazi",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "DePaul Blue Demons men's basketball",
+    "tq": "Q5244031",
+    "bas": "2015-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Fordham Rams men's basketball",
+    "tq": "Q5468075",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777636": {
+  "qid": "Q100894129",
+  "wad": "Eugene Omoruyi",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Oregon Ducks men's basketball",
+    "tq": "Q7101188",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Rutgers Scarlet Knights men's basketball",
+    "tq": "Q7382804",
+    "bas": "2016-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "489514": {
+  "qid": "Q135261969",
+  "wad": "Eylem Eminoğlu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "666080": {
+  "qid": "Q100954587",
+  "wad": "Fabian White Jr.",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Houston Cougars men's basketball",
+    "tq": "Q5916449",
+    "bas": "2017-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "470601": {
+  "qid": "Q125993629",
+  "wad": "Filip Barna",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "283725": {
+  "qid": "Q105927561",
+  "wad": "Furkan Haltalı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "163489": {
+  "qid": "Q19310495",
+  "wad": "Furkan Korkmaz",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Philadelphia 76ers",
+    "tq": "Q138089",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "778398": {
+  "qid": "Q110252021",
+  "wad": "Gabe Brown",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Michigan State Spartans (basketbol takımı)",
+    "tq": "Q3856893",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "609323": {
+  "qid": "Q5548413",
+  "wad": "Georgios Papagiannis",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Peristeri B.C.",
+    "tq": "Q19862455",
+    "bas": "",
+    "bit": "",
+    "ulke": "Yunanistan"
+   }
+  ]
+ },
+ "277894": {
+  "qid": "Q130503414",
+  "wad": "Göktuğ Baş",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "218536": {
+  "qid": "Q109544979",
+  "wad": "Hakan Sayılı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "346709": {
+  "qid": "Q100919894",
+  "wad": "Ignas Sargiūnas",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BBC Bayreuth",
+    "tq": "Q571472",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Georgia Bulldogs basketball",
+    "tq": "Q5547369",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "411597": {
+  "qid": "Q26504886",
+  "wad": "Isaiah Miles",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "JDA Dijon Basket",
+    "tq": "Q1682230",
+    "bas": "",
+    "bit": "",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Saint Joseph's Hawks men's basketball",
+    "tq": "Q7401513",
+    "bas": "2012-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "779071": {
+  "qid": "Q100785629",
+  "wad": "Ishmael El-Amin",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Ball State Cardinals men's basketball",
+    "tq": "Q4851219",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "776656": {
+  "qid": "Q98113821",
+  "wad": "Isiaha Mike",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Niners Chemnitz",
+    "tq": "Q797164",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "JL Bourg",
+    "tq": "Q1630650",
+    "bas": "",
+    "bit": "",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Duquesne Dukes men's basketball",
+    "tq": "Q5316086",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "SMU Mustangs men's basketball",
+    "tq": "Q7391418",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778727": {
+  "qid": "Q38776677",
+  "wad": "Ismaël Bako",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Antwerp Giants",
+    "tq": "Q723874",
+    "bas": "",
+    "bit": "",
+    "ulke": "Belçika"
+   }
+  ]
+ },
+ "667498": {
+  "qid": "Q23887396",
+  "wad": "James Webb III",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Brooklyn Nets",
+    "tq": "Q572134",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Telekom Baskets Bonn",
+    "tq": "Q704072",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Boise State Broncos men's basketball",
+    "tq": "Q4938462",
+    "bas": "2014-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "508900": {
+  "qid": "Q97462704",
+  "wad": "Jamuni McNeace",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Crailsheim Merlins",
+    "tq": "Q1138755",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Oklahoma Sooners men's basketball",
+    "tq": "Q7082332",
+    "bas": "2015-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777637": {
+  "qid": "Q62031912",
+  "wad": "Jaylen Nowell",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Minnesota Timberwolves",
+    "tq": "Q170558",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Washington Huskies men's basketball",
+    "tq": "Q7971960",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "500074": {
+  "qid": "Q55229844",
+  "wad": "Jeremy Simmons",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Scafati Basket",
+    "tq": "Q42454",
+    "bas": "",
+    "bit": "",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Charleston Cougars men's basketball",
+    "tq": "Q5146661",
+    "bas": "2007-01-01",
+    "bit": "2011-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "736340": {
+  "qid": "Q55136065",
+  "wad": "Jerome Robinson",
+  "puan": 0.91,
+  "kulupler": [
+   {
+    "takim": "Los Angeles Clippers",
+    "tq": "Q976396",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Boston College Eagles men's basketball",
+    "tq": "Q4947826",
+    "bas": "2015-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778728": {
+  "qid": "Q98518336",
+  "wad": "Jerrick Harding",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "ČEZ Basketball Nymburk",
+    "tq": "Q336793",
+    "bas": "2020-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Çekya"
+   },
+   {
+    "takim": "BC Andorra",
+    "tq": "Q43973",
+    "bas": "2023-01-01",
+    "bit": "2025-01-01",
+    "ulke": "Andorra"
+   },
+   {
+    "takim": "BC Lietuvos Rytas",
+    "tq": "Q46942",
+    "bas": "2025-01-01",
+    "bit": "",
+    "ulke": "Litvanya"
+   },
+   {
+    "takim": "Bàsquet Manresa",
+    "tq": "Q54912",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Weber State Wildcats men's basketball",
+    "tq": "Q6166662",
+    "bas": "2016-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "779011": {
+  "qid": "Q109540739",
+  "wad": "Jhonathan Dunn",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Mitteldeutscher BC",
+    "tq": "Q521663",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "MHP Riesen Ludwigsburg",
+    "tq": "Q553293",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "736366": {
+  "qid": "Q100883807",
+  "wad": "John Meeks",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Bucknell Bison men's basketball",
+    "tq": "Q4983430",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777679": {
+  "qid": "Q64009749",
+  "wad": "Johnny Juzang",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "UCLA Bruins men's basketball",
+    "tq": "Q3615392",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Kentucky Wildcats men's basketball",
+    "tq": "Q6392428",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778161": {
+  "qid": "Q107354848",
+  "wad": "Johnny Davis",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Wisconsin Badgers men's basketball",
+    "tq": "Q8027120",
+    "bas": "2020-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "736126": {
+  "qid": "Q46704885",
+  "wad": "Jordan Loyd",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Toronto Raptors",
+    "tq": "Q132880",
+    "bas": "",
+    "bit": "",
+    "ulke": "Kanada"
+   },
+   {
+    "takim": "Furman Paladins men's basketball",
+    "tq": "Q5509587",
+    "bas": "2011-01-01",
+    "bit": "2013-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Hapoel Eilat",
+    "tq": "Q5652155",
+    "bas": "2017-08-02",
+    "bit": "",
+    "ulke": "İsrail"
+   },
+   {
+    "takim": "Indianapolis Greyhounds men's basketball",
+    "tq": "Q107875709",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "502518": {
+  "qid": "Q100939826",
+  "wad": "Jordan Usher",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "USC Trojans men's basketball",
+    "tq": "Q7866372",
+    "bas": "2017-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "501134": {
+  "qid": "Q21621095",
+  "wad": "Jordon Crawford",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "MHP Riesen Ludwigsburg",
+    "tq": "Q553293",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Bowling Green Falcons men's basketball",
+    "tq": "Q4951155",
+    "bas": "2009-01-01",
+    "bit": "2013-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Westchester Knicks",
+    "tq": "Q15927936",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "781548": {
+  "qid": "Q124285681",
+  "wad": "K. J. Simpson",
+  "puan": 0.86,
+  "kulupler": []
+ },
+ "106461": {
+  "qid": "Q55281410",
+  "wad": "Kadir Bayram",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Gaziantep Basketbol",
+    "tq": "Q3759076",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "735850": {
+  "qid": "Q67605606",
+  "wad": "Kai Jones",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Texas Longhorns men's basketball",
+    "tq": "Q7707830",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "107520": {
+  "qid": "Q6373494",
+  "wad": "Kartal Özmızrak",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "778249": {
+  "qid": "Q100771960",
+  "wad": "Keandre Cook",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Crailsheim Merlins",
+    "tq": "Q1138755",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Missouri State Bears basketball",
+    "tq": "Q6879714",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Odessa Wranglers men's basketball",
+    "tq": "Q108303071",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "131296": {
+  "qid": "Q6039227",
+  "wad": "Kenan Sipahi",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "452216": {
+  "qid": "Q135261972",
+  "wad": "Kerem Çorumlular",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "776570": {
+  "qid": "Q40963352",
+  "wad": "Kevin Yebo",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Niners Chemnitz",
+    "tq": "Q797164",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Hamburg Towers",
+    "tq": "Q17324838",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "470574": {
+  "qid": "Q59656466",
+  "wad": "Keye van der Vuurst",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BC Oostende",
+    "tq": "Q161820",
+    "bas": "2018-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Belçika"
+   },
+   {
+    "takim": "Palencia Baloncesto",
+    "tq": "Q3391928",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Joventut Badalona",
+    "tq": "Q54908",
+    "bas": "2024-01-01",
+    "bit": "",
+    "ulke": "İspanya"
+   }
+  ]
+ },
+ "516236": {
+  "qid": "Q51557493",
+  "wad": "Khyri Thomas",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Detroit Pistons",
+    "tq": "Q169661",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Mitteldeutscher BC",
+    "tq": "Q521663",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Creighton Bluejays men's basketball",
+    "tq": "Q5183999",
+    "bas": "2015-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "668012": {
+  "qid": "Q100744406",
+  "wad": "Kris Bankston",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Little Rock Trojans men's basketball",
+    "tq": "Q4791928",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "197570": {
+  "qid": "Q106975806",
+  "wad": "Leon Harun Apaydın",
+  "puan": 0.8,
+  "kulupler": []
+ },
+ "510723": {
+  "qid": "Q65953204",
+  "wad": "Leyton Hammonds",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BC Körmend",
+    "tq": "Q787251",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Macaristan"
+   },
+   {
+    "takim": "Oklahoma State Cowboys basketball",
+    "tq": "Q7082344",
+    "bas": "2013-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "782996": {
+  "qid": "Q28811957",
+  "wad": "Lonnie Walker IV",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Miami Hurricanes men's basketball",
+    "tq": "Q6827331",
+    "bas": "2017-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "780954": {
+  "qid": "Q6701616",
+  "wad": "Luka Mitrović",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "PBC CSKA Moskova",
+    "tq": "Q457376",
+    "bas": "2025-01-01",
+    "bit": "",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Brose Baskets Bamberg",
+    "tq": "Q700366",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "KK Kızılyıldız",
+    "tq": "Q1132627",
+    "bas": "2012-01-01",
+    "bit": "",
+    "ulke": "Sırbistan"
+   },
+   {
+    "takim": "KK Vršac",
+    "tq": "Q1322643",
+    "bas": "",
+    "bit": "",
+    "ulke": "Sırbistan"
+   }
+  ]
+ },
+ "470765": {
+  "qid": "Q19295568",
+  "wad": "Mahir Ağva",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Tigers Tübingen",
+    "tq": "Q461647",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Gießen 46ers",
+    "tq": "Q679877",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Skyliners Frankfurt",
+    "tq": "Q836109",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "734506": {
+  "qid": "Q80713297",
+  "wad": "Malachi Flynn",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Washington State Cougars men's basketball",
+    "tq": "Q3720211",
+    "bas": "2016-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "San Diego State Aztecs men's basketball",
+    "tq": "Q7413724",
+    "bas": "2019-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "732657": {
+  "qid": "Q113291316",
+  "wad": "Mantas Rubštavičius",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "609095": {
+  "qid": "Q51923601",
+  "wad": "Marcquise Reed",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Clemson Tigers men's basketball",
+    "tq": "Q5131568",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Robert Morris Colonials men's basketball",
+    "tq": "Q7347816",
+    "bas": "2014-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777676": {
+  "qid": "Q100751660",
+  "wad": "Marcus Bingham Jr.",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Michigan State Spartans (basketbol takımı)",
+    "tq": "Q3856893",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "779255": {
+  "qid": "Q28800848",
+  "wad": "Marcus Keene",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Busan KCC Egis BC",
+    "tq": "Q485411",
+    "bas": "",
+    "bit": "",
+    "ulke": "Güney Kore"
+   },
+   {
+    "takim": "Central Michigan Chippewas men's basketball",
+    "tq": "Q5061429",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Youngstown State Penguins men's basketball",
+    "tq": "Q8058669",
+    "bas": "2013-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "410874": {
+  "qid": "Q18638045",
+  "wad": "Markel Starks",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Cairns Taipans",
+    "tq": "Q589167",
+    "bas": "",
+    "bit": "",
+    "ulke": "Avustralya"
+   },
+   {
+    "takim": "Skyliners Frankfurt",
+    "tq": "Q836109",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "BK Avtodor",
+    "tq": "Q2556518",
+    "bas": "",
+    "bit": "",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Georgetown Hoyas (basketbol takımı)",
+    "tq": "Q5547005",
+    "bas": "2010-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "373162": {
+  "qid": "Q36111076",
+  "wad": "Marko Pecarski",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "358242": {
+  "qid": "Q22280238",
+  "wad": "Martynas Sajus",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BBC Bayreuth",
+    "tq": "Q571472",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Žalgiris-Arvydas Sabonis school",
+    "tq": "Q3814033",
+    "bas": "",
+    "bit": "",
+    "ulke": "Litvanya"
+   }
+  ]
+ },
+ "384595": {
+  "qid": "Q245948",
+  "wad": "Mateusz Ponitka",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Panathinaikos BC",
+    "tq": "Q739287",
+    "bas": "2022-09-23",
+    "bit": "",
+    "ulke": "Yunanistan"
+   },
+   {
+    "takim": "Basket Zielona Góra",
+    "tq": "Q868581",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Polonya"
+   },
+   {
+    "takim": "Karşıyaka (basketbol takımı)",
+    "tq": "Q1734764",
+    "bas": "2016-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "609266": {
+  "qid": "Q97306725",
+  "wad": "Matt Mitchell",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "San Diego State Aztecs men's basketball",
+    "tq": "Q7413724",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778421": {
+  "qid": "Q73675095",
+  "wad": "Matthew Strazel",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "ASVEL Lyon-Villeurbanne",
+    "tq": "Q4089",
+    "bas": "",
+    "bit": "",
+    "ulke": "Fransa"
+   }
+  ]
+ },
+ "778246": {
+  "qid": "Q100718103",
+  "wad": "Max Abmas",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Oral Roberts Golden Eagles men's basketball",
+    "tq": "Q7099371",
+    "bas": "2019-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "47659": {
+  "qid": "Q2734919",
+  "wad": "Can Maxim Mutaf",
+  "puan": 0.85,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Karşıyaka (basketbol takımı)",
+    "tq": "Q1734764",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Mersin SK",
+    "tq": "Q2677455",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "27541": {
+  "qid": "Q6812386",
+  "wad": "Melih Mahmutoğlu",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "2013-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Galatasaray Erkek Basketbol Takımı",
+    "tq": "Q1420393",
+    "bas": "2010-01-01",
+    "bit": "2012-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Erdemir Spor Kulübü",
+    "tq": "Q2082288",
+    "bas": "2012-01-01",
+    "bit": "2013-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Antalya Büyükşehir Belediyesi Basketbol Kulübü",
+    "tq": "Q2332308",
+    "bas": "2011-01-01",
+    "bit": "2012-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "2008-01-01",
+    "bit": "2010-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Pertevniyal Basketbol Takımı",
+    "tq": "Q12811379",
+    "bas": "2007-01-01",
+    "bit": "2008-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "351474": {
+  "qid": "Q126550610",
+  "wad": "Melih Tunca",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "254785": {
+  "qid": "Q99929800",
+  "wad": "Mert Akay",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "402930": {
+  "qid": "Q135261973",
+  "wad": "Mete Paçacı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "272903": {
+  "qid": "Q135262215",
+  "wad": "Mete Tekçevik",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "133112": {
+  "qid": "Q6823383",
+  "wad": "Metecan Birsen",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "249031": {
+  "qid": "Q76733306",
+  "wad": "Metehan Akyel",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Gaziantep Basketbol",
+    "tq": "Q3759076",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "736260": {
+  "qid": "Q65954012",
+  "wad": "Mike Moore",
+  "puan": 0.78,
+  "kulupler": [
+   {
+    "takim": "Pallacanestro Virtus Roma",
+    "tq": "Q36462",
+    "bas": "",
+    "bit": "",
+    "ulke": "İtalya"
+   }
+  ]
+ },
+ "606624": {
+  "qid": "Q117307577",
+  "wad": "Mike Davis Jr.",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Würzburg Baskets",
+    "tq": "Q480478",
+    "bas": "2024-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Hapoel Holon",
+    "tq": "Q2557393",
+    "bas": "2024-01-01",
+    "bit": "2025-01-01",
+    "ulke": "İsrail"
+   },
+   {
+    "takim": "Strasbourg IG",
+    "tq": "Q2737338",
+    "bas": "2025-01-01",
+    "bit": "",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "BC Rustavi",
+    "tq": "Q2899572",
+    "bas": "2020-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Gürcistan"
+   },
+   {
+    "takim": "Rosa Radom",
+    "tq": "Q3815872",
+    "bas": "2022-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Polonya"
+   },
+   {
+    "takim": "Ionikos Nikaias B.C.",
+    "tq": "Q6063702",
+    "bas": "2022-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Yunanistan"
+   },
+   {
+    "takim": "Belfast Star",
+    "tq": "Q7601270",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "İrlanda"
+   },
+   {
+    "takim": "Greensboro Swarm",
+    "tq": "Q22019870",
+    "bas": "2019-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Kharkivski Sokoly",
+    "tq": "Q74115129",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Ukrayna"
+   },
+   {
+    "takim": "Francis Marion Patriots men's basketball",
+    "tq": "Q108303315",
+    "bas": "2014-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Queens Royals men's basketball",
+    "tq": "Q108303474",
+    "bas": "2016-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Runa Basket Moscow",
+    "tq": "Q110323609",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Fenerbahçe Gelişim (erkek basketbol takımı)",
+    "tq": "Q118928938",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "BC Rashi Tbilisi",
+    "tq": "Q134119880",
+    "bas": "2020-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Gürcistan"
+   }
+  ]
+ },
+ "778423": {
+  "qid": "Q6847384",
+  "wad": "Mike James",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Phoenix Suns",
+    "tq": "Q164177",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Panathinaikos BC",
+    "tq": "Q739287",
+    "bas": "",
+    "bit": "",
+    "ulke": "Yunanistan"
+   },
+   {
+    "takim": "Olimpia Milano",
+    "tq": "Q36362",
+    "bas": "",
+    "bit": "",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Saski Baskonia",
+    "tq": "Q54927",
+    "bas": "",
+    "bit": "",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Lamar Cardinals basketball",
+    "tq": "Q6480840",
+    "bas": "2010-01-01",
+    "bit": "2012-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Eastern Arizona Gila Monsters men's basketball",
+    "tq": "Q107876523",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "228502": {
+  "qid": "Q50334627",
+  "wad": "Muhaymin Mustafa",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "151935": {
+  "qid": "Q55281399",
+  "wad": "Muhsin Yaşar",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "379563": {
+  "qid": "Q136463364",
+  "wad": "Mustafa Yılmaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "779012": {
+  "qid": "Q29419286",
+  "wad": "Mustapha Amzil",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Dayton Flyers men's basketball",
+    "tq": "Q5243530",
+    "bas": "2020-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "New Mexico Lobos men's basketball",
+    "tq": "Q7010200",
+    "bas": "2023-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778461": {
+  "qid": "Q100949774",
+  "wad": "Nate Watson",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Providence Friars men's basketball",
+    "tq": "Q7252420",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "412247": {
+  "qid": "Q1653956",
+  "wad": "Nicolò Melli",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Olimpia Milano",
+    "tq": "Q36362",
+    "bas": "2010-01-01",
+    "bit": "2015-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Victoria Libertas Pesaro",
+    "tq": "Q36406",
+    "bas": "2011-01-01",
+    "bit": "2011-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Pallacanestro Reggiana",
+    "tq": "Q36419",
+    "bas": "2007-01-01",
+    "bit": "2010-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "2017-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Brose Baskets Bamberg",
+    "tq": "Q700366",
+    "bas": "2015-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "İtalya Millî Basketbol Takımı",
+    "tq": "Q734750",
+    "bas": "",
+    "bit": "",
+    "ulke": "İtalya"
+   }
+  ]
+ },
+ "779277": {
+  "qid": "Q3876909",
+  "wad": "Nikola Ivanović",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "KK Mornar Bar",
+    "tq": "Q2443717",
+    "bas": "",
+    "bit": "",
+    "ulke": "Karadağ"
+   }
+  ]
+ },
+ "756112": {
+  "qid": "Q100761127",
+  "wad": "Nysier Brooks",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Cincinnati Bearcats men's basketball",
+    "tq": "Q5120215",
+    "bas": "2016-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "130898": {
+  "qid": "Q18922682",
+  "wad": "Okben Ulubay",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "572386": {
+  "qid": "Q16227268",
+  "wad": "Olivier Hanlan",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BC Žalgiris",
+    "tq": "Q393357",
+    "bas": "",
+    "bit": "",
+    "ulke": "Litvanya"
+   },
+   {
+    "takim": "Telekom Baskets Bonn",
+    "tq": "Q704072",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Boston College Eagles men's basketball",
+    "tq": "Q4947826",
+    "bas": "2012-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "144725": {
+  "qid": "Q55281315",
+  "wad": "Onuralp Bitim",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Bursaspor Basketbol",
+    "tq": "Q25480181",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "778184": {
+  "qid": "Q134055633",
+  "wad": "Oscar Cluff",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "475706": {
+  "qid": "Q135261984",
+  "wad": "Osman Nurveren",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "779274": {
+  "qid": "Q65031036",
+  "wad": "Oumar Ballo",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Gonzaga Bulldogs men's basketball",
+    "tq": "Q5582139",
+    "bas": "2019-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "284983": {
+  "qid": "Q133836444",
+  "wad": "Ozan Yılmaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "689440": {
+  "qid": "Q29166745",
+  "wad": "PJ Dozier",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Boston Celtics",
+    "tq": "Q131371",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "South Carolina Gamecocks men's basketball",
+    "tq": "Q7566582",
+    "bas": "2015-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778183": {
+  "qid": "Q119806515",
+  "wad": "Paulius Danusevičius",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "473261": {
+  "qid": "Q50996034",
+  "wad": "Peyton Aldridge",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Guerino Vanoli Basket",
+    "tq": "Q36345",
+    "bas": "",
+    "bit": "",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Davidson Wildcats men's basketball",
+    "tq": "Q5241672",
+    "bas": "2014-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Davidson Wildcats men's basketball",
+    "tq": "Q5241672",
+    "bas": "2014-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "450092": {
+  "qid": "Q136628093",
+  "wad": "Riza Poyraz Pasaoğlu",
+  "puan": 0.86,
+  "kulupler": []
+ },
+ "500079": {
+  "qid": "Q60841184",
+  "wad": "Rashard Kelly",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "JDA Dijon Basket",
+    "tq": "Q1682230",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "ADA Blois Basket 41",
+    "tq": "Q2821474",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Gaziantep Basketbol",
+    "tq": "Q3759076",
+    "bas": "2020-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Parma Basket",
+    "tq": "Q4345596",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Aquila Basket Trento",
+    "tq": "Q51167",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Wichita State Shockers men's basketball",
+    "tq": "Q7998162",
+    "bas": "2014-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Aomori Wat's",
+    "tq": "Q11662028",
+    "bas": "2024-01-01",
+    "bit": "",
+    "ulke": "Japonya"
+   },
+   {
+    "takim": "BC Prometey",
+    "tq": "Q84068208",
+    "bas": "2023-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Ukrayna"
+   },
+   {
+    "takim": "Tasmania JackJumpers",
+    "tq": "Q104860401",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Avustralya"
+   },
+   {
+    "takim": "BC Wolves",
+    "tq": "Q113639176",
+    "bas": "2023-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Litvanya"
+   }
+  ]
+ },
+ "510739": {
+  "qid": "Q7294850",
+  "wad": "Rasheed Sulaimon",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "JL Bourg",
+    "tq": "Q1630650",
+    "bas": "",
+    "bit": "",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Duke Blue Devils (basketbol takımı)",
+    "tq": "Q4171772",
+    "bas": "2012-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Maryland Terrapins men's basketball",
+    "tq": "Q15055268",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "501690": {
+  "qid": "Q97104584",
+  "wad": "Roberto Gallinat",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Pacific Tigers men's basketball",
+    "tq": "Q7122734",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "741031": {
+  "qid": "Q100799389",
+  "wad": "Royce Hamm Jr.",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Texas Longhorns men's basketball",
+    "tq": "Q7707830",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "452426": {
+  "qid": "Q135351842",
+  "wad": "Ruzgar Fenemen",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "192987": {
+  "qid": "Q50772165",
+  "wad": "Rıdvan Öncel",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Bandırma Basketbol Kulübü",
+    "tq": "Q3702",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "227173": {
+  "qid": "Q105929303",
+  "wad": "Sadık Emir Kabaca",
+  "puan": 0.83,
+  "kulupler": []
+ },
+ "778403": {
+  "qid": "Q18286809",
+  "wad": "Santiago Yusta",
+  "puan": 0.88,
+  "kulupler": [
+   {
+    "takim": "İspanya millî basketbol takımı",
+    "tq": "Q209979",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Real Madrid Baloncesto B",
+    "tq": "Q2091720",
+    "bas": "2013-01-01",
+    "bit": "2015-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "CB 1939 Canarias",
+    "tq": "Q54897",
+    "bas": "2019-01-01",
+    "bit": "2021-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Obradoiro CAB",
+    "tq": "Q54918",
+    "bas": "2015-01-01",
+    "bit": "2017-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Real Madrid Baloncesto",
+    "tq": "Q54922",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Real Madrid Baloncesto",
+    "tq": "Q54922",
+    "bas": "2014-01-01",
+    "bit": "2015-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Basket Zaragoza 2002",
+    "tq": "Q54926",
+    "bas": "2021-01-01",
+    "bit": "",
+    "ulke": "İspanya"
+   }
+  ]
+ },
+ "363061": {
+  "qid": "Q16235973",
+  "wad": "Scottie Wilbekin",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Cairns Taipans",
+    "tq": "Q589167",
+    "bas": "",
+    "bit": "",
+    "ulke": "Avustralya"
+   },
+   {
+    "takim": "Florida Gators men's basketball",
+    "tq": "Q5461408",
+    "bas": "2010-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "54659": {
+  "qid": "Q7455467",
+  "wad": "Sertaç Şanlı",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Galatasaray Erkek Basketbol Takımı",
+    "tq": "Q1420393",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "442131": {
+  "qid": "Q7488132",
+  "wad": "Shane Larkin",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "New York Knicks",
+    "tq": "Q131364",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Dallas Mavericks",
+    "tq": "Q132893",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Brooklyn Nets",
+    "tq": "Q572134",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Miami Hurricanes men's basketball",
+    "tq": "Q6827331",
+    "bas": "2011-01-01",
+    "bit": "2013-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "386159": {
+  "qid": "Q21915373",
+  "wad": "Shaquielle McKissic",
+  "puan": 0.97,
+  "kulupler": [
+   {
+    "takim": "Changwon LG Sakers",
+    "tq": "Q484762",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Güney Kore"
+   },
+   {
+    "takim": "Olympiacos BC",
+    "tq": "Q847701",
+    "bas": "2020-01-01",
+    "bit": "",
+    "ulke": "Yunanistan"
+   },
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Victoria Libertas Pesaro",
+    "tq": "Q36406",
+    "bas": "2015-01-01",
+    "bit": "2015-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "BK Avtodor",
+    "tq": "Q2556518",
+    "bas": "2017-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Gaziantep Basketbol",
+    "tq": "Q3759076",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Arizona State Sun Devils men's basketball",
+    "tq": "Q4791430",
+    "bas": "2013-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Uşak Sportif",
+    "tq": "Q14624949",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "CB Gran Canaria",
+    "tq": "Q54906",
+    "bas": "2017-01-01",
+    "bit": "2017-01-01",
+    "ulke": "İspanya"
+   }
+  ]
+ },
+ "778399": {
+  "qid": "Q100911828",
+  "wad": "Shavar Reynolds",
+  "puan": 0.91,
+  "kulupler": [
+   {
+    "takim": "Monmouth Hawks men's basketball",
+    "tq": "Q6901088",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Seton Hall Pirates men's basketball",
+    "tq": "Q7456785",
+    "bas": "2017-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777705": {
+  "qid": "Q16229279",
+  "wad": "Shavon Shields",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Skyliners Frankfurt",
+    "tq": "Q836109",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Nebraska Cornhuskers men's basketball",
+    "tq": "Q6984696",
+    "bas": "2012-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "609083": {
+  "qid": "Q97679977",
+  "wad": "Steven Enoch",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "UConn Huskies men's basketball",
+    "tq": "Q5161550",
+    "bas": "2015-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "735811": {
+  "qid": "Q60674264",
+  "wad": "Talen Horton-Tucker",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Los Angeles Lakers",
+    "tq": "Q121783",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Iowa State Cyclones men's basketball",
+    "tq": "Q6064625",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "485299": {
+  "qid": "Q100768304",
+  "wad": "Terrell Carter II",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fresno State Bulldogs men's basketball",
+    "tq": "Q5503202",
+    "bas": "2014-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "470691": {
+  "qid": "Q74422712",
+  "wad": "Thomas Akyazılı",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Antwerp Giants",
+    "tq": "Q723874",
+    "bas": "",
+    "bit": "",
+    "ulke": "Belçika"
+   },
+   {
+    "takim": "Colorado Buffaloes men's basketball",
+    "tq": "Q5148747",
+    "bas": "2015-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "269217": {
+  "qid": "Q106818706",
+  "wad": "Tibet Görener",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Arizona Wildcats men's basketball",
+    "tq": "Q4791464",
+    "bas": "2020-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "384165": {
+  "qid": "Q28466557",
+  "wad": "Tim Schneider",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "ALBA Berlin",
+    "tq": "Q643795",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "133530": {
+  "qid": "Q18921772",
+  "wad": "Tolga Geçim",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Bandırma Kırmızı",
+    "tq": "Q4854796",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "410568": {
+  "qid": "Q18638082",
+  "wad": "Tony Taylor",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "BK Yenisey",
+    "tq": "Q796180",
+    "bas": "",
+    "bit": "",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "George Washington Revolutionaries men's basketball",
+    "tq": "Q2984247",
+    "bas": "2008-01-01",
+    "bit": "2012-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "736069": {
+  "qid": "Q74260701",
+  "wad": "Tre'Shawn Thurman",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Omaha Mavericks men's basketball",
+    "tq": "Q6984823",
+    "bas": "2014-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Nevada Wolf Pack men's basketball",
+    "tq": "Q16969645",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777704": {
+  "qid": "Q87451745",
+  "wad": "Trent Forrest",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Florida State Seminoles men's basketball",
+    "tq": "Q5461625",
+    "bas": "2016-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "734505": {
+  "qid": "Q98686662",
+  "wad": "Trevion Williams",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Ratiopharm Ulm",
+    "tq": "Q266588",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "ALBA Berlin",
+    "tq": "Q643795",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Purdue Boilermakers men's basketball",
+    "tq": "Q7260972",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "779130": {
+  "qid": "Q100759730",
+  "wad": "Ty Brewer",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Mitteldeutscher BC",
+    "tq": "Q521663",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Niners Chemnitz",
+    "tq": "Q797164",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Southeastern Louisiana Lions basketball",
+    "tq": "Q7569488",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "666515": {
+  "qid": "Q100796546",
+  "wad": "Ty Gordon",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Troy Trojans men's basketball",
+    "tq": "Q7847016",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "608898": {
+  "qid": "Q42727061",
+  "wad": "Tyler Cavanaugh",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Atlanta Hawks",
+    "tq": "Q159893",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Utah Jazz",
+    "tq": "Q170649",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "ALBA Berlin",
+    "tq": "Q643795",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "George Washington Revolutionaries men's basketball",
+    "tq": "Q2984247",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Wake Forest Demon Deacons men's basketball",
+    "tq": "Q7960924",
+    "bas": "2012-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "418533": {
+  "qid": "Q56486589",
+  "wad": "Uroš Trifunović",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "KK Partizan",
+    "tq": "Q912247",
+    "bas": "",
+    "bit": "",
+    "ulke": "Sırbistan"
+   }
+  ]
+ },
+ "779010": {
+  "qid": "Q100724013",
+  "wad": "Victor Bailey Jr.",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Niners Chemnitz",
+    "tq": "Q797164",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Oregon Ducks men's basketball",
+    "tq": "Q7101188",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "609092": {
+  "qid": "Q100159740",
+  "wad": "Vrenz Bleijenbergh",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "667814": {
+  "qid": "Q23007630",
+  "wad": "Wade Baldwin IV",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Portland Trail Blazers",
+    "tq": "Q167253",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Vanderbilt Commodores men's basketball",
+    "tq": "Q4103322",
+    "bas": "2014-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778459": {
+  "qid": "Q100986846",
+  "wad": "Warren Washington",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Arizona State Sun Devils men's basketball",
+    "tq": "Q4791430",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Oregon State Beavers men's basketball",
+    "tq": "Q7101351",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Texas Tech Red Raiders basketball",
+    "tq": "Q7708117",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Nevada Wolf Pack men's basketball",
+    "tq": "Q16969645",
+    "bas": "2020-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777635": {
+  "qid": "Q22957491",
+  "wad": "Wenyen Gabriel",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Sacramento Kings",
+    "tq": "Q166105",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Kentucky Wildcats men's basketball",
+    "tq": "Q6392428",
+    "bas": "2016-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "386832": {
+  "qid": "Q16209606",
+  "wad": "Will Clyburn",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Virtus Pallacanestro Bologna",
+    "tq": "Q36264",
+    "bas": "2024-01-01",
+    "bit": "2025-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "FC Barcelona Basket",
+    "tq": "Q54893",
+    "bas": "2025-01-01",
+    "bit": "",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "Ratiopharm Ulm",
+    "tq": "Q266588",
+    "bas": "2013-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "PBC CSKA Moskova",
+    "tq": "Q457376",
+    "bas": "2017-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "2022-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Hapoel Holon",
+    "tq": "Q2557393",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "İsrail"
+   },
+   {
+    "takim": "Iowa State Cyclones men's basketball",
+    "tq": "Q6064625",
+    "bas": "2012-01-01",
+    "bit": "2013-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Utah Utes men's basketball",
+    "tq": "Q7902515",
+    "bas": "2010-01-01",
+    "bit": "2011-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "411169": {
+  "qid": "Q21129685",
+  "wad": "Will Cummings",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "EWE Baskets Oldenburg",
+    "tq": "Q707861",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Rio Grande Valley Vipers",
+    "tq": "Q1933075",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Temple Owls men's basketball",
+    "tq": "Q7698630",
+    "bas": "2011-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "500121": {
+  "qid": "Q22907111",
+  "wad": "Xavier Munford",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Memphis Grizzlies",
+    "tq": "Q165529",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Bakersfield Jam",
+    "tq": "Q804409",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Rhode Island Rams men's basketball",
+    "tq": "Q7320948",
+    "bas": "2012-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Iowa Western Reivers men's basketball",
+    "tq": "Q107876527",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778462": {
+  "qid": "Q62764597",
+  "wad": "Xavier Tillman",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Michigan State Spartans (basketbol takımı)",
+    "tq": "Q3856893",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "781757": {
+  "qid": "Q16532774",
+  "wad": "Billy Yakuba Ouattara",
+  "puan": 0.83,
+  "kulupler": [
+   {
+    "takim": "Elan Chalon",
+    "tq": "Q274570",
+    "bas": "",
+    "bit": "",
+    "ulke": "Fransa"
+   }
+  ]
+ },
+ "400519": {
+  "qid": "Q134520376",
+  "wad": "Yalın Yıldız",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "392627": {
+  "qid": "Q135261980",
+  "wad": "Yaman Alişan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "254789": {
+  "qid": "Q100798416",
+  "wad": "Yavuz Gültekin",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "San Diego Toreros men's basketball",
+    "tq": "Q7413752",
+    "bas": "2020-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Texas A&M Aggies men's basketball",
+    "tq": "Q7707439",
+    "bas": "2019-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "381972": {
+  "qid": "Q114572243",
+  "wad": "Yağız Aksu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "105532": {
+  "qid": "Q50772130",
+  "wad": "Yiğit Arslan",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Türkiye millî basketbol takımı",
+    "tq": "Q734632",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Galatasaray Kadın Basketbol Takımı",
+    "tq": "Q65413",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "369269": {
+  "qid": "Q111423412",
+  "wad": "Yiğit Hamza Mestoğlu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "420125": {
+  "qid": "Q135261990",
+  "wad": "Yiğit Gökay Kaba",
+  "puan": 0.77,
+  "kulupler": []
+ },
+ "310250": {
+  "qid": "Q107378373",
+  "wad": "Yiğit Önan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "378292": {
+  "qid": "Q130485198",
+  "wad": "Kadir Yiğit Yancı",
+  "puan": 0.79,
+  "kulupler": []
+ },
+ "196413": {
+  "qid": "Q64747718",
+  "wad": "Yiğitcan Saybir",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "57737": {
+  "qid": "Q18390531",
+  "wad": "Yunus Emre Sonsırma",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "463878": {
+  "qid": "Q136627539",
+  "wad": "Yusuf Ersoy",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "450046": {
+  "qid": "Q135262079",
+  "wad": "Yusuf Gündüz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "778310": {
+  "qid": "Q56224189",
+  "wad": "Zach Hankins",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "ČEZ Basketball Nymburk",
+    "tq": "Q336793",
+    "bas": "",
+    "bit": "",
+    "ulke": "Çekya"
+   },
+   {
+    "takim": "Xavier Musketeers men's basketball",
+    "tq": "Q8043283",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778402": {
+  "qid": "Q100892294",
+  "wad": "Zach Nutall",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Sam Houston Bearkats men's basketball",
+    "tq": "Q7407657",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "382357": {
+  "qid": "Q135358726",
+  "wad": "Zekeriya Yiğit Tekin",
+  "puan": 0.82,
+  "kulupler": []
+ },
+ "380838": {
+  "qid": "Q141467404",
+  "wad": "Ömer Can",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "227653": {
+  "qid": "Q68559003",
+  "wad": "Ömercan İlyasoğlu",
+  "puan": 0.8,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "85925": {
+  "qid": "Q130485394",
+  "wad": "Özgür Şahin",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "358272": {
+  "qid": "Q16727298",
+  "wad": "İsmet Akpınar",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Ratiopharm Ulm",
+    "tq": "Q266588",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "ALBA Berlin",
+    "tq": "Q643795",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "250129": {
+  "qid": "Q76605861",
+  "wad": "Şehmus Hazer",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "2021-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "2020-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Bandırma Basketbol Kulübü",
+    "tq": "Q3702",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "467246": {
+  "qid": "Q135353587",
+  "wad": "Ahmet Arda Aydın",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "447497": {
+  "qid": "Q135262063",
+  "wad": "Ahmet Arda Ene",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "196982": {
+  "qid": "Q27804627",
+  "wad": "Ahmet Can Duran",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "317200": {
+  "qid": "Q130483801",
+  "wad": "Ahmet Kutay Güneş",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "229599": {
+  "qid": "Q135262160",
+  "wad": "Ali Efe Barış",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "35766": {
+  "qid": "Q6057127",
+  "wad": "Ali Işık",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "363941": {
+  "qid": "Q135262142",
+  "wad": "Ali Taşkın",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "393217": {
+  "qid": "Q135262053",
+  "wad": "Ali Yiğit Yılmaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "210252": {
+  "qid": "Q134396088",
+  "wad": "Alihan Deniz Genç",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "123649": {
+  "qid": "Q55281363",
+  "wad": "Alp Karahan",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Sakarya BŞB. Basketbol",
+    "tq": "Q18352987",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "446970": {
+  "qid": "Q135353563",
+  "wad": "Alperen Duruksu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "130546": {
+  "qid": "Q63926346",
+  "wad": "Arca Tülüoğlu",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Karşıyaka (basketbol takımı)",
+    "tq": "Q1734764",
+    "bas": "2015-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "PETKİM SK",
+    "tq": "Q18712534",
+    "bas": "2019-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Konyaspor",
+    "tq": "Q56346335",
+    "bas": "2017-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "224189": {
+  "qid": "Q63441458",
+  "wad": "Arda Kaya",
+  "puan": 0.78,
+  "kulupler": [
+   {
+    "takim": "Eskişehir Basket SK",
+    "tq": "Q2614345",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Bandırma Kırmızı",
+    "tq": "Q4854796",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Bandırma Basketbol Kulübü",
+    "tq": "Q3702",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "380032": {
+  "qid": "Q135354403",
+  "wad": "Arda Birkeser",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "330206": {
+  "qid": "Q135358100",
+  "wad": "Arda Midye",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "354964": {
+  "qid": "Q135262093",
+  "wad": "Arda Özdoğan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "340042": {
+  "qid": "Q131412701",
+  "wad": "Ata Engin",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "375276": {
+  "qid": "Q130502426",
+  "wad": "Ata Özbek",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "2018-01-01",
+    "bit": "2026-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Fenerbahçe Gelişim (erkek basketbol takımı)",
+    "tq": "Q118928938",
+    "bas": "2026-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "153564": {
+  "qid": "Q100919299",
+  "wad": "Atakan Şahinkaya",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Troy Trojans men's basketball",
+    "tq": "Q7847016",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "393623": {
+  "qid": "Q135261970",
+  "wad": "Aybars Varlı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "247538": {
+  "qid": "Q16239720",
+  "wad": "Ayberk Olmaz",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "229233": {
+  "qid": "Q135370008",
+  "wad": "Ismet Baran Avsar",
+  "puan": 0.79,
+  "kulupler": []
+ },
+ "403578": {
+  "qid": "Q134520374",
+  "wad": "Bartu Encü",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "285246": {
+  "qid": "Q135262169",
+  "wad": "Batuhan Acar",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "305920": {
+  "qid": "Q107378357",
+  "wad": "Batın Tuna",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "415783": {
+  "qid": "Q130484213",
+  "wad": "Berat Berke Tunç",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "473077": {
+  "qid": "Q136628083",
+  "wad": "Berat Çevik",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "210913": {
+  "qid": "Q135362558",
+  "wad": "Berkay Bayar",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "248386": {
+  "qid": "Q130484673",
+  "wad": "Berkay Genç",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "395705": {
+  "qid": "Q136382135",
+  "wad": "Ahmet Berkay Gönül",
+  "puan": 0.8,
+  "kulupler": []
+ },
+ "163820": {
+  "qid": "Q55281381",
+  "wad": "Berke Atar",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Bandırma Basketbol Kulübü",
+    "tq": "Q3702",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "196310": {
+  "qid": "Q63927831",
+  "wad": "Berke Aygündüz",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Karşıyaka (basketbol takımı)",
+    "tq": "Q1734764",
+    "bas": "2016-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "İstanbul Teknik Üniversitesi B.K.",
+    "tq": "Q4025635",
+    "bas": "2015-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Bandırma Kırmızı",
+    "tq": "Q4854796",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "260898": {
+  "qid": "Q130471656",
+  "wad": "Bora Satır",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "230443": {
+  "qid": "Q106714833",
+  "wad": "Boran Güler",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "777125": {
+  "qid": "Q22681250",
+  "wad": "Brandon Jefferson",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Phoenix Hagen",
+    "tq": "Q463349",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "MSU Denver Roadrunners men's basketball",
+    "tq": "Q16147084",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "222696": {
+  "qid": "Q135262330",
+  "wad": "Burak Erol",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "214552": {
+  "qid": "Q113675478",
+  "wad": "Burak Gözeneli",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "231062": {
+  "qid": "Q135262213",
+  "wad": "Can Turgut",
+  "puan": 0.8,
+  "kulupler": []
+ },
+ "55533": {
+  "qid": "Q6078327",
+  "wad": "Can Uğur Öğüt",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Türk Telekom Basketbol Takımı",
+    "tq": "Q1781239",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "345440": {
+  "qid": "Q135262070",
+  "wad": "Can Çevikel",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "222762": {
+  "qid": "Q21524659",
+  "wad": "Can Özcan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "46863": {
+  "qid": "Q135262880",
+  "wad": "Caner Ercan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "392789": {
+  "qid": "Q135262119",
+  "wad": "Cem Küçüközkan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "211415": {
+  "qid": "Q135262235",
+  "wad": "Cengizhan İvedi",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "257839": {
+  "qid": "Q136664560",
+  "wad": "Cihat Dalgalı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "786709": {
+  "qid": "Q106818018",
+  "wad": "DeAndre Pinckney",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Southern Miss Golden Eagles basketball",
+    "tq": "Q7570144",
+    "bas": "2020-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "471334": {
+  "qid": "Q135351697",
+  "wad": "Demir Öztürk",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "386404": {
+  "qid": "Q130484752",
+  "wad": "Deniz Ulaş Urunlu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "202113": {
+  "qid": "Q100768742",
+  "wad": "Deniz Celen",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fairfield Stags men's basketball",
+    "tq": "Q5430350",
+    "bas": "2016-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "606308": {
+  "qid": "Q64853161",
+  "wad": "Deshon Taylor",
+  "puan": 0.79,
+  "kulupler": [
+   {
+    "takim": "Fresno State Bulldogs men's basketball",
+    "tq": "Q5503202",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Kansas City Roos men's basketball",
+    "tq": "Q7865113",
+    "bas": "2014-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "473677": {
+  "qid": "Q27107044",
+  "wad": "Diante Watkins",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Nürnberger BC",
+    "tq": "Q325847",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Robert Morris Eagles men's basketball",
+    "tq": "Q107875851",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "61192": {
+  "qid": "Q63649760",
+  "wad": "Dorukhan Engindeniz",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Eskişehir Basket SK",
+    "tq": "Q2614345",
+    "bas": "2017-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Maliye Milli Piyango Basketbol Takımı",
+    "tq": "Q6084935",
+    "bas": "2015-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Afyon Belediyespor",
+    "tq": "Q18712096",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Gelişim Koleji SK",
+    "tq": "Q18712996",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Bahçeşehir Koleji SK",
+    "tq": "Q55569136",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "14106": {
+  "qid": "Q55281354",
+  "wad": "Doğan Şenli",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Beşiktaş (basketbol takımı)",
+    "tq": "Q854669",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "105514": {
+  "qid": "Q5303892",
+  "wad": "Doğukan Sönmez",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Galatasaray Erkek Basketbol Takımı",
+    "tq": "Q1420393",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "190730": {
+  "qid": "Q5317698",
+  "wad": "Duşan Çantekin",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "KK Mega Basket",
+    "tq": "Q2350795",
+    "bas": "",
+    "bit": "",
+    "ulke": "Sırbistan"
+   },
+   {
+    "takim": "Bandırma Basketbol Kulübü",
+    "tq": "Q3702",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Mersin SK",
+    "tq": "Q2677455",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "502279": {
+  "qid": "Q135358955",
+  "wad": "Edin Bacevac",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "386417": {
+  "qid": "Q131412865",
+  "wad": "Ege Akçay",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "395623": {
+  "qid": "Q135261966",
+  "wad": "Ege Erzine",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "304808": {
+  "qid": "Q135262120",
+  "wad": "Ege Özçelik",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "271655": {
+  "qid": "Q63996181",
+  "wad": "Ekrem Sancaklı",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Fenerbahçe (basketbol takımı)",
+    "tq": "Q239447",
+    "bas": "2015-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "295250": {
+  "qid": "Q114570747",
+  "wad": "Emir Adıgüzel",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "316467": {
+  "qid": "Q135262082",
+  "wad": "Emir Arda Sivas",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "210255": {
+  "qid": "Q135262255",
+  "wad": "Emre Tanışan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "317314": {
+  "qid": "Q135262174",
+  "wad": "Enes Bayraktar",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "223836": {
+  "qid": "Q130484799",
+  "wad": "Eray Akyüz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "230701": {
+  "qid": "Q106714586",
+  "wad": "Eray Aydoğan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "287583": {
+  "qid": "Q116163553",
+  "wad": "Eray Büyükcangaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "343659": {
+  "qid": "Q119529471",
+  "wad": "Erbey Paltacı",
+  "puan": 0.81,
+  "kulupler": []
+ },
+ "25674": {
+  "qid": "Q135262175",
+  "wad": "Erdem İlter",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "378297": {
+  "qid": "Q135358460",
+  "wad": "Eren Deniz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "408965": {
+  "qid": "Q135262080",
+  "wad": "Eren Karakaya",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "393345": {
+  "qid": "Q130484995",
+  "wad": "Eren İlyem",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "271660": {
+  "qid": "Q18921487",
+  "wad": "Eric Buckner",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "ASVEL Lyon-Villeurbanne",
+    "tq": "Q4089",
+    "bas": "",
+    "bit": "",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Georgia State Panthers men's basketball",
+    "tq": "Q5547756",
+    "bas": "2010-01-01",
+    "bit": "2012-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Uşak Sportif",
+    "tq": "Q14624949",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "204846": {
+  "qid": "Q135262280",
+  "wad": "Erkin Şenel",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "39445": {
+  "qid": "Q135262508",
+  "wad": "Fatih Cantitiz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "753710": {
+  "qid": "Q100770328",
+  "wad": "Fred Cleveland Jr.",
+  "puan": 0.75,
+  "kulupler": [
+   {
+    "takim": "North Carolina A&T Aggies men's basketball",
+    "tq": "Q7054411",
+    "bas": "2019-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "North Carolina Central Eagles men's basketball",
+    "tq": "Q7054444",
+    "bas": "2022-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "271128": {
+  "qid": "Q135262293",
+  "wad": "Furkan Ayça",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "275328": {
+  "qid": "Q130485116",
+  "wad": "Gökay Hacıoğlu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "223180": {
+  "qid": "Q85970900",
+  "wad": "Gökhan Yazıcıoğlu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "109594": {
+  "qid": "Q18707516",
+  "wad": "Göktürk Gökalp Ural",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Galatasaray Erkek Basketbol Takımı",
+    "tq": "Q1420393",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "221455": {
+  "qid": "Q125453605",
+  "wad": "Hakan Yapar",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "27582": {
+  "qid": "Q135262961",
+  "wad": "Hazer Avcı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "331216": {
+  "qid": "Q135262195",
+  "wad": "Hüseyin Emre Yılmaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "402697": {
+  "qid": "Q135358087",
+  "wad": "Hüseyin Seviğ",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "777124": {
+  "qid": "Q100892334",
+  "wad": "Ike Nweke",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Columbia Lions men's basketball",
+    "tq": "Q5149758",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "430940": {
+  "qid": "Q3805795",
+  "wad": "Jacob Pullen",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Philadelphia 76ers",
+    "tq": "Q138089",
+    "bas": "2017-09-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "KK Cedevita Zagreb",
+    "tq": "Q185173",
+    "bas": "2018-11-01",
+    "bit": "2019-01-01",
+    "ulke": "Hırvatistan"
+   },
+   {
+    "takim": "KK Cedevita Zagreb",
+    "tq": "Q185173",
+    "bas": "2015-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Hırvatistan"
+   },
+   {
+    "takim": "BK Himki",
+    "tq": "Q796179",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Pallacanestro Biella",
+    "tq": "Q36251",
+    "bas": "2011-01-01",
+    "bit": "2012-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "Virtus Pallacanestro Bologna",
+    "tq": "Q36264",
+    "bas": "2013-01-01",
+    "bit": "2013-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "New Basket Brindisi",
+    "tq": "Q36277",
+    "bas": "2014-01-01",
+    "bit": "2015-01-01",
+    "ulke": "İtalya"
+   },
+   {
+    "takim": "KK Mornar Bar",
+    "tq": "Q2443717",
+    "bas": "2019-01-01",
+    "bit": "",
+    "ulke": "Karadağ"
+   },
+   {
+    "takim": "Mahram Tehran BC",
+    "tq": "Q3062300",
+    "bas": "2018-01-01",
+    "bit": "2018-01-01",
+    "ulke": "İran"
+   },
+   {
+    "takim": "Kansas State Wildcats men's basketball",
+    "tq": "Q6365104",
+    "bas": "2007-01-01",
+    "bit": "2011-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Delaware Blue Coats",
+    "tq": "Q12415759",
+    "bas": "2017-10-01",
+    "bit": "2018-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Afyon Belediyespor",
+    "tq": "Q18712096",
+    "bas": "2018-02-01",
+    "bit": "2018-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Hapoel Yeruşalayim (basketbol takımı)",
+    "tq": "Q46005",
+    "bas": "2012-01-01",
+    "bit": "2013-01-01",
+    "ulke": "İsrail"
+   },
+   {
+    "takim": "FC Barcelona Basket",
+    "tq": "Q54893",
+    "bas": "2013-01-01",
+    "bit": "2014-01-01",
+    "ulke": "İspanya"
+   },
+   {
+    "takim": "CB Sevilla",
+    "tq": "Q54930",
+    "bas": "2014-01-01",
+    "bit": "2014-01-01",
+    "ulke": "İspanya"
+   }
+  ]
+ },
+ "623478": {
+  "qid": "Q30503433",
+  "wad": "Jamari Traylor",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Oberwart Gunners",
+    "tq": "Q2011423",
+    "bas": "",
+    "bit": "",
+    "ulke": "Avusturya"
+   },
+   {
+    "takim": "Kansas Jayhawks men's basketball",
+    "tq": "Q6365002",
+    "bas": "2012-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Kansas Jayhawks men's basketball",
+    "tq": "Q6365002",
+    "bas": "2012-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Hiroshima Dragonflies",
+    "tq": "Q16482313",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Japonya"
+   },
+   {
+    "takim": "Kymi B.C.",
+    "tq": "Q18609621",
+    "bas": "",
+    "bit": "",
+    "ulke": "Yunanistan"
+   }
+  ]
+ },
+ "777505": {
+  "qid": "Q137892085",
+  "wad": "Jaquan Scott",
+  "puan": 0.77,
+  "kulupler": [
+   {
+    "takim": "Arkansas-Pine Bluff Golden Lions men's basketball",
+    "tq": "Q4791932",
+    "bas": "2025-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "UTSA Roadrunners men's basketball",
+    "tq": "Q7876033",
+    "bas": "2024-01-01",
+    "bit": "2025-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Mississippi State Bulldogs men's basketball",
+    "tq": "Q15729844",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "500064": {
+  "qid": "Q65659078",
+  "wad": "Jarmar Gulley",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Zhejiang Golden Bulls",
+    "tq": "Q2376573",
+    "bas": "",
+    "bit": "",
+    "ulke": "Çin Halk Cumhuriyeti"
+   },
+   {
+    "takim": "Missouri State Bears basketball",
+    "tq": "Q6879714",
+    "bas": "2011-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "665900": {
+  "qid": "Q100744770",
+  "wad": "Jordan Barnes",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Indiana State Sycamores men's basketball",
+    "tq": "Q3798085",
+    "bas": "2016-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "778243": {
+  "qid": "Q100892394",
+  "wad": "Josh Nzeakor",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Lamar Cardinals basketball",
+    "tq": "Q6480840",
+    "bas": "2015-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "606144": {
+  "qid": "Q80826098",
+  "wad": "Josh Sharkey",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Samford Bulldogs men's basketball",
+    "tq": "Q7409313",
+    "bas": "2016-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "616402": {
+  "qid": "Q130387384",
+  "wad": "Julien Ducree",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "TED Ankara Kolejliler Spor Kulübü",
+    "tq": "Q2625411",
+    "bas": "2023-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "U.D. Oliveirense",
+    "tq": "Q7087249",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Portekiz"
+   },
+   {
+    "takim": "Shiga Lakes",
+    "tq": "Q7496291",
+    "bas": "2025-01-01",
+    "bit": "",
+    "ulke": "Japonya"
+   },
+   {
+    "takim": "S.C. Lusitânia",
+    "tq": "Q21065620",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Portekiz"
+   },
+   {
+    "takim": "Utah Tech Trailblazers men's basketball",
+    "tq": "Q96376477",
+    "bas": "2017-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Wolga Shonan",
+    "tq": "Q107921432",
+    "bas": "2024-01-01",
+    "bit": "2024-01-01",
+    "ulke": "Japonya"
+   },
+   {
+    "takim": "Cal State Monterey Bay Otters men's basketball",
+    "tq": "Q108303280",
+    "bas": "2015-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "777244": {
+  "qid": "Q100799316",
+  "wad": "Justyn Hamilton",
+  "puan": 0.81,
+  "kulupler": [
+   {
+    "takim": "Kent State Golden Flashes men's basketball",
+    "tq": "Q6391908",
+    "bas": "2020-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Temple Owls men's basketball",
+    "tq": "Q7698630",
+    "bas": "2017-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "132341": {
+  "qid": "Q135262339",
+  "wad": "Kaan Sarıaslan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "354791": {
+  "qid": "Q129105582",
+  "wad": "Kaan Berk Tarla",
+  "puan": 0.8,
+  "kulupler": []
+ },
+ "500173": {
+  "qid": "Q51583667",
+  "wad": "Kahlil Dukes",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Universitet Yugra Surgut",
+    "tq": "Q3358337",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Rusya"
+   },
+   {
+    "takim": "Niagara Purple Eagles men's basketball",
+    "tq": "Q7023759",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "USC Trojans men's basketball",
+    "tq": "Q7866372",
+    "bas": "2013-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Hamburg Towers",
+    "tq": "Q17324838",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "BC Irkut Irkutsk",
+    "tq": "Q60761602",
+    "bas": "2018-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Rusya"
+   }
+  ]
+ },
+ "381976": {
+  "qid": "Q117846315",
+  "wad": "Karahan Tuan Efeoğlu",
+  "puan": 0.86,
+  "kulupler": []
+ },
+ "776569": {
+  "qid": "Q100793938",
+  "wad": "Karl Gamble",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Middle Tennessee Blue Raiders men's basketball",
+    "tq": "Q6841617",
+    "bas": "2015-01-01",
+    "bit": "2019-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "782948": {
+  "qid": "Q115169104",
+  "wad": "Kaya Bayram",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "SC Rasta Vechta",
+    "tq": "Q2205512",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "134523": {
+  "qid": "Q85972055",
+  "wad": "Kemal Can Aktuna",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "779069": {
+  "qid": "Q106818790",
+  "wad": "Kendall Munson",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Pepperdine Waves men's basketball",
+    "tq": "Q7166404",
+    "bas": "2020-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "375553": {
+  "qid": "Q136463361",
+  "wad": "Kerem Soyuçaylı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "473518": {
+  "qid": "Q51681484",
+  "wad": "Keshun Sherrill",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Heroes Den Bosch",
+    "tq": "Q19712231",
+    "bas": "",
+    "bit": "",
+    "ulke": "Hollanda"
+   },
+   {
+    "takim": "Augusta Jaguars men's basketball",
+    "tq": "Q100320308",
+    "bas": "",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "288806": {
+  "qid": "Q135360519",
+  "wad": "Koralp Turk",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "277425": {
+  "qid": "Q135262196",
+  "wad": "Koray Çekici",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "777508": {
+  "qid": "Q29016303",
+  "wad": "Kruize Pinkins",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Mitteldeutscher BC",
+    "tq": "Q521663",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "San Francisco Dons men's basketball",
+    "tq": "Q7414000",
+    "bas": "2013-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "386652": {
+  "qid": "Q130485241",
+  "wad": "Kutay Odabaşı",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "132328": {
+  "qid": "Q63824936",
+  "wad": "Fırat Alemdaroğlu",
+  "puan": 0.83,
+  "kulupler": [
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "2015-01-01",
+    "bit": "2015-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Eskişehir Basket SK",
+    "tq": "Q2614345",
+    "bas": "2016-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "İstanbul Teknik Üniversitesi B.K.",
+    "tq": "Q4025635",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "287585": {
+  "qid": "Q135262090",
+  "wad": "Murat Meriç Kuntker",
+  "puan": 0.81,
+  "kulupler": []
+ },
+ "205923": {
+  "qid": "Q135262073",
+  "wad": "Mert Ali Sert",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "401353": {
+  "qid": "Q135261977",
+  "wad": "Mert Can Yılmam",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "108865": {
+  "qid": "Q96747770",
+  "wad": "Mert Celep",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "207867": {
+  "qid": "Q135262271",
+  "wad": "Mert Konuk",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "108904": {
+  "qid": "Q19519732",
+  "wad": "Metin Türen",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Darüşşafaka Spor Kulübü",
+    "tq": "Q2352878",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "290538": {
+  "qid": "Q135262125",
+  "wad": "Mevlüt Melih Doğan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "267856": {
+  "qid": "Q135262168",
+  "wad": "Mithat Can Özalp",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "223176": {
+  "qid": "Q135262179",
+  "wad": "Murat Can Esen",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "23926": {
+  "qid": "Q135262912",
+  "wad": "Mustafa Görür",
+  "puan": 0.84,
+  "kulupler": []
+ },
+ "116084": {
+  "qid": "Q109452441",
+  "wad": "Mustafa Baştürk",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "362839": {
+  "qid": "Q135261986",
+  "wad": "Mustafa Faruk Yerkazanoğlu",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Körfez Basket",
+    "tq": "Q111829850",
+    "bas": "2024-01-01",
+    "bit": "2026-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Konya Büyükşehir Belediye Spor",
+    "tq": "Q116731426",
+    "bas": "2026-01-01",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "343369": {
+  "qid": "Q135262084",
+  "wad": "Mehmet Nihat Atalan",
+  "puan": 0.77,
+  "kulupler": []
+ },
+ "222955": {
+  "qid": "Q19578367",
+  "wad": "Nusret Yıldırım",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Galatasaray Erkek Basketbol Takımı",
+    "tq": "Q1420393",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "Mersin SK",
+    "tq": "Q2677455",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "640045": {
+  "qid": "Q106819097",
+  "wad": "Okay Camgöz",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Drake Bulldogs men's basketball",
+    "tq": "Q5305588",
+    "bas": "2020-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Fenerbahçe Gelişim (erkek basketbol takımı)",
+    "tq": "Q118928938",
+    "bas": "2023-01-01",
+    "bit": "2025-01-01",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "209010": {
+  "qid": "Q135262076",
+  "wad": "Oktay Güneş",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "369470": {
+  "qid": "Q136628080",
+  "wad": "Onur Aslaner",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "111242": {
+  "qid": "Q23920536",
+  "wad": "Oğulcan Baykan",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Anadolu Efes SK",
+    "tq": "Q483738",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "72610": {
+  "qid": "Q17046254",
+  "wad": "Ramazan Tekin",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "442487": {
+  "qid": "Q97290579",
+  "wad": "Ricky Tarrant",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Tulane Green Wave men's basketball",
+    "tq": "Q7851927",
+    "bas": "2011-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "384273": {
+  "qid": "Q135262006",
+  "wad": "Rijad Avdić",
+  "puan": 0.82,
+  "kulupler": []
+ },
+ "782891": {
+  "qid": "Q142228268",
+  "wad": "Robert Smith",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "570021": {
+  "qid": "Q135261971",
+  "wad": "Sam Yaman",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "51504": {
+  "qid": "Q16235397",
+  "wad": "Samet Geyik",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Bornova Belediye Basketbol Takımı",
+    "tq": "Q4946151",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "776537": {
+  "qid": "Q100921630",
+  "wad": "Sam Sessoms",
+  "puan": 0.76,
+  "kulupler": [
+   {
+    "takim": "Binghamton Bearcats men's basketball",
+    "tq": "Q4914237",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "736200": {
+  "qid": "Q50359747",
+  "wad": "Scoochie Smith",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Dayton Flyers men's basketball",
+    "tq": "Q5243530",
+    "bas": "2013-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "219716": {
+  "qid": "Q116586553",
+  "wad": "Sedat Ali Karagülle",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "223164": {
+  "qid": "Q99692674",
+  "wad": "Serkan Menteşe",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "386617": {
+  "qid": "Q26838781",
+  "wad": "Stefan Moody",
+  "puan": 0.8,
+  "kulupler": [
+   {
+    "takim": "BC Tsmoki-Minsk",
+    "tq": "Q166349",
+    "bas": "2018-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Belarus"
+   },
+   {
+    "takim": "Rethymno Aegean BK",
+    "tq": "Q278226",
+    "bas": "2017-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Yunanistan"
+   },
+   {
+    "takim": "Suwon KT Sonicboom",
+    "tq": "Q485191",
+    "bas": "2018-01-01",
+    "bit": "2018-01-01",
+    "ulke": "Güney Kore"
+   },
+   {
+    "takim": "Chorale Roanne Basket",
+    "tq": "Q1076356",
+    "bas": "2022-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Fransa"
+   },
+   {
+    "takim": "Trabzonspor Basketbol",
+    "tq": "Q2128426",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Türkiye"
+   },
+   {
+    "takim": "KK Igokea",
+    "tq": "Q2627170",
+    "bas": "2023-01-01",
+    "bit": "",
+    "ulke": "Bosna Hersek"
+   },
+   {
+    "takim": "Trotamundos de Carabobo",
+    "tq": "Q3540797",
+    "bas": "2023-01-01",
+    "bit": "2023-01-01",
+    "ulke": "Venezuela"
+   },
+   {
+    "takim": "Florida Atlantic Owls men's basketball",
+    "tq": "Q5461198",
+    "bas": "2012-01-01",
+    "bit": "2013-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Kilgore College",
+    "tq": "Q6406863",
+    "bas": "2013-01-01",
+    "bit": "2014-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Ole Miss Rebels men's basketball",
+    "tq": "Q7085896",
+    "bas": "2014-01-01",
+    "bit": "2016-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Debreceni EAC",
+    "tq": "Q37436336",
+    "bas": "2019-01-01",
+    "bit": "2021-01-01",
+    "ulke": "Macaristan"
+   },
+   {
+    "takim": "Ermis Agias (men's basketball)",
+    "tq": "Q55824201",
+    "bas": "2021-01-01",
+    "bit": "2022-01-01",
+    "ulke": "Yunanistan"
+   }
+  ]
+ },
+ "284219": {
+  "qid": "Q131415071",
+  "wad": "Tarık Sezgün",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "758770": {
+  "qid": "Q100784330",
+  "wad": "Tavian Dunn-Martin",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Science City Jena",
+    "tq": "Q265244",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "Akron Zips men's basketball",
+    "tq": "Q4701706",
+    "bas": "2016-01-01",
+    "bit": "2017-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   },
+   {
+    "takim": "Duquesne Dukes men's basketball",
+    "tq": "Q5316086",
+    "bas": "2018-01-01",
+    "bit": "",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "98663": {
+  "qid": "Q17364576",
+  "wad": "Tayfun Erülkü",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Tofaş Spor Kulübü",
+    "tq": "Q2278800",
+    "bas": "",
+    "bit": "",
+    "ulke": "Türkiye"
+   }
+  ]
+ },
+ "198380": {
+  "qid": "Q100166467",
+  "wad": "Tevfik Akdamar",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "501170": {
+  "qid": "Q66372404",
+  "wad": "Tobin Carberry",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Bakken Bears",
+    "tq": "Q2084577",
+    "bas": "",
+    "bit": "",
+    "ulke": "Danimarka"
+   },
+   {
+    "takim": "BK Avtodor",
+    "tq": "Q2556518",
+    "bas": "",
+    "bit": "",
+    "ulke": "Rusya"
+   }
+  ]
+ },
+ "251001": {
+  "qid": "Q135262087",
+  "wad": "Tolga Kaan Birer",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "309057": {
+  "qid": "Q131415087",
+  "wad": "Tolga Kaya",
+  "puan": 0.95,
+  "kulupler": []
+ },
+ "734741": {
+  "qid": "Q134475608",
+  "wad": "TreVion Crews",
+  "puan": 0.87,
+  "kulupler": []
+ },
+ "194798": {
+  "qid": "Q135262347",
+  "wad": "Tunahan Dikmen",
+  "puan": 0.76,
+  "kulupler": []
+ },
+ "779510": {
+  "qid": "Q100982636",
+  "wad": "Tyler Harris",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "Memphis Tigers men's basketball",
+    "tq": "Q6719876",
+    "bas": "2018-01-01",
+    "bit": "2020-01-01",
+    "ulke": "Amerika Birleşik Devletleri"
+   }
+  ]
+ },
+ "58437": {
+  "qid": "Q135262056",
+  "wad": "Utku Yücedağ",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "776821": {
+  "qid": "Q20830670",
+  "wad": "Vitalis Chikoko",
+  "puan": 1.0,
+  "kulupler": [
+   {
+    "takim": "TBB Trier",
+    "tq": "Q454764",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "FC Bayern Münih Basketbol",
+    "tq": "Q600149",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   },
+   {
+    "takim": "BG Göttingen",
+    "tq": "Q34376",
+    "bas": "",
+    "bit": "",
+    "ulke": "Almanya"
+   }
+  ]
+ },
+ "482295": {
+  "qid": "Q135353586",
+  "wad": "Yavuz Kara",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "355280": {
+  "qid": "Q135261963",
+  "wad": "Berkan Yağız Baykurt",
+  "puan": 0.79,
+  "kulupler": []
+ },
+ "404462": {
+  "qid": "Q135261967",
+  "wad": "Yağız Cumalıoğlu",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "214924": {
+  "qid": "Q130478096",
+  "wad": "Yesukan Onar",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "202372": {
+  "qid": "Q135262287",
+  "wad": "Yiğit Sarıkaya",
+  "puan": 0.82,
+  "kulupler": []
+ },
+ "357281": {
+  "qid": "Q135262161",
+  "wad": "Yiğit Karalar",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "488870": {
+  "qid": "Q135262094",
+  "wad": "Yiğit Çoban",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "220370": {
+  "qid": "Q130485375",
+  "wad": "Yiğit Özkan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "222469": {
+  "qid": "Q99692078",
+  "wad": "Yiğitcan Turna",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "419692": {
+  "qid": "Q136382136",
+  "wad": "Yücel Başaran",
+  "puan": 0.81,
+  "kulupler": []
+ },
+ "262737": {
+  "qid": "Q135262232",
+  "wad": "Çağatay Özkan",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "153295": {
+  "qid": "Q105702481",
+  "wad": "Ömer Utku Al",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "218578": {
+  "qid": "Q116586869",
+  "wad": "Ömer Yasir Küçük",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "224801": {
+  "qid": "Q120028377",
+  "wad": "Ömercan Engin",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "241322": {
+  "qid": "Q135364237",
+  "wad": "Önder Atun",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "433761": {
+  "qid": "Q135262047",
+  "wad": "Ünal Çardak",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "330914": {
+  "qid": "Q135262086",
+  "wad": "İbrahim Ethem Yılmaz",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "117624": {
+  "qid": "Q130483837",
+  "wad": "Ahmet İlker Tunalı",
+  "puan": 0.8,
+  "kulupler": []
+ },
+ "284498": {
+  "qid": "Q116861465",
+  "wad": "İnanç Mert Hotamış",
+  "puan": 1.0,
+  "kulupler": []
+ },
+ "252757": {
+  "qid": "Q118928773",
+  "wad": "İsmail Karabilen",
+  "puan": 1.0,
+  "kulupler": []
+ }
+}

@@ -159,8 +159,13 @@ a.oyuncu-link:hover { color: var(--vurgu); text-decoration: underline; }
 .fantezi-kart strong { display: block; font-size: 1.1rem; margin-bottom: 4px; }
 .alt-bilgi { color: var(--soluk); font-size: .78rem; text-align: center; margin-top: 24px; }
 
+/* Ana sayfa: BSL ve TBL maç kartları yan yana eşit boy, puan tabloları aynı satırda */
+.ana-ligler { row-gap: 0; align-items: stretch; }
+.ana-ligler > div { display: flex; flex-direction: column; }
+.ana-ligler > div > .kart:last-child { flex: 1; }
 @media (max-width: 900px) {
   .iki-sutun { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ana-ligler > .a2 { order: 3; } .ana-ligler > .a3 { order: 2; }
 }
 @media (max-width: 759px) {
   .ust-ic { padding: 0 14px; min-height: 52px; }

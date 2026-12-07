@@ -1906,7 +1906,7 @@ function favoriKarti() {
 }
 
 function gorunumAna() {
-  // Ana sayfada solda BSL, sağda TBL (puan tablosunun ilk 10'u). Bugün temsilcilerimizin Avrupa maçı varsa en üstte kartı;
+  // Ana sayfada solda BSL, sağda TBL (puan tablosunun ilk 10'u); iki puan tablosu aynı hizada başlar (kullanıcı 2026-12-07). Bugün temsilcilerimizin Avrupa maçı varsa en üstte kartı;
   // yoksa Avrupa bölümü TBL/BSL'nin altında (telefonda BSL · TBL · Avrupa seçimi)
   const sutun = lig => `<div>${buHaftaKarti(lig)}${tabloKarti(lig, 11)}</div>`;
   const karsilama = `<div class="karsilama"><img src="icon-192.png" alt=""><div><strong>Pota Altı</strong><small>TBL ve BSL canlı skorlar, istatistikler, fantezi ligleri ve yayınlar</small></div></div>`;
@@ -1921,7 +1921,8 @@ function gorunumAna() {
     return `${Yayin.anaKart()}${favoriKarti()}${bugun}${secici}${lig === 'avrupa' ? avrupaBolumu : sutun(lig)}${fantezi}${altBilgi()}`;
   }
   return `<div class="ana-ust">${karsilama}${Yayin.anaKart()}</div>
-    ${favoriKarti()}${bugun}<div class="iki-sutun">${sutun('bsl')}${sutun('tbl')}</div>${bugun ? '' : `<h2 class="bolum-baslik">Avrupa'daki temsilcilerimiz</h2>${avrupaBolumu}`}${fantezi}${altBilgi()}`;
+    ${favoriKarti()}${bugun}<div class="iki-sutun ana-ligler"><div class="a1">${buHaftaKarti('bsl')}</div><div class="a2">${buHaftaKarti('tbl')}</div>
+      <div class="a3">${tabloKarti('bsl', 11)}</div><div class="a4">${tabloKarti('tbl', 11)}</div></div>${bugun ? '' : `<h2 class="bolum-baslik">Avrupa'daki temsilcilerimiz</h2>${avrupaBolumu}`}${fantezi}${altBilgi()}`;
 }
 // Ana sayfadaki Avrupa bölümü: sıradaki maç günü (bugün varsa bugün) ve dört kupadaki son sonuçlar
 function avAnaBolum(idx, bugunUstte = false) {

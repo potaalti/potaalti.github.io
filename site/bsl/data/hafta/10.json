@@ -114,7 +114,7 @@
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 3,
-    "saat": "01:58",
+    "saat": "01:30",
     "uzatma": false
    }
   }
@@ -4466,8 +4466,8 @@
    "ad": "Ty Gordon",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 8,
-   "saniye": 1428,
+   "vp": 7,
+   "saniye": 1449,
    "mac": 1,
    "sayi": 10,
    "rib": 1,
@@ -4477,11 +4477,11 @@
    "tk": 2,
    "uc": [
     0,
-    3
+    4
    ],
    "sah": [
     3,
-    9
+    10
    ],
    "sa": [
     4,
@@ -4519,7 +4519,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 1,
-   "saniye": 390,
+   "saniye": 398,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4570,8 +4570,8 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 9,
-   "saniye": 1578,
+   "vp": 8,
+   "saniye": 1607,
    "mac": 1,
    "sayi": 13,
    "rib": 3,
@@ -4585,7 +4585,7 @@
    ],
    "sah": [
     3,
-    10
+    11
    ],
    "sa": [
     5,
@@ -4623,7 +4623,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 10,
-   "saniye": 604,
+   "saniye": 633,
    "mac": 1,
    "sayi": 12,
    "rib": 0,
@@ -4649,7 +4649,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 141,
+   "saniye": 149,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4675,7 +4675,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 5,
-   "saniye": 804,
+   "saniye": 825,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -4727,7 +4727,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 3,
-   "saniye": 599,
+   "saniye": 628,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -4778,10 +4778,10 @@
    "ad": "Devon Dotson",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 14,
-   "saniye": 795,
+   "vp": 15,
+   "saniye": 824,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 4,
    "ast": 3,
    "tc": 2,
@@ -4796,8 +4796,8 @@
     5
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "777634": {
@@ -4857,7 +4857,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 0,
-   "saniye": 1129,
+   "saniye": 1158,
    "mac": 1,
    "sayi": 2,
    "rib": 4,
@@ -4883,7 +4883,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 16,
-   "saniye": 925,
+   "saniye": 954,
    "mac": 1,
    "sayi": 10,
    "rib": 7,
@@ -4909,7 +4909,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 2,
-   "saniye": 620,
+   "saniye": 649,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -5065,7 +5065,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 8,
-   "saniye": 915,
+   "saniye": 944,
    "mac": 1,
    "sayi": 8,
    "rib": 3,

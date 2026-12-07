@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "73",
+   "evSkor": "74",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
    "depSkor": "82",
@@ -4570,10 +4570,10 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 15,
+   "vp": 16,
    "saniye": 2157,
    "mac": 1,
-   "sayi": 20,
+   "sayi": 21,
    "rib": 5,
    "ast": 3,
    "tc": 1,
@@ -4588,8 +4588,8 @@
     16
    ],
    "sa": [
-    7,
-    7
+    8,
+    8
    ]
   },
   "441857": {

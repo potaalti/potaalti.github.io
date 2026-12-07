@@ -25,16 +25,16 @@ function zemin(g, L, Y) {
 // Başlık: logo, "POTA ALTI KUPASI · BSL FANTEZİ", büyük başlık, isteğe bağlı şerit. Döndürdüğü: içeriğin başladığı y
 function baslikCiz(g, L, { ust, baslik, serit }) {
   logoCiz(g, 92, 92, 56);
-  const ox = G / 2 + 40;
+  const ox = G / 2; // başlık alttaki kartlarla (VS / skor) aynı eksende (kullanıcı 2026-12-07)
   // Kupa simgesi + üst yazı
   g.font = '700 26px Oswald';
   const uw = g.measureText(ust).width;
   kupaSimgesi(g, ox - uw / 2 - 26, 54, 30);
   yaz(g, ust, ox + 8, 56, { font: '700 26px Oswald', renk: ALTIN[0], hiza: 'center' });
-  yaz(g, buyuk(baslik), ox, 132, { font: '96px Anton', hiza: 'center', gen: 800, golge: true });
+  yaz(g, buyuk(baslik), ox, 132, { font: '96px Anton', hiza: 'center', gen: 700, golge: true });
   if (!serit) return 212;
   g.font = '700 24px Oswald';
-  const ew = Math.min(820, g.measureText(serit).width + 60);
+  const ew = Math.min(700, g.measureText(serit).width + 60);
   yuvarlak(g, ox - ew / 2, 194, ew, 44, 22); g.fillStyle = L.vurgu; g.fill();
   yaz(g, serit, ox, 217, { font: '700 24px Oswald', renk: L.zemin1, hiza: 'center', gen: ew - 40 });
   return 262;

@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "2",
+   "evSkor": "4",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
    "depSkor": "6",
@@ -114,7 +114,7 @@
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 1,
-    "saat": "06:32",
+    "saat": "06:09",
     "uzatma": false
    }
   }

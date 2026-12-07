@@ -2734,9 +2734,9 @@ function gorunumKupa(secilen) {
   const plan = kupaPlani();
   // Bütün haftalar sırayla sekme (kullanıcı 2026-12-04); oynanmamış haftada fikstür, play-off turu tek sekme
   const ben = benimTakimim();
-  const fikstur = x => `<div class="tablo-kap"><table class="kupa-tablo"><tbody>${[...plan.eslesme(x)].sort((p, q) => q.includes(ben) - p.includes(ben))
-    .map(([a, b]) => `<tr class="${[a, b].includes(ben) ? 'ben' : ''}">${!b && LIG.kupa.bay ? `<td colspan="3">${kupaTakimAdi(a)} <span class="soluk kucuk">bay</span></td>`
-      : `<td>${kupaTakimAdi(a)}</td><td class="sayi soluk">–</td><td style="text-align:right">${kupaTakimAdi(b)}</td>`}</tr>`).join('')}</tbody></table></div>`;
+  // Bay geçen takım eşleşme gibi yazılmaz, altta not (kullanıcı 2026-12-07)
+  const fikstur = x => `<div class="tablo-kap"><table class="kupa-tablo"><tbody>${[...plan.eslesme(x)].filter(([, b]) => b || !LIG.kupa.bay).sort((p, q) => q.includes(ben) - p.includes(ben))
+    .map(([a, b]) => `<tr class="${[a, b].includes(ben) ? 'ben' : ''}"><td>${kupaTakimAdi(a)}</td><td class="sayi soluk">–</td><td style="text-align:right">${kupaTakimAdi(b)}</td></tr>`).join('')}</tbody></table></div>${bayYazi(x)}`;
   const bayTakim = x => (LIG.kupa.bay ? plan.eslesme(x).find(([, b]) => !b)?.[0] : null);
   const bayYazi = x => (bayTakim(x) && !poPlan(x) ? `<p class="soluk kucuk">Bay: ${kupaTakimAdi(bayTakim(x))}</p>` : '');
   const poBekliyor = t => `<p class="soluk kucuk">${t.ad}: ${LIG.kisa} ${t.haftalar.join('–')}. hafta. Eşleşmeler düzenli sezon bitince belli olur (${playoffMetni(plan.tk)}).</p>`;
@@ -2756,7 +2756,7 @@ function gorunumKupa(secilen) {
     const po = poPlan(h);
     return `<div class="kart">${baslik}${gezgin(h)}
       ${po ? poBekliyor(po) : `${yonetici() ? `<div class="baslik-satir"><span></span>${paylasDugmeleri('kupa', h)}</div>` : ''}${fikstur(h)}`}
-      ${h === plan.tk.duzenli[0] ? `<p class="soluk kucuk">Kupa ${LIG.kisa}'nin ${h}. haftasında başlar.</p>` : ''}</div>${kupaTabloHtml(C.kupaTablosu(plan.ids, []), plan.tk, false)}`;
+</div>${kupaTabloHtml(C.kupaTablosu(plan.ids, []), plan.tk, false)}`;
   }
   const k = kupaDurumu();
   // Play-off turu tek sekme (ilk haftasıyla); turun hangi haftası seçilirse seçilsin o tur açılır

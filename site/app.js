@@ -1768,7 +1768,7 @@ function dogumYazisi(d) {
   return `<small class="ov-dogum">${bugun ? '🎂 Bugün doğum günü · ' : ''}${tarih} · ${yas} yaş</small>`;
 }
 // Oyuncunun kulüpleri (data/kariyer/<id>.json, veri/kariyer.py): TBF liglerinden sezon sezon, yurt dışı Wikidata'dan.
-// Art arda aynı takım tek satır; yeni sezon üstte.
+// Art arda aynı takım tek satır; yeni sezon üstte. Beklemede (kullanıcı 2026-12-08): oyuncu sayfasında gösterilmiyor.
 function kulupKarti(id) {
   yukle(S.kariyer, id, `data/kariyer/${id}.json`);
   const k = S.kariyer[id]?.kulupler;
@@ -1809,7 +1809,6 @@ function gorunumOyuncu(lig, id) {
       <div class="istatistik oyuncu-ist">${[['Dakika', o.dk], ['Sayı', o.sayi], ['Ribaund', o.rib], ['Asist', o.ast], ['VP', o.vp], ['+/-', isaretli(o.pm)], ['2S %', yuzde(o.iki), o.iki], ['3S %', yuzde(o.uc), o.uc], ['SA %', yuzde(o.sa), o.sa]]
         .map(([ad, v, atis]) => `<div><b>${typeof v === 'number' ? sayi(v) : v}</b><span>${ad}</span>${atis ? `<small>${macBasiAtis(atis, o.mac)}</small>` : ''}</div>`).join('')}</div>
       <p class="soluk kucuk" style="margin:8px 0 0">Maç başı ortalamalar (+/-: sezon toplamı). Atış yüzdelerinin altında maç başı isabet/deneme.</p></div>
-    ${kulupKarti(id)}
     <div class="kart"><h3>Maç maç</h3><div class="tablo-kap"><table>
       <thead><tr><th>Hf</th><th>Rakip</th><th class="sayi">Dk</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi">+/-</th><th class="sayi">VP</th></tr></thead>
       <tbody>${satirlar || '<tr><td colspan="8" class="bos">Henüz maç yok</td></tr>'}</tbody></table></div>

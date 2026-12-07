@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "10",
+   "evSkor": "12",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "20",
+   "depSkor": "21",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 1,
-    "saat": "01:50",
+    "saat": "01:01",
     "uzatma": false
    }
   }

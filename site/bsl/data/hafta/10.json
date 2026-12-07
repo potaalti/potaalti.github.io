@@ -108,7 +108,7 @@
    "evSkor": "80",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "86",
+   "depSkor": "87",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963393",
@@ -4908,10 +4908,10 @@
    "ad": "Lonnie Walker Iv",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 10,
+   "vp": 11,
    "saniye": 1164,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 3,
    "ast": 1,
    "tc": 1,
@@ -4926,8 +4926,8 @@
     9
    ],
    "sa": [
-    4,
-    4
+    5,
+    5
    ]
   },
   "114257": {

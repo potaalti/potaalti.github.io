@@ -114,7 +114,7 @@
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:18",
+    "saat": "06:32",
     "uzatma": false
    }
   }
@@ -4467,7 +4467,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": -2,
-   "saniye": 177,
+   "saniye": 208,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4493,7 +4493,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": -1,
-   "saniye": 177,
+   "saniye": 208,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4519,7 +4519,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 177,
+   "saniye": 193,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4544,11 +4544,11 @@
    "ad": "Zach Hankins",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 1,
-   "saniye": 177,
+   "vp": 3,
+   "saniye": 208,
    "mac": 1,
    "sayi": 2,
-   "rib": 0,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -4570,8 +4570,8 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 1,
-   "saniye": 177,
+   "vp": 0,
+   "saniye": 208,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4585,7 +4585,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -4597,7 +4597,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 15,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4779,7 +4779,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 2,
-   "saniye": 177,
+   "saniye": 208,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4805,7 +4805,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 0,
-   "saniye": 177,
+   "saniye": 208,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -4830,8 +4830,8 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": -1,
-   "saniye": 177,
+   "vp": -2,
+   "saniye": 208,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4841,11 +4841,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -4856,11 +4856,11 @@
    "ad": "Anthony Brown",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 1,
-   "saniye": 177,
+   "vp": 2,
+   "saniye": 208,
    "mac": 1,
    "sayi": 2,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -4883,7 +4883,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 5,
-   "saniye": 177,
+   "saniye": 208,
    "mac": 1,
    "sayi": 2,
    "rib": 2,

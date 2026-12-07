@@ -102,16 +102,21 @@
   {
    "id": 346353,
    "tarih": "2026-12-07T19:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963393"
+   "fiba": "2963393",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:51",
+    "uzatma": false
+   }
   }
  ]
 }

@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "71",
+   "evSkor": "73",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "80",
+   "depSkor": "82",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:19",
+    "saat": "01:41",
     "uzatma": false
    }
   }
@@ -4466,10 +4466,10 @@
    "ad": "Ty Gordon",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 7,
-   "saniye": 1534,
+   "vp": 9,
+   "saniye": 1572,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 13,
    "rib": 1,
    "ast": 3,
    "tc": 2,
@@ -4480,8 +4480,8 @@
     4
    ],
    "sah": [
-    3,
-    10
+    4,
+    11
    ],
    "sa": [
     5,
@@ -4519,7 +4519,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 6,
-   "saniye": 949,
+   "saniye": 987,
    "mac": 1,
    "sayi": 0,
    "rib": 5,
@@ -4570,11 +4570,11 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 14,
-   "saniye": 2114,
+   "vp": 15,
+   "saniye": 2152,
    "mac": 1,
    "sayi": 20,
-   "rib": 4,
+   "rib": 5,
    "ast": 3,
    "tc": 1,
    "blk": 0,
@@ -4623,7 +4623,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 10,
-   "saniye": 1151,
+   "saniye": 1189,
    "mac": 1,
    "sayi": 15,
    "rib": 0,
@@ -4649,7 +4649,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 2,
-   "saniye": 700,
+   "saniye": 738,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -4779,7 +4779,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 17,
-   "saniye": 1375,
+   "saniye": 1413,
    "mac": 1,
    "sayi": 11,
    "rib": 5,
@@ -4831,7 +4831,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 24,
-   "saniye": 1811,
+   "saniye": 1849,
    "mac": 1,
    "sayi": 25,
    "rib": 3,
@@ -4856,10 +4856,10 @@
    "ad": "Anthony Brown",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 0,
-   "saniye": 1437,
+   "vp": 1,
+   "saniye": 1475,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 4,
    "rib": 5,
    "ast": 2,
    "tc": 0,
@@ -4874,8 +4874,8 @@
     8
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "397202": {
@@ -4908,8 +4908,8 @@
    "ad": "Lonnie Walker Iv",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 7,
-   "saniye": 1052,
+   "vp": 6,
+   "saniye": 1090,
    "mac": 1,
    "sayi": 8,
    "rib": 3,
@@ -4919,11 +4919,11 @@
    "tk": 1,
    "uc": [
     1,
-    5
+    6
    ],
    "sah": [
     2,
-    7
+    8
    ],
    "sa": [
     3,
@@ -5065,7 +5065,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 7,
-   "saniye": 1034,
+   "saniye": 1072,
    "mac": 1,
    "sayi": 8,
    "rib": 3,

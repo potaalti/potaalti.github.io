@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "74",
+   "evSkor": "78",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
    "depSkor": "82",
@@ -114,7 +114,7 @@
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 4,
-    "saat": "01:36",
+    "saat": "01:05",
     "uzatma": false
    }
   }
@@ -4467,7 +4467,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 9,
-   "saniye": 1577,
+   "saniye": 1608,
    "mac": 1,
    "sayi": 13,
    "rib": 1,
@@ -4519,7 +4519,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 6,
-   "saniye": 992,
+   "saniye": 1023,
    "mac": 1,
    "sayi": 0,
    "rib": 5,
@@ -4570,12 +4570,12 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 16,
-   "saniye": 2157,
+   "vp": 18,
+   "saniye": 2188,
    "mac": 1,
-   "sayi": 21,
-   "rib": 5,
-   "ast": 3,
+   "sayi": 23,
+   "rib": 4,
+   "ast": 4,
    "tc": 1,
    "blk": 0,
    "tk": 3,
@@ -4588,8 +4588,8 @@
     16
    ],
    "sa": [
-    8,
-    8
+    10,
+    10
    ]
   },
   "441857": {
@@ -4648,11 +4648,11 @@
    "ad": "Kadir Bayram",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 2,
-   "saniye": 743,
+   "vp": 3,
+   "saniye": 774,
    "mac": 1,
    "sayi": 4,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -4726,11 +4726,11 @@
    "ad": "Boubacar Toure",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 2,
-   "saniye": 915,
+   "vp": 5,
+   "saniye": 946,
    "mac": 1,
-   "sayi": 4,
-   "rib": 4,
+   "sayi": 6,
+   "rib": 5,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -4740,8 +4740,8 @@
     0
    ],
    "sah": [
-    1,
-    5
+    2,
+    6
    ],
    "sa": [
     2,
@@ -4778,8 +4778,8 @@
    "ad": "Devon Dotson",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 17,
-   "saniye": 1418,
+   "vp": 16,
+   "saniye": 1449,
    "mac": 1,
    "sayi": 11,
    "rib": 5,
@@ -4789,11 +4789,11 @@
    "tk": 0,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     3,
-    7
+    8
    ],
    "sa": [
     4,
@@ -4831,7 +4831,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 24,
-   "saniye": 1854,
+   "saniye": 1885,
    "mac": 1,
    "sayi": 25,
    "rib": 3,
@@ -4857,7 +4857,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 1,
-   "saniye": 1480,
+   "saniye": 1511,
    "mac": 1,
    "sayi": 4,
    "rib": 5,
@@ -4883,7 +4883,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 23,
-   "saniye": 1453,
+   "saniye": 1484,
    "mac": 1,
    "sayi": 14,
    "rib": 9,
@@ -4909,7 +4909,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 6,
-   "saniye": 1095,
+   "saniye": 1126,
    "mac": 1,
    "sayi": 8,
    "rib": 3,

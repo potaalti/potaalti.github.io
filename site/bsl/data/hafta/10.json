@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "20",
+   "evSkor": "23",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "26",
+   "depSkor": "27",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963393",
    "canliDurum": {
     "periyot": 2,
-    "saat": "08:08",
+    "saat": "07:31",
     "uzatma": false
    }
   }
@@ -4466,12 +4466,12 @@
    "ad": "Ty Gordon",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 8,
-   "saniye": 656,
+   "vp": 9,
+   "saniye": 693,
    "mac": 1,
    "sayi": 8,
    "rib": 0,
-   "ast": 1,
+   "ast": 2,
    "tc": 2,
    "blk": 0,
    "tk": 1,
@@ -4545,10 +4545,10 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 4,
-   "saniye": 301,
+   "saniye": 338,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -4559,7 +4559,7 @@
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     0,
@@ -4571,7 +4571,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 658,
+   "saniye": 695,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4622,22 +4622,22 @@
    "ad": "Edon Maxhuni",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 2,
-   "saniye": 240,
+   "vp": 5,
+   "saniye": 277,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 0,
    "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     2,
@@ -4675,7 +4675,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 2,
-   "saniye": 337,
+   "saniye": 374,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -4909,7 +4909,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": -2,
-   "saniye": 240,
+   "saniye": 277,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4934,12 +4934,12 @@
    "ad": "Berk Uğurlu",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 5,
-   "saniye": 374,
+   "vp": 6,
+   "saniye": 411,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
-   "ast": 2,
+   "ast": 3,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -4987,9 +4987,9 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 1,
-   "saniye": 419,
+   "saniye": 456,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 1,
    "ast": 1,
    "tc": 0,
@@ -5004,8 +5004,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "381972": {
@@ -5038,11 +5038,11 @@
    "ad": "Eugene Omoruyi",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": -1,
-   "saniye": 240,
+   "vp": 0,
+   "saniye": 277,
    "mac": 1,
    "sayi": 1,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -5064,8 +5064,8 @@
    "ad": "Furkan Korkmaz",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 8,
-   "saniye": 374,
+   "vp": 7,
+   "saniye": 411,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -5075,11 +5075,11 @@
    "tk": 0,
    "uc": [
     2,
-    2
+    3
    ],
    "sah": [
     2,
-    3
+    4
    ],
    "sa": [
     0,

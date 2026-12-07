@@ -419,14 +419,22 @@ export function kupaTurlari(idler) {
 // Sığarsa çeyrek final (ilk 8); her tur en çok iki hafta, haftalar önce finale, sonra yarı finale verilir.
 // Sezon tek devreye yetmiyorsa düzenli sezon kısalır; fazla hafta kalırsa fikstür baştan başlar.
 export const PLAYOFF_ADLARI = ['Final', 'Yarı final', 'Çeyrek final'];
-export function kupaTakvimi(baslangic, sonHafta, turSayisi = Infinity, takimSayisi = 4) {
+// tekHafta: her play-off turu tek hafta (TBL, kullanıcı 2026-12-07: çeyrek, yarı final ve final birer hafta)
+export function kupaTakvimi(baslangic, sonHafta, turSayisi = Infinity, takimSayisi = 4, { tekHafta = false } = {}) {
   const toplam = sonHafta - baslangic + 1;
   let tur = takimSayisi >= 8 ? 3 : takimSayisi >= 4 ? 2 : 1;
   const kalan = toplam - turSayisi;
-  while (tur > 2 && kalan < tur + 1) tur--;  // çeyrek final ancak final iki hafta kalabiliyorsa
-  const p = Math.max(1, Math.min(Math.max(kalan, tur + 1), 2 * tur, toplam - 1));
-  const sure = Array(tur).fill(1);
-  for (let i = 0, fazla = p - tur; fazla > 0; i = (i + 1) % tur) { if (sure[i] < 2) { sure[i]++; fazla--; } }  // [final, yarı, çeyrek]
+  let p, sure;
+  if (tekHafta) {
+    while (tur > 1 && kalan < tur) tur--;
+    p = Math.max(1, Math.min(tur, toplam - 1));
+    sure = Array(tur).fill(1);
+  } else {
+    while (tur > 2 && kalan < tur + 1) tur--;  // çeyrek final ancak final iki hafta kalabiliyorsa
+    p = Math.max(1, Math.min(Math.max(kalan, tur + 1), 2 * tur, toplam - 1));
+    sure = Array(tur).fill(1);
+    for (let i = 0, fazla = p - tur; fazla > 0; i = (i + 1) % tur) { if (sure[i] < 2) { sure[i]++; fazla--; } }  // [final, yarı, çeyrek]
+  }
   const duzenli = [];
   for (let h = baslangic; h <= sonHafta - p; h++) duzenli.push(h);
   const playoff = [];
@@ -440,7 +448,9 @@ export function kupaTakvimi(baslangic, sonHafta, turSayisi = Infinity, takimSayi
 export const PLAYOFF_AGACI = { 8: [0, 7, 3, 4, 1, 6, 2, 5], 4: [0, 3, 1, 2], 2: [0, 1] };
 
 // Haftanın eşleşmeleri ve sonuçları ({ ev, dep, ta, tb, a, b, berabere, sonuclar }). toplamlar: Map(id -> toplam). Rakipsiz takım haftanın ortalamasına karşı oynar.
-export function kupaHaftaSonuclari(eslesmeler, toplamlar) {
+// bay: rakipsiz takım o hafta oynamaz (TBL, kullanıcı 2026-12-07), eşleşmesi sonuçlara girmez
+export function kupaHaftaSonuclari(eslesmeler, toplamlar, { bay = false } = {}) {
+  if (bay) eslesmeler = eslesmeler.filter(([, b]) => b);
   const hepsi = [...toplamlar.values()];
   const ort = (() => {
     const t = toplamlariBirlestir(hepsi), n = hepsi.length || 1;

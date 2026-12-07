@@ -22,6 +22,10 @@ export const lig = {
   ayarGuncelle: { faHakki: 999, beklemeSaat: 24 },
   // Lisansı düşen yabancının yerine aynı TBL takımına gelen yabancı fantezi takımına otomatik geçer (hak kullanmaz)
   otomatikYerine: true,
+  // Pota Altı Kupası (kullanıcı 2026-12-07): TBL 15. haftada başlar; 17 haftalık fikstür (her hafta bir takım bay), sonra
+  // çeyrek final, yarı final ve final birer hafta (TBL 32-34). Takımın 6 oyuncusu sayılır. Fikstür sırası kurayla (2026-12-07)
+  kupa: { ad: 'Pota Altı Kupası', sayilan: 6, baslangic: 15, bay: true, tekHaftaPlayoff: true,
+    kura: ['t07', 't01', 't08', 't13', 't12', 't03', 't16', 't15', 't05', 't14', 't06', 't04', 't10', 't09', 't02', 't11', 't17'] },
   // Yeni sisteme geçerken kadrolardan çıkmış ama talep süresi hiç başlamamış oyuncular (Alp Karahan, Troy Şav, Josh Nzeakor):
   // yönetici uygulamayı ilk açtığında 24 saatlik talep süreleri bir kez başlar (lig/ayar.acilisTalepleriBasladi)
   acilisTalepleri: ['123649', '225810', '778243'],

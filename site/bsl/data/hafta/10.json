@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "14",
+   "evSkor": "16",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
    "depSkor": "24",
@@ -4622,10 +4622,10 @@
    "ad": "Edon Maxhuni",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 0,
+   "vp": 1,
    "saniye": 106,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -4640,8 +4640,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    2,
+    3
    ]
   },
   "106461": {
@@ -5064,11 +5064,11 @@
    "ad": "Furkan Korkmaz",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 8,
+   "vp": 9,
    "saniye": 240,
    "mac": 1,
    "sayi": 6,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 0,

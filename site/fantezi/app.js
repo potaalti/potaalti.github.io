@@ -1650,6 +1650,23 @@ function kupaMacVerisi(k, n, ust, takim, durumSeridi) {
   };
 }
 
+// Görseli indirmeden tam ekranda gösterir (kullanıcı 2026-12-07); dokununca ya da Esc ile kapanır, ⬇ indirir
+function gorselGoster(dosya, indir) {
+  const url = URL.createObjectURL(dosya);
+  const perde = document.createElement('div');
+  perde.className = 'gorsel-perde';
+  perde.innerHTML = `<div class="gorsel-perde-ust"><button class="btn kucuk" data-p="indir">⬇ İndir</button><button class="btn kucuk" data-p="kapat" aria-label="Kapat">✕</button></div><img src="${url}" alt="">`;
+  const kapat = () => { perde.remove(); URL.revokeObjectURL(url); document.removeEventListener('keydown', tus); };
+  const tus = e => { if (e.key === 'Escape') kapat(); };
+  perde.addEventListener('click', e => {
+    const p = e.target.closest('[data-p]')?.dataset.p;
+    if (p === 'indir') { e.stopPropagation(); indir(); return; }
+    if (p === 'kapat' || e.target === perde) kapat();
+  });
+  document.addEventListener('keydown', tus);
+  document.body.append(perde);
+}
+
 function gorseliIndir(dosya) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(dosya);
@@ -1661,7 +1678,8 @@ function gorseliIndir(dosya) {
 // Telefonlar paylaşım menüsünü ancak dokunuştan hemen sonra açtırır. Görsel hazırlanırken bu süre dolarsa
 // (NotAllowedError) hazır görsel saklanır ve düğmeye ikinci dokunuşta hemen paylaşılır.
 let hazirGorsel = null; // { anahtar, zaman, dosya, bilgi }
-async function siralamayiPaylas(dugme, tur, n, indir = false) {
+async function siralamayiPaylas(dugme, tur, n, islem = '') {
+  const indir = islem === 'indir';
   const anahtar = `${tur}-${n}`;
   let hazir = hazirGorsel?.anahtar === anahtar && Date.now() - hazirGorsel.zaman < 60000 ? hazirGorsel : null;
   const ilkYazi = dugme.textContent;
@@ -1675,7 +1693,9 @@ async function siralamayiPaylas(dugme, tur, n, indir = false) {
       hazir = hazirGorsel = { anahtar, zaman: Date.now(), dosya: new File([blob], dosyaAdi, { type: 'image/png' }), bilgi };
     }
     const { dosya, bilgi } = hazir;
-    if (!indir && navigator.canShare?.({ files: [dosya] })) {
+    if (islem === 'goster') {
+      gorselGoster(dosya, () => gorseliIndir(dosya));
+    } else if (!indir && navigator.canShare?.({ files: [dosya] })) {
       try {
         await navigator.share({ files: [dosya], title: bilgi.paylasimBaslik, text: `${bilgi.paylasimBaslik} · ${bilgi.baslik}` });
         hazirGorsel = null;
@@ -2626,6 +2646,7 @@ function gorunumKupaMac(h, i) {
   const geri = `<a href="#/kupa/${h}" class="kucuk">‹ ${esc(LIG.kupa.ad)}</a>`;
   // Maçın görseli herkese açık: Paylaş + ⬇ (kullanıcı 2026-12-07)
   const dugmeler = `<span class="satir" style="flex-wrap:nowrap">
+    <button class="btn kucuk" data-is="paylas" data-tur="kupamac" data-id="${h}-${i}" data-islem="goster" title="Görseli göster">🖼 Gör</button>
     <button class="btn kucuk" data-is="paylas" data-tur="kupamac" data-id="${h}-${i}">📤 Paylaş</button>
     <button class="btn kucuk" data-is="paylas" data-tur="kupamac" data-id="${h}-${i}" data-islem="indir" title="Görseli indir">⬇</button></span>`;
   if (!s) return `<div class="dar">${geri}<div class="kart"><p class="bos">Bu maç henüz oynanmadı.</p></div></div>`;
@@ -3378,7 +3399,7 @@ async function eylem(is, id, el) {
       return ciz();
     // Kupa maçı görseli herkese açık (kullanıcı 2026-12-07); diğer görseller yönetici
     case 'paylas': if (!yonetici() && el.dataset.tur !== 'kupamac') return;
-      return siralamayiPaylas(el, el.dataset.tur, el.dataset.tur === 'kupamac' ? id : Number(id), el.dataset.islem === 'indir');
+      return siralamayiPaylas(el, el.dataset.tur, el.dataset.tur === 'kupamac' ? id : Number(id), el.dataset.islem ?? '');
     case 'talep-git': S.ui.faAlSonraki = id; location.hash = '#/bostakiler'; return;
     case 'talep-onayla': {
       const birak = deger('fa-birak');

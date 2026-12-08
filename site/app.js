@@ -1771,7 +1771,7 @@ function dogumYazisi(d) {
 // Kutu skoru olan sezon (ist: TBF lig kimliği) tek satır ve dokununca sezonun istatistikleri açılır; olmayan art arda aynı takım
 // tek satırda birleşir. Yeni sezon üstte.
 // Fantezi üyelerine açık (kullanıcı 2026-12-08); girmeyen giriş düğmesini görür
-function kulupKarti(lig, id) {
+function kulupKarti(lig, id, bu) {
   if (!girisliMi()) return `<div class="kart"><div class="baslik-satir"><h3 style="margin:0">Kulüpler</h3>${girisDugmesi('Kulüpler')}</div></div>`;
   yukle(S.kariyer, id, `data/kariyer/${id}.json`);
   const k = S.kariyer[id]?.kulupler;
@@ -1782,14 +1782,21 @@ function kulupKarti(lig, id) {
     if (o && o.takim === x.takim && o.lig === x.lig && !x.yil && !o.yil && !x.ist && !o.ist) { o.ilk = x.sezon; o.mac = (o.mac ?? 0) + (x.mac ?? 0); continue; }
     satirlar.push({ ...x, son: x.sezon, ilk: x.sezon });
   }
+  // Bu sezon (TBF kadrosu, satırda istatistik yok): oyuncunun bu sayfadaki özetinden
+  const yuz = a => (a?.[1] ? Math.round((100 * a[0]) / a[1]) : null);
+  if (bu?.mac) for (const x of satirlar.filter(s => !s.ort && !s.yil && s.son === satirlar[0]?.son && s.lig === LIGLER[lig]?.kisa)) {
+    x.mac = bu.mac;
+    x.ort = { dk: bu.dk, sy: bu.sayi, rb: bu.rib, as: bu.ast, tc: bu.tc, bl: bu.blk, tk: bu.tk, vp: bu.vp, y2: yuz(bu.iki), y3: yuz(bu.uc), ys: yuz(bu.sa) };
+  }
   const donem = x => x.yil ?? (x.ilk === x.son ? x.son : `${x.ilk.slice(0, 4)}–${+x.son.slice(0, 4) + 1}`);
-  const ort = (x, k) => (x.ort?.[k] != null ? sayi(x.ort[k]) : '');
+  const ort = (x, k) => (x.ort?.[k] != null ? (k[0] === 'y' ? `%${x.ort[k]}` : sayi(x.ort[k])) : '');
+  const SUT = [['dk', 'Dk'], ['sy', 'Sy'], ['rb', 'Rb'], ['as', 'As'], ['tc', 'Tç'], ['bl', 'Bl'], ['tk', 'Tk'], ['y2', '2S%'], ['y3', '3S%'], ['ys', 'SA%'], ['vp', 'VP']];
   return `<div class="kart"><h3>Kulüpler</h3><div class="tablo-kap"><table>
-    <thead><tr><th>Sezon</th><th>Takım</th><th>Lig</th><th class="sayi">M</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th></tr></thead>
+    <thead><tr><th>Sezon</th><th>Takım</th><th>Lig</th><th class="sayi">M</th>${SUT.map(([, b]) => `<th class="sayi">${b}</th>`).join('')}</tr></thead>
     <tbody>${satirlar.map(x => `<tr${x.ist ? ` class="tikla" onclick="location.hash='#/oyuncu/${lig}/${id}/${x.ist}'"` : ''}>
       <td class="soluk" style="white-space:nowrap">${esc(donem(x))}</td><td>${esc(x.yil ? x.takim : baslik(x.takim))}</td>
       <td class="soluk">${esc(x.lig ?? x.ulke ?? '')}</td><td class="sayi">${x.mac || ''}</td>
-      <td class="sayi">${ort(x, 'sy')}</td><td class="sayi">${ort(x, 'rb')}</td><td class="sayi">${ort(x, 'as')}</td></tr>`).join('')}</tbody></table></div>
+      ${SUT.map(([k]) => `<td class="sayi">${ort(x, k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     </div>`;
 }
 
@@ -1877,12 +1884,12 @@ function gorunumOyuncu(lig, id) {
     ${oyn.length ? `<div class="kart"><h3>Toplam</h3>
       ${izgara([['Sayı', top('sayi')], ['Ribaund', top('rib')], ['Asist', top('ast')], ['Top çalma', top('tc')], ['Blok', top('blk')], ['Top kaybı', top('tk')],
         ['2 sayı', ab(topA('iki'))], ['3 sayı', ab(topA('uc'))], ['Serbest', ab(topA('sa'))]])}</div>` : ''}
-    ${kulupKarti(lig, id)}
     <div class="kart"><h3>Maç maç</h3><div class="tablo-kap"><table>
       <thead><tr><th>Hf</th><th>Rakip</th><th class="sayi">Dk</th><th class="sayi">Sy</th><th class="sayi">2S</th><th class="sayi">3S</th><th class="sayi">SA</th>
         <th class="sayi">HR</th><th class="sayi">SR</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi">Tç</th><th class="sayi">Bl</th><th class="sayi">Tk</th>
         <th class="sayi">Fa</th><th class="sayi">+/-</th><th class="sayi">VP</th></tr></thead>
-      <tbody>${satirlar || '<tr><td colspan="17" class="bos">Henüz maç yok</td></tr>'}</tbody></table></div></div>`;
+      <tbody>${satirlar || '<tr><td colspan="17" class="bos">Henüz maç yok</td></tr>'}</tbody></table></div></div>
+    ${kulupKarti(lig, id, o)}`;
 }
 
 // ---------- Ana sayfa ----------

@@ -299,7 +299,13 @@ def main():
                 x['ist'] = int(lid)
                 x['mac'] = len(oyn)
                 if oyn:
-                    x['ort'] = {k: round(sum(m[k] for m in oyn) / len(oyn), 1) for k in ('sy', 'rb', 'as')}
+                    ort = {k: round(sum(m[k] for m in oyn) / len(oyn), 1) for k in ('sy', 'rb', 'as', 'tc', 'bl', 'tk', 'vp')}
+                    ort['dk'] = round(sum(m['sn'] for m in oyn) / len(oyn) / 60, 1)
+                    for ad, i, d in (('y2', 'i2', 'd2'), ('y3', 'i3', 'd3'), ('ys', 'is', 'ds')):  # atış yüzdeleri
+                        dd = sum(m[d] for m in oyn)
+                        if dd:
+                            ort[ad] = round(100 * sum(m[i] for m in oyn) / dd)
+                    x['ort'] = ort
         wdl = wd_satirlari(wd.get(pid, {}), tbf_ilk)
         hepsi = tbf_list + [{**x, 'kaynak': 'elle'} for x in el] + wdl
 

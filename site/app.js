@@ -1769,9 +1769,10 @@ function dogumYazisi(d) {
 }
 // Oyuncunun kulüpleri (data/kariyer/<id>.json, veri/kariyer.py): TBF liglerinden sezon sezon, yurt dışı Wikidata'dan.
 // Kutu skoru olan sezon (ist: TBF lig kimliği) tek satır ve dokununca sezonun istatistikleri açılır; olmayan art arda aynı takım
-// tek satırda birleşir. Yeni sezon üstte. Beklemede (kullanıcı 2026-12-08): oyuncu sayfasında gösterilmiyor.
-const KULUPLER_ACIK = new URLSearchParams(location.search).has('kulupler'); // beklemede: yalnız ?kulupler ile görünür
+// tek satırda birleşir. Yeni sezon üstte.
+// Fantezi üyelerine açık (kullanıcı 2026-12-08); girmeyen giriş düğmesini görür
 function kulupKarti(lig, id) {
+  if (!girisliMi()) return `<div class="kart"><div class="baslik-satir"><h3 style="margin:0">Kulüpler</h3>${girisDugmesi('Kulüpler')}</div></div>`;
   yukle(S.kariyer, id, `data/kariyer/${id}.json`);
   const k = S.kariyer[id]?.kulupler;
   if (!k?.length) return '';
@@ -1798,6 +1799,7 @@ const HAFTA_KISA = { 'Playoff Final': 'F', Final: 'F', 'Playoff Yarı Final': 'Y
 const haftaKisa = h => String(h ?? '').match(/^(\d+)\.? ?Hafta/i)?.[1] ?? HAFTA_KISA[h] ?? String(h ?? '').slice(0, 3);
 // Geçmiş bir sezonun istatistikleri (data/kariyer/<id>/<TBF lig kimliği>.json: maç maç kutu skor satırları)
 function gorunumKariyerSezon(lig, id, ligId) {
+  if (!girisliMi()) return `<a class="geri" href="#/oyuncu/${lig}/${id}">‹ Oyuncu</a><div class="kart"><p class="bos">${girisDugmesi('Kulüpler')}</p></div>`;
   S.oyuncu[lig] ??= {};
   yukle(S.oyuncu[lig], id, `data/${lig}/oyuncu/${id}.json`);
   yukle(S.kariyer, `${id}/${ligId}`, `data/kariyer/${id}/${ligId}.json`);
@@ -1865,7 +1867,7 @@ function gorunumOyuncu(lig, id) {
       <div class="istatistik oyuncu-ist">${[['Dakika', o.dk], ['Sayı', o.sayi], ['Ribaund', o.rib], ['Asist', o.ast], ['VP', o.vp], ['+/-', isaretli(o.pm)], ['2S %', yuzde(o.iki), o.iki], ['3S %', yuzde(o.uc), o.uc], ['SA %', yuzde(o.sa), o.sa]]
         .map(([ad, v, atis]) => `<div><b>${typeof v === 'number' ? sayi(v) : v}</b><span>${ad}</span>${atis ? `<small>${macBasiAtis(atis, o.mac)}</small>` : ''}</div>`).join('')}</div>
       <p class="soluk kucuk" style="margin:8px 0 0">Maç başı ortalamalar (+/-: sezon toplamı). Atış yüzdelerinin altında maç başı isabet/deneme.</p></div>
-    ${KULUPLER_ACIK ? kulupKarti(lig, id) : ''}
+    ${kulupKarti(lig, id)}
     <div class="kart"><h3>Maç maç</h3><div class="tablo-kap"><table>
       <thead><tr><th>Hf</th><th>Rakip</th><th class="sayi">Dk</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi">+/-</th><th class="sayi">VP</th></tr></thead>
       <tbody>${satirlar || '<tr><td colspan="8" class="bos">Henüz maç yok</td></tr>'}</tbody></table></div>

@@ -7,6 +7,9 @@
 #     ayrı çalıştırılır (--wikidata); yoksa eldeki dosya kullanılır.
 #  3. Elle eklenenler: veri/kariyer_elle.json  {"<personId>": [{"sezon": "2019-20", "takim": "...", "lig": "..."}]}
 #     ("yil": "2015–2017" ve "ulke" de yazılabilir). Aynı sezonu TBF/Wikidata satırının yerine geçirir.
+#  4. Kutu skorlar: kariyer_ligler.json'da "kutu": true olan geçmiş sezon liglerinin bütün maçları (TBF mac-istatistik);
+#     oyuncunun o sezonu site/data/kariyer/<personId>/<ligId>.json, kulüp satırında ist/maç/ortalama. Bir kez çekilir,
+#     ~/pota-kariyer-mac klasöründe (KARIYER_KUTU) saklanır; --kutusuz ile atlanır.
 #
 # Bulunamayan ara sezonlar veri/kariyer_eksik.txt'ye yazılır (kullanıcı araştırıp kariyer_elle.json'a ekler).
 #
@@ -70,6 +73,65 @@ def kadrolari_cek(ligler, kadro):
             yaz('kariyer_kadro.json', kadro, separators=(',', ':'))
         print(l['sezon'], l['lig'], len(kl), 'takım', flush=True)
     return kadro
+
+
+# ---------- Kutu skorlar (kutu: true işaretli ligler; geçmiş sezonlar bir kez çekilir, KUTU klasöründe saklanır) ----------
+KUTU = os.environ.get('KARIYER_KUTU') or os.path.join(os.path.expanduser('~'), 'pota-kariyer-mac')
+ALANLAR = ['mac', 't', 'h', 'takim', 'rakip', 'ev', 'skor', 'rs', 'i5', 'sn', 'sy', 'i2', 'd2', 'i3', 'd3', 'is', 'ds', 'hr', 'sr', 'rb',
+           'as', 'tc', 'bl', 'tk', 'fa', 'pm', 'vp']
+
+
+def _sn(t):
+    try:
+        m, s = str(t).split(':')[:2]
+        return int(m) * 60 + int(s)
+    except Exception:
+        return 0
+
+
+def _kutu_satiri(mac, o, ev):
+    t, r = (mac['homeTeam'], mac['awayTeam']) if ev else (mac['awayTeam'], mac['homeTeam'])
+    f = lambda k: o.get(k) or 0
+    pm = o.get('plusMinus')
+    pm = int(pm) if str(pm).lstrip('-').isdigit() else None
+    return {'mac': mac['matchId'], 't': mac['matchDate'][:10], 'h': mac['week'], 'takim': t['name'], 'rakip': r['name'], 'ev': ev,
+            'skor': int(t['score'] or 0), 'rs': int(r['score'] or 0), 'i5': bool(o.get('isStarter')), 'sn': _sn(o.get('minutesPlayed')),
+            'sy': f('points'), 'i2': f('twoPointShots'), 'd2': f('twoPointShotAttempts'), 'i3': f('threePointShots'),
+            'd3': f('threePointShotAttempts'), 'is': f('freeThrows'), 'ds': f('freeThrowAttempts'), 'hr': f('offensiveRebounds'),
+            'sr': f('defensiveRebounds'), 'rb': f('totalRebounds'), 'as': f('assists'), 'tc': f('steals'), 'bl': f('blocks'),
+            'tk': f('turnovers'), 'fa': f('fouls'), 'pm': pm, 'vp': f('efficiency')}
+
+
+def kutulari_cek(ligler, rehber):
+    """{ligId: {personId: [maç satırları]}}; yalnız rehberdeki oyuncular."""
+    os.makedirs(KUTU, exist_ok=True)
+
+    def lig(l):
+        yol = os.path.join(KUTU, f'{l["id"]}.json')
+        if os.path.exists(yol):
+            return
+        t = api(f'/Team/get-teams-by-leauge?leaugeId={l["id"]}') or []
+        haftalar = (api(f'/League/get-league-weeks?leagueId={l["id"]}&seasonId={t[0]["seasonId"]}') if t else None) or []
+        out = {}
+        for h in range(1, len(haftalar) + 1):
+            for m in api(f'/Match/get-all-matches-for-filter?ActivityId={l["id"]}&WeekFilter={h}&Page=1&PageSize=-1') or []:
+                if not m['homeTeam'].get('score'):
+                    continue
+                s = api(f'/Match/mac-istatistik?matchId={m["matchId"]}') or {}
+                for ev, a in ((True, 'home'), (False, 'away')):
+                    for o in (s.get(a + 'TopFive') or []) + (s.get(a + 'BenchPlayers') or []):
+                        if str(o.get('playerId')) in rehber:
+                            out.setdefault(str(o['playerId']), []).append(_kutu_satiri(m, o, ev))
+        json.dump(out, open(yol, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        print('kutu', l['sezon'], l['lig'], len(out), 'oyuncu', flush=True)
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lig, [l for l in ligler if l.get('kutu') and l['sezon'] != GUNCEL]))
+    kutu = {}
+    for l in ligler:
+        yol = os.path.join(KUTU, f'{l["id"]}.json')
+        if l.get('kutu') and os.path.exists(yol):
+            kutu[str(l['id'])] = json.load(open(yol, encoding='utf-8'))
+    return kutu
 
 
 # ---------- Wikidata ----------
@@ -192,8 +254,17 @@ def main():
         for takim, liste in takimlar.items():
             for pid, mac in liste:
                 if pid in oyuncular:
-                    tbf_s.setdefault(pid, []).append({'sezon': l['sezon'], 'takim': takim, 'lig': l['lig'], 'mac': mac, '_sira': l.get('sira', 9)})
+                    tbf_s.setdefault(pid, []).append({'sezon': l['sezon'], 'takim': takim, 'lig': l['lig'], 'mac': mac, '_sira': l.get('sira', 9), '_lid': lid})
     tbf_ilk = min((int(l['sezon'][:4]) for l in ligler), default=2008)
+    kutu = kutulari_cek(ligler, set(oyuncular)) if '--kutusuz' not in sys.argv else {}
+    # Kadro listesinde olmayıp kutu skorda görünenler (sezon içinde ayrılanlar): satırı kutu skordan
+    for lid, ok in kutu.items():
+        l = lig_bilgi.get(lid)
+        for pid, maclar in ok.items():
+            if pid not in oyuncular or any(x['_lid'] == lid for x in tbf_s.get(pid, [])):
+                continue
+            for takim in dict.fromkeys(m['takim'].strip() for m in maclar):
+                tbf_s.setdefault(pid, []).append({'sezon': l['sezon'], 'takim': takim, 'lig': l['lig'], 'mac': 0, '_sira': l.get('sira', 9), '_lid': lid})
 
     os.makedirs(CIKTI, exist_ok=True)
     eksikler, hic = [], []
@@ -211,6 +282,24 @@ def main():
         el = elle.get(pid, [])
         el_sezon = {x['sezon'] for x in el if x.get('sezon')}
         tbf_list = [x for x in tbf_list if x['sezon'] not in el_sezon]
+        for lid in {x['_lid'] for x in tbf_list}:
+            maclar = kutu.get(lid, {}).get(pid)
+            if not maclar:
+                continue
+            maclar.sort(key=lambda m: m['t'])
+            l = lig_bilgi[lid]
+            os.makedirs(os.path.join(CIKTI, pid), exist_ok=True)
+            json.dump({'s': l['sezon'], 'l': l['lig'], 'k': ALANLAR, 'm': [[m[a] for a in ALANLAR] for m in maclar]},
+                      open(os.path.join(CIKTI, pid, f'{lid}.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+            satirlar = [x for x in tbf_list if x['_lid'] == lid]
+            for x in satirlar:
+                # Sezon içinde takım değiştirdiyse her takımın satırı kendi maçlarıyla (ad tutmazsa hepsi)
+                kendi = [m for m in maclar if m['takim'].strip() == x['takim']] if len(satirlar) > 1 else maclar
+                oyn = [m for m in (kendi or maclar) if m['sn'] > 0]
+                x['ist'] = int(lid)
+                x['mac'] = len(oyn)
+                if oyn:
+                    x['ort'] = {k: round(sum(m[k] for m in oyn) / len(oyn), 1) for k in ('sy', 'rb', 'as')}
         wdl = wd_satirlari(wd.get(pid, {}), tbf_ilk)
         hepsi = tbf_list + [{**x, 'kaynak': 'elle'} for x in el] + wdl
 

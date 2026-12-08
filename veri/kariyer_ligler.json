@@ -75,13 +75,15 @@
 "id": 4545,
 "sezon": "2004-05",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4546,
 "sezon": "2005-06",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4589,
@@ -93,7 +95,8 @@
 "id": 4547,
 "sezon": "2006-07",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4590,
@@ -111,7 +114,8 @@
 "id": 4548,
 "sezon": "2007-08",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4591,
@@ -129,7 +133,8 @@
 "id": 4549,
 "sezon": "2008-09",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4592,
@@ -147,7 +152,8 @@
 "id": 4550,
 "sezon": "2009-10",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4593,
@@ -165,7 +171,8 @@
 "id": 4553,
 "sezon": "2010-11",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4594,
@@ -183,7 +190,8 @@
 "id": 4554,
 "sezon": "2011-12",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4595,
@@ -201,7 +209,8 @@
 "id": 4555,
 "sezon": "2012-13",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4596,
@@ -219,7 +228,8 @@
 "id": 4556,
 "sezon": "2013-14",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 4597,
@@ -237,13 +247,15 @@
 "id": 5474,
 "sezon": "2014-15",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 5476,
 "sezon": "2014-15",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 5486,
@@ -255,37 +267,43 @@
 "id": 7177,
 "sezon": "2015-16",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 7179,
 "sezon": "2015-16",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 7189,
 "sezon": "2015-16",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 7267,
 "sezon": "2016-17",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 8014,
 "sezon": "2016-17",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 8012,
 "sezon": "2016-17",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 7270,
@@ -315,25 +333,29 @@
 "id": 8791,
 "sezon": "2017-18",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 8793,
 "sezon": "2017-18",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 8795,
 "sezon": "2017-18",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 10405,
 "sezon": "2017-18",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 9542,
@@ -381,19 +403,22 @@
 "id": 10986,
 "sezon": "2018-19",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 11862,
 "sezon": "2018-19",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 11861,
 "sezon": "2018-19",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 11115,
@@ -405,7 +430,8 @@
 "id": 10921,
 "sezon": "2018-19",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 11003,
@@ -459,25 +485,29 @@
 "id": 13310,
 "sezon": "2019-20",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 13312,
 "sezon": "2019-20",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 13311,
 "sezon": "2019-20",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 12371,
 "sezon": "2019-20",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 12291,
@@ -525,43 +555,50 @@
 "id": 13559,
 "sezon": "2020-21",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 13561,
 "sezon": "2020-21",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 13565,
 "sezon": "2020-21",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 13566,
 "sezon": "2020-21",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 14919,
 "sezon": "2021-22",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 14921,
 "sezon": "2021-22",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 14925,
 "sezon": "2021-22",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 14923,
@@ -573,7 +610,8 @@
 "id": 14927,
 "sezon": "2021-22",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 15200,
@@ -615,19 +653,22 @@
 "id": 16354,
 "sezon": "2022-23",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 16356,
 "sezon": "2022-23",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 16360,
 "sezon": "2022-23",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 16358,
@@ -639,7 +680,8 @@
 "id": 16362,
 "sezon": "2022-23",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 16495,
@@ -693,19 +735,22 @@
 "id": 17820,
 "sezon": "2023-24",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 17822,
 "sezon": "2023-24",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 17826,
 "sezon": "2023-24",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 17824,
@@ -717,7 +762,8 @@
 "id": 17828,
 "sezon": "2023-24",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 18326,
@@ -759,19 +805,22 @@
 "id": 19284,
 "sezon": "2024-25",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 19285,
 "sezon": "2024-25",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 19281,
 "sezon": "2024-25",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 19287,
@@ -783,7 +832,8 @@
 "id": 19289,
 "sezon": "2024-25",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 19302,
@@ -849,19 +899,22 @@
 "id": 20728,
 "sezon": "2025-26",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 20727,
 "sezon": "2025-26",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 20725,
 "sezon": "2025-26",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 },
 {
 "id": 20726,
@@ -873,7 +926,8 @@
 "id": 22101,
 "sezon": "2025-26",
 "lig": "BGL",
-"sira": 5
+"sira": 5,
+"kutu": true
 },
 {
 "id": 20895,
@@ -939,18 +993,21 @@
 "id": 22214,
 "sezon": "2026-27",
 "lig": "BSL",
-"sira": 1
+"sira": 1,
+"kutu": true
 },
 {
 "id": 22215,
 "sezon": "2026-27",
 "lig": "TBL",
-"sira": 2
+"sira": 2,
+"kutu": true
 },
 {
 "id": 22223,
 "sezon": "2026-27",
 "lig": "TB2L",
-"sira": 3
+"sira": 3,
+"kutu": true
 }
 ]

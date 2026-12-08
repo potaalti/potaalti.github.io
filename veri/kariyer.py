@@ -5,6 +5,7 @@
 #     Geçmiş sezonların kadroları değişmez; veri/kariyer_kadro.json'da saklanır, yalnız içinde olunan sezon yeniden çekilir.
 #  2. Wikidata (yurt dışı ve 2008 öncesi): veri/kariyer_wd.json. Sorgu hizmeti dakikada 1 istek sınırında olabildiği için
 #     ayrı çalıştırılır (--wikidata); yoksa eldeki dosya kullanılır.
+#  Kullanıcının baktığı oyuncular veri/kariyer_bakildi.json'da (personId listesi): eksik listesine girmez.
 #  3. Elle eklenenler: veri/kariyer_elle.json  {"<personId>": [{"sezon": "2019-20", "takim": "...", "lig": "...", "mac": 30, "ort": {"dk": .., "sy": .., ...}}]}
 #     ("yil": "2015–2017" ve "ulke" de yazılabilir). Aynı sezonu TBF/Wikidata satırının yerine geçirir.
 #  4. Kutu skorlar: kariyer_ligler.json'da "kutu": true olan geçmiş sezon liglerinin bütün maçları (TBF mac-istatistik);
@@ -243,6 +244,7 @@ def main():
         yaz('kariyer_wd.json', wikidata(oyuncular), indent=1)
     wd = oku('kariyer_wd.json', {})
     elle = oku('kariyer_elle.json', {})
+    bakildi = set(oku('kariyer_bakildi.json', []))  # kullanıcının listede baktığı oyuncular (eksik listesine girmez)
 
     # TBF: oyuncu -> sezon -> satırlar (bir sezonda birden çok lig/takım olabilir)
     tbf_s = {}
@@ -331,7 +333,7 @@ def main():
                   ensure_ascii=False, separators=(',', ':'))
 
         # Kullanıcının elle gönderdiği oyuncular listede yer almaz (kalanları zaten bulunamıyor, kullanıcı 2026-12-08)
-        if el:
+        if el or pid in bakildi:
             continue
         # Eksik ara sezonlar: bilinen ilk sezondan bugüne, hiçbir kaynağın kapsamadığı sezonlar
         kapsanan = {x['sezon'] for x in hepsi if x.get('sezon')}

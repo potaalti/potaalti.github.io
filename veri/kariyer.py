@@ -301,6 +301,8 @@ def main():
                     ort['dk'] = round(sum(m['sn'] for m in oyn) / len(oyn) / 60, 1)
                     for ad, i, d in (('y2', 'i2', 'd2'), ('y3', 'i3', 'd3'), ('ys', 'is', 'ds')):  # atış yüzdeleri
                         dd = sum(m[d] for m in oyn)
+                        ort[i] = round(sum(m[i] for m in oyn) / len(oyn), 1)  # maç başı isabet / deneme
+                        ort[d] = round(dd / len(oyn), 1)
                         if dd:
                             ort[ad] = round(100 * sum(m[i] for m in oyn) / dd)
                     x['ort'] = ort

@@ -1786,19 +1786,25 @@ function kulupKarti(lig, id, bu) {
   const yuz = a => (a?.[1] ? Math.round((100 * a[0]) / a[1]) : null);
   if (bu?.mac) for (const x of satirlar.filter(s => !s.ort && !s.yil && s.son === satirlar[0]?.son && s.lig === LIGLER[lig]?.kisa)) {
     x.mac = bu.mac;
-    x.ort = { dk: bu.dk, sy: bu.sayi, rb: bu.rib, as: bu.ast, tc: bu.tc, bl: bu.blk, tk: bu.tk, vp: bu.vp, y2: yuz(bu.iki), y3: yuz(bu.uc), ys: yuz(bu.sa) };
+    const mb = (a, i) => (a ? Math.round((10 * a[i]) / bu.mac) / 10 : null);
+    x.ort = { dk: bu.dk, sy: bu.sayi, rb: bu.rib, as: bu.ast, tc: bu.tc, bl: bu.blk, tk: bu.tk, vp: bu.vp, y2: yuz(bu.iki), y3: yuz(bu.uc), ys: yuz(bu.sa),
+      i2: mb(bu.iki, 0), d2: mb(bu.iki, 1), i3: mb(bu.uc, 0), d3: mb(bu.uc, 1), is: mb(bu.sa, 0), ds: mb(bu.sa, 1) };
   }
   const donem = x => x.yil ?? (x.ilk === x.son ? x.son : `${x.ilk.slice(0, 4)}–${+x.son.slice(0, 4) + 1}`);
   // Elle eklenen yurt dışı sezonlarda 2S% yok, saha içi (yf) var: aynı sütunda soluk gösterilir
-  const ort = (x, k) => (x.ort?.[k] != null ? (k[0] === 'y' ? `%${Math.round(x.ort[k])}` : sayi(x.ort[k]))
+  // Atışlar: maç başı isabet/deneme ve yüzde birlikte (kullanıcı 2026-12-08); elle girilenlerde yalnız yüzde
+  const ATIS = { y2: ['i2', 'd2'], y3: ['i3', 'd3'], ys: ['is', 'ds'] };
+  const yz = v => `%${Math.round(v)}`;
+  const ort = (x, k) => (ATIS[k] && x.ort?.[ATIS[k][1]] ? `${sayi(x.ort[ATIS[k][0]])}/${sayi(x.ort[ATIS[k][1]])}${x.ort[k] != null ? ` <small class="soluk">${yz(x.ort[k])}</small>` : ''}`
+    : x.ort?.[k] != null ? (k[0] === 'y' ? yz(x.ort[k]) : sayi(x.ort[k]))
     : k === 'y2' && x.ort?.yf != null ? `<span class="soluk" title="Saha içi">%${Math.round(x.ort.yf)}</span>` : '');
-  const SUT = [['dk', 'Dk'], ['sy', 'Sy'], ['rb', 'Rb'], ['as', 'As'], ['tc', 'Tç'], ['bl', 'Bl'], ['tk', 'Tk'], ['y2', '2S%'], ['y3', '3S%'], ['ys', 'SA%'], ['vp', 'VP']];
+  const SUT = [['dk', 'Dk'], ['sy', 'Sy'], ['rb', 'Rb'], ['as', 'As'], ['tc', 'Tç'], ['bl', 'Bl'], ['tk', 'Tk'], ['y2', '2S'], ['y3', '3S'], ['ys', 'SA'], ['vp', 'VP']];
   return `<div class="kart"><h3>Kulüpler</h3><div class="tablo-kap"><table>
     <thead><tr><th>Sezon</th><th>Takım</th><th>Lig</th><th class="sayi">M</th>${SUT.map(([, b]) => `<th class="sayi">${b}</th>`).join('')}</tr></thead>
     <tbody>${satirlar.map(x => `<tr${x.ist ? ` class="tikla" onclick="location.hash='#/oyuncu/${lig}/${id}/${x.ist}'"` : ''}>
       <td class="soluk" style="white-space:nowrap">${esc(donem(x))}</td><td>${esc(x.yil ? x.takim : baslik(x.takim))}</td>
       <td class="soluk">${esc(x.lig ?? x.ulke ?? '')}</td><td class="sayi">${x.mac || ''}</td>
-      ${SUT.map(([k]) => `<td class="sayi">${ort(x, k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+      ${SUT.map(([k]) => `<td class="sayi"${ATIS[k] ? ' style="white-space:nowrap"' : ''}>${ort(x, k)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
     </div>`;
 }
 

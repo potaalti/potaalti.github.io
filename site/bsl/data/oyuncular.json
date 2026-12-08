@@ -4550,6 +4550,25 @@
   "astOrt": 0
  },
  {
+  "id": "149239",
+  "ad": "Cem Ulusoy",
+  "takim": "ESENLER EROKSPOR",
+  "takimId": 266024,
+  "takimKod": "ERK",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 0,
+  "vpOrt": 0,
+  "sayiOrt": 0,
+  "sureOrt": "00:00:00",
+  "foto": "https://tbf.org.tr/res/88281e83-585b-4d98-bf37-94ec3fdd1128_37583076054.jpg",
+  "boy": 191,
+  "mevkiTahmini": "arka",
+  "ribOrt": 0,
+  "astOrt": 0
+ },
+ {
   "id": "488234",
   "ad": "Dağhan Celal Şahin",
   "takim": "ESENLER EROKSPOR",

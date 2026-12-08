@@ -1,4 +1,4 @@
-# 1) Takımı bulunamayan sezonlar (225 oyuncu)
+# 1) Takımı bulunamayan sezonlar (215 oyuncu)
 
 Ahmet Can Duran (goztepe-isonem, TBL) — id 196982: 2019-20
 Ahmet Karaman (kipas-k-b-b, TBL) — id 457130: 2023-24
@@ -19,19 +19,9 @@ Boubacar Toure (pizzabulls-bordo-bandirma, BSL) — id 512379: 2013-14, 2017-18
 Burak Can Yıldızlı (anadolu-efes, BSL) — id 137459: 2012-13
 Burak Erol (ted-ankara-kolejliler, TBL) — id 222696: 2006-07
 Buğra Ertaş (cedi-osman-basketbol, TBL) — id 359720: 2024-25, 2025-26
-Cameron Payne (anadolu-efes, BSL) — id 782949: 2012-13, 2015-16, 2016-17, 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
-Can Kaan Turgut (ilab-basketbol, TBL) — id 231062: 2021-22, 2022-23, 2023-24, 2024-25
 Can Kurt (cedi-osman-basketbol, TBL) — id 281545: 2024-25
-Canberk Kuş (glint-cayirova-belediyesi, BSL) — id 122136: 2014-15, 2015-16, 2016-17, 2017-18
 Cem Küçüközkan (balikesir-buyuksehir-belediye-spor, TBL) — id 392789: 2020-21
 Cengizhan İvedi (konya-buyuksehir-belediyesi-spor, TBL) — id 211415: 2022-23
-Chasson Jermar Randle (tofas, BSL) — id 790524: 2015-16, 2016-17, 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
-Chimezie Metu (galatasaray-mct-technic, BSL) — id 779275: 2025-26
-Chris Horton (aliaga-petkim-spor, BSL) — id 778279: 2016-17, 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
-Conor Morgan (besiktas-fuzul, BSL) — id 589830: 2012-13, 2023-24
-Cyril Langevine (karsiyaka, BSL) — id 786430: 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
-Dallas Moore (esenler-erokspor, BSL) — id 778080: 2012-13, 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
-Damien Inglis (bahcesehir-koleji, BSL) — id 776654: 2014-15, 2015-16, 2016-17, 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
 Damien Jefferson (pizzabulls-bordo-bandirma, BSL) — id 667625: 2015-16, 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2025-26
 Daquan Jeffries (besiktas-fuzul, BSL) — id 777634: 2016-17, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
 Dario Saric (anadolu-efes, BSL) — id 333434: 2012-13, 2013-14, 2016-17, 2017-18, 2018-19, 2019-20, 2020-21, 2021-22, 2022-23, 2023-24, 2024-25, 2025-26
@@ -276,7 +266,7 @@ Yakuba Ouattara (karsiyaka, BSL) — id 781757: 2010-11, 2011-12, 2012-13, 2013-
 Yiğithan Ergenç (mersin-spor, TBL) — id 426948: 2026-27
 Ömer Altan Soylu (mersin-spor, TBL) — id 513199: 2026-27
 
-# 3) Takımı belli, istatistiği olmayan sezonlar (213 oyuncu)
+# 3) Takımı belli, istatistiği olmayan sezonlar (204 oyuncu)
 
 Ahmet Can Duran (goztepe-isonem, TBL) — id 196982: 2017-18 FENERBAHÇE DOĞUŞ
 Akın Kandemir (pizzabulls-bordo-bandirma, BSL) — id 159631: 2013-14 İSTANBUL BŞB.; 2014-15 İSTANBUL BŞB. / FMV IŞIK
@@ -298,21 +288,12 @@ Boubacar Toure (pizzabulls-bordo-bandirma, BSL) — id 512379: 2014-15 Grand Can
 Burak Erol (ted-ankara-kolejliler, TBL) — id 222696: 2007-08 ANKARA BASKETBOL; 2008-09 ANKARA BASKETBOL; 2009-10 OPTİMUM TED ANKARA KOLEJLİLER; 2010-11 OPTİMUM TED ANKARA KOLEJLİLER; 2011-12 OPTİMUM TED ANKARA KOLEJLİLER; 2012-13 GELİŞİM KOLEJİ; 2013-14 İSTANBUL BŞB.
 Buğra Çal (bursaspor-basketbol, BSL) — id 303549: 2020-21 BEŞİKTAŞ JK
 Buğrahan Tuncer (galatasaray-mct-technic, BSL) — id 54128: 2010-11 BEŞİKTAŞ; 2012-13 ALİAĞA PETKİM / İSTANBUL BŞB.
-Cameron Payne (anadolu-efes, BSL) — id 782949: 2013-14 Murray State Racers; 2014-15 Murray State Racers
 Can Korkmaz (galatasaray-mct-technic, BSL) — id 221447: 2009-10 PERTEVNİYAL; 2010-11 PERTEVNİYAL; 2011-12 GALATASARAY MEDİCAL PARK / DARÜŞŞAFAKA
 Can Uğur Öğüt (buyukcekmece-basketbol, TBL) — id 55533: 2009-10 GENÇ TELEKOM
 Can Özcan (finalspor, TBL) — id 222762: 2008-09 FENERBAHÇE ÜLKER / TRABZONSPOR; 2013-14 YEŞİLGİRESUN BELEDİYE
-Canberk Kuş (glint-cayirova-belediyesi, BSL) — id 122136: 2018-19 Arkansas State Red Wolves; 2019-20 Arkansas State Red Wolves
 Caner Ercan (ted-ankara-kolejliler, TBL) — id 46863: 2004-05 DARÜŞŞAFAKA; 2005-06 AMASYA YEŞİLIRMAK; 2006-07 YEŞİLYURT; 2007-08 VESTEL; 2008-09 YENİ NESİL; 2009-10 OLİN GENÇLİK
 Cem Küçüközkan (balikesir-buyuksehir-belediye-spor, TBL) — id 392789: 2019-20 BAHÇEŞEHİR KOLEJİ
-Chasson Jermar Randle (tofas, BSL) — id 790524: 2011-12 Stanford Cardinal; 2012-13 Stanford Cardinal; 2013-14 Stanford Cardinal; 2014-15 Stanford Cardinal
-Chimezie Metu (galatasaray-mct-technic, BSL) — id 779275: 2015-16 USC Trojans; 2016-17 USC Trojans; 2017-18 USC Trojans; 2018-19 San Antonio Spurs / Austin Spurs; 2019-20 San Antonio Spurs / Austin Spurs / Nijerya Millî Basketbol Takımı; 2020-21 Sacramento Kings; 2021-22 Sacramento Kings; 2022-23 Sacramento Kings; 2023-24 Phoenix Suns; 2024-25 FC Barcelona Basket
-Chris Horton (aliaga-petkim-spor, BSL) — id 778279: 2012-13 Austin Peay Governors; 2013-14 Austin Peay Governors; 2014-15 Austin Peay Governors; 2015-16 Austin Peay Governors
-Conor Morgan (besiktas-fuzul, BSL) — id 589830: 2013-14 UBC Thunderbirds; 2014-15 UBC Thunderbirds; 2015-16 UBC Thunderbirds; 2016-17 UBC Thunderbirds; 2017-18 Kanada Millî Basketbol Takımı / Southland Sharks; 2018-19 Joventut Badalona; 2019-20 Joventut Badalona; 2020-21 Joventut Badalona; 2021-22 BC Andorra
-Cyril Langevine (karsiyaka, BSL) — id 786430: 2016-17 Rhode Island Rams; 2017-18 Rhode Island Rams; 2018-19 Rhode Island Rams; 2019-20 Rhode Island Rams
 Cüneyt Gümüş (cedi-osman-basketbol, TBL) — id 511470: 2025-26 CANKENT SPOR
-Dallas Moore (esenler-erokspor, BSL) — id 778080: 2013-14 North Florida Ospreys; 2014-15 North Florida Ospreys; 2015-16 North Florida Ospreys; 2016-17 North Florida Ospreys
-Damien Inglis (bahcesehir-koleji, BSL) — id 776654: 2013-14 Chorale Roanne Basket
 Damien Jefferson (pizzabulls-bordo-bandirma, BSL) — id 667625: 2016-17 New Mexico Lobos
 Daquan Jeffries (besiktas-fuzul, BSL) — id 777634: 2015-16 Oral Roberts Golden Eagles; 2017-18 Tulsa Golden Hurricane; 2018-19 Tulsa Golden Hurricane
 David DeJulius (besiktas-fuzul, BSL) — id 697020: 2018-19 Michigan Wolverines; 2019-20 Michigan Wolverines

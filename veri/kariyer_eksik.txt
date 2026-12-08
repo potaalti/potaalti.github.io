@@ -1,19 +1,12 @@
-# 1) Takımı bulunamayan sezonlar (240 oyuncu)
+# 1) Takımı bulunamayan sezonlar (225 oyuncu)
 
-Abdoulaye Gueye (yalova-harem-spor, TBL) — id 471743: 2012-13, 2013-14, 2015-16
 Ahmet Can Duran (goztepe-isonem, TBL) — id 196982: 2019-20
 Ahmet Karaman (kipas-k-b-b, TBL) — id 457130: 2023-24
 Ahmet Kerem Balık (darussafaka, TBL) — id 473631: 2025-26
-Akwasi Yeboah (trabzonspor, BSL) — id 512899: 2015-16
-Alex Perez (pizzabulls-bordo-bandirma, BSL) — id 441857: 2011-12, 2012-13
-Alex Reese (biotekno-korfez-basket, BSL) — id 778182: 2021-22, 2022-23
 Ali Hamza Altın (buyukcekmece-basketbol, TBL) — id 385476: 2024-25
 Ali Işık (cedi-osman-basketbol, TBL) — id 35766: 2008-09
 Ali Taşkın (finalspor, TBL) — id 363941: 2025-26
 Alican Güney (trabzonspor, BSL) — id 222914: 2021-22
-Amadou Sow (esenler-erokspor, BSL) — id 778079: 2016-17, 2017-18, 2023-24
-Anthony Brown (besiktas-fuzul, BSL) — id 501381: 2012-13, 2022-23
-Anzejs Pasecniks (aliaga-petkim-spor, BSL) — id 675128: 2025-26
 Arda Çelik (darussafaka, TBL) — id 447523: 2025-26
 Arda Özdoğan (kipas-k-b-b, TBL) — id 354964: 2023-24
 Atakan Akçam (mke-ankaragucu, TBL) — id 110163: 2008-09, 2009-10, 2010-11, 2011-12, 2012-13, 2013-14, 2014-15, 2015-16, 2016-17, 2017-18, 2018-19
@@ -21,16 +14,8 @@ Atakan Şahinkaya (yalova-harem-spor, TBL) — id 153564: 2017-18, 2020-21, 2021
 Aybars Varlı (ilab-basketbol, TBL) — id 393623: 2023-24
 Baran Avşar (kipas-k-b-b, TBL) — id 229233: 2016-17
 Berkay Terzi (darussafaka, TBL) — id 345957: 2021-22
-Boo Buie (biotekno-korfez-basket, BSL) — id 778181: 2017-18, 2018-19
 Bora Can Işık (buyukcekmece-basketbol, TBL) — id 350568: 2016-17
 Boubacar Toure (pizzabulls-bordo-bandirma, BSL) — id 512379: 2013-14, 2017-18
-Brady Manek (trabzonspor, BSL) — id 590409: 2016-17
-Brae Ivey (yukatel-denizli-basket, BSL) — id 778996: 2014-15, 2015-16, 2016-17, 2017-18, 2020-21, 2021-22
-Brandon Boston Jr. (trabzonspor, BSL) — id 735812: 2019-20
-Braxton Key (fenerbahce-tarfin, BSL) — id 777675: 2015-16
-Briante Weber (karsiyaka, BSL) — id 573226: 2010-11, 2011-12
-Bruno Fernando (anadolu-efes, BSL) — id 778422: 2016-17
-Bryce Jones (tofas, BSL) — id 778401: 2012-13, 2013-14, 2014-15, 2017-18, 2018-19, 2020-21, 2021-22, 2024-25
 Burak Can Yıldızlı (anadolu-efes, BSL) — id 137459: 2012-13
 Burak Erol (ted-ankara-kolejliler, TBL) — id 222696: 2006-07
 Buğra Ertaş (cedi-osman-basketbol, TBL) — id 359720: 2024-25, 2025-26

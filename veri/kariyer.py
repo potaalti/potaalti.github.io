@@ -330,6 +330,9 @@ def main():
         json.dump({'kulupler': kulupler}, open(os.path.join(CIKTI, f'{pid}.json'), 'w', encoding='utf-8'),
                   ensure_ascii=False, separators=(',', ':'))
 
+        # Kullanıcının elle gönderdiği oyuncular listede yer almaz (kalanları zaten bulunamıyor, kullanıcı 2026-12-08)
+        if el:
+            continue
         # Eksik ara sezonlar: bilinen ilk sezondan bugüne, hiçbir kaynağın kapsamadığı sezonlar
         kapsanan = {x['sezon'] for x in hepsi if x.get('sezon')}
         takimlari = {}  # sezon -> o sezon bilinen takımlar (istatistiksiz listesi için)

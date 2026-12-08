@@ -1779,7 +1779,7 @@ function kulupKarti(lig, id, bu) {
   const satirlar = [];
   for (const x of k) {
     const o = satirlar.at(-1);
-    if (o && o.takim === x.takim && o.lig === x.lig && !x.yil && !o.yil && !x.ist && !o.ist) { o.ilk = x.sezon; o.mac = (o.mac ?? 0) + (x.mac ?? 0); continue; }
+    if (o && o.takim === x.takim && o.lig === x.lig && !x.yil && !o.yil && !x.ist && !o.ist && !x.ort && !o.ort) { o.ilk = x.sezon; o.mac = (o.mac ?? 0) + (x.mac ?? 0); continue; }
     satirlar.push({ ...x, son: x.sezon, ilk: x.sezon });
   }
   // Bu sezon (TBF kadrosu, satırda istatistik yok): oyuncunun bu sayfadaki özetinden
@@ -1789,7 +1789,9 @@ function kulupKarti(lig, id, bu) {
     x.ort = { dk: bu.dk, sy: bu.sayi, rb: bu.rib, as: bu.ast, tc: bu.tc, bl: bu.blk, tk: bu.tk, vp: bu.vp, y2: yuz(bu.iki), y3: yuz(bu.uc), ys: yuz(bu.sa) };
   }
   const donem = x => x.yil ?? (x.ilk === x.son ? x.son : `${x.ilk.slice(0, 4)}–${+x.son.slice(0, 4) + 1}`);
-  const ort = (x, k) => (x.ort?.[k] != null ? (k[0] === 'y' ? `%${x.ort[k]}` : sayi(x.ort[k])) : '');
+  // Elle eklenen yurt dışı sezonlarda 2S% yok, saha içi (yf) var: aynı sütunda soluk gösterilir
+  const ort = (x, k) => (x.ort?.[k] != null ? (k[0] === 'y' ? `%${Math.round(x.ort[k])}` : sayi(x.ort[k]))
+    : k === 'y2' && x.ort?.yf != null ? `<span class="soluk" title="Saha içi">%${Math.round(x.ort.yf)}</span>` : '');
   const SUT = [['dk', 'Dk'], ['sy', 'Sy'], ['rb', 'Rb'], ['as', 'As'], ['tc', 'Tç'], ['bl', 'Bl'], ['tk', 'Tk'], ['y2', '2S%'], ['y3', '3S%'], ['ys', 'SA%'], ['vp', 'VP']];
   return `<div class="kart"><h3>Kulüpler</h3><div class="tablo-kap"><table>
     <thead><tr><th>Sezon</th><th>Takım</th><th>Lig</th><th class="sayi">M</th>${SUT.map(([, b]) => `<th class="sayi">${b}</th>`).join('')}</tr></thead>

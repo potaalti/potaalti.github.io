@@ -5,7 +5,7 @@
 #     Geçmiş sezonların kadroları değişmez; veri/kariyer_kadro.json'da saklanır, yalnız içinde olunan sezon yeniden çekilir.
 #  2. Wikidata (yurt dışı ve 2008 öncesi): veri/kariyer_wd.json. Sorgu hizmeti dakikada 1 istek sınırında olabildiği için
 #     ayrı çalıştırılır (--wikidata); yoksa eldeki dosya kullanılır.
-#  3. Elle eklenenler: veri/kariyer_elle.json  {"<personId>": [{"sezon": "2019-20", "takim": "...", "lig": "..."}]}
+#  3. Elle eklenenler: veri/kariyer_elle.json  {"<personId>": [{"sezon": "2019-20", "takim": "...", "lig": "...", "mac": 30, "ort": {"dk": .., "sy": .., ...}}]}
 #     ("yil": "2015–2017" ve "ulke" de yazılabilir). Aynı sezonu TBF/Wikidata satırının yerine geçirir.
 #  4. Kutu skorlar: kariyer_ligler.json'da "kutu": true olan geçmiş sezon liglerinin bütün maçları (TBF mac-istatistik);
 #     oyuncunun o sezonu site/data/kariyer/<personId>/<ligId>.json, kulüp satırında ist/maç/ortalama. Bir kez çekilir,
@@ -267,7 +267,7 @@ def main():
                 tbf_s.setdefault(pid, []).append({'sezon': l['sezon'], 'takim': takim, 'lig': l['lig'], 'mac': 0, '_sira': l.get('sira', 9), '_lid': lid})
 
     os.makedirs(CIKTI, exist_ok=True)
-    eksikler, hic = [], []
+    eksikler, hic, istatistiksiz = [], [], []
     for pid, o in oyuncular.items():
         satir = {}
         for x in tbf_s.get(pid, []):
@@ -280,8 +280,6 @@ def main():
         # Aynı sezonda bir oyuncu hem BSL hem BGL gibi iki ligde görünebilir: hepsi kalır, üst lig önce
         tbf_list.sort(key=lambda x: (x['sezon'], -x['_sira']), reverse=True)
         el = elle.get(pid, [])
-        el_sezon = {x['sezon'] for x in el if x.get('sezon')}
-        tbf_list = [x for x in tbf_list if x['sezon'] not in el_sezon]
         for lid in {x['_lid'] for x in tbf_list}:
             maclar = kutu.get(lid, {}).get(pid)
             if not maclar:
@@ -306,8 +304,20 @@ def main():
                         if dd:
                             ort[ad] = round(100 * sum(m[i] for m in oyn) / dd)
                     x['ort'] = ort
-        wdl = wd_satirlari(wd.get(pid, {}), tbf_ilk)
-        hepsi = tbf_list + [{**x, 'kaynak': 'elle'} for x in el] + wdl
+        # Elle satırları: TBF'de aynı sezon + lig varsa TBF satırı kalır (istatistiği yoksa elledekiyle doldurulur)
+        el_ek = []
+        for x in el:
+            ayni = [t for t in tbf_list if x.get('sezon') and t['sezon'] == x['sezon'] and t['lig'] == x.get('lig')]
+            if not ayni:
+                el_ek.append({**x, 'kaynak': 'elle'})
+                continue
+            t = next((t for t in ayni if t['takim'] == x.get('takim')), ayni[0])
+            if x.get('ort') and not t.get('ort'):
+                t['ort'] = x['ort']
+                t['mac'] = x.get('mac', t['mac'])
+        # Elle kariyeri girilen oyuncuda Wikidata'nın yıl aralıkları gereksiz (çakışır)
+        wdl = [] if el else wd_satirlari(wd.get(pid, {}), tbf_ilk)
+        hepsi = tbf_list + el_ek + wdl
 
         def anahtar(x):
             if x.get('sezon'):
@@ -320,13 +330,20 @@ def main():
 
         # Eksik ara sezonlar: bilinen ilk sezondan bugüne, hiçbir kaynağın kapsamadığı sezonlar
         kapsanan = {x['sezon'] for x in hepsi if x.get('sezon')}
+        takimlari = {}  # sezon -> o sezon bilinen takımlar (istatistiksiz listesi için)
+        istatistikli = {x['sezon'] for x in hepsi if x.get('sezon') and x.get('ort')}
+        for x in hepsi:
+            if x.get('sezon'):
+                takimlari.setdefault(x['sezon'], []).append(x['takim'])
         for x in wdl + [x for x in el if x.get('yil')]:
             yillar = [int(y) for y in re.findall(r'\d{4}', x.get('yil', ''))]
             bas = x.get('_bas') or (yillar[0] if yillar else None)
             bit = x.get('_bit') or (yillar[1] if len(yillar) > 1 else (bas + 1 if bas else None))
             if bas:
                 for y in range(bas, (bit or bas + 1)):
-                    kapsanan.add(f'{y}-{str(y + 1)[2:]}')
+                    s = f'{y}-{str(y + 1)[2:]}'
+                    kapsanan.add(s)
+                    takimlari.setdefault(s, []).append(x['takim'])
         # Her oyuncunun her sezon bir takımı vardır (kullanıcı): 18 yaşından (ya da bilinen ilk sezondan, hangisi önceyse) bugüne
         bilinen = sorted(kapsanan)
         ilk = bilinen[0] if bilinen else GUNCEL
@@ -339,12 +356,19 @@ def main():
         eksik = [s for s in sezonlar_arasi(ilk, GUNCEL) if s not in kapsanan]
         if eksik:
             eksikler.append(f'{o["ad"]} ({o["takim"]}, {o["lig"].upper()}) — id {pid}: {", ".join(eksik)}')
+        # Takımı bilinen ama istatistiği olmayan geçmiş sezonlar (bu sezonunki özetten gelir)
+        ist_yok = [f'{s} {" / ".join(dict.fromkeys(takimlari[s]))}' for s in sezonlar_arasi(ilk, GUNCEL)
+                   if s != GUNCEL and s in takimlari and s not in istatistikli]
+        if ist_yok:
+            istatistiksiz.append(f'{o["ad"]} ({o["takim"]}, {o["lig"].upper()}) — id {pid}: {"; ".join(ist_yok)}')
 
     with open(os.path.join(VERI, 'kariyer_eksik.txt'), 'w', encoding='utf-8') as f:
-        f.write('# Bulunamayan ara sezonlar (bulduklarını veri/kariyer_elle.json\'a ekle)\n\n')
+        f.write(f'# 1) Takımı bulunamayan sezonlar ({len(eksikler)} oyuncu)\n\n')
         f.write('\n'.join(sorted(eksikler)) + '\n\n')
-        f.write(f'# Bu sezondan önceki kulüpleri hiç bulunamayanlar ({len(hic)})\n\n' + '\n'.join(sorted(hic)) + '\n')
-    print(len(oyuncular), 'oyuncu;', len(eksikler), 'ara sezonu eksik;', len(hic), 'öncesi bilinmeyen', flush=True)
+        f.write(f'# 2) Bu sezondan önceki kulüpleri hiç bulunamayanlar ({len(hic)} oyuncu)\n\n' + '\n'.join(sorted(hic)) + '\n\n')
+        f.write(f'# 3) Takımı belli, istatistiği olmayan sezonlar ({len(istatistiksiz)} oyuncu)\n\n' + '\n'.join(sorted(istatistiksiz)) + '\n')
+    print(len(oyuncular), 'oyuncu;', len(eksikler), 'ara sezonu eksik;', len(hic), 'öncesi bilinmeyen;',
+          len(istatistiksiz), 'istatistiksiz sezonu olan', flush=True)
 
 
 if __name__ == '__main__':

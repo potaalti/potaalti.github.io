@@ -1820,7 +1820,8 @@ function gorunumKariyerSezon(lig, id, ligId) {
   const top = k => oyn.reduce((t, x) => t + (x[k] ?? 0), 0);
   const o = k => (n ? Math.round((top(k) / n) * 10) / 10 : 0);
   const takimlar = [...new Set(maclar.map(x => x.takim))];
-  const pmVar = oyn.some(x => x.pm != null);
+  const pmVar = oyn.some(x => x.pm); // eski sezonlarda TBF +/- vermiyor (boş ya da hep 0)
+  const acik = S.ui.kariyerMac === `${id}/${ligId}`; // geçmiş sezonun maç maç tablosu kapalı gelir (kullanıcı 2026-12-08)
   const ozet = { ad: d.ozet.ad, no: '', mac: n, ilk5: oyn.filter(x => x.i5).length, dk: n ? Math.round(top('sn') / n / 6) / 10 : 0 };
   const atis = (b, dd) => [top(b), top(dd)];
   const vitrin = oyuncuVitrini(lig, ozet, {}, { // bugünkü forma eski sezona yakışmaz: fotoğrafsız
@@ -1844,10 +1845,12 @@ function gorunumKariyerSezon(lig, id, ligId) {
       ['Hücum rib.', o('hr')], ['Savunma rib.', o('sr')], ['Top çalma', o('tc')], ['Blok', o('bl')], ['Top kaybı', o('tk')], ['Faul', o('fa')]])}
     ${kutu('Toplam', [['Maç', n], ['Sayı', top('sy')], ['Ribaund', top('rb')], ['Asist', top('as')], ['Top çalma', top('tc')], ['Blok', top('bl')],
       ['2 sayı', `${iki[0]}/${iki[1]}`], ['3 sayı', `${uc[0]}/${uc[1]}`], ['Serbest', `${sa[0]}/${sa[1]}`]])}
-    <div class="kart"><h3>Maç maç</h3><div class="tablo-kap"><table>
+    <div class="kart"><div class="baslik-satir" data-is="kariyer-mac" data-id="${id}/${ligId}" role="button" tabindex="0" style="cursor:pointer;align-items:center">
+      <h3 style="margin:0">Maç maç</h3><span class="soluk">${acik ? 'Gizle ▴' : `${maclar.length} maç ▾`}</span></div>
+      ${acik ? `<div class="tablo-kap" style="margin-top:8px"><table>
       <thead><tr><th>Hf</th><th>Rakip</th>${['Dk', 'Sy', '2S', '3S', 'SA', 'HR', 'SR', 'Rb', 'As', 'Tç', 'Bl', 'Tk', 'Fa', ...(pmVar ? ['+/-'] : []), 'VP']
         .map(b => `<th class="sayi">${b}</th>`).join('')}</tr></thead>
-      <tbody>${satirlar}</tbody></table></div></div>`;
+      <tbody>${satirlar}</tbody></table></div>` : ''}</div>`;
 }
 
 function gorunumOyuncu(lig, id) {
@@ -2876,6 +2879,7 @@ document.addEventListener('click', e => {
   if (el.dataset.is === 'kutu-sirala') { S.ui.kutuSirala = ME.kutuSiralamaDegistir(S.ui.kutuSirala, el.dataset.id); ciz(); }
   // Paylaş / İndir yalnızca yöneticiye (kullanıcı kararı 2026-11-09); ödül üreticisi (?uret) zaten yöneticiye
   if (/^(ae|sy|odul|av|rk)-(paylas|indir)$|^odul-hepsi(-indir|-paylas)?$/.test(el.dataset.is) && !yoneticiMi()) return;
+  if (el.dataset.is === 'kariyer-mac') { S.ui.kariyerMac = S.ui.kariyerMac === el.dataset.id ? null : el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'ld-tur') { S.ui.liderTur = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'rk-tur') { S.ui.rekorTur = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'giris') { girisYap(); return; }

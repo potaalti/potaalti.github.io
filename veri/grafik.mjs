@@ -227,7 +227,8 @@ const srv = createServer((ist, yan) => {
   createReadStream(dosya).pipe(yan);
 });
 await new Promise(ok => srv.listen(0, '127.0.0.1', ok));
-mkdirSync(CIKTI, { recursive: true });
+const KLASOR = join(CIKTI, `${LIG.toUpperCase()} ${hafta}. hafta`);  // her lig/hafta kendi klasöründe
+mkdirSync(KLASOR, { recursive: true });
 const tarayici = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
 try {
   const sayfa = await tarayici.newPage();
@@ -241,7 +242,7 @@ try {
       v.x.bicim = eval(v.x.bicim); v.y.bicim = eval(v.y.bicim);
       return dortluHarita(v);
     }, veri);
-    const yol = join(CIKTI, `${o.dosya}.png`);
+    const yol = join(KLASOR, `${o.dosya}.png`);
     writeFileSync(yol, Buffer.from(png.split(',')[1], 'base64'));
     console.log(yol);
     if (o.tablo) console.log(o.tablo.join('\n'));

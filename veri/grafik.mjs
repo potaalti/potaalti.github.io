@@ -1,5 +1,5 @@
 // Analiz grafikleri (yayın / sosyal medya, 1080x1350 @2x PNG): site/data/<lig> kutu skorlarından hesaplar, veri/grafik_ciz.js ile çizer.
-//   node veri/grafik.mjs [bsl|tbl] [yuk-verim|hucum-savunma|hepsi] [cikti klasörü]
+//   node veri/grafik.mjs [bsl|tbl] [yuk-verim|organizator|hucum-savunma|hepsi] [cikti klasörü]
 // Kutu skor toplamları resmi skorla birebir tutar (BSL 10. hafta: 160 takım-maçta fark yok). Takım top kaybı = oyuncuların
 // top kayıpları + takım top kaybı (takim-istatistik.json).
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, createReadStream } from 'node:fs';
@@ -62,7 +62,10 @@ const oyuncuOlcu = oyuncular.map(o => {
   const dk = s.sn / 60 / mac;
   const usg = 100 * (s.fga + 0.44 * s.fta + s.tov) * (tm.sn / 5) / (s.sn * (tm.fga + 0.44 * tm.fta + tm.tov));
   const ts = 100 * s.pts / (2 * (s.fga + 0.44 * s.fta));
-  return { ...o, mac, dk, s, tm, usg, ts, pay: 100 * s.pts / tm.pts };
+  // Asist %: sahadayken takım arkadaşlarının isabetlerinden asistle gelenlerin payı; top kaybı %: bitirdiği hücumlarda top kaybı payı
+  const ast = 100 * s.ast / ((s.sn / (tm.sn / 5)) * tm.fgm - s.fgm);
+  const tov = 100 * s.tov / (s.fga + 0.44 * s.fta + s.tov);
+  return { ...o, mac, dk, s, tm, usg, ts, ast, tov, pay: 100 * s.pts / tm.pts };
 }).filter(o => o && o.mac >= MIN_MAC && o.dk >= MIN_DK && o.s.fga + o.s.fta > 0 && (!LISANS || LISANS.has(String(o.id))));
 const ligTS = 100 * toplam.pts / (2 * (toplam.fga + 0.44 * toplam.fta));
 
@@ -123,6 +126,48 @@ function yukVerim() {
   };
 }
 
+function organizator() {
+  const P = oyuncuOlcu;
+  const ligTov = 100 * toplam.tov / (toplam.fga + 0.44 * toplam.fta + toplam.tov);
+  const org = P.filter(p => p.ast >= 20);
+  const sec = new Set([
+    ...[...P].sort((a, b) => b.ast - a.ast).slice(0, 8),                            // en çok dağıtan
+    ...org.sort((a, b) => a.tov - b.tov).slice(0, 3),                               // dağıtıp az kaybeden
+    ...org.sort((a, b) => b.tov - a.tov).slice(0, 3),                               // dağıtıp çok kaybeden
+    ...P.filter(p => p.ast < 12 && p.usg >= 15).sort((a, b) => b.tov - a.tov).slice(0, 3),  // dağıtmadan kaybeden (topu az tutan sayılmaz)
+  ]);
+  const xs = P.map(p => p.ast), ys = P.map(p => p.tov);
+  const xmax = Math.ceil((Math.max(...xs) + 3) / 5) * 5;
+  const ymin = Math.max(0, Math.floor((Math.min(...ys) - 3) / 5) * 5), ymax = Math.ceil((Math.max(...ys) + 2) / 5) * 5;
+  return {
+    dosya: `${LIG}-${hafta}-organizator`,
+    lig: LIG, ust: `${ligAdi} ${SEZON} · POTA ALTI ANALİZ`, baslik: 'ORGANİZATÖR HARİTASI', damga: damga(`${P.length} oyuncu`),
+    aciklama: `Her nokta bir oyuncu (en az ${MIN_MAC} maç, maç başı ${MIN_DK}+ dk, ayrılanlar hariç) · sağ üst: çok dağıtıp topu az kaybedenler`,
+    x: { ad: 'ASİST % · sahadayken takımın isabetlerinden asistle gelen pay', min: 0, max: xmax, adim: 5, bicim: v => `%${v}` },
+    y: { ad: 'TOP KAYBI % · bitirdiği hücumlarda top kaybı (yukarısı iyi)', min: ymin, max: ymax, adim: 5, ters: true, bicim: v => `%${v}` },
+    cizgiler: [
+      { eksen: 'x', deger: 20, ana: true, etiket: 'ORGANİZATÖR %20' },
+      { eksen: 'y', deger: ligTov, ana: true, etiket: `LİG ORT. TK ${yuzde(ligTov)}` },
+    ],
+    vurguKose: 'sagust',
+    bolgeler: [
+      { konum: 'sagust', ad: 'GÜVENLİ ELLER', alt: 'çok dağıtıyor, az kaybediyor', vurgu: true },
+      { konum: 'sagalt', ad: 'RİSKLİ ORGANİZATÖR', alt: 'çok dağıtıyor, çok kaybediyor' },
+      { konum: 'solust', ad: 'TOPU KORUYAN', alt: 'az dağıtıyor, az kaybediyor' },
+      { konum: 'solalt', ad: 'TOP KAYBI SORUNU', alt: 'az dağıtıyor, çok kaybediyor' },
+    ],
+    noktalar: P.map(p => ({
+      x: p.ast, y: p.tov, logo: logo(p.takim), etiket: sec.has(p) ? kisa(p.ad) : null, alt: `AST ${yuzde(p.ast)} · TK ${yuzde(p.tov)}`,
+      oncelik: p.ast + Math.abs(p.tov - ligTov),
+      renk: p.ast >= 20 ? (p.tov <= ligTov ? '#3ddc84' : '#ff6b6b') : p.tov <= ligTov ? '#ffd75e' : '#9aa5b1',
+    })),
+    dipnot: [
+      'Asist % = 100 × AST ÷ [(Oyuncu dk ÷ (Takım dk / 5)) × Takım FGM − FGM]   ·   Top kaybı % = 100 × TK ÷ (FGA + 0.44·FTA + TK)',
+      `Kaynak: TBF resmi kutu skorları · ${ligAdi} ${SEZON}, ${hafta}. hafta sonu · hesap: Pota Altı`,
+    ],
+  };
+}
+
 function hucumSavunma() {
   const t = new Map(T.takimlar.map(x => [x.id, { id: x.id, pts: 0, opp: 0, pos: 0, dk: 0, g: 0, m: 0 }]));
   const hucum = a => a.fga - a.or + a.tov + 0.44 * a.fta;
@@ -168,7 +213,7 @@ function hucumSavunma() {
   };
 }
 
-const GRAFIK = { 'yuk-verim': yukVerim, 'hucum-savunma': hucumSavunma };
+const GRAFIK = { 'yuk-verim': yukVerim, 'organizator': organizator, 'hucum-savunma': hucumSavunma };
 
 // ---------- Çizim ----------
 const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };

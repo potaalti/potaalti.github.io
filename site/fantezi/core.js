@@ -483,22 +483,23 @@ export function kupaHaftaSonuclari(eslesmeler, toplamlar, { bay = false } = {}) 
   });
 }
 
-// Düzenli sezon tablosu: maçların G-B-M'si ve kategori toplamları
+// Düzenli sezon tablosu (kullanıcı 2026-12-09): G/B/M kategori sayısıdır, maç değil — 6-3 kazanan 6 G, 0 B, 3 M ve 6 puan alır.
+// mg/mb/mm: maç sonuçları (son: maç maç G/B/M, form için)
 export function kupaTablosu(idler, haftaSonuclari) {
-  const t = new Map(idler.map(id => [id, { id, kg: 0, km: 0, kb: 0, g: 0, m: 0, b: 0, son: [] }]));
+  const t = new Map(idler.map(id => [id, { id, g: 0, b: 0, m: 0, o: 0, mg: 0, mb: 0, mm: 0, son: [] }]));
   for (const sonuclar of haftaSonuclari) {
     for (const s of sonuclar) {
       const x = t.get(s.ev), y = s.dep ? t.get(s.dep) : null;
-      if (x) { x.kg += s.a; x.km += s.b; x.kb += s.berabere; }
-      if (y) { y.kg += s.b; y.km += s.a; y.kb += s.berabere; }
+      if (x) { x.g += s.a; x.m += s.b; x.b += s.berabere; x.o++; }
+      if (y) { y.g += s.b; y.m += s.a; y.b += s.berabere; y.o++; }
       const fark = s.a - s.b;
-      if (x) { x[fark > 0 ? 'g' : fark < 0 ? 'm' : 'b'] += 1; x.son.push(fark > 0 ? 'G' : fark < 0 ? 'M' : 'B'); }
-      if (y) { y[fark < 0 ? 'g' : fark > 0 ? 'm' : 'b'] += 1; y.son.push(fark < 0 ? 'G' : fark > 0 ? 'M' : 'B'); }
+      if (x) { x[fark > 0 ? 'mg' : fark < 0 ? 'mm' : 'mb'] += 1; x.son.push(fark > 0 ? 'G' : fark < 0 ? 'M' : 'B'); }
+      if (y) { y[fark < 0 ? 'mg' : fark > 0 ? 'mm' : 'mb'] += 1; y.son.push(fark < 0 ? 'G' : fark > 0 ? 'M' : 'B'); }
     }
   }
-  // Sıralama maç sonucuna göre (kullanıcı 2026-12-07): çok galibiyet, sonra çok beraberlik, az mağlubiyet; eşitlikte kazanılan kategori
-  const liste = [...t.values()].sort((x, y) => y.g - x.g || y.b - x.b || x.m - y.m || y.kg - x.kg || x.km - y.km);
-  liste.forEach((x, i) => { x.puan = x.kg; x.sira = i + 1; });
+  // Sıralama kategori galibiyetine (puana) göre; eşitlikte çok beraberlik, az mağlubiyet, sonra kazanılan maç
+  const liste = [...t.values()].sort((x, y) => y.g - x.g || y.b - x.b || x.m - y.m || y.mg - x.mg);
+  liste.forEach((x, i) => { x.puan = x.g; x.sira = i + 1; });
   return liste;
 }
 

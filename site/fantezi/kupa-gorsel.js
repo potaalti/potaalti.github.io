@@ -119,7 +119,7 @@ export async function kupaHaftaGorseli({ lig = 'bsl', baslik, ust, serit, not, m
   return blob(c);
 }
 
-// Puan durumu. satirlar: [{ sira, ad, menajer, puan, g, b, m, son: ['G','B','M'…] }]; playoff: ilk kaç takım (çizgi)
+// Puan durumu. satirlar: [{ sira, ad, menajer, g, b, m (kategori), mg (kazanılan maç), son: maç maç ['G','B','M'…] }]; playoff: ilk kaç takım (çizgi)
 export async function kupaTabloGorseli({ lig = 'bsl', baslik, ust, serit, satirlar, playoff = 8, not }) {
   const L = GORSEL_LIGLERI[lig] ?? GORSEL_LIGLERI.bsl;
   await Promise.all([yaziTipleri(), markaYazilari()]);
@@ -131,9 +131,9 @@ export async function kupaTabloGorseli({ lig = 'bsl', baslik, ust, serit, satirl
   zemin(g, L, Y);
   let y = baslikCiz(g, L, { ust, baslik, serit }) + 22;
   const x = 50, w = G - 100;
-  const sut = { ad: x + 100, son: 640, g: 850, b: 917, m: 984 };
+  const sut = { ad: x + 100, son: 560, g: 790, b: 855, m: 915, mg: 984 };
   const bas = (m, xx, hiza = 'center') => yaz(g, m, xx, y + 14, { font: '600 17px Oswald', renk: 'rgba(255,255,255,0.45)', hiza });
-  bas('TAKIM', sut.ad, 'left'); bas('SON MAÇLAR', sut.son, 'left'); bas('G', sut.g); bas('B', sut.b); bas('M', sut.m);
+  bas('TAKIM', sut.ad, 'left'); bas('SON MAÇLAR', sut.son, 'left'); bas('G', sut.g); bas('B', sut.b); bas('M', sut.m); bas('MAÇ', sut.mg);
   y += 40;
   satirlar.forEach((s, k) => {
     const orta = y + satirH / 2;
@@ -162,7 +162,7 @@ export async function kupaTabloGorseli({ lig = 'bsl', baslik, ust, serit, satirl
       yaz(g, h, px, orta + 1, { font: `700 ${Math.round(r * 1.1)}px Oswald`, renk: '#0b0618', hiza: 'center' });
     });
     yaz(g, String(s.g), sut.g, orta + 2, { font: `${Math.round(satirH * 0.56)}px Anton`, renk: ilk ? MADALYA[s.sira - 1][0] : L.vurgu, hiza: 'center' });
-    for (const a of ['b', 'm']) yaz(g, String(s[a]), sut[a], orta + 1, { font: `600 ${Math.round(satirH * 0.4)}px Oswald`, renk: 'rgba(255,255,255,0.8)', hiza: 'center' });
+    for (const a of ['b', 'm', 'mg']) yaz(g, String(s[a]), sut[a], orta + 1, { font: `600 ${Math.round(satirH * 0.4)}px Oswald`, renk: 'rgba(255,255,255,0.8)', hiza: 'center' });
     y += satirH;
     // Play-off çizgisi
     if (s.sira === playoff && k < satirlar.length - 1) {

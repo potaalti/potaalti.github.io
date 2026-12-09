@@ -1639,7 +1639,7 @@ function kupaGorselVerisi(tur, n) {
         tur, lig: LIG.kod, ust, baslik: 'PUAN DURUMU', paylasimBaslik: LIG.kupa.ad, playoff: k.plan.tk.boyut,
         serit: son ? `${kh(son)}. HAFTA ${surdu ? 'SÜRÜYOR' : 'SONU'}` : '',
         not: 'Sıra: galibiyet, sonra beraberlik · Eşitlikte kazanılan kategori',
-        satirlar: k.tablo.map(x => ({ sira: x.sira, ad: takimAdi(x.id), menajer: S.takimlar[x.id]?.menajer ?? '', g: x.g, b: x.b, m: x.m, son: x.son })),
+        satirlar: k.tablo.map(x => ({ sira: x.sira, ad: takimAdi(x.id), menajer: S.takimlar[x.id]?.menajer ?? '', g: x.g, b: x.b, m: x.m, mg: x.mg, son: x.son })),
       },
     };
   }
@@ -2761,14 +2761,14 @@ function gorunumKupaMac(h, i) {
       <table class="kupa-kategori">${kat}</table></div>
     ${kupaKutuTablosu(s.ev, haftalar, s.ta)}${s.dep ? kupaKutuTablosu(s.dep, haftalar, s.tb) : ''}</div>`;
 }
-// Kupa puan durumu: G/B/M'ye göre (kullanıcı 2026-12-07, puan sütunu yok); sezon başlamadan da sıfırlarla görünür
+// Kupa puan durumu (kullanıcı 2026-12-09): G/B/M kategori sayısı (puan = G), en sağda kazanılan maç; sezon başlamadan da sıfırlarla görünür
 function kupaTabloHtml(tablo, tk, duzenliBitti, gorsel = false) {
   return `<div class="kart"><div class="baslik-satir"><h3>Puan durumu</h3>${gorsel ? paylasDugmeleri('kupatablo') : ''}</div><div class="tablo-kap"><table class="kupa-tablo">
-    <thead><tr><th class="sayi">#</th><th>Takım</th><th class="sayi" title="Galibiyet">G</th><th class="sayi" title="Beraberlik">B</th><th class="sayi" title="Mağlubiyet">M</th></tr></thead>
+    <thead><tr><th class="sayi">#</th><th>Takım</th><th class="sayi" title="Kazanılan kategori">G</th><th class="sayi" title="Berabere kategori">B</th><th class="sayi" title="Kaybedilen kategori">M</th><th class="sayi" title="Kazanılan maç">Maç</th></tr></thead>
     <tbody>${tablo.map(x => `<tr class="tikla ${x.id === benimTakimim() ? 'ben' : ''} ${x.sira === tk.boyut ? 'playoff-cizgi' : ''}" data-is="git" data-yol="#/takim/${x.id}">
       <td class="sayi"><span class="madalya m${x.sira}">${x.sira}</span></td><td><b>${esc(takimAdi(x.id))}</b></td>
-      <td class="sayi"><b>${x.g}</b></td><td class="sayi">${x.b}</td><td class="sayi">${x.m}</td></tr>`).join('')}</tbody></table></div>
-    <p class="soluk kucuk ipucu">Sıra: G, sonra B. Eşitlikte kazanılan kategori. İlk ${tk.boyut} play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}.</p></div>`;
+      <td class="sayi"><b>${x.g}</b></td><td class="sayi">${x.b}</td><td class="sayi">${x.m}</td><td class="sayi soluk">${x.mg}</td></tr>`).join('')}</tbody></table></div>
+    <p class="soluk kucuk ipucu">Sıra kazanılan kategoriye göre. İlk ${tk.boyut} play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}.</p></div>`;
 }
 function gorunumKupa(secilen) {
   if (!S.ayar || !S.index) return '<p class="bos">Yükleniyor…</p>';

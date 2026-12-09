@@ -25,8 +25,8 @@ export async function dortluHarita(o) {
 
   // Başlık: solda logo, ortada başlık, sağda damga
   logoCiz(g, 92, 96, 58);
-  yaz(g, o.ust, 176, 52, { font: '700 24px Oswald', renk: L.vurgu });
-  yaz(g, o.baslik, 174, 112, { font: '74px Anton', gen: 560, golge: true });
+  yaz(g, o.ust, 176, 44, { font: '700 24px Oswald', renk: L.vurgu });
+  yaz(g, o.baslik, 174, 118, { font: '72px Anton', gen: 560, golge: true });
   (o.damga ?? []).forEach((s, i) => yaz(g, s, G - 44, 50 + i * 30, { font: i ? '500 19px Montserrat' : '700 24px Oswald', renk: i ? SOLUK : '#fff', hiza: 'right' }));
   g.fillStyle = L.vurgu; g.fillRect(44, 170, G - 88, 4);
   yaz(g, o.aciklama, 44, 202, { font: '500 19px Montserrat', renk: SOLUK, gen: G - 88 });
@@ -114,15 +114,21 @@ export async function dortluHarita(o) {
   const P = o.noktalar.map(n => ({ ...n, px: X(n.x), py: Yp(n.y) }));
   if (o.logoNokta) {
     // Takım haritası: her nokta logo; çakışanlar birbirinden itilir, asıl yer küçük nokta + çizgiyle kalır
-    const r = 27, kw = 2 * r + 6, kh = 2 * r + 24;  // logo + altındaki yazı kutusu
-    for (const n of P) { n.lx = n.px; n.ly = n.py; }
-    for (let it = 0; it < 400; it++) {
+    const r = 27, kh = 2 * r + 24;  // logo + altındaki yazı kutusu (genişlik: logo ya da yazı, hangisi genişse)
+    g.font = '700 17px Oswald';
+    for (const n of P) { n.lx = n.px; n.ly = n.py; n.kw = Math.max(2 * r + 6, g.measureText(n.alt ?? '').width + 10); }
+    for (let it = 0; it < 500; it++) {
       for (const a of P) for (const b of P) {
         if (a === b) continue;
-        const dx = b.lx - a.lx, dy = (b.ly - a.ly), ox = kw - Math.abs(dx), oy = kh - Math.abs(dy);
+        const dx = b.lx - a.lx, dy = (b.ly - a.ly), ox = (a.kw + b.kw) / 2 - Math.abs(dx), oy = kh - Math.abs(dy);
         if (ox > 0 && oy > 0) {  // az çakışan eksende it
           if (ox < oy) { const s = (dx >= 0 ? 1 : -1) * ox * 0.25; a.lx -= s; b.lx += s; } else { const s = (dy >= 0 ? 1 : -1) * oy * 0.25; a.ly -= s; b.ly += s; }
         }
+      }
+      // köşe yazılarından uzak dur (yazı sabit, logo itilir)
+      for (const n of P) for (const e of engel) {
+        const bx = n.lx - n.kw / 2, by = n.ly - r - 2, ox = Math.min(bx + n.kw, e.x + e.w) - Math.max(bx, e.x), oy = Math.min(by + kh, e.y + e.h) - Math.max(by, e.y);
+        if (ox > 0 && oy > 0) { if (ox < oy) n.lx += (n.lx < e.x + e.w / 2 ? -1 : 1) * ox * 0.5; else n.ly += (n.ly < e.y + e.h / 2 ? -1 : 1) * oy * 0.5; }
       }
       for (const n of P) { n.lx += (n.px - n.lx) * 0.02; n.ly += (n.py - n.ly) * 0.02; n.lx = Math.min(Math.max(n.lx, A.x0 + r + 4), A.x1 - r - 4); n.ly = Math.min(Math.max(n.ly, A.y0 + r + 4), A.y1 - kh + r); }
     }

@@ -1,0 +1,104 @@
+{
+ "hafta": 10,
+ "guncelleme": "2026-12-09T10:27:04.497Z",
+ "notlar": [],
+ "gorseller": [
+  {
+   "dosya": "01-10-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "10. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-brae-ivey.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Brae Ivey",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "vp": 33
+  },
+  {
+   "dosya": "03-kazanan-yerli-mvp-mahir-agva.jpg",
+   "tur": "yerli",
+   "baslik": "Kazanan Yerli MVP",
+   "oyuncu": "Mahir Ağva",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "vp": 18
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-brandon-taylor.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Brandon Taylor",
+   "takim": "BURSASPOR BASKETBOL",
+   "vp": 29
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-egehan-arna.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Egehan Arna",
+   "takim": "ESENLER EROKSPOR",
+   "vp": 20
+  },
+  {
+   "dosya": "06-altin-5.jpg",
+   "tur": "besli",
+   "baslik": "Altın 5",
+   "oyuncular": [
+    "Brae Ivey",
+    "Scottie Wilbekin",
+    "Matt Mitchell",
+    "Dario Saric",
+    "Steven Enoch"
+   ]
+  },
+  {
+   "dosya": "07-gumus-5.jpg",
+   "tur": "besli",
+   "baslik": "Gümüş 5",
+   "oyuncular": [
+    "Boo Buie",
+    "Cam Payne",
+    "Ishmael El-Amin",
+    "Trevion Williams",
+    "Ante Zizic"
+   ]
+  },
+  {
+   "dosya": "08-bronz-5.jpg",
+   "tur": "besli",
+   "baslik": "Bronz 5",
+   "oyuncular": [
+    "Briante Weber",
+    "Wade Baldwin",
+    "KJ Simpson",
+    "Mahir Ağva",
+    "Oscar Cluff"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5",
+   "oyuncular": [
+    "Malachi Flynn",
+    "Shavon Shields",
+    "John Meeks",
+    "Erkan Yılmaz",
+    "Alen Smailagic"
+   ]
+  },
+  {
+   "dosya": "10-kaybedenler-kulubu.jpg",
+   "tur": "besli",
+   "baslik": "Kaybedenler Kulübü",
+   "oyuncular": [
+    "Brandon Taylor",
+    "Jordon Crawford",
+    "Keye Van der Vuurst",
+    "Olivier Hanlan",
+    "Emanuel Terry"
+   ]
+  }
+ ]
+}

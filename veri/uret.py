@@ -717,10 +717,11 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
     for p, x in satirlar:
         t = tmac.setdefault((x["takim"], x["mac"]), {"takim": x["takim"], "rakip": x["rakip"], "mac": x["mac"], "hafta": x["hafta"],
                                                       "skor": x["skor"], "rakipSkor": x["rakipSkor"], "evde": x["evde"],
-                                                      **{a: 0 for a in ALANLAR}, "iki": [0, 0], "sa": [0, 0]})
+                                                      **{a: 0 for a in ALANLAR}, "iki": [0, 0], "uc": [0, 0], "sa": [0, 0], "sn": 0})
         for a in ALANLAR:
             t[a] += x[a]
-        for a in ("iki", "sa"):
+        t["sn"] += x["sn"]
+        for a in ("iki", "uc", "sa"):
             t[a][0] += x[a][0]
             t[a][1] += x[a][1]
     for t in tmac.values():
@@ -757,6 +758,56 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
         tek_mac("benc", "Bir maçta en çok yedeklerden sayı", ileri("benc")),
         tek_mac("iseri", "Bir maçta en büyük sayı serisi", ileri("seri")),
     ]
+    # Maç rekorları (kullanıcı 2026-12-11: "en çok sayı olan, en az sayı, en çok üçlük..."): iki takımın toplamı. Uzatma, oyuncu
+    # sürelerinin toplamından (5 oyuncu x 40 dk; her uzatma 5 dk); lider değişikliği, eşitlik ve geri dönüş ileri-istatistik.json'dan
+    macs = []
+    for m in biten:
+        e, d_ = tmac.get((m["ev"], m["id"])), tmac.get((m["dep"], m["id"]))
+        es, ds = sayi(m["evSkor"]), sayi(m["depSkor"])
+        if not e or not d_ or es is None or ds is None:
+            continue
+        i_ = (iist.get(str(m["id"])) or {})
+        ie, idp = i_.get("ev") or {}, i_.get("dep") or {}
+        sure = max(e["sn"], d_["sn"]) / 5
+        kaybeden = ie if es < ds else idp
+        macs.append({"x": {"ev": m["ev"], "dep": m["dep"], "evSkor": es, "depSkor": ds, "mac": m["id"], "hafta": m["hafta"]},
+                     "e": e, "d": d_, "uzatma": max(0, round((sure - 2400) / 300)), "seyirci": sy.get(str(m["id"])),
+                     "degisim": ie.get("degisim"), "esitlik": ie.get("esitlik"),
+                     # Kazananın düştüğü en büyük fark = kaybedenin en büyük önü (berabere biten maç yok)
+                     "donus": kaybeden.get("fark") if i_ else None})
+    def mac_rekor(anah, ad, f, az=False, deneme=None, ikinci=None):
+        uygun = [m for m in macs if f(m) is not None]
+        sirali = sorted(uygun, key=lambda m: ((f(m) if az else -f(m)), (ikinci(m) if ikinci else 0), -m["x"]["hafta"], m["x"]["mac"]))[:REKOR_KAC]
+        return {"id": anah, "ad": ad, "liste": [{**m["x"], "deger": f(m), **({"deneme": deneme(m)} if deneme else {})} for m in sirali]}
+    top = lambda a: (lambda m: m["e"][a] + m["d"][a])
+    top2 = lambda a, i: (lambda m: m["e"][a][i] + m["d"][a][i])
+    toplam_skor = lambda m: m["x"]["evSkor"] + m["x"]["depSkor"]
+    fark = lambda m: abs(m["x"]["evSkor"] - m["x"]["depSkor"])
+    mac = [
+        mac_rekor("skor", "En çok sayılı maç", toplam_skor),
+        mac_rekor("azskor", "En az sayılı maç", toplam_skor, az=True),
+        mac_rekor("yakin", "En çekişmeli maç", fark, az=True, ikinci=lambda m: -toplam_skor(m)),
+        mac_rekor("fark", "En farklı maç", fark),
+        mac_rekor("kaybeden", "Kaybedenin en yüksek skoru", lambda m: min(m["x"]["evSkor"], m["x"]["depSkor"])),
+        mac_rekor("kazanan", "Kazananın en düşük skoru", lambda m: max(m["x"]["evSkor"], m["x"]["depSkor"]), az=True),
+        mac_rekor("uzatma", "Uzatmaya giden maçlar", lambda m: m["uzatma"] or None, ikinci=lambda m: -toplam_skor(m)),
+        mac_rekor("ucluk", "En çok üçlük", top2("uc", 0), deneme=top2("uc", 1)),
+        mac_rekor("azucluk", "En az üçlük", top2("uc", 0), az=True, deneme=top2("uc", 1)),
+        mac_rekor("ucd", "En çok üçlük denemesi", top2("uc", 1)),
+        mac_rekor("sa", "En çok serbest atış", top2("sa", 0), deneme=top2("sa", 1)),
+        mac_rekor("rib", "En çok ribaund", top("rib")),
+        mac_rekor("ast", "En çok asist", top("ast")),
+        mac_rekor("tc", "En çok top çalma", top("tc")),
+        mac_rekor("blk", "En çok blok", top("blk")),
+        mac_rekor("tk", "En çok top kaybı", top("tk")),
+        mac_rekor("tkaz", "En az top kaybı", top("tk"), az=True),
+        mac_rekor("faul", "En çok faul", top("faul")),
+        mac_rekor("vp", "En yüksek verimlilik", top("vp")),
+        mac_rekor("seyirci", "En kalabalık maç", lambda m: m["seyirci"]),
+        mac_rekor("degisim", "En çok lider değişikliği", lambda m: m["degisim"]),
+        mac_rekor("esitlik", "En çok eşitlik", lambda m: m["esitlik"]),
+        mac_rekor("donus", "En büyük geri dönüş", lambda m: m["donus"]),
+    ]
     takim = [
         {"id": "skor", "ad": "En yüksek skor", "liste": [{**x, "deger": x["skor"]} for x in sorted(skorlar, key=lambda x: (-x["skor"], x["mac"]))[:REKOR_KAC]]},
         {"id": "fark", "ad": "En farklı galibiyet", "liste": [{**x, "deger": x["skor"] - x["rakipSkor"]}
@@ -772,8 +823,8 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
     # rekorlar.json ilk 10 (herkese açılır); rekorlar50.json ilk 50 (yalnız arama yapılınca yüklenir)
     ilk = lambda kategoriler, n: [{**k, "liste": k["liste"][:n]} for k in kategoriler]
     toplam = {"ddToplam": cift_toplam, "tdToplam": uclu_toplam}
-    yaz(CIKTI / lig / "rekorlar.json", {"oyuncu": ilk(oyuncu, 10), "dd": dd[:15], **toplam, "takim": ilk(takim, 10)})
-    yaz(CIKTI / lig / "rekorlar50.json", {"oyuncu": oyuncu, "dd": dd[:REKOR_KAC], "takim": takim})
+    yaz(CIKTI / lig / "rekorlar.json", {"oyuncu": ilk(oyuncu, 10), "dd": dd[:15], **toplam, "takim": ilk(takim, 10), "mac": ilk(mac, 10)})
+    yaz(CIKTI / lig / "rekorlar50.json", {"oyuncu": oyuncu, "dd": dd[:REKOR_KAC], "takim": takim, "mac": mac})
     # Yerli (kartlardaki Genel | Yerli düğmesi). Devşirmeleri site süzer (ortak.js devsirmeMi); yerleri boş kalmasın diye fazladan satır
     if turkler:
         y_oyuncu, y_dd = oyuncu_rekorlari([px for px in satirlar if str(px[0]["id"]) in turkler], REKOR_KAC + 30)

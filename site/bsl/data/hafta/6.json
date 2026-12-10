@@ -119,7 +119,7 @@
    "ad": "Boo Buie",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 15,
+   "vp": 14,
    "saniye": 2219,
    "mac": 1,
    "sayi": 14,
@@ -127,7 +127,7 @@
    "ast": 6,
    "tc": 2,
    "blk": 0,
-   "tk": 2,
+   "tk": 3,
    "uc": [
     2,
     6
@@ -145,12 +145,12 @@
    "ad": "Matt Mitchell",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 10,
+   "vp": 11,
    "saniye": 1489,
    "mac": 1,
    "sayi": 10,
    "rib": 3,
-   "ast": 3,
+   "ast": 4,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -197,11 +197,11 @@
    "ad": "Oscar Cluff",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 34,
+   "vp": 35,
    "saniye": 2175,
    "mac": 1,
    "sayi": 23,
-   "rib": 11,
+   "rib": 12,
    "ast": 1,
    "tc": 3,
    "blk": 2,
@@ -223,7 +223,7 @@
    "ad": "Filip Barna",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 11,
+   "vp": 12,
    "saniye": 1945,
    "mac": 1,
    "sayi": 14,
@@ -238,7 +238,7 @@
    ],
    "sah": [
     3,
-    10
+    9
    ],
    "sa": [
     6,
@@ -379,7 +379,7 @@
    "ad": "Alex Reese",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 5,
+   "vp": 8,
    "saniye": 1094,
    "mac": 1,
    "sayi": 5,
@@ -389,12 +389,12 @@
    "blk": 1,
    "tk": 1,
    "uc": [
-    1,
-    3
-   ],
-   "sah": [
     2,
     4
+   ],
+   "sah": [
+    3,
+    5
    ],
    "sa": [
     0,
@@ -457,12 +457,12 @@
    "ad": "Marcus Keene",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 15,
+   "vp": 19,
    "saniye": 1879,
    "mac": 1,
    "sayi": 17,
-   "rib": 2,
-   "ast": 4,
+   "rib": 3,
+   "ast": 5,
    "tc": 2,
    "blk": 0,
    "tk": 3,
@@ -475,30 +475,30 @@
     11
    ],
    "sa": [
-    5,
-    6
+    7,
+    8
    ]
   },
   "105532": {
    "ad": "Yiğit Arslan",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 15,
+   "vp": 14,
    "saniye": 1449,
    "mac": 1,
    "sayi": 9,
    "rib": 5,
-   "ast": 4,
-   "tc": 2,
+   "ast": 3,
+   "tc": 3,
    "blk": 0,
    "tk": 1,
    "uc": [
     2,
-    5
+    6
    ],
    "sah": [
     3,
-    6
+    7
    ],
    "sa": [
     1,
@@ -509,7 +509,7 @@
    "ad": "Emanuel Terry",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 5,
+   "vp": 4,
    "saniye": 991,
    "mac": 1,
    "sayi": 6,
@@ -517,7 +517,7 @@
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 2,
+   "tk": 3,
    "uc": [
     0,
     0
@@ -535,7 +535,7 @@
    "ad": "Brady Manek",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 13,
+   "vp": 18,
    "saniye": 1571,
    "mac": 1,
    "sayi": 12,
@@ -543,13 +543,13 @@
    "ast": 0,
    "tc": 1,
    "blk": 0,
-   "tk": 2,
+   "tk": 1,
    "uc": [
-    2,
+    3,
     5
    ],
    "sah": [
-    3,
+    4,
     6
    ],
    "sa": [
@@ -665,14 +665,14 @@
    "ad": "Ege Arar",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 6,
+   "vp": 5,
    "saniye": 339,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
    "ast": 0,
    "tc": 0,
-   "blk": 1,
+   "blk": 0,
    "tk": 0,
    "uc": [
     0,

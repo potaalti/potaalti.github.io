@@ -703,6 +703,7 @@ function rota() {
   const parcalar = location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   return parcalar.length ? parcalar : [!ligEkrani() ? 'draft' : benimTakimim() && asama() === 'sezon' ? 'kadrom' : 'haftalik'];
 }
+window.potaAltiRota = () => (S.hazir ? rota() : []); // üye takibi (../uye-sayac.js) açılış sayfasını da doğru saysın
 
 // Teklifimin sonucu (kullanıcı 2026-12-07): reddedildi / yönetici reddetti / onaylandı; Takas sayfası bir kez açılınca görülmüş sayılır
 const takasGorulduAnahtari = () => `${LIG.kod}TakasGoruldu-${benimTakimim()}`;
@@ -732,7 +733,7 @@ function menuOgeleri() {
   const gelen = Object.values(S.teklifler).filter(t => t.durum === 'bekliyor' && t.alan === benimTakimim()).length
     + (yonetici() ? onayBekleyen().length : 0) + takasSonuclari().length;
   const yonetim = [(yonetici() || benimTakimim()) && ['bildirimler', 'Bildirimler', '🔔', bildirimSayisi()],
-    yonetici() && ['yonetici', 'Yönetici', '⚙️'], yonetici() && LIG.draft && ligEkrani() && ['yayin', 'Yayın ekranı', '📺', 0, 'gizli'],
+    yonetici() && ['yonetici', 'Yönetici', '⚙️'], yonetici() && ['takip', 'Üye takibi', '📈'], yonetici() && LIG.draft && ligEkrani() && ['yayin', 'Yayın ekranı', '📺', 0, 'gizli'],
     yonetici() && LIG.draft && !ligEkrani() && ['yayin', 'Yayın ekranı', '📺'], LIG.mevki && yonetici() && ['mevkiler', 'Mevkiler', '🧭']];
   const zorunlu = benimTakimim() ? zorunluBekleyen(benimTakimim()).length : 0;
   return (ligEkrani() ? [
@@ -882,12 +883,112 @@ function gorunum() {
     case 'diger': return gorunumDiger();
     case 'maclar': return `<div class="dar">${gorunumMaclar(Number(p1))}</div>`;
     case 'yonetici': return yonetici() ? `<div class="dar">${gorunumYonetici()}</div>` : '<p class="bos">Bu sayfa yönetici içindir.</p>';
+    case 'takip': return yonetici() ? `<div class="dar">${gorunumTakip()}</div>` : '<p class="bos">Bu sayfa yönetici içindir.</p>';
     case 'yayin': return yonetici() ? gorunumYayin() : '<p class="bos">Bu sayfa yönetici içindir.</p>';
     case 'mevkiler': return yonetici() ? gorunumMevkiler() : '<p class="bos">Bu sayfa yönetici içindir.</p>';
     case 'bildirimler': return yonetici() || benimTakimim()
       ? `<div class="dar">${benimTakimim() ? menajerBildirimKarti() : ''}${yonetici() ? gorunumBildirimler() : ''}</div>` : '<p class="bos">Bildirimler için takımınla giriş yap.</p>';
     default: return gorunumDraft();
   }
+}
+
+// ---------- Üye takibi (yönetici, kullanıcı 2026-12-11: "takımlarına ne kadar bakıyor görmek istiyorum") ----------
+// Veri: ../uye-sayac.js her üyenin kullanımını sayac/{uid}'ye yazar (açılış, ekranda geçen dakika, sayfa başına bakış; gün gün).
+// Satırlar takım başına (bir takımı iki hesap yönetiyorsa toplanır). "Takımı": Takımım + kendi takım sayfası; "Rakip": bu ligdeki
+// başka takımların sayfaları. Pota Altı'nın diğer bölümleri (ana uygulama, öbür fantezi ligi) açılan ayrıntıda görünür.
+const TAKIP_ARALIKLARI = [[1, 'Bugün'], [7, '7 gün'], [30, '30 gün'], [0, 'Tümü']];
+const TAKIP_SAYFA = { acilis: 'Açılış', kadrom: 'Takımım', haftalik: 'Haftalık', puan: 'Genel', kupa: 'Kupa', kupa_mac: 'Kupa maçı',
+  bostakiler: 'Boştakiler', maclar: 'Maçlar', mac: 'Maç', takas: 'Takas', hareketler: 'Hareketler', takimlar: 'Takımlar', takim: 'Takım',
+  oyuncu: 'Oyuncu', kurallar: 'Kurallar', bildirimler: 'Bildirimler', yonetici: 'Yönetici', takip: 'Üye takibi', transferler: 'Transferler',
+  draft: 'Draft', diger: 'Diğer', mevkiler: 'Mevkiler', yayin: 'Yayın ekranı' };
+const TAKIP_ANA = { anasayfa: 'Ana sayfa', maclar: 'Maçlar', mac: 'Maç', lig: 'Lig', takim: 'Takım', oyuncu: 'Oyuncu', yayin: 'Yayın', izle: 'İzle',
+  avrupa: 'Avrupa', fantezi: 'Fantezi', durum: 'Durum', istatistik: 'İstatistik', uyeler: 'Üyeler', dogum: 'Doğum günleri' };
+const gunAnahtari = ms => `d${new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }).replace(/-/g, '')}`;
+function takipSayfaAdi(k) {
+  const [on, ...r] = k.split('_');
+  if (on === 'ana') return `Pota Altı · ${[TAKIP_ANA[r[0]] ?? r[0], r[1]?.toUpperCase(), r[2]].filter(Boolean).join(' ')}`;
+  const bu = on === LIG.kod, ust = bu ? '' : `${on.toUpperCase()} Fantezi · `;
+  if (r[0] === 'takim' && r[1]) return bu ? takimAdi(r[1]) : `${ust}Takım`;
+  return ust + (TAKIP_SAYFA[r.join('_')] ?? r.join(' '));
+}
+function onceYazi(d) {
+  if (!d) return '–';
+  const dk = Math.round((Date.now() - d.getTime()) / 60000);
+  return dk < 2 ? 'şimdi' : dk < 60 ? `${dk} dk` : dk < 1440 ? `${Math.floor(dk / 60)} sa` : `${Math.floor(dk / 1440)} gün`;
+}
+async function takipYukle() {
+  S.takip = { yukleniyor: true };
+  try {
+    const [veri, uyeler] = await Promise.all([D.sayaclariGetir(), S.uyeler ? null : D.uyeleriGetir()]);
+    if (uyeler) S.uyeler = uyeler;
+    S.takip = { veri };
+  } catch (e) {
+    S.takip = { hata: e?.code === 'permission-denied' ? 'Okuma izni yok: Firebase kuralındaki sayac bloğu henüz yayınlanmamış olabilir.' : e.message };
+  }
+  ciz();
+}
+function takipSatirlari(n) {
+  const gunler = n ? new Set(Array.from({ length: n }, (_, i) => gunAnahtari(Date.now() - i * 864e5))) : null;
+  const uyeTakim = new Map((S.uyeler ?? []).map(u => [u.uid, u.takim]));
+  const bosSatir = tid => ({ tid, a: 0, d: 0, gun: new Set(), p: {}, son: null });
+  const satirlar = new Map(takimlar().map(t => [t.id, bosSatir(t.id)]));
+  for (const [uid, v] of Object.entries(S.takip.veri)) {
+    const tid = uyeTakim.get(uid) ?? 'eski'; // takımdan çıkarılmış hesap
+    if (!satirlar.has(tid)) satirlar.set(tid, bosSatir(tid));
+    const x = satirlar.get(tid);
+    const son = v.son?.toDate?.();
+    if (son && (!x.son || son > x.son)) x.son = son;
+    for (const [g, o] of Object.entries(v.g ?? {})) {
+      if (gunler && !gunler.has(g)) continue;
+      x.gun.add(g);
+      x.a += o.a ?? 0; x.d += o.d ?? 0;
+      for (const [k, c] of Object.entries(o.p ?? {})) x.p[k] = (x.p[k] ?? 0) + c;
+    }
+  }
+  const on = `${LIG.kod}_takim_`;
+  return [...satirlar.values()].map(x => {
+    const kendi = (x.p[`${LIG.kod}_kadrom`] ?? 0) + (x.p[on + x.tid] ?? 0);
+    const rakipler = Object.entries(x.p).filter(([k]) => k.startsWith(on) && k !== on + x.tid).map(([k, c]) => [k.slice(on.length), c]).sort((a, b) => b[1] - a[1]);
+    const toplam = Object.values(x.p).reduce((t, c) => t + c, 0);
+    return { ...x, kendi, rakipler, rakip: rakipler.reduce((t, [, c]) => t + c, 0), toplam };
+  }).sort((a, b) => b.a - a.a || b.d - a.d || (b.son ?? 0) - (a.son ?? 0));
+}
+function gorunumTakip() {
+  if (!S.takip) takipYukle();
+  const baslik = `<div class="baslik-satir"><h2>Üye takibi</h2><button class="btn kucuk" data-is="takip-yenile" title="Yenile">↻</button></div>`;
+  if (!S.takip || S.takip.yukleniyor) return `<div class="kart">${baslik}<p class="bos">Yükleniyor…</p></div>`;
+  if (S.takip.hata) return `<div class="kart">${baslik}<p class="bos">${esc(S.takip.hata)}</p></div>`;
+  const n = S.ui.takipAralik ?? 7;
+  const satirlar = takipSatirlari(n);
+  const giren = satirlar.filter(x => x.a || x.toplam);
+  const top = k => giren.reduce((t, x) => t + x[k], 0);
+  const ad = tid => (tid === 'admin' ? 'Yönetici' : tid === 'eski' ? 'Çıkarılan hesaplar' : takimAdi(tid));
+  const menajer = tid => S.takimlar[tid]?.menajer ?? '';
+  const gorulen = new Map(); // takım sayfasına başka takımlardan bakış
+  for (const x of satirlar) for (const [t, c] of x.rakipler) gorulen.set(t, (gorulen.get(t) ?? 0) + c);
+  const gorulenler = [...gorulen].filter(([t]) => S.takimlar[t]).sort((a, b) => b[1] - a[1]);
+  const satir = x => {
+    const acik = S.ui.takipAcik === x.tid;
+    const ayrinti = acik ? `<tr class="takip-ayrinti"><td colspan="7">${x.toplam ? `
+      <p class="kucuk"><b>Sayfalar</b> · ${Object.entries(x.p).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${esc(takipSayfaAdi(k))} <b>${c}</b>`).join(' · ')}</p>
+      ${x.rakipler.length ? `<p class="kucuk"><b>Baktığı takımlar</b> · ${x.rakipler.map(([t, c]) => `${esc(takimAdi(t))} <b>${c}</b>`).join(' · ')}</p>` : ''}`
+      : '<p class="kucuk soluk">Bu aralıkta giriş yok.</p>'}</td></tr>` : '';
+    return `<tr data-is="takip-ac" data-id="${esc(x.tid)}" style="cursor:pointer" class="${x.a || x.toplam ? '' : 'soluk'}">
+      <td><b>${esc(ad(x.tid))}</b>${menajer(x.tid) ? `<br><span class="soluk kucuk">${esc(menajer(x.tid))}</span>` : ''}</td>
+      <td class="sayi">${x.gun.size || '–'}</td><td class="sayi">${x.a || '–'}</td><td class="sayi">${x.d || '–'}</td>
+      <td class="sayi"><b>${x.kendi || '–'}</b></td><td class="sayi">${x.rakip || '–'}</td><td class="sayi soluk kucuk">${onceYazi(x.son)}</td></tr>${ayrinti}`;
+  };
+  return `<div class="kart">${baslik}
+    <div class="sekmeler">${TAKIP_ARALIKLARI.map(([g, a]) => `<button data-is="takip-aralik" data-id="${g}" class="${g === n ? 'aktif' : ''}">${a}</button>`).join('')}</div>
+    <div class="istatistik">
+      <div><b>${giren.filter(x => S.takimlar[x.tid]).length}/${takimlar().length}</b><span>Giren takım</span></div>
+      <div><b>${top('a')}</b><span>Açılış</span></div><div><b>${top('d')}</b><span>Dakika</span></div>
+      <div><b>${top('kendi')}</b><span>Kendi takımına</span></div><div><b>${top('rakip')}</b><span>Rakibe</span></div>
+    </div>
+    <p class="kucuk soluk" style="margin-top:8px">Giriş yapmış üyeler · satıra dokun: hangi sayfalar</p></div>
+  <div class="kart"><div class="tablo-kap"><table><thead><tr><th>Takım</th><th class="sayi">Gün</th><th class="sayi">Açılış</th><th class="sayi">Dk</th>
+    <th class="sayi">Takımı</th><th class="sayi">Rakip</th><th class="sayi">Son</th></tr></thead><tbody>${satirlar.map(satir).join('')}</tbody></table></div></div>
+  ${gorulenler.length ? `<div class="kart"><h3>En çok bakılan takımlar</h3><p class="kucuk">${gorulenler.map(([t, c]) => `${esc(takimAdi(t))} <b>${c}</b>`).join(' · ')}</p></div>` : ''}`;
 }
 
 // ---------- İlk kurulum ----------
@@ -3338,6 +3439,9 @@ const deger = id => document.getElementById(id)?.value?.trim() ?? '';
 
 async function eylem(is, id, el) {
   switch (is) {
+    case 'takip-aralik': S.ui.takipAralik = Number(id); ciz(); return;
+    case 'takip-ac': S.ui.takipAcik = S.ui.takipAcik === id ? null : id; ciz(); return;
+    case 'takip-yenile': S.takip = null; ciz(); return;
     case 'git':
       S.ui.acikSonraki = el.dataset.acik ?? null;
       location.hash = el.dataset.yol;

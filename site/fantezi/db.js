@@ -138,6 +138,12 @@ export async function uyeleriGetir() {
   return s.docs.map(d => ({ uid: d.id, ...d.data() }));
 }
 
+// Üye takibi (site/uye-sayac.js yazar, yalnız yönetici okur): uid -> { son, acilis, dk, cihaz, g }
+export async function sayaclariGetir() {
+  const s = await F.getDocs(koleksiyon('sayac'));
+  return Object.fromEntries(s.docs.map(d => [d.id, d.data()]));
+}
+
 // Yönetici: hesabı takımdan çıkarır (o kişi artık takım adına işlem yapamaz; yeni davet gönderilir)
 export async function uyeyiCikar(uid) {
   await F.deleteDoc(yol('uyeler', uid));

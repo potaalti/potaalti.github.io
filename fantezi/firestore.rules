@@ -403,6 +403,14 @@ service cloud.firestore {
       allow create, update: if yonetici() && request.resource.data.keys().hasOnly(['eklenme']);
     }
 
+    // ---------- Üye takibi (site/uye-sayac.js): üye kendi kullanım sayacını artırır, yalnız yönetici okur ----------
+    match /sayac/{uid} {
+      allow read: if yonetici();
+      allow create, update: if uye() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['son', 'acilis', 'dk', 'g', 'cihaz'])
+        && request.resource.data.son == request.time;
+    }
+
     // ---------- Sunucu saati (geri sayımın herkeste aynı olması için) ----------
     match /saat/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;

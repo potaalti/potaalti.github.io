@@ -101,7 +101,7 @@ const menuListesi = () => [...MENU.slice(0, 4), ['avrupa', 'Avrupa', '🌍'], ..
 function menuCiz() {
   const aktif = aktifMenu();
   const bag = ([y, ad, ikon]) => `<a href="${y === 'fantezi' ? fanteziAdresi() : `#/${y}`}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`;
-  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['dogum', 'Doğum günleri', '🎂'], ['uyeler', 'Üyeler', '🔑']] : [])].map(bag).join('');
+  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['dogum', 'Doğum günleri', '🎂'], ['uyeler', 'Üyeler', '🔑'], ['takip', 'Üye takibi', '📈']] : [])].map(bag).join('');
   // Telefonun alt menüsü 5 düğme (kullanıcı 2026-12-04): Avrupa ve Yayın ana sayfadan ve yan menüden açılır
   $('#alt-menu').innerHTML = MENU.filter(([y]) => y !== 'yayin').map(bag).join('');
 }
@@ -153,6 +153,7 @@ function gorunum() {
     case 'durum': return `<div class="dar">${gorunumDurum()}</div>`;
     case 'istatistik': return `<div class="dar">${gorunumIstatistik()}</div>`;
     case 'uyeler': return `<div class="dar">${gorunumUyeler()}</div>`;
+    case 'takip': return `<div class="dar">${gorunumTakipSecim()}</div>`;
     case 'dogum': return `<div class="dar">${gorunumDogum()}</div>`;
     case 'avrupa': return `<div class="dar">${gorunumAvrupa(a, b, rota()[3])}</div>`;
     case 'fantezi':
@@ -530,6 +531,12 @@ async function uyeIsle(islem, epostalar) {
   await uyeleriYukle();
 }
 const EPOSTA = /^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/;
+// Üye takibi fantezi uygulamalarında (her ligin verisi kendi Firebase projesinde): buradan ikisine geçilir
+function gorunumTakipSecim() {
+  if (!yoneticiMi()) return '<p class="bos">Bu sayfa yöneticiye özel.</p>';
+  return `<div class="sayfa-baslik"><h1>📈 Üye takibi</h1></div>
+    ${[['bsl', 'BSL Fantezi'], ['tbl', 'TBL Fantezi']].map(([l, ad]) => `<a class="kart" href="${l}/#/takip" style="display:block;text-decoration:none;color:inherit"><h3 style="margin:0">${ad} ›</h3></a>`).join('')}`;
+}
 function gorunumUyeler() {
   if (!yoneticiMi()) return '<p class="bos">Bu sayfa yöneticiye özel.</p>';
   if (!S.uyeler && !S.uyeYukleniyor) uyeleriYukle();

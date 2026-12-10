@@ -1,6 +1,7 @@
 // Üye takibi (kullanıcı 2026-12-11: "üyeleri de görmek istiyorum, takımlarına ne kadar bakıyor"). Ana uygulama, TBL Fantezi ve
 // BSL Fantezi sayfalarında yüklenir. Bu tarayıcıda Google ile girmiş ve bir fantezi ligine üye olan kişinin kullanımını o ligin
-// Firebase projesine yazar: sayac/{uid} = { son, acilis, dk, cihaz, g: { d<YYYYAAGG>: { a: açılış, d: dakika, p: { <sayfa>: sayı } } } }.
+// Firebase projesine yazar: sayac/{uid} = { son, acilis, dk, cihaz, g: { d<YYYYAAGG>: { a: açılış, d: dakika, p: { <sayfa>: sayı },
+// m: { ana|bsl|tbl: o alanda geçen dakika } } } }.
 // Üye olmayanlar ve giriş yapmamışlar için hiçbir şey yazılmaz (kural üyeliğe bakar); okuma yalnız yöneticiye açık.
 // Yönetici görünümü: fantezi uygulamasında #/takip. Adsız ziyaret sayısı ayrıca sayac.js'te (GoatCounter).
 // Açılış: sayfanın her açılışı ve 1 dakikadan uzun aradan sonra her dönüş. Dakika: sayfa ekrandayken her dakika.
@@ -9,7 +10,7 @@
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return; // yerel denemeler sayılmaz
   var kok = (document.currentScript && document.currentScript.src || '').replace(/uye-sayac\.js.*$/, '') || '/';
   var LIG = /^(bsl|tbl|el|ec|bcl|fec)$/;
-  var bekleyen = { a: 0, d: 0, p: {} }, bos = true;
+  var bekleyen = { a: 0, d: 0, p: {}, m: {} }, bos = true;
   var projeler = null; // [{ fb, uid, u }] üyesi olduğu (ya da henüz denenmemiş) projeler
 
   // Sayfa adı: ana uygulamada ana_<bölüm>[_<lig>][_<sekme>]; fantezide <lig>_<sayfa>, takım sayfasında takım kimliğiyle
@@ -94,12 +95,13 @@
   function yaz(cikis) {
     if (bos) return;
     var b = bekleyen, g = gun();
-    bekleyen = { a: 0, d: 0, p: {} }; bos = true;
+    bekleyen = { a: 0, d: 0, p: {}, m: {} }; bos = true;
     var art = function (yol, n) { return { fieldPath: yol, increment: { integerValue: String(n) } }; };
     var donusum = [{ fieldPath: 'son', setToServerValue: 'REQUEST_TIME' }];
     if (b.a) donusum.push(art('acilis', b.a), art('g.' + g + '.a', b.a));
     if (b.d) donusum.push(art('dk', b.d), art('g.' + g + '.d', b.d));
     Object.keys(b.p).forEach(function (k) { donusum.push(art('g.' + g + '.p.' + k, b.p[k])); });
+    Object.keys(b.m).forEach(function (k) { donusum.push(art('g.' + g + '.m.' + k, b.m[k])); });
     projeleriBul().then(function (l) {
       l.forEach(function (x) {
         jeton(x).then(function (j) {
@@ -134,7 +136,10 @@
   setTimeout(function () { sayfaSay(); yaz(); }, 3000);
   window.addEventListener('hashchange', function () { setTimeout(sayfaSay, 0); });
   setInterval(function () {
-    if (document.visibilityState === 'visible') { bekleyen.d++; bos = false; }
+    if (document.visibilityState === 'visible') {
+      var alan = (son || sayfa()).split('_')[0]; // ana / bsl / tbl
+      bekleyen.d++; bekleyen.m[alan] = (bekleyen.m[alan] || 0) + 1; bos = false;
+    }
     yaz();
   }, 60000);
   var gizlendi = 0;

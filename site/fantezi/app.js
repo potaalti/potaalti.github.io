@@ -930,7 +930,7 @@ async function takipYukle() {
 function takipSatirlari(n) {
   const gunler = n ? new Set(Array.from({ length: n }, (_, i) => gunAnahtari(Date.now() - i * 864e5))) : null;
   const uyeTakim = new Map((S.uyeler ?? []).map(u => [u.uid, u.takim]));
-  const bosSatir = tid => ({ tid, a: 0, d: 0, gun: new Set(), p: {}, son: null });
+  const bosSatir = tid => ({ tid, a: 0, d: 0, gun: new Set(), p: {}, m: {}, son: null });
   const satirlar = new Map(takimlar().map(t => [t.id, bosSatir(t.id)]));
   for (const [uid, v] of Object.entries(S.takip.veri)) {
     const tid = uyeTakim.get(uid) ?? 'eski'; // takımdan çıkarılmış hesap
@@ -943,6 +943,7 @@ function takipSatirlari(n) {
       x.gun.add(g);
       x.a += o.a ?? 0; x.d += o.d ?? 0;
       for (const [k, c] of Object.entries(o.p ?? {})) x.p[k] = (x.p[k] ?? 0) + c;
+      for (const [k, c] of Object.entries(o.m ?? {})) x.m[k] = (x.m[k] ?? 0) + c;
     }
   }
   const on = `${LIG.kod}_takim_`;
@@ -950,8 +951,45 @@ function takipSatirlari(n) {
     const kendi = (x.p[`${LIG.kod}_kadrom`] ?? 0) + (x.p[on + x.tid] ?? 0);
     const rakipler = Object.entries(x.p).filter(([k]) => k.startsWith(on) && k !== on + x.tid).map(([k, c]) => [k.slice(on.length), c]).sort((a, b) => b[1] - a[1]);
     const toplam = Object.values(x.p).reduce((t, c) => t + c, 0);
-    return { ...x, kendi, rakipler, rakip: rakipler.reduce((t, [, c]) => t + c, 0), toplam };
+    const site = Object.entries(x.p).filter(([k]) => k.startsWith('ana_')).reduce((t, [, c]) => t + c, 0);
+    return { ...x, kendi, rakipler, rakip: rakipler.reduce((t, [, c]) => t + c, 0), toplam, site };
   }).sort((a, b) => b.a - a.a || b.d - a.d || (b.son ?? 0) - (a.son ?? 0));
+}
+// Üyeler nerede vakit geçiriyor: alan (bu fantezi / Pota Altı sitesi / öbür fantezi) ve her alanın sayfaları; "takım" = o sayfaya bakan takım sayısı
+function takipAlanlar(satirlar) {
+  const alanAdi = a => (a === 'ana' ? 'Pota Altı sitesi' : `${a.toUpperCase()} Fantezi`);
+  const alan = new Map(), sayfalar = new Map();
+  const ekle = (harita, k, bakis, dk, tid) => {
+    const x = harita.get(k) ?? harita.set(k, { bakis: 0, dk: 0, takim: new Set() }).get(k);
+    x.bakis += bakis; x.dk += dk; if (bakis || dk) x.takim.add(tid);
+  };
+  for (const x of satirlar) {
+    for (const [k, c] of Object.entries(x.p)) {
+      const a = k.split('_')[0];
+      ekle(alan, a, c, 0, x.tid);
+      // takım sayfaları tek satırda; Pota Altı sitesinde maç/oyuncu numarası zaten yok
+      const ad = k.startsWith(`${LIG.kod}_takim_`) ? `${LIG.kod}_takim` : k;
+      if (a === 'ana' || a === LIG.kod) ekle(sayfalar, ad, c, 0, x.tid);
+    }
+    for (const [a, d] of Object.entries(x.m)) ekle(alan, a, 0, d, x.tid);
+  }
+  if (!alan.size) return '';
+  const cubuk = (n, max) => `<span class="takip-cubuk"><i style="width:${max ? Math.round((100 * n) / max) : 0}%"></i></span>`;
+  const sirali = [...alan].sort((a, b) => (b[0] === LIG.kod) - (a[0] === LIG.kod) || b[1].dk - a[1].dk || b[1].bakis - a[1].bakis);
+  const maxDk = Math.max(1, ...sirali.map(([, v]) => v.dk));
+  const alanTablo = `<table class="takip-alan"><thead><tr><th></th><th class="sayi">Takım</th><th class="sayi">Sayfa</th><th class="sayi">Dk</th><th></th></tr></thead><tbody>
+    ${sirali.map(([a, v]) => `<tr><td><b>${esc(alanAdi(a))}</b></td><td class="sayi">${v.takim.size}</td><td class="sayi">${v.bakis}</td><td class="sayi">${v.dk || '–'}</td><td>${cubuk(v.dk, maxDk)}</td></tr>`).join('')}</tbody></table>`;
+  const liste = (on, baslik) => {
+    const l = [...sayfalar].filter(([k]) => k.startsWith(on + '_')).sort((a, b) => b[1].bakis - a[1].bakis);
+    if (!l.length) return '';
+    const max = l[0][1].bakis;
+    const ad = k => (k === `${LIG.kod}_takim` ? 'Takım sayfaları' : takipSayfaAdi(k).replace(/^Pota Altı · /, ''));
+    return `<div class="kart"><h3>${baslik}</h3><table class="takip-alan"><tbody>${l.slice(0, 14).map(([k, v]) =>
+      `<tr><td>${esc(ad(k))}</td><td class="sayi soluk kucuk">${v.takim.size} takım</td><td class="sayi">${v.bakis}</td><td>${cubuk(v.bakis, max)}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  return `<div class="kart"><h3>Nerede vakit geçiriyorlar?</h3>${alanTablo}
+    <p class="kucuk soluk">Üye olmayanlar dahil tüm ziyaretçiler: <a href="../#/istatistik">Ziyaret istatistikleri</a></p></div>
+    ${liste(LIG.kod, `${LIG.kod.toUpperCase()} Fantezi sayfaları`)}${liste('ana', 'Pota Altı sitesi')}`;
 }
 function gorunumTakip() {
   if (!S.takip) takipYukle();
@@ -969,14 +1007,14 @@ function gorunumTakip() {
   const gorulenler = [...gorulen].filter(([t]) => S.takimlar[t]).sort((a, b) => b[1] - a[1]);
   const satir = x => {
     const acik = S.ui.takipAcik === x.tid;
-    const ayrinti = acik ? `<tr class="takip-ayrinti"><td colspan="7">${x.toplam ? `
+    const ayrinti = acik ? `<tr class="takip-ayrinti"><td colspan="8">${x.toplam ? `
       <p class="kucuk"><b>Sayfalar</b> · ${Object.entries(x.p).sort((a, b) => b[1] - a[1]).map(([k, c]) => `${esc(takipSayfaAdi(k))} <b>${c}</b>`).join(' · ')}</p>
       ${x.rakipler.length ? `<p class="kucuk"><b>Baktığı takımlar</b> · ${x.rakipler.map(([t, c]) => `${esc(takimAdi(t))} <b>${c}</b>`).join(' · ')}</p>` : ''}`
       : '<p class="kucuk soluk">Bu aralıkta giriş yok.</p>'}</td></tr>` : '';
     return `<tr data-is="takip-ac" data-id="${esc(x.tid)}" style="cursor:pointer" class="${x.a || x.toplam ? '' : 'soluk'}">
       <td><b>${esc(ad(x.tid))}</b>${menajer(x.tid) ? `<br><span class="soluk kucuk">${esc(menajer(x.tid))}</span>` : ''}</td>
       <td class="sayi">${x.gun.size || '–'}</td><td class="sayi">${x.a || '–'}</td><td class="sayi">${x.d || '–'}</td>
-      <td class="sayi"><b>${x.kendi || '–'}</b></td><td class="sayi">${x.rakip || '–'}</td><td class="sayi soluk kucuk">${onceYazi(x.son)}</td></tr>${ayrinti}`;
+      <td class="sayi"><b>${x.kendi || '–'}</b></td><td class="sayi">${x.rakip || '–'}</td><td class="sayi">${x.site || '–'}</td><td class="sayi soluk kucuk">${onceYazi(x.son)}</td></tr>${ayrinti}`;
   };
   return `<div class="kart">${baslik}
     <div class="sekmeler">${TAKIP_ARALIKLARI.map(([g, a]) => `<button data-is="takip-aralik" data-id="${g}" class="${g === n ? 'aktif' : ''}">${a}</button>`).join('')}</div>
@@ -987,7 +1025,8 @@ function gorunumTakip() {
     </div>
     <p class="kucuk soluk" style="margin-top:8px">Giriş yapmış üyeler · satıra dokun: hangi sayfalar</p></div>
   <div class="kart"><div class="tablo-kap"><table><thead><tr><th>Takım</th><th class="sayi">Gün</th><th class="sayi">Açılış</th><th class="sayi">Dk</th>
-    <th class="sayi">Takımı</th><th class="sayi">Rakip</th><th class="sayi">Son</th></tr></thead><tbody>${satirlar.map(satir).join('')}</tbody></table></div></div>
+    <th class="sayi">Takımı</th><th class="sayi">Rakip</th><th class="sayi" title="Pota Altı sitesinde (maçlar, lig, oyuncu…) baktığı sayfa">Site</th><th class="sayi">Son</th></tr></thead><tbody>${satirlar.map(satir).join('')}</tbody></table></div></div>
+  ${takipAlanlar(satirlar)}
   ${gorulenler.length ? `<div class="kart"><h3>En çok bakılan takımlar</h3><p class="kucuk">${gorulenler.map(([t, c]) => `${esc(takimAdi(t))} <b>${c}</b>`).join(' · ')}</p></div>` : ''}`;
 }
 

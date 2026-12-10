@@ -2404,9 +2404,9 @@ const oyuncuRekorDegeri = (id, v) => (id === 'pm' ? isaretli(v) : id === 'fg' ? 
 const ATIS_REKOR = ['iki', 'uc', 'sa', 'fg', 'ucd'];
 // Takım rekorlarında gelişmiş olanlar (FIBA LiveStats ileri istatistikleri)
 const GELISMIS_REKOR = new Set(['ba', 'hh', 'is', 'tks', 'benc', 'iseri']);
-// Maç rekorları (iki takımın toplamı; kullanıcı 2026-12-11). Lider değişikliği, eşitlik ve geri dönüş Gelişmiş'te
-const GELISMIS_MAC_REKOR = new Set(['degisim', 'esitlik', 'donus']);
-const macRekorDegeri = (id, v) => (id === 'seyirci' ? binlik(v) : id === 'fark' || id === 'yakin' ? `${v} fark` : id === 'uzatma' ? `${v} uz.` : v);
+// Maç rekorları (iki takımın toplamı; kullanıcı 2026-12-11). Eşitlik ve geri dönüş Gelişmiş'te
+const GELISMIS_MAC_REKOR = new Set(['esitlik', 'donus']);
+const macRekorDegeri = (id, v) => (id === 'seyirci' ? binlik(v) : id === 'yakin' && v === 0 ? 'berabere' : id === 'fark' || id === 'yakin' ? `${v} fark` : id === 'uzatma' ? `${v} uz.` : v);
 // Yerli rekorlar (rekorlaryerli.json, devşirmeler çıkarılmış): kategori listesi; null: yükleniyor / yok
 function yerliRekorlar(d, grup, id) {
   const liste = grup === 'dd' ? d?.dd : d?.oyuncu.find(k => k.id === id)?.liste;
@@ -2450,9 +2450,13 @@ function rekorKarti(lig) {
     <span class="ad"><a href="#/takim/${lig}/${x.takim}"><b>${esc(takimKisa(lig, x.takim))}</b></a>
       <small>${k.id === 'seri' ? (x.suruyor ? 'seri sürüyor' : 'sezon içinde') : `<a href="#/mac/${lig}/${x.mac}">${x.hafta}. hafta · ${esc(takimKisa(lig, x.rakip))} · ${x.skor}-${x.rakipSkor}${x.deneme != null ? ` · ${x.deneme} deneme` : ''}</a>`}</small></span>
     <span class="deger">${rekorDegeri(k.id, x.deger)}</span></li>`);
-  const macListesi = k => satirlar(elli?.mac?.find(y => y.id === k.id)?.liste, k.liste, kartKac(`${lig}|rk|mac|${k.id}`), (x, i) => {
+  // Uzatmasız (kullanıcı 2026-12-11): uzatmalı maçlar skor kartlarında 40. dakika skoruyla, istatistik kartlarında hiç yok
+  const uzsiz = !!S.ui.rekorUzatmasiz && !!d.macUz;
+  const macGrup = uzsiz ? 'macuz' : 'mac';
+  const macListesi = k => satirlar(elli?.[uzsiz ? 'macUz' : 'mac']?.find(y => y.id === k.id)?.liste, k.liste, kartKac(`${lig}|rk|${macGrup}|${k.id}`), (x, i) => {
     const kazanan = x.evSkor > x.depSkor ? x.ev : x.dep;
-    const ek = k.id === 'donus' ? ` · ${esc(takimKisa(lig, kazanan))} ${x.deger} sayı geriden` : x.deneme != null ? ` · ${x.deger}/${x.deneme}` : '';
+    const ek = (k.id === 'donus' ? ` · ${esc(takimKisa(lig, kazanan))} ${x.deger} sayı geriden` : x.deneme != null ? ` · ${x.deger}/${x.deneme}` : '')
+      + (x.son ? ` · uzatmada ${x.son[0]}-${x.son[1]}` : '');
     return `${bas(x, i)}<span class="ad"><a href="#/mac/${lig}/${x.mac}"><b>${esc(takimKisa(lig, x.ev))} ${x.evSkor}-${x.depSkor} ${esc(takimKisa(lig, x.dep))}</b></a>
       <small>${x.hafta}. hafta${ek}</small></span><span class="deger">${macRekorDegeri(k.id, x.deger)}</span></li>`;
   });
@@ -2468,9 +2472,9 @@ function rekorKarti(lig) {
     ${tur === 'oyuncu' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Tek maçta en çok</h2>${girisli ? `<input type="search" id="rk-ara" data-ui="rekorAra" placeholder="Oyuncu ya da takım ara" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama')}</div>
     <div class="izgara esit">${d.oyuncu.map(k => kart(k.ad, 'oyuncu', k.id, oyuncuListesi(k))).join('')}
       ${kart(yerliMi('dd') ? 'Double-double' : `Double-double · sezonda ${d.ddToplam}`, 'dd', 'dd', dd)}</div>`
-    : tur === 'mac' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Maç rekorları <small class="soluk">· iki takımın toplamı</small></h2>${girisli ? `${grupDugmeleri('rk-takim-grup', rkGrup)}
+    : tur === 'mac' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Maç rekorları <small class="soluk">· iki takımın toplamı</small></h2>${d.macUz ? `<span class="ld-dugmeler">${[[0, 'Uzatma dahil'], [1, 'Uzatmasız']].map(([v, ad]) => `<button class="ld-sec${!!v === uzsiz ? ' aktif' : ''}" data-is="rk-uzatma" data-id="${v}">${ad}</button>`).join('')}</span>` : ''}${girisli ? `${grupDugmeleri('rk-takim-grup', rkGrup)}
     <input type="search" id="rk-mac-ara" data-ui="rekorMacAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
-    <div class="izgara esit">${d.mac.filter(k => GELISMIS_MAC_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, 'mac', k.id, macListesi(k))).join('')}</div>`
+    <div class="izgara esit">${d[uzsiz ? 'macUz' : 'mac'].filter(k => GELISMIS_MAC_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, macGrup, k.id, macListesi(k))).join('')}</div>`
     : `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Takım rekorları</h2>${girisli ? `${grupDugmeleri('rk-takim-grup', rkGrup)}
     <input type="search" id="rk-takim-ara" data-ui="rekorTakimAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
     <div class="izgara esit">${d.takim.filter(k => GELISMIS_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, 'takim', k.id, takimListesi(k))).join('')}</div>`}`;
@@ -2494,13 +2498,13 @@ async function rekorGorselPaylas(anahtar, indir) {
   } else if (grup === 'dd') {
     baslik = `${on}EN ÇOK DOUBLE-DOUBLE`;
     satirlar = (yerli ?? d.dd).slice(0, 10).map(x => ({ ad: x.ad, id: x.oyuncu, yerli: turk(x.oyuncu), alt: `${T(x.takim)}${x.td ? ` · ${x.td} triple-double` : ''}`, deger: x.dd, logo: logolar.get(x.takim) }));
-  } else if (grup === 'mac') {
-    const k = d.mac.find(x => x.id === id);
-    baslik = `MAÇ REKORU · ${k.ad.toLocaleUpperCase('tr')}`;
+  } else if (grup === 'mac' || grup === 'macuz') {
+    const k = d[grup === 'macuz' ? 'macUz' : 'mac'].find(x => x.id === id);
+    baslik = `MAÇ REKORU · ${k.ad.toLocaleUpperCase('tr')}${grup === 'macuz' ? ' · UZATMASIZ' : ''}`;
     satirlar = k.liste.map(x => {
       const kazanan = x.evSkor > x.depSkor ? x.ev : x.dep;
       return { ad: `${T(x.ev)} ${x.evSkor}-${x.depSkor} ${T(x.dep)}`, yerli: true, logo: logolar.get(kazanan),
-        alt: `${x.hafta}. hafta${id === 'donus' ? ` · ${T(kazanan)} ${x.deger} sayı geriden` : x.deneme != null ? ` · ${x.deger}/${x.deneme}` : ''}`,
+        alt: `${x.hafta}. hafta${id === 'donus' ? ` · ${T(kazanan)} ${x.deger} sayı geriden` : x.deneme != null ? ` · ${x.deger}/${x.deneme}` : ''}${x.son ? ` · uzatmada ${x.son[0]}-${x.son[1]}` : ''}`,
         deger: macRekorDegeri(id, x.deger) };
     });
   } else {
@@ -2920,6 +2924,7 @@ document.addEventListener('click', e => {
   if (el.dataset.is === 'kariyer-mac') { S.ui.kariyerMac = S.ui.kariyerMac === el.dataset.id ? null : el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'ld-tur') { S.ui.liderTur = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'rk-tur') { S.ui.rekorTur = el.dataset.id; ciz(); return; }
+  if (el.dataset.is === 'rk-uzatma') { S.ui.rekorUzatmasiz = el.dataset.id === '1'; ciz(); return; }
   if (el.dataset.is === 'giris') { girisYap(); return; }
   if (el.dataset.is === 'cikis') { cikisYap(); return; }
   if (el.dataset.is === 'uye-ekle') {

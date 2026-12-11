@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": "79",
+   "evSkor": "82",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
    "depSkor": "79",
@@ -16,7 +16,7 @@
    "fiba": "2963899",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:11",
+    "saat": "01:26",
     "uzatma": false
    }
   },
@@ -124,22 +124,22 @@
    "ad": "Jordon Crawford",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 31,
-   "saniye": 2036,
+   "vp": 34,
+   "saniye": 2081,
    "mac": 1,
-   "sayi": 24,
+   "sayi": 27,
    "rib": 3,
    "ast": 10,
    "tc": 4,
    "blk": 0,
    "tk": 1,
    "uc": [
-    3,
-    7
+    4,
+    8
    ],
    "sah": [
-    7,
-    16
+    8,
+    17
    ],
    "sa": [
     7,
@@ -150,14 +150,14 @@
    "ad": "Fabian White Jr.",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 15,
-   "saniye": 1980,
+   "vp": 16,
+   "saniye": 2025,
    "mac": 1,
    "sayi": 17,
    "rib": 6,
    "ast": 1,
    "tc": 0,
-   "blk": 1,
+   "blk": 2,
    "tk": 2,
    "uc": [
     2,
@@ -177,7 +177,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 6,
-   "saniye": 1444,
+   "saniye": 1489,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -203,7 +203,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 14,
-   "saniye": 1400,
+   "saniye": 1445,
    "mac": 1,
    "sayi": 8,
    "rib": 5,
@@ -332,11 +332,11 @@
    "ad": "Rasheed Sulaimon",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 9,
-   "saniye": 1681,
+   "vp": 10,
+   "saniye": 1726,
    "mac": 1,
    "sayi": 15,
-   "rib": 3,
+   "rib": 4,
    "ast": 2,
    "tc": 0,
    "blk": 0,
@@ -462,8 +462,8 @@
    "ad": "Max Abmas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 17,
-   "saniye": 1612,
+   "vp": 16,
+   "saniye": 1657,
    "mac": 1,
    "sayi": 12,
    "rib": 4,
@@ -473,11 +473,11 @@
    "tk": 2,
    "uc": [
     3,
-    5
+    6
    ],
    "sah": [
     3,
-    5
+    6
    ],
    "sa": [
     3,
@@ -489,7 +489,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 4,
-   "saniye": 1762,
+   "saniye": 1807,
    "mac": 1,
    "sayi": 11,
    "rib": 4,
@@ -515,7 +515,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 19,
-   "saniye": 1981,
+   "saniye": 2026,
    "mac": 1,
    "sayi": 12,
    "rib": 7,
@@ -645,7 +645,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 5,
-   "saniye": 628,
+   "saniye": 673,
    "mac": 1,
    "sayi": 6,
    "rib": 0,
@@ -671,21 +671,21 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 16,
-   "saniye": 1378,
+   "saniye": 1423,
    "mac": 1,
    "sayi": 12,
-   "rib": 3,
+   "rib": 4,
    "ast": 6,
    "tc": 0,
    "blk": 0,
    "tk": 2,
    "uc": [
     2,
-    5
+    6
    ],
    "sah": [
     3,
-    6
+    7
    ],
    "sa": [
     4,

@@ -10,13 +10,13 @@
    "evSkor": "63",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "71",
+   "depSkor": "72",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2963899",
    "canliDurum": {
     "periyot": 4,
-    "saat": "06:45",
+    "saat": "06:20",
     "uzatma": false
    }
   },
@@ -125,7 +125,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 22,
-   "saniye": 1762,
+   "saniye": 1788,
    "mac": 1,
    "sayi": 16,
    "rib": 2,
@@ -150,8 +150,8 @@
    "ad": "Fabian White Jr.",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 14,
-   "saniye": 1706,
+   "vp": 13,
+   "saniye": 1732,
    "mac": 1,
    "sayi": 14,
    "rib": 6,
@@ -165,7 +165,7 @@
    ],
    "sah": [
     5,
-    10
+    11
    ],
    "sa": [
     3,
@@ -177,7 +177,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 6,
-   "saniye": 1170,
+   "saniye": 1196,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -203,7 +203,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 9,
-   "saniye": 1126,
+   "saniye": 1152,
    "mac": 1,
    "sayi": 6,
    "rib": 4,
@@ -332,8 +332,8 @@
    "ad": "Rasheed Sulaimon",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 5,
-   "saniye": 1407,
+   "vp": 4,
+   "saniye": 1433,
    "mac": 1,
    "sayi": 12,
    "rib": 2,
@@ -343,11 +343,11 @@
    "tk": 3,
    "uc": [
     3,
-    6
+    7
    ],
    "sah": [
     4,
-    9
+    10
    ],
    "sa": [
     1,
@@ -411,7 +411,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 4,
-   "saniye": 1181,
+   "saniye": 1207,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -436,14 +436,14 @@
    "ad": "Chris Horton",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 23,
-   "saniye": 1388,
+   "vp": 24,
+   "saniye": 1414,
    "mac": 1,
    "sayi": 16,
    "rib": 7,
    "ast": 0,
    "tc": 1,
-   "blk": 0,
+   "blk": 1,
    "tk": 1,
    "uc": [
     0,
@@ -462,11 +462,11 @@
    "ad": "Max Abmas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 17,
-   "saniye": 1506,
+   "vp": 18,
+   "saniye": 1532,
    "mac": 1,
    "sayi": 12,
-   "rib": 4,
+   "rib": 5,
    "ast": 5,
    "tc": 2,
    "blk": 0,
@@ -488,10 +488,10 @@
    "ad": "Yiğit Onan",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 0,
-   "saniye": 1488,
+   "vp": 1,
+   "saniye": 1514,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 3,
    "ast": 0,
    "tc": 0,
@@ -506,8 +506,8 @@
     10
    ],
    "sa": [
-    1,
-    2
+    2,
+    3
    ]
   },
   "609092": {
@@ -671,7 +671,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 13,
-   "saniye": 1104,
+   "saniye": 1130,
    "mac": 1,
    "sayi": 10,
    "rib": 2,

@@ -72,7 +72,7 @@
   "foto": "https://tbf.org.tr/res/204506a6-4405-4c63-9d1c-b3ae7c0d14d8_22.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 9.2,
+  "ribOrt": 9.4,
   "astOrt": 1.2
  },
  {
@@ -698,8 +698,8 @@
   "foto": "https://tbf.org.tr/res/9bfa0ec3-06e7-4679-82c2-f2d51eb0fb83_marcuskeene.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.1,
-  "astOrt": 5.3
+  "ribOrt": 2.2,
+  "astOrt": 5.4
  },
  {
   "id": "609095",
@@ -1060,7 +1060,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 2.1,
-  "astOrt": 1.8
+  "astOrt": 1.9
  },
  {
   "id": "510723",
@@ -1782,7 +1782,7 @@
   "boy": 194,
   "mevkiTahmini": "arka",
   "ribOrt": 3.1,
-  "astOrt": 2.2
+  "astOrt": 2.1
  },
  {
   "id": "512379",
@@ -4811,6 +4811,24 @@
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/bf07bc8c-8299-4867-9d1a-c00e23e2ac48_6804.png",
   "boy": null,
+  "mevkiTahmini": null,
+  "ribOrt": 0,
+  "astOrt": 0
+ },
+ {
+  "id": "543454",
+  "ad": "Mert Gökalp",
+  "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+  "takimId": 265994,
+  "takimKod": "",
+  "ulke": "",
+  "turk": false,
+  "aktif": false,
+  "mac": 0,
+  "vpOrt": 0,
+  "sayiOrt": 0,
+  "sureOrt": "00:00",
+  "foto": null,
   "mevkiTahmini": null,
   "ribOrt": 0,
   "astOrt": 0

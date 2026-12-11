@@ -4,7 +4,7 @@
   {
    "id": 346357,
    "tarih": "2026-12-11T19:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
    "evSkor": "88",
@@ -13,12 +13,7 @@
    "depSkor": "81",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2963899",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963899"
   },
   {
    "id": 346361,
@@ -244,6 +239,32 @@
    "sah": [
     0,
     3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "543454": {
+   "ad": "Mert Gökalp",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
    ],
    "sa": [
     0,

@@ -4,16 +4,21 @@
   {
    "id": 346357,
    "tarih": "2026-12-11T19:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": null,
+   "evSkor": "21",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": null,
+   "depSkor": "30",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2963899"
+   "fiba": "2963899",
+   "canliDurum": {
+    "periyot": 2,
+    "saat": "05:43",
+    "uzatma": false
+   }
   },
   {
    "id": 346361,
@@ -114,5 +119,604 @@
    "fiba": "2963906"
   }
  ],
- "oyuncular": {}
+ "oyuncular": {
+  "501134": {
+   "ad": "Jordon Crawford",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 7,
+   "saniye": 826,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 2,
+   "ast": 3,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    2,
+    3
+   ],
+   "sah": [
+    2,
+    6
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "666080": {
+   "ad": "Fabian White Jr.",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 3,
+   "saniye": 663,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 3,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    1,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "160245": {
+   "ad": "Enes Berkay Taşkıran",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 0,
+   "saniye": 377,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    3
+   ],
+   "sah": [
+    1,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "500074": {
+   "ad": "Jeremy Simmons",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 3,
+   "saniye": 475,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 1,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "502472": {
+   "ad": "Michal Sokolowski",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 0,
+   "saniye": 602,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    3
+   ],
+   "sah": [
+    0,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "107520": {
+   "ad": "Kartal Özmızrak",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 1,
+   "saniye": 63,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "127089": {
+   "ad": "Erdi Gülaslan",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778461": {
+   "ad": "Nate Watson",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 6,
+   "saniye": 382,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "510739": {
+   "ad": "Rasheed Sulaimon",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 2,
+   "saniye": 480,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    1
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "122136": {
+   "ad": "Canberk Kuş",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": -1,
+   "saniye": 417,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    0,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "367110": {
+   "ad": "Emin Kara",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "516236": {
+   "ad": "Khyri Thomas",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 1,
+   "saniye": 547,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    1,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778279": {
+   "ad": "Chris Horton",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 11,
+   "saniye": 511,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 4,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    3
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "778246": {
+   "ad": "Max Abmas",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 8,
+   "saniye": 475,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 1,
+   "ast": 4,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "310250": {
+   "ad": "Yiğit Onan",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 0,
+   "saniye": 547,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 3,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "609092": {
+   "ad": "Vrenz Bleijenbergh",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 7,
+   "saniye": 786,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 3,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    1,
+    1
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "778249": {
+   "ad": "Keandre Cook",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "269217": {
+   "ad": "Tibet Görener",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 2,
+   "saniye": 283,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "284983": {
+   "ad": "Ozan Yılmaz",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "470691": {
+   "ad": "Thomas Akyazılı",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 3,
+   "saniye": 310,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 0,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "675128": {
+   "ad": "Anzejs Pasecniks",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 3,
+   "saniye": 346,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "572386": {
+   "ad": "Olivier Hanlan",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 6,
+   "saniye": 480,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 1,
+   "ast": 3,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "450046": {
+   "ad": "Yusuf Gündüz",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  }
+ }
 }

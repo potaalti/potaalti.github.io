@@ -4,16 +4,21 @@
   {
    "id": 346357,
    "tarih": "2026-12-11T19:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": null,
+   "evSkor": "21",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": null,
+   "depSkor": "30",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2963899"
+   "fiba": "2963899",
+   "canliDurum": {
+    "periyot": 2,
+    "saat": "05:43",
+    "uzatma": false
+   }
   },
   {
    "id": 346361,

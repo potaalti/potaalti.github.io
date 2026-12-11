@@ -894,7 +894,12 @@ def tbl_fantezi_uret(kaynak, bilgi, hafta_ozet):
     yaz(hedef / "index.json", {"guncelHafta": bilgi.get("guncel"), "haftalar": hafta_ozet,
                                "guncelleme": datetime.now(timezone.utc).isoformat(timespec="seconds")})
     rehber = oku(kaynak, "oyuncular.json") or {}
-    onceki_yol = CACHE / "tbl_rehber.json"
+    # Karşılaştırılan önceki liste depoda (site/tbl/data/rehber-onceki.json), hareketlerle birlikte gönderilir. Önceden her cihazın
+    # cache/ klasöründeydi: gönderim çakışıp yeniden üretilince önbellek çoktan güncellenmiş olduğundan hareket kayboluyordu
+    # (Emmanuel Ayok Akot, 7 Ara; kullanıcı 2026-12-11 lisansları güncelletirken bulundu)
+    onceki_yol = hedef / "rehber-onceki.json"
+    if not onceki_yol.exists() and (CACHE / "tbl_rehber.json").exists():
+        onceki_yol = CACHE / "tbl_rehber.json"
     hareket_yol = hedef / "hareketler.json"
     hareketler = json.loads(hareket_yol.read_text(encoding="utf-8")) if hareket_yol.exists() else []
     if onceki_yol.exists():
@@ -919,9 +924,9 @@ def tbl_fantezi_uret(kaynak, bilgi, hafta_ozet):
         sinir = (datetime.now(timezone.utc).timestamp() - 90 * 86400)
         hareketler = [h for h in yeni + hareketler if datetime.fromisoformat(h["zaman"]).timestamp() >= sinir]
     yaz(hareket_yol, hareketler)
-    CACHE.mkdir(parents=True, exist_ok=True)
-    onceki_yol.write_text(json.dumps({pid: {"ad": o["ad"], "takim": o.get("takim"), "aktif": o.get("aktif")} for pid, o in rehber.items()},
-                                     ensure_ascii=False), encoding="utf-8")
+    if rehber:  # kaynak okunamadıysa önceki liste korunur
+        (hedef / "rehber-onceki.json").write_text(json.dumps({pid: {"ad": o["ad"], "takim": o.get("takim"), "aktif": o.get("aktif")}
+                                                             for pid, o in rehber.items()}, ensure_ascii=False), encoding="utf-8")
 
 
 def youtube_uret():

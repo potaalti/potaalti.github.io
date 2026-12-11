@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": "31",
+   "evSkor": "32",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
    "depSkor": "37",
@@ -124,10 +124,10 @@
    "ad": "Jordon Crawford",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 9,
+   "vp": 10,
    "saniye": 916,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 2,
    "ast": 3,
    "tc": 2,
@@ -142,8 +142,8 @@
     6
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "666080": {

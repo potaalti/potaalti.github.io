@@ -10,7 +10,7 @@
    "evSkor": "63",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "66",
+   "depSkor": "69",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2963899",
@@ -436,10 +436,10 @@
    "ad": "Chris Horton",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 19,
+   "vp": 22,
    "saniye": 1343,
    "mac": 1,
-   "sayi": 13,
+   "sayi": 16,
    "rib": 6,
    "ast": 0,
    "tc": 1,
@@ -450,12 +450,12 @@
     0
    ],
    "sah": [
-    6,
-    6
+    7,
+    7
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "778246": {

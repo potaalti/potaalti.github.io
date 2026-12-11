@@ -10,7 +10,7 @@
    "evSkor": "60",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "65",
+   "depSkor": "66",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2963899",
@@ -491,7 +491,7 @@
    "vp": -2,
    "saniye": 1388,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 3,
    "ast": 0,
    "tc": 0,
@@ -506,8 +506,8 @@
     9
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "609092": {
@@ -670,12 +670,12 @@
    "ad": "Olivier Hanlan",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 12,
+   "vp": 13,
    "saniye": 1004,
    "mac": 1,
    "sayi": 10,
    "rib": 2,
-   "ast": 4,
+   "ast": 5,
    "tc": 0,
    "blk": 0,
    "tk": 1,

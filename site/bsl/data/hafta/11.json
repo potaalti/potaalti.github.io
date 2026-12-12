@@ -44,7 +44,7 @@
    "fiba": "2963901",
    "canliDurum": {
     "periyot": 1,
-    "saat": "02:32",
+    "saat": "02:31",
     "uzatma": false
    }
   },
@@ -1658,7 +1658,7 @@
    "ad": "Mateusz Ponitka",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 3,
+   "vp": 2,
    "saniye": 174,
    "mac": 1,
    "sayi": 2,
@@ -1677,7 +1677,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   },
   "485299": {
@@ -1944,11 +1944,11 @@
    "ad": "Chasson Randle",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 1,
+   "vp": 2,
    "saniye": 275,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,

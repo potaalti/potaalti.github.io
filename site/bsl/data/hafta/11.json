@@ -66,13 +66,13 @@
    "evSkor": "3",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "8",
+   "depSkor": "10",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963903",
    "canliDurum": {
     "periyot": 1,
-    "saat": "04:57",
+    "saat": "04:58",
     "uzatma": false
    }
   },
@@ -3114,11 +3114,11 @@
    "ad": "Georgios Papagiannis",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 0,
+   "vp": 3,
    "saniye": 106,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
+   "sayi": 2,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -3128,8 +3128,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,

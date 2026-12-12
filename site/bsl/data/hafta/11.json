@@ -24,7 +24,7 @@
    "evSkor": "87",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
-   "depSkor": "98",
+   "depSkor": "100",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963900",
@@ -1112,10 +1112,10 @@
    "ad": "Trent Forrest",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 17,
+   "vp": 19,
    "saniye": 1271,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 13,
    "rib": 3,
    "ast": 5,
    "tc": 0,
@@ -1130,8 +1130,8 @@
     7
    ],
    "sa": [
-    1,
-    2
+    3,
+    4
    ]
   },
   "386832": {

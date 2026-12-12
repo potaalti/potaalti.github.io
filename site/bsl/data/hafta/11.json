@@ -38,7 +38,7 @@
    "evSkor": "93",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "80",
+   "depSkor": "81",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963901",
@@ -1895,7 +1895,7 @@
    "vp": 17,
    "saniye": 1159,
    "mac": 1,
-   "sayi": 16,
+   "sayi": 17,
    "rib": 4,
    "ast": 3,
    "tc": 2,
@@ -1910,8 +1910,8 @@
     12
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "434482": {

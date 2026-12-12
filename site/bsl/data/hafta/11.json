@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "29",
+   "evSkor": "34",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
    "depSkor": "40",
@@ -30,7 +30,7 @@
    "fiba": "2963900",
    "canliDurum": {
     "periyot": 2,
-    "saat": "06:40",
+    "saat": "05:40",
     "uzatma": false
    }
   },
@@ -748,22 +748,22 @@
    "ad": "Ty Gordon",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 5,
-   "saniye": 568,
+   "vp": 8,
+   "saniye": 630,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 3,
    "ast": 3,
    "tc": 0,
    "blk": 0,
    "tk": 1,
    "uc": [
-    0,
-    1
+    1,
+    2
    ],
    "sah": [
-    1,
-    3
+    2,
+    4
    ],
    "sa": [
     0,
@@ -775,7 +775,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": -1,
-   "saniye": 353,
+   "saniye": 415,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -800,11 +800,11 @@
    "ad": "Boubacar Toure",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 6,
-   "saniye": 541,
+   "vp": 10,
+   "saniye": 603,
    "mac": 1,
-   "sayi": 5,
-   "rib": 2,
+   "sayi": 7,
+   "rib": 4,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -814,8 +814,8 @@
     0
    ],
    "sah": [
-    2,
-    2
+    3,
+    3
    ],
    "sa": [
     1,
@@ -827,7 +827,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 1,
-   "saniye": 558,
+   "saniye": 620,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -853,7 +853,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 13,
-   "saniye": 677,
+   "saniye": 739,
    "mac": 1,
    "sayi": 16,
    "rib": 1,
@@ -1165,7 +1165,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": -1,
-   "saniye": 325,
+   "saniye": 387,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1191,7 +1191,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 4,
-   "saniye": 408,
+   "saniye": 470,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -1216,8 +1216,8 @@
    "ad": "Wade Baldwin Iv",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 9,
-   "saniye": 428,
+   "vp": 8,
+   "saniye": 490,
    "mac": 1,
    "sayi": 9,
    "rib": 0,
@@ -1227,11 +1227,11 @@
    "tk": 0,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     4,
-    4
+    5
    ],
    "sa": [
     0,
@@ -1242,8 +1242,8 @@
    "ad": "Talen Horton-Tucker",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 11,
-   "saniye": 428,
+   "vp": 10,
+   "saniye": 490,
    "mac": 1,
    "sayi": 12,
    "rib": 1,
@@ -1253,11 +1253,11 @@
    "tk": 1,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     2,
-    2
+    3
    ],
    "sa": [
     7,
@@ -1320,11 +1320,11 @@
    "ad": "Onuralp Bitim",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 3,
-   "saniye": 487,
+   "vp": 4,
+   "saniye": 549,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 3,
    "tc": 1,
    "blk": 0,

@@ -72,7 +72,7 @@
    "fiba": "2963903",
    "canliDurum": {
     "periyot": 1,
-    "saat": "02:50",
+    "saat": "02:06",
     "uzatma": false
    }
   },
@@ -2699,7 +2699,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 3,
-   "saniye": 430,
+   "saniye": 474,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -2750,11 +2750,11 @@
    "ad": "Berkan Durmaz",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 52,
+   "vp": 1,
+   "saniye": 96,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2829,7 +2829,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": -1,
-   "saniye": 128,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2854,11 +2854,11 @@
    "ad": "Buğrahan Tuncer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": -1,
-   "saniye": 52,
+   "vp": 0,
+   "saniye": 96,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2906,8 +2906,8 @@
    "ad": "Kj Simpson",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 128,
+   "vp": -1,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2917,11 +2917,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2933,7 +2933,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 7,
-   "saniye": 430,
+   "saniye": 474,
    "mac": 1,
    "sayi": 0,
    "rib": 6,
@@ -2959,7 +2959,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 5,
-   "saniye": 430,
+   "saniye": 474,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -2985,7 +2985,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 7,
-   "saniye": 430,
+   "saniye": 474,
    "mac": 1,
    "sayi": 5,
    "rib": 3,
@@ -3011,7 +3011,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 0,
-   "saniye": 430,
+   "saniye": 474,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3114,8 +3114,8 @@
    "ad": "Georgios Papagiannis",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 3,
-   "saniye": 233,
+   "vp": 2,
+   "saniye": 277,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -3125,11 +3125,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,

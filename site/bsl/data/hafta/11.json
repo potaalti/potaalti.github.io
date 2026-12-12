@@ -44,7 +44,7 @@
    "fiba": "2963901",
    "canliDurum": {
     "periyot": 1,
-    "saat": "09:59",
+    "saat": "09:27",
     "uzatma": false
    }
   },
@@ -1372,11 +1372,11 @@
    "ad": "Malachi Flynn",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 1,
+   "vp": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1398,8 +1398,8 @@
    "ad": "Isiaha Mike",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 1,
+   "vp": -1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1413,7 +1413,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -1425,7 +1425,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 0,
-   "saniye": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1451,7 +1451,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 0,
-   "saniye": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1477,7 +1477,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 0,
-   "saniye": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1684,11 +1684,11 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 1,
+   "vp": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1711,7 +1711,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1737,7 +1737,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1763,7 +1763,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1788,8 +1788,8 @@
    "ad": "Gabe Brown",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 1,
+   "vp": -1,
+   "saniye": 33,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1799,11 +1799,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,

@@ -2027,7 +2027,7 @@
   "foto": "https://tbf.org.tr/res/b15f1d32-163e-42d2-9a53-b2da49602c90_galatasaray_0008_21.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.7,
+  "ribOrt": 3.8,
   "astOrt": 1.0
  },
  {
@@ -4905,9 +4905,9 @@
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/da0a4e53-e7c8-4c9f-98ad-4ade4e596e7e_16.webp",
   "boy": null,
-  "mevkiTahmini": null,
-  "ribOrt": 0,
-  "astOrt": 0
+  "mevkiTahmini": "on",
+  "ribOrt": 1.0,
+  "astOrt": 0.0
  },
  {
   "id": "791041",

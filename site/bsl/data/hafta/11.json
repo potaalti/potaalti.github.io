@@ -52,7 +52,7 @@
    "evSkor": "54",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "58",
+   "depSkor": "59",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963902",
@@ -2597,7 +2597,7 @@
    "vp": 20,
    "saniye": 1117,
    "mac": 1,
-   "sayi": 19,
+   "sayi": 20,
    "rib": 2,
    "ast": 2,
    "tc": 1,
@@ -2612,8 +2612,8 @@
     6
    ],
    "sa": [
-    6,
-    7
+    7,
+    9
    ]
   }
  }

@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "15",
+   "evSkor": "18",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
    "depSkor": "14",
@@ -58,7 +58,7 @@
    "fiba": "2963902",
    "canliDurum": {
     "periyot": 1,
-    "saat": "01:49",
+    "saat": "01:03",
     "uzatma": false
    }
   },

@@ -35,16 +35,16 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "73",
+   "evSkor": "76",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "52",
+   "depSkor": "53",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963901",
    "canliDurum": {
     "periyot": 3,
-    "saat": "01:46",
+    "saat": "01:26",
     "uzatma": false
    }
   },

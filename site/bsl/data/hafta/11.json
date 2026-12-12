@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "81",
+   "evSkor": "83",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
    "depSkor": "95",
@@ -852,10 +852,10 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 20,
+   "vp": 21,
    "saniye": 1728,
    "mac": 1,
-   "sayi": 25,
+   "sayi": 26,
    "rib": 3,
    "ast": 1,
    "tc": 1,
@@ -870,8 +870,8 @@
     15
    ],
    "sa": [
-    8,
-    8
+    9,
+    9
    ]
   },
   "441857": {

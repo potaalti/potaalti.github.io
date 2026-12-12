@@ -1372,11 +1372,11 @@
    "ad": "Malachi Flynn",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 8,
+   "vp": 9,
    "saniye": 832,
    "mac": 1,
    "sayi": 8,
-   "rib": 1,
+   "rib": 2,
    "ast": 4,
    "tc": 1,
    "blk": 0,
@@ -1398,7 +1398,7 @@
    "ad": "Isiaha Mike",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 12,
+   "vp": 11,
    "saniye": 881,
    "mac": 1,
    "sayi": 13,
@@ -1406,7 +1406,7 @@
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     3,
     4
@@ -1814,7 +1814,7 @@
    "ad": "Yiğitcan Saybir",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": -2,
+   "vp": -3,
    "saniye": 806,
    "mac": 1,
    "sayi": 1,
@@ -1825,11 +1825,11 @@
    "tk": 1,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     0,
-    4
+    5
    ],
    "sa": [
     1,

@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "41",
+   "evSkor": "42",
    "dep": "TOFAŞ",
    "depId": 265995,
    "depSkor": "27",
@@ -1557,7 +1557,7 @@
    "vp": 2,
    "saniye": 129,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -1572,8 +1572,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "776654": {

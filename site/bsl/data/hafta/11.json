@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "89",
+   "evSkor": "91",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
    "depSkor": "101",
@@ -904,10 +904,10 @@
    "ad": "Edon Maxhuni",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 1,
+   "vp": 3,
    "saniye": 1174,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 0,
    "ast": 4,
    "tc": 0,
@@ -922,8 +922,8 @@
     5
    ],
    "sa": [
-    2,
-    3
+    4,
+    5
    ]
   },
   "106461": {

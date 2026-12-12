@@ -44,7 +44,7 @@
    "fiba": "2963901",
    "canliDurum": {
     "periyot": 1,
-    "saat": "00:10",
+    "saat": "00:00",
     "uzatma": false
    }
   },
@@ -1425,7 +1425,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 4,
-   "saniye": 330,
+   "saniye": 340,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -1477,7 +1477,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 4,
-   "saniye": 288,
+   "saniye": 298,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1529,21 +1529,21 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 2,
-   "saniye": 316,
+   "saniye": 326,
    "mac": 1,
    "sayi": 2,
-   "rib": 0,
+   "rib": 1,
    "ast": 1,
    "tc": 0,
    "blk": 1,
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    2
+    3
    ],
    "sa": [
     2,
@@ -1606,14 +1606,14 @@
    "ad": "Furkan Haltalı",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 3,
-   "saniye": 260,
+   "vp": 4,
+   "saniye": 270,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
    "ast": 0,
    "tc": 0,
-   "blk": 1,
+   "blk": 2,
    "tk": 0,
    "uc": [
     0,
@@ -1659,7 +1659,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 2,
-   "saniye": 316,
+   "saniye": 326,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1763,7 +1763,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 4,
-   "saniye": 252,
+   "saniye": 262,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1815,7 +1815,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 316,
+   "saniye": 326,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -1841,7 +1841,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 174,
+   "saniye": 184,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1867,7 +1867,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 206,
+   "saniye": 216,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1892,8 +1892,8 @@
    "ad": "Zach Nutall",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 6,
-   "saniye": 260,
+   "vp": 5,
+   "saniye": 270,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -1907,7 +1907,7 @@
    ],
    "sah": [
     2,
-    4
+    5
    ],
    "sa": [
     0,

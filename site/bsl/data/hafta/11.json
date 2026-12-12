@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "47",
+   "evSkor": "49",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
    "depSkor": "52",
@@ -1996,12 +1996,12 @@
    "ad": "Briante Weber",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 16,
+   "vp": 17,
    "saniye": 1383,
    "mac": 1,
    "sayi": 13,
    "rib": 2,
-   "ast": 5,
+   "ast": 6,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -2126,10 +2126,10 @@
    "ad": "Muhaymin Mustafa",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 6,
+   "vp": 8,
    "saniye": 762,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 8,
    "rib": 3,
    "ast": 0,
    "tc": 0,
@@ -2140,8 +2140,8 @@
     4
    ],
    "sah": [
-    2,
-    4
+    3,
+    5
    ],
    "sa": [
     0,

@@ -30,7 +30,7 @@
    "fiba": "2963900",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:55",
+    "saat": "07:33",
     "uzatma": false
    }
   },
@@ -748,8 +748,8 @@
    "ad": "Ty Gordon",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 2,
-   "saniye": 136,
+   "vp": 1,
+   "saniye": 148,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -763,7 +763,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -775,7 +775,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": -2,
-   "saniye": 136,
+   "saniye": 148,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -801,7 +801,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 136,
+   "saniye": 148,
    "mac": 1,
    "sayi": 1,
    "rib": 0,
@@ -826,11 +826,11 @@
    "ad": "Peyton Aldridge",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 0,
-   "saniye": 136,
+   "vp": 1,
+   "saniye": 148,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -853,7 +853,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 136,
+   "saniye": 148,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1061,7 +1061,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 136,
+   "saniye": 148,
    "mac": 1,
    "sayi": 1,
    "rib": 1,
@@ -1086,8 +1086,8 @@
    "ad": "Melih Mahmutoğlu",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 0,
-   "saniye": 136,
+   "vp": -1,
+   "saniye": 148,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1101,7 +1101,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -1112,14 +1112,14 @@
    "ad": "Trent Forrest",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 4,
-   "saniye": 136,
+   "vp": 6,
+   "saniye": 148,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
+   "rib": 2,
    "ast": 1,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
@@ -1139,7 +1139,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 4,
-   "saniye": 136,
+   "saniye": 148,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -1165,10 +1165,10 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": -1,
-   "saniye": 136,
+   "saniye": 148,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1179,7 +1179,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,

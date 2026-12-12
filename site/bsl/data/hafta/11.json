@@ -38,7 +38,7 @@
    "evSkor": "55",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "36",
+   "depSkor": "38",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963901",
@@ -1762,10 +1762,10 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 5,
+   "vp": 7,
    "saniye": 545,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 8,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -1780,8 +1780,8 @@
     4
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "778398": {

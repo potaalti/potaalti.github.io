@@ -58,7 +58,7 @@
    "fiba": "2963902",
    "canliDurum": {
     "periyot": 2,
-    "saat": "05:06",
+    "saat": "04:52",
     "uzatma": false
    }
   },
@@ -2178,7 +2178,7 @@
    "ad": "Hakan Sayılı",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 2,
+   "vp": 1,
    "saniye": 197,
    "mac": 1,
    "sayi": 0,
@@ -2186,7 +2186,7 @@
    "ast": 1,
    "tc": 0,
    "blk": 1,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     0,
     0

@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "50",
+   "evSkor": "52",
    "dep": "TOFAŞ",
    "depId": 265995,
    "depSkor": "36",
@@ -1502,10 +1502,10 @@
    "ad": "Marcquise Reed",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 6,
+   "vp": 8,
    "saniye": 528,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 9,
    "rib": 0,
    "ast": 1,
    "tc": 2,
@@ -1520,8 +1520,8 @@
     4
    ],
    "sa": [
-    3,
-    4
+    5,
+    6
    ]
   },
   "776935": {

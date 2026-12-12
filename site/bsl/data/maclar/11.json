@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "22",
+   "evSkor": "24",
    "dep": "ANADOLU EFES",
    "depId": 265990,
    "depSkor": "39",
@@ -72,7 +72,7 @@
    "fiba": "2963903",
    "canliDurum": {
     "periyot": 2,
-    "saat": "00:48",
+    "saat": "00:14",
     "uzatma": false
    }
   },

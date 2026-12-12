@@ -24,7 +24,7 @@
    "evSkor": "36",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
-   "depSkor": "48",
+   "depSkor": "49",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963900",
@@ -1115,7 +1115,7 @@
    "vp": 9,
    "saniye": 401,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -1130,8 +1130,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "386832": {

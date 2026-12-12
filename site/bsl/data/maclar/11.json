@@ -46,16 +46,21 @@
   {
    "id": 346358,
    "tarih": "2026-12-12T18:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963902"
+   "fiba": "2963902",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:07",
+    "uzatma": false
+   }
   },
   {
    "id": 346355,

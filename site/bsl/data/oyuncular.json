@@ -19,25 +19,6 @@
   "astOrt": 8.2
  },
  {
-  "id": "734505",
-  "ad": "Trevion Williams",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "ABD",
-  "turk": false,
-  "aktif": true,
-  "mac": 10,
-  "vpOrt": 21.7,
-  "sayiOrt": 11.1,
-  "sureOrt": "23:09",
-  "foto": "https://tbf.org.tr/res/5ffb1128-028b-4854-ac30-a318a639f186_50.webp",
-  "boy": null,
-  "mevkiTahmini": "on",
-  "ribOrt": 10.5,
-  "astOrt": 3.4
- },
- {
   "id": "778460",
   "ad": "Brandon Taylor",
   "takim": "BURSASPOR BASKETBOL",
@@ -57,6 +38,25 @@
   "astOrt": 8.2
  },
  {
+  "id": "734505",
+  "ad": "Trevion Williams",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "ABD",
+  "turk": false,
+  "aktif": true,
+  "mac": 11,
+  "vpOrt": 21.2,
+  "sayiOrt": 10.7,
+  "sureOrt": "23:14",
+  "foto": "https://tbf.org.tr/res/5ffb1128-028b-4854-ac30-a318a639f186_50.webp",
+  "boy": null,
+  "mevkiTahmini": "on",
+  "ribOrt": 10.5,
+  "astOrt": 3.4
+ },
+ {
   "id": "778184",
   "ad": "Oscar Cluff",
   "takim": "BİOTEKNO KÖRFEZ BASKET",
@@ -72,8 +72,8 @@
   "foto": "https://tbf.org.tr/res/204506a6-4405-4c63-9d1c-b3ae7c0d14d8_22.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 9.2,
-  "astOrt": 1.2
+  "ribOrt": 8.2,
+  "astOrt": 1.1
  },
  {
   "id": "736366",
@@ -148,8 +148,8 @@
   "foto": "https://tbf.org.tr/res/481efec3-3119-41c3-be50-4138ae17f484_karyaka_0006_23.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.9,
-  "astOrt": 1.9
+  "ribOrt": 5.5,
+  "astOrt": 1.7
  },
  {
   "id": "501076",
@@ -243,8 +243,8 @@
   "foto": "https://tbf.org.tr/res/517b3e73-3d23-44f8-ae2e-ff67d1c93b96_1.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 6.2,
-  "astOrt": 2.7
+  "ribOrt": 5.6,
+  "astOrt": 2.4
  },
  {
   "id": "666871",
@@ -299,8 +299,8 @@
   "foto": "https://tbf.org.tr/res/88c58fe2-4f8c-419f-85ea-af603c3d1fc5_karyaka_0001_5.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.4,
-  "astOrt": 3.4
+  "ribOrt": 1.3,
+  "astOrt": 3.1
  },
  {
   "id": "606624",
@@ -569,25 +569,6 @@
   "astOrt": 0.6
  },
  {
-  "id": "734506",
-  "ad": "Malachi Flynn",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "TÜRKİYE",
-  "turk": true,
-  "aktif": true,
-  "mac": 9,
-  "vpOrt": 13.7,
-  "sayiOrt": 15.6,
-  "sureOrt": "24:10",
-  "foto": "https://tbf.org.tr/res/43d48548-e32d-4d21-8deb-cc28877bfdea_22.webp",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 2.5,
-  "astOrt": 3.4
- },
- {
   "id": "778080",
   "ad": "Dallas Moore",
   "takim": "ESENLER EROKSPOR",
@@ -607,6 +588,25 @@
   "astOrt": 1.3
  },
  {
+  "id": "609095",
+  "ad": "Marcquise Reed",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "ABD",
+  "turk": false,
+  "aktif": true,
+  "mac": 11,
+  "vpOrt": 13.6,
+  "sayiOrt": 14.4,
+  "sureOrt": "20:24",
+  "foto": "https://tbf.org.tr/res/7cff6471-a719-4afb-94b2-692b2868bd71_0.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 1.0,
+  "astOrt": 2.3
+ },
+ {
   "id": "573226",
   "ad": "Briante Weber",
   "takim": "KARŞIYAKA",
@@ -622,8 +622,8 @@
   "foto": "https://tbf.org.tr/res/e6611a98-fea7-4842-96a7-25e884f698a1_karyaka_0003_2.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.7,
-  "astOrt": 4.9
+  "ribOrt": 3.4,
+  "astOrt": 4.5
  },
  {
   "id": "778401",
@@ -683,6 +683,25 @@
   "astOrt": 2.4
  },
  {
+  "id": "734506",
+  "ad": "Malachi Flynn",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 10,
+  "vpOrt": 13.2,
+  "sayiOrt": 15.2,
+  "sureOrt": "24:03",
+  "foto": "https://tbf.org.tr/res/43d48548-e32d-4d21-8deb-cc28877bfdea_22.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 2.5,
+  "astOrt": 3.4
+ },
+ {
   "id": "779255",
   "ad": "Marcus Keene",
   "takim": "TRABZONSPOR",
@@ -700,25 +719,6 @@
   "mevkiTahmini": "arka",
   "ribOrt": 2.1,
   "astOrt": 5.3
- },
- {
-  "id": "609095",
-  "ad": "Marcquise Reed",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "ABD",
-  "turk": false,
-  "aktif": true,
-  "mac": 10,
-  "vpOrt": 12.8,
-  "sayiOrt": 13.6,
-  "sureOrt": "20:42",
-  "foto": "https://tbf.org.tr/res/7cff6471-a719-4afb-94b2-692b2868bd71_0.webp",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 1.0,
-  "astOrt": 2.3
  },
  {
   "id": "782949",
@@ -767,9 +767,9 @@
   "ulke": "ABD",
   "turk": false,
   "aktif": true,
-  "mac": 10,
-  "vpOrt": 12.5,
-  "sayiOrt": 9.4,
+  "mac": 11,
+  "vpOrt": 12.4,
+  "sayiOrt": 9.7,
   "sureOrt": "20:44",
   "foto": "https://tbf.org.tr/res/db21ba3a-c7a0-4ab5-b627-fb3cf03fa747_34.webp",
   "boy": null,
@@ -831,8 +831,8 @@
   "foto": "https://tbf.org.tr/res/e42e87ca-e32d-4cb2-8b4b-018fbf988fdd_0.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.8,
-  "astOrt": 4.5
+  "ribOrt": 1.6,
+  "astOrt": 4.1
  },
  {
   "id": "411597",
@@ -888,8 +888,8 @@
   "foto": "https://tbf.org.tr/res/c4efc6f2-06a3-45f2-92d9-b2f9e7e072e3_karyaka_0014_7.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.8,
-  "astOrt": 1.9
+  "ribOrt": 3.5,
+  "astOrt": 1.7
  },
  {
   "id": "250129",
@@ -966,6 +966,25 @@
   "mevkiTahmini": "arka",
   "ribOrt": 3.0,
   "astOrt": 4.3
+ },
+ {
+  "id": "778399",
+  "ad": "Shavar Reynolds Jr.",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "ABD",
+  "turk": false,
+  "aktif": true,
+  "mac": 11,
+  "vpOrt": 11.4,
+  "sayiOrt": 11.8,
+  "sureOrt": "24:47",
+  "foto": "https://tbf.org.tr/res/563685d1-787e-4940-bcef-0d8c1d203fea_33.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 2.2,
+  "astOrt": 3.5
  },
  {
   "id": "776570",
@@ -1079,7 +1098,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 2.1,
-  "astOrt": 1.8
+  "astOrt": 1.6
  },
  {
   "id": "510723",
@@ -1120,25 +1139,6 @@
   "astOrt": 0.7
  },
  {
-  "id": "384595",
-  "ad": "Mateusz Ponitka",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "POLONYA",
-  "turk": false,
-  "aktif": true,
-  "mac": 10,
-  "vpOrt": 10.5,
-  "sayiOrt": 7.6,
-  "sureOrt": "21:58",
-  "foto": "https://tbf.org.tr/res/483273b8-5d47-4464-ac32-e0b9d2808c2d_38.webp",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 3.0,
-  "astOrt": 2.4
- },
- {
   "id": "736126",
   "ad": "Jordan Loyd",
   "takim": "ANADOLU EFES",
@@ -1177,6 +1177,25 @@
   "astOrt": 3.8
  },
  {
+  "id": "790524",
+  "ad": "Chasson Randle",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "ABD",
+  "turk": false,
+  "aktif": true,
+  "mac": 2,
+  "vpOrt": 10.5,
+  "sayiOrt": 10,
+  "sureOrt": "19:14",
+  "foto": "https://tbf.org.tr/res/d7c3af9c-38ce-420d-aa4b-f6d7836f5c0c_6802.jpg",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 3.5,
+  "astOrt": 2.5
+ },
+ {
   "id": "473261",
   "ad": "Peyton Aldridge",
   "takim": "PİZZABULLS BORDO BANDIRMA",
@@ -1196,25 +1215,6 @@
   "astOrt": 1.2
  },
  {
-  "id": "778399",
-  "ad": "Shavar Reynolds Jr.",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "ABD",
-  "turk": false,
-  "aktif": true,
-  "mac": 10,
-  "vpOrt": 10.4,
-  "sayiOrt": 11.1,
-  "sureOrt": "25:03",
-  "foto": "https://tbf.org.tr/res/563685d1-787e-4940-bcef-0d8c1d203fea_33.webp",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 2.2,
-  "astOrt": 3.5
- },
- {
   "id": "778403",
   "ad": "Santi Yusta",
   "takim": "ANADOLU EFES",
@@ -1232,6 +1232,44 @@
   "mevkiTahmini": "arka",
   "ribOrt": 1.4,
   "astOrt": 1.6
+ },
+ {
+  "id": "384595",
+  "ad": "Mateusz Ponitka",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "POLONYA",
+  "turk": false,
+  "aktif": true,
+  "mac": 11,
+  "vpOrt": 10.3,
+  "sayiOrt": 7.1,
+  "sureOrt": "21:46",
+  "foto": "https://tbf.org.tr/res/483273b8-5d47-4464-ac32-e0b9d2808c2d_38.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 3.0,
+  "astOrt": 2.4
+ },
+ {
+  "id": "485299",
+  "ad": "Terrell Carter II",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "ABD",
+  "turk": false,
+  "aktif": true,
+  "mac": 11,
+  "vpOrt": 10.3,
+  "sayiOrt": 7,
+  "sureOrt": "17:34",
+  "foto": "https://tbf.org.tr/res/8110f8d4-72d6-4c17-8a8e-a95e98dfc342_5.webp",
+  "boy": null,
+  "mevkiTahmini": "on",
+  "ribOrt": 3.5,
+  "astOrt": 1.2
  },
  {
   "id": "346709",
@@ -1375,10 +1413,10 @@
   "ulke": "FRANSA",
   "turk": false,
   "aktif": true,
-  "mac": 9,
-  "vpOrt": 10.1,
+  "mac": 10,
+  "vpOrt": 10,
   "sayiOrt": 9.4,
-  "sureOrt": "19:12",
+  "sureOrt": "18:53",
   "foto": "https://tbf.org.tr/res/3c80347a-4d7b-45e3-92a4-dd1eba4c1577_7.webp",
   "boy": null,
   "mevkiTahmini": "arka",
@@ -1403,25 +1441,6 @@
   "mevkiTahmini": "on",
   "ribOrt": 4.6,
   "astOrt": 0.8
- },
- {
-  "id": "196413",
-  "ad": "Yiğitcan Saybir",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "TÜRKİYE",
-  "turk": true,
-  "aktif": true,
-  "mac": 5,
-  "vpOrt": 10,
-  "sayiOrt": 12.2,
-  "sureOrt": "25:26",
-  "foto": "https://tbf.org.tr/res/2fe9bd94-819b-4267-931a-eb23274fbc9e_3.webp",
-  "boy": 201,
-  "mevkiTahmini": "on",
-  "ribOrt": 3.8,
-  "astOrt": 0.7
  },
  {
   "id": "779277",
@@ -1481,25 +1500,6 @@
   "astOrt": 3.2
  },
  {
-  "id": "131296",
-  "ad": "Kenan Sipahi",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "TÜRKİYE",
-  "turk": true,
-  "aktif": true,
-  "mac": 10,
-  "vpOrt": 9.8,
-  "sayiOrt": 7.9,
-  "sureOrt": "18:45",
-  "foto": "https://tbf.org.tr/res/55abc303-1723-443d-bb2e-87c95015e6b7_55.webp",
-  "boy": 198,
-  "mevkiTahmini": "arka",
-  "ribOrt": 1.9,
-  "astOrt": 3.9
- },
- {
   "id": "473256",
   "ad": "Emanuel Terry",
   "takim": "TRABZONSPOR",
@@ -1519,42 +1519,23 @@
   "astOrt": 0.4
  },
  {
-  "id": "736069",
-  "ad": "Tre'shawn Thurman",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "ABD",
-  "turk": false,
+  "id": "131296",
+  "ad": "Kenan Sipahi",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "TÜRKİYE",
+  "turk": true,
   "aktif": true,
-  "mac": 9,
-  "vpOrt": 9.7,
-  "sayiOrt": 8.6,
-  "sureOrt": "20:03",
-  "foto": "https://tbf.org.tr/res/de00a3c8-45bc-4bfe-850e-cfb5572dedb0_15.webp",
-  "boy": null,
-  "mevkiTahmini": "on",
-  "ribOrt": 4.1,
-  "astOrt": 1.2
- },
- {
-  "id": "485299",
-  "ad": "Terrell Carter II",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "ABD",
-  "turk": false,
-  "aktif": true,
-  "mac": 10,
+  "mac": 11,
   "vpOrt": 9.6,
-  "sayiOrt": 6.6,
-  "sureOrt": "16:51",
-  "foto": "https://tbf.org.tr/res/8110f8d4-72d6-4c17-8a8e-a95e98dfc342_5.webp",
-  "boy": null,
-  "mevkiTahmini": "on",
-  "ribOrt": 3.5,
-  "astOrt": 1.2
+  "sayiOrt": 7.4,
+  "sureOrt": "18:45",
+  "foto": "https://tbf.org.tr/res/55abc303-1723-443d-bb2e-87c95015e6b7_55.webp",
+  "boy": 198,
+  "mevkiTahmini": "arka",
+  "ribOrt": 1.9,
+  "astOrt": 3.9
  },
  {
   "id": "128768",
@@ -1652,23 +1633,23 @@
   "astOrt": 1.4
  },
  {
-  "id": "778398",
-  "ad": "Gabe Brown",
+  "id": "736069",
+  "ad": "Tre'shawn Thurman",
   "takim": "TOFAŞ",
   "takimId": 265995,
   "takimKod": "TOF",
   "ulke": "ABD",
   "turk": false,
   "aktif": true,
-  "mac": 8,
+  "mac": 10,
   "vpOrt": 9.4,
-  "sayiOrt": 9.1,
-  "sureOrt": "21:47",
-  "foto": "https://tbf.org.tr/res/5e90181f-aab4-462b-a016-d9cf02252d33_44.webp",
+  "sayiOrt": 8.1,
+  "sureOrt": "19:35",
+  "foto": "https://tbf.org.tr/res/de00a3c8-45bc-4bfe-850e-cfb5572dedb0_15.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.6,
-  "astOrt": 0.6
+  "ribOrt": 4.1,
+  "astOrt": 1.2
  },
  {
   "id": "777679",
@@ -1804,6 +1785,25 @@
   "astOrt": 2.2
  },
  {
+  "id": "227173",
+  "ad": "Sadık Kabaca",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 11,
+  "vpOrt": 9,
+  "sayiOrt": 7.3,
+  "sureOrt": "20:16",
+  "foto": "https://tbf.org.tr/res/1ca20802-51d4-422b-81b8-746fc5c65b13_6.webp",
+  "boy": null,
+  "mevkiTahmini": "on",
+  "ribOrt": 3.5,
+  "astOrt": 1.8
+ },
+ {
   "id": "410874",
   "ad": "Markel Starks",
   "takim": "KARŞIYAKA",
@@ -1876,8 +1876,8 @@
   "foto": "https://tbf.org.tr/res/96dced89-cfdb-4590-9feb-2c546b4ddb25_karyaka_0007_19.webp",
   "boy": 196,
   "mevkiTahmini": "on",
-  "ribOrt": 3.9,
-  "astOrt": 1.5
+  "ribOrt": 3.5,
+  "astOrt": 1.4
  },
  {
   "id": "370740",
@@ -1936,23 +1936,23 @@
   "astOrt": 4.0
  },
  {
-  "id": "227173",
-  "ad": "Sadık Kabaca",
+  "id": "778398",
+  "ad": "Gabe Brown",
   "takim": "TOFAŞ",
   "takimId": 265995,
   "takimKod": "TOF",
-  "ulke": "TÜRKİYE",
-  "turk": true,
+  "ulke": "ABD",
+  "turk": false,
   "aktif": true,
-  "mac": 10,
+  "mac": 9,
   "vpOrt": 8.7,
-  "sayiOrt": 6.8,
-  "sureOrt": "20:06",
-  "foto": "https://tbf.org.tr/res/1ca20802-51d4-422b-81b8-746fc5c65b13_6.webp",
+  "sayiOrt": 8.7,
+  "sureOrt": "21:55",
+  "foto": "https://tbf.org.tr/res/5e90181f-aab4-462b-a016-d9cf02252d33_44.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.5,
-  "astOrt": 1.8
+  "ribOrt": 2.6,
+  "astOrt": 0.6
  },
  {
   "id": "163489",
@@ -2145,6 +2145,25 @@
   "astOrt": 3.8
  },
  {
+  "id": "196413",
+  "ad": "Yiğitcan Saybir",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 6,
+  "vpOrt": 8,
+  "sayiOrt": 10.7,
+  "sureOrt": "24:05",
+  "foto": "https://tbf.org.tr/res/2fe9bd94-819b-4267-931a-eb23274fbc9e_3.webp",
+  "boy": 201,
+  "mevkiTahmini": "on",
+  "ribOrt": 3.8,
+  "astOrt": 0.7
+ },
+ {
   "id": "736260",
   "ad": "Micheal Moore",
   "takim": "BURSASPOR BASKETBOL",
@@ -2181,25 +2200,6 @@
   "mevkiTahmini": "on",
   "ribOrt": 4.0,
   "astOrt": 0.2
- },
- {
-  "id": "508900",
-  "ad": "Jamuni McNeace",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "ABD",
-  "turk": false,
-  "aktif": true,
-  "mac": 9,
-  "vpOrt": 7.6,
-  "sayiOrt": 4.2,
-  "sureOrt": "15:21",
-  "foto": "https://tbf.org.tr/res/e3039a3a-d86e-4753-aca7-9280b49b4115_8.webp",
-  "boy": null,
-  "mevkiTahmini": "on",
-  "ribOrt": 4.4,
-  "astOrt": 0.3
  },
  {
   "id": "736340",
@@ -2278,6 +2278,25 @@
   "astOrt": 0.4
  },
  {
+  "id": "776935",
+  "ad": "Aleksa Avramovic",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "SIRBİSTAN",
+  "turk": false,
+  "aktif": true,
+  "mac": 10,
+  "vpOrt": 7.3,
+  "sayiOrt": 9.1,
+  "sureOrt": "18:45",
+  "foto": "https://tbf.org.tr/res/2d7ae16f-55bf-496c-b17c-d74a7f9acfaf_4.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 1.1,
+  "astOrt": 2.5
+ },
+ {
   "id": "667498",
   "ad": "James Webb III",
   "takim": "ESENLER EROKSPOR",
@@ -2354,23 +2373,23 @@
   "astOrt": 5.2
  },
  {
-  "id": "283725",
-  "ad": "Furkan Haltalı",
+  "id": "776656",
+  "ad": "Isiaha Mike",
   "takim": "BAHÇEŞEHİR KOLEJİ",
   "takimId": 265991,
   "takimKod": "BSK",
-  "ulke": "TÜRKİYE",
-  "turk": true,
+  "ulke": "KANADA",
+  "turk": false,
   "aktif": true,
-  "mac": 9,
-  "vpOrt": 7.1,
-  "sayiOrt": 4.1,
-  "sureOrt": "13:30",
-  "foto": "https://tbf.org.tr/res/0ac590d6-8099-4836-884e-2e2422b63087_14.webp",
+  "mac": 6,
+  "vpOrt": 7.2,
+  "sayiOrt": 6.8,
+  "sureOrt": "21:00",
+  "foto": "https://tbf.org.tr/res/9915e54f-281b-447c-8f1a-fe1a6ee72017_24.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.1,
-  "astOrt": 0.6
+  "ribOrt": 2.8,
+  "astOrt": 0.7
  },
  {
   "id": "122136",
@@ -2409,6 +2428,25 @@
   "mevkiTahmini": "on",
   "ribOrt": 2.5,
   "astOrt": 0.9
+ },
+ {
+  "id": "283725",
+  "ad": "Furkan Haltalı",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 10,
+  "vpOrt": 7,
+  "sayiOrt": 3.9,
+  "sureOrt": "13:45",
+  "foto": "https://tbf.org.tr/res/0ac590d6-8099-4836-884e-2e2422b63087_14.webp",
+  "boy": null,
+  "mevkiTahmini": "on",
+  "ribOrt": 4.1,
+  "astOrt": 0.6
  },
  {
   "id": "735336",
@@ -2485,23 +2523,23 @@
   "astOrt": 0.9
  },
  {
-  "id": "776935",
-  "ad": "Aleksa Avramovic",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "SIRBİSTAN",
+  "id": "508900",
+  "ad": "Jamuni McNeace",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "ABD",
   "turk": false,
   "aktif": true,
-  "mac": 9,
-  "vpOrt": 6.9,
-  "sayiOrt": 8.8,
-  "sureOrt": "18:57",
-  "foto": "https://tbf.org.tr/res/2d7ae16f-55bf-496c-b17c-d74a7f9acfaf_4.webp",
+  "mac": 10,
+  "vpOrt": 6.8,
+  "sayiOrt": 3.8,
+  "sureOrt": "14:10",
+  "foto": "https://tbf.org.tr/res/e3039a3a-d86e-4753-aca7-9280b49b4115_8.webp",
   "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 1.1,
-  "astOrt": 2.5
+  "mevkiTahmini": "on",
+  "ribOrt": 4.4,
+  "astOrt": 0.3
  },
  {
   "id": "502519",
@@ -2750,25 +2788,6 @@
   "astOrt": 1.4
  },
  {
-  "id": "776656",
-  "ad": "Isiaha Mike",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "KANADA",
-  "turk": false,
-  "aktif": true,
-  "mac": 5,
-  "vpOrt": 6.2,
-  "sayiOrt": 5.6,
-  "sureOrt": "20:30",
-  "foto": "https://tbf.org.tr/res/9915e54f-281b-447c-8f1a-fe1a6ee72017_24.webp",
-  "boy": null,
-  "mevkiTahmini": "on",
-  "ribOrt": 2.8,
-  "astOrt": 0.7
- },
- {
   "id": "667625",
   "ad": "Damien Jefferson",
   "takim": "PİZZABULLS BORDO BANDIRMA",
@@ -2786,6 +2805,25 @@
   "mevkiTahmini": "on",
   "ribOrt": 3.2,
   "astOrt": 0.9
+ },
+ {
+  "id": "778402",
+  "ad": "Zach Nutall",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "ABD",
+  "turk": false,
+  "aktif": true,
+  "mac": 9,
+  "vpOrt": 6,
+  "sayiOrt": 9,
+  "sureOrt": "22:07",
+  "foto": "https://tbf.org.tr/res/92e7c751-7d4b-453c-aae8-eb77491cbd92_10.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 2.2,
+  "astOrt": 1.8
  },
  {
   "id": "780954",
@@ -2824,25 +2862,6 @@
   "mevkiTahmini": "arka",
   "ribOrt": 1.8,
   "astOrt": 2.1
- },
- {
-  "id": "358272",
-  "ad": "İsmet Akpınar",
-  "takim": "BAHÇEŞEHİR KOLEJİ",
-  "takimId": 265991,
-  "takimKod": "BSK",
-  "ulke": "TÜRKİYE",
-  "turk": true,
-  "aktif": true,
-  "mac": 8,
-  "vpOrt": 5.9,
-  "sayiOrt": 6.8,
-  "sureOrt": "11:08",
-  "foto": "https://tbf.org.tr/res/5104f207-6d47-42c9-8200-e7a0c72ab6be_5.webp",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 0.6,
-  "astOrt": 0.4
  },
  {
   "id": "54128",
@@ -2978,6 +2997,25 @@
   "astOrt": 0.5
  },
  {
+  "id": "389934",
+  "ad": "Efe Postel",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 11,
+  "vpOrt": 5.4,
+  "sayiOrt": 5,
+  "sureOrt": "16:51",
+  "foto": "https://tbf.org.tr/res/3232e0dc-2db4-4400-8875-29ab7e66bf10_22.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 1.4,
+  "astOrt": 1.3
+ },
+ {
   "id": "277894",
   "ad": "Göktuğ Baş",
   "takim": "TÜRK TELEKOM",
@@ -2995,6 +3033,25 @@
   "mevkiTahmini": "arka",
   "ribOrt": 1.7,
   "astOrt": 1.3
+ },
+ {
+  "id": "358272",
+  "ad": "İsmet Akpınar",
+  "takim": "BAHÇEŞEHİR KOLEJİ",
+  "takimId": 265991,
+  "takimKod": "BSK",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 9,
+  "vpOrt": 5.4,
+  "sayiOrt": 6.4,
+  "sureOrt": "10:19",
+  "foto": "https://tbf.org.tr/res/5104f207-6d47-42c9-8200-e7a0c72ab6be_5.webp",
+  "boy": null,
+  "mevkiTahmini": "arka",
+  "ribOrt": 0.6,
+  "astOrt": 0.4
  },
  {
   "id": "778726",
@@ -3091,25 +3148,6 @@
   "astOrt": 0.0
  },
  {
-  "id": "389934",
-  "ad": "Efe Postel",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "TÜRKİYE",
-  "turk": true,
-  "aktif": true,
-  "mac": 10,
-  "vpOrt": 4.9,
-  "sayiOrt": 4.7,
-  "sureOrt": "16:16",
-  "foto": "https://tbf.org.tr/res/3232e0dc-2db4-4400-8875-29ab7e66bf10_22.webp",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 1.4,
-  "astOrt": 1.3
- },
- {
   "id": "192987",
   "ad": "Rıdvan Öncel",
   "takim": "TRABZONSPOR",
@@ -3126,25 +3164,6 @@
   "boy": 191,
   "mevkiTahmini": "arka",
   "ribOrt": 1.1,
-  "astOrt": 1.8
- },
- {
-  "id": "778402",
-  "ad": "Zach Nutall",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "ABD",
-  "turk": false,
-  "aktif": true,
-  "mac": 8,
-  "vpOrt": 4.8,
-  "sayiOrt": 8,
-  "sureOrt": "22:20",
-  "foto": "https://tbf.org.tr/res/92e7c751-7d4b-453c-aae8-eb77491cbd92_10.webp",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 2.2,
   "astOrt": 1.8
  },
  {
@@ -3447,8 +3466,8 @@
   "foto": "https://tbf.org.tr/res/6eaff3ef-52d7-4169-a194-217792595e52_10.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.3,
-  "astOrt": 0.7
+  "ribOrt": 1.2,
+  "astOrt": 0.6
  },
  {
   "id": "281408",
@@ -3506,25 +3525,6 @@
   "mevkiTahmini": "arka",
   "ribOrt": 0.8,
   "astOrt": 0.7
- },
- {
-  "id": "790524",
-  "ad": "Chasson Randle",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "ABD",
-  "turk": false,
-  "aktif": true,
-  "mac": 1,
-  "vpOrt": 3,
-  "sayiOrt": 6,
-  "sureOrt": "16:27",
-  "foto": "https://tbf.org.tr/res/d7c3af9c-38ce-420d-aa4b-f6d7836f5c0c_6802.jpg",
-  "boy": null,
-  "mevkiTahmini": "arka",
-  "ribOrt": 3.5,
-  "astOrt": 2.5
  },
  {
   "id": "452216",
@@ -3849,25 +3849,6 @@
   "astOrt": 0.2
  },
  {
-  "id": "197570",
-  "ad": "Leon Apaydın",
-  "takim": "TOFAŞ",
-  "takimId": 265995,
-  "takimKod": "TOF",
-  "ulke": "TÜRKİYE",
-  "turk": true,
-  "aktif": true,
-  "mac": 9,
-  "vpOrt": 1.4,
-  "sayiOrt": 1.6,
-  "sureOrt": "08:42",
-  "foto": "https://tbf.org.tr/res/04842383-53f6-4e05-8df8-c52d1543ad71_55.webp",
-  "boy": 194,
-  "mevkiTahmini": "on",
-  "ribOrt": 0.7,
-  "astOrt": 0.1
- },
- {
   "id": "284983",
   "ad": "Ozan Yılmaz",
   "takim": "ALİAĞA PETKİM SPOR",
@@ -3885,6 +3866,25 @@
   "mevkiTahmini": "arka",
   "ribOrt": 0.6,
   "astOrt": 0.4
+ },
+ {
+  "id": "197570",
+  "ad": "Leon Apaydın",
+  "takim": "TOFAŞ",
+  "takimId": 265995,
+  "takimKod": "TOF",
+  "ulke": "TÜRKİYE",
+  "turk": true,
+  "aktif": true,
+  "mac": 10,
+  "vpOrt": 1.3,
+  "sayiOrt": 1.4,
+  "sureOrt": "08:30",
+  "foto": "https://tbf.org.tr/res/04842383-53f6-4e05-8df8-c52d1543ad71_55.webp",
+  "boy": 194,
+  "mevkiTahmini": "on",
+  "ribOrt": 0.7,
+  "astOrt": 0.1
  },
  {
   "id": "781757",

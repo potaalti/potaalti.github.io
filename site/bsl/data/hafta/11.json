@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "48",
+   "evSkor": "50",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "71",
+   "depSkor": "73",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963903",
    "canliDurum": {
     "periyot": 4,
-    "saat": "05:20",
+    "saat": "04:31",
     "uzatma": false
    }
   },
@@ -2621,7 +2621,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": -2,
-   "saniye": 1221,
+   "saniye": 1292,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -2646,11 +2646,11 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 5,
-   "saniye": 1226,
+   "vp": 8,
+   "saniye": 1297,
    "mac": 1,
-   "sayi": 9,
-   "rib": 1,
+   "sayi": 11,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2660,8 +2660,8 @@
     2
    ],
    "sah": [
-    3,
-    7
+    4,
+    8
    ],
    "sa": [
     3,
@@ -2672,8 +2672,8 @@
    "ad": "Aleksej Nikolic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 2,
-   "saniye": 1033,
+   "vp": 1,
+   "saniye": 1104,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -2687,7 +2687,7 @@
    ],
    "sah": [
     1,
-    3
+    4
    ],
    "sa": [
     0,
@@ -2699,7 +2699,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 13,
-   "saniye": 1711,
+   "saniye": 1782,
    "mac": 1,
    "sayi": 8,
    "rib": 5,
@@ -2881,7 +2881,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 2,
-   "saniye": 707,
+   "saniye": 778,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -2985,7 +2985,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 22,
-   "saniye": 1421,
+   "saniye": 1492,
    "mac": 1,
    "sayi": 17,
    "rib": 8,
@@ -3010,10 +3010,10 @@
    "ad": "Cameron Payne",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 17,
-   "saniye": 1557,
+   "vp": 18,
+   "saniye": 1628,
    "mac": 1,
-   "sayi": 18,
+   "sayi": 20,
    "rib": 0,
    "ast": 7,
    "tc": 0,
@@ -3021,11 +3021,11 @@
    "tk": 3,
    "uc": [
     2,
-    4
+    5
    ],
    "sah": [
-    7,
-    12
+    8,
+    14
    ],
    "sa": [
     2,
@@ -3063,7 +3063,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 9,
-   "saniye": 1197,
+   "saniye": 1268,
    "mac": 1,
    "sayi": 5,
    "rib": 5,
@@ -3192,14 +3192,14 @@
    "ad": "Matthew Strazel",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 6,
-   "saniye": 1075,
+   "vp": 8,
+   "saniye": 1146,
    "mac": 1,
    "sayi": 9,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 1,
-   "blk": 0,
+   "blk": 1,
    "tk": 4,
    "uc": [
     1,
@@ -3219,7 +3219,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 8,
-   "saniye": 1161,
+   "saniye": 1232,
    "mac": 1,
    "sayi": 5,
    "rib": 7,

@@ -805,13 +805,15 @@ export async function teklifKabul(id) {
   await F.updateDoc(yol('teklifler', id), { durum: 'onay', yanitZamani: simdi() });
 }
 
-export async function takasReddet(id) {
-  await F.updateDoc(yol('teklifler', id), { durum: 'yonetici-red', onayZamani: simdi() });
+// kim: { uid, takim } — onaylayan/reddeden yönetici (kullanıcı 2026-12-12: yönetici yetkisi birden çok kişide, kimin onayladığı görünsün)
+const onaylayan = kim => (kim?.uid ? { onaylayan: kim.uid, onaylayanTakim: kim.takim ?? null } : {});
+export async function takasReddet(id, kim) {
+  await F.updateDoc(yol('teklifler', id), { durum: 'yonetici-red', onayZamani: simdi(), ...onaylayan(kim) });
 }
 
 // Yönetici onayı: iki takımın kadrosu ve oyuncuların takımı tek işlemde değişir.
 // kontrol(verenYeni, alanYeni) kural ihlali varsa hata mesajı döndürür (ör. Türk oyuncu kalmıyor).
-export async function takasOnayla(id, hafta, kontrol) {
+export async function takasOnayla(id, hafta, kontrol, kim) {
   return F.runTransaction(db, async tx => {
     const tRef = yol('teklifler', id);
     const t = (await tx.get(tRef)).data();
@@ -834,8 +836,8 @@ export async function takasOnayla(id, hafta, kontrol) {
       const yeniTakim = t.verilen.includes(pid) ? t.alan : t.veren;
       tx.set(yol('alinan', pid), { ...eski, takim: yeniTakim, teklif: id });
     }
-    tx.update(tRef, { durum: 'kabul', onayZamani: simdi() });
-    hareket(tx, { tur: 'takas', takim: t.alan, veren: t.veren, verilen: t.verilen, alinan: t.alinan, teklif: id, hafta });
+    tx.update(tRef, { durum: 'kabul', onayZamani: simdi(), ...onaylayan(kim) });
+    hareket(tx, { tur: 'takas', takim: t.alan, veren: t.veren, verilen: t.verilen, alinan: t.alinan, teklif: id, hafta, ...onaylayan(kim) });
   });
 }
 

@@ -2553,6 +2553,8 @@ function rolu(tid, pid) {
   return S.kadrolar[tid]?.as.includes(pid) ? 'As' : 'Yedek';
 }
 
+// Takası onaylayan/reddeden yönetici (2026-12-12'den sonraki takaslarda kayıtlı)
+const onaylayanAdi = tid => (tid === 'admin' ? 'Yönetici' : `${takimAdi(tid)} menajeri`);
 function teklifKarti(t, butonlar = '') {
   const durumlar = { bekliyor: 'Bekliyor', onay: 'Yönetici onayı bekleniyor', kabul: 'Tamamlandı', red: 'Reddedildi', iptal: 'İptal edildi', 'yonetici-red': 'Yönetici reddetti' };
   const acik = ['bekliyor', 'onay'].includes(t.durum);
@@ -2565,6 +2567,7 @@ function teklifKarti(t, butonlar = '') {
       <div><b>${esc(takimAdi(t.alan))}</b> verir:<br>${t.alinan.map(p => `${oyuncuAdi(p, { link: true })}${acik ? ` <span class="soluk kucuk">(${rolu(t.alan, p)})</span>` : ''}`).join('<br>')}</div>
     </div>
     ${t.not ? `<p class="kucuk" style="margin:6px 0 0">“${esc(t.not)}”</p>` : ''}
+    ${t.onaylayanTakim && ['kabul', 'yonetici-red'].includes(t.durum) ? `<p class="kucuk soluk" style="margin:6px 0 0">${t.durum === 'kabul' ? 'Onaylayan' : 'Reddeden'}: ${esc(onaylayanAdi(t.onaylayanTakim))}${t.onayZamani ? ` · ${tarih(t.onayZamani)}` : ''}</p>` : ''}
     ${sorun ? `<div class="hata-kutu kucuk">${esc(sorun)}</div>` : ''}
     ${butonlar ? `<div class="satir" style="margin-top:8px">${butonlar}</div>` : ''}
   </div>`;
@@ -2639,7 +2642,7 @@ function hareketSatiri(h) {
   if (h.tur === 'zorunlu') metin = `<b>${esc(takimAdi(h.takim))}</b> lisansı düşen ${ad(h.birakilan)} yerine ${ad(h.alinan)} aldı (zorunlu değişiklik).`;
   else if (h.tur === 'serbest') metin = `<b>${esc(takimAdi(h.takim))}</b> serbest oyuncu aldı: ${ad(h.alinan)} · Bıraktı: ${ad(h.birakilan)}`;
   else if (h.tur === 'degisiklik') metin = `<b>${esc(takimAdi(h.takim))}</b> As–Yedek değişikliği: As'a geçen ${ad(h.asaGecen)} · Yedeğe geçen ${ad(h.yedegeGecen)}`;
-  else if (h.tur === 'takas') metin = `<b>${esc(takimAdi(h.veren))}</b> ⇄ <b>${esc(takimAdi(h.takim))}</b> takası (yönetici onayladı): ${h.verilen.map(ad).join(', ')} ⇄ ${h.alinan.map(ad).join(', ')}`;
+  else if (h.tur === 'takas') metin = `<b>${esc(takimAdi(h.veren))}</b> ⇄ <b>${esc(takimAdi(h.takim))}</b> takası (${esc(h.onaylayanTakim ? onaylayanAdi(h.onaylayanTakim) : 'yönetici')} onayladı): ${h.verilen.map(ad).join(', ')} ⇄ ${h.alinan.map(ad).join(', ')}`;
   else if (h.tur === 'talep') metin = `<b>${esc(takimAdi(h.takim))}</b> talep kurasını kazandı: ${ad(h.alinan)} · Bıraktı: ${ad(h.birakilan)}
     <div class="kucuk soluk">Talip olanlar (${h.talipler.length}): ${h.talipler.map(t => esc(takimAdi(t))).join(', ')}</div>`;
   else if (h.tur === 'talep-yok') metin = `${ad(h.alinan)} için talep eden takımların hiçbiri o an kurala uymadığı için oyuncu boştakilere düştü.`;
@@ -3748,12 +3751,12 @@ async function eylem(is, id, el) {
       const t = S.teklifler[id];
       const h = etkinHafta();
       if (!confirm(`${takimAdi(t.veren)} ⇄ ${takimAdi(t.alan)} takasını onaylıyor musun? ${hf(h)}. haftadan itibaren geçerli olacak.`)) return;
-      await D.takasOnayla(id, h, (v, a) => takasSorunu(t.veren, t.alan, v, a));
+      await D.takasOnayla(id, h, (v, a) => takasSorunu(t.veren, t.alan, v, a), { uid: S.uid, takim: S.ben });
       return bildir('Takas onaylandı, oyuncular yer değiştirdi');
     }
     case 'takas-reddet': {
       if (!confirm('Takası reddediyor musun? Oyuncular yer değiştirmeyecek.')) return;
-      await D.takasReddet(id);
+      await D.takasReddet(id, { uid: S.uid, takim: S.ben });
       return bildir('Takas reddedildi');
     }
     case 'istek': {

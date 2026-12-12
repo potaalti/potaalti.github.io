@@ -49,16 +49,16 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "1",
+   "evSkor": "2",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "1",
+   "depSkor": "4",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963902",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:56",
+    "saat": "07:00",
     "uzatma": false
    }
   },
@@ -1997,7 +1997,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 124,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2022,8 +2022,8 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 0,
-   "saniye": 124,
+   "vp": -1,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2033,11 +2033,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2049,7 +2049,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": -1,
-   "saniye": 124,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2075,9 +2075,9 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 124,
+   "saniye": 203,
    "mac": 1,
-   "sayi": 1,
+   "sayi": 2,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -2089,11 +2089,11 @@
    ],
    "sah": [
     0,
-    2
+    3
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "609083": {
@@ -2101,7 +2101,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 124,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2308,22 +2308,22 @@
    "ad": "Boo Buie",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 0,
-   "saniye": 124,
+   "vp": 3,
+   "saniye": 203,
    "mac": 1,
-   "sayi": 1,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    1
+    1,
+    2
    ],
    "sa": [
     1,
@@ -2334,12 +2334,12 @@
    "ad": "Johnny Davis",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 1,
-   "saniye": 124,
+   "vp": 2,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -2360,11 +2360,11 @@
    "ad": "Berk Can Akın",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": -1,
-   "saniye": 124,
+   "vp": 0,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2387,7 +2387,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 1,
-   "saniye": 124,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -2413,7 +2413,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 0,
-   "saniye": 124,
+   "saniye": 203,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

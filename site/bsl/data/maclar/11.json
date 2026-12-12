@@ -49,16 +49,16 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "25",
+   "evSkor": "27",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "31",
+   "depSkor": "33",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963902",
    "canliDurum": {
     "periyot": 2,
-    "saat": "01:42",
+    "saat": "01:28",
     "uzatma": false
    }
   },

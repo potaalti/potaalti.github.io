@@ -18,7 +18,7 @@
   {
    "id": 346361,
    "tarih": "2026-12-12T13:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
    "evSkor": "91",
@@ -27,12 +27,7 @@
    "depSkor": "101",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963900",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963900"
   },
   {
    "id": 346354,
@@ -1213,7 +1208,7 @@
    ]
   },
   "667814": {
-   "ad": "Wade Baldwin Iv",
+   "ad": "Wade Baldwin IV",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 12,

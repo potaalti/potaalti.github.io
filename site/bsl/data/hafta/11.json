@@ -49,16 +49,16 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "7",
+   "evSkor": "10",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "8",
+   "depSkor": "12",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963902",
    "canliDurum": {
     "periyot": 1,
-    "saat": "04:56",
+    "saat": "04:00",
     "uzatma": false
    }
   },
@@ -1996,12 +1996,12 @@
    "ad": "Briante Weber",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 1,
-   "saniye": 310,
+   "vp": 2,
+   "saniye": 359,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -2023,7 +2023,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": -1,
-   "saniye": 310,
+   "saniye": 359,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2049,7 +2049,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 3,
-   "saniye": 310,
+   "saniye": 359,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -2074,22 +2074,22 @@
    "ad": "Yavuz Gültekin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 1,
-   "saniye": 310,
+   "vp": 4,
+   "saniye": 359,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    1
+    1,
+    2
    ],
    "sah": [
-    0,
-    3
+    1,
+    4
    ],
    "sa": [
     2,
@@ -2101,7 +2101,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 310,
+   "saniye": 359,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2309,7 +2309,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 3,
-   "saniye": 310,
+   "saniye": 359,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -2335,7 +2335,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 5,
-   "saniye": 310,
+   "saniye": 359,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -2386,10 +2386,10 @@
    "ad": "Matt Mitchell",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 1,
-   "saniye": 310,
+   "vp": 3,
+   "saniye": 359,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 2,
    "ast": 0,
    "tc": 0,
@@ -2400,8 +2400,8 @@
     0
    ],
    "sah": [
-    0,
-    1
+    1,
+    2
    ],
    "sa": [
     0,
@@ -2412,8 +2412,8 @@
    "ad": "Oscar Cluff",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 2,
-   "saniye": 310,
+   "vp": 1,
+   "saniye": 359,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2423,11 +2423,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -2516,11 +2516,11 @@
    "ad": "Altan Çamoğlu",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 0,
-   "saniye": 50,
+   "vp": 3,
+   "saniye": 99,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
+   "sayi": 2,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2530,8 +2530,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,

@@ -38,7 +38,7 @@
    "evSkor": "86",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "62",
+   "depSkor": "63",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963901",
@@ -1684,10 +1684,10 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 8,
+   "vp": 9,
    "saniye": 1094,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 1,
    "ast": 1,
    "tc": 0,
@@ -1702,8 +1702,8 @@
     4
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "736069": {

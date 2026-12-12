@@ -1,0 +1,20 @@
+{
+ "zaman": "2026-12-12T11:29:08.600Z",
+ "dosya": "2026-12-12T11-29.json",
+ "ozet": "74dc4b4bb1093cf9d65f2131155a73a48e634f36109a731bf268194a37bd8543",
+ "sayilar": {
+  "alinan": 128,
+  "bekleme": 135,
+  "hareketler": 56,
+  "istekler": 13,
+  "kadrolar": 16,
+  "lig": 5,
+  "oyuncular": 257,
+  "saat": 108,
+  "sayac": 14,
+  "secimler": 128,
+  "takimlar": 16,
+  "teklifler": 17,
+  "uyeler": 17
+ }
+}

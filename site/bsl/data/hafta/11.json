@@ -38,7 +38,7 @@
    "evSkor": "89",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "66",
+   "depSkor": "67",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963901",
@@ -1684,10 +1684,10 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 11,
+   "vp": 12,
    "saniye": 1147,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 2,
    "ast": 2,
    "tc": 0,
@@ -1702,8 +1702,8 @@
     4
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "736069": {
@@ -1762,12 +1762,12 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 18,
+   "vp": 19,
    "saniye": 1194,
    "mac": 1,
    "sayi": 16,
    "rib": 0,
-   "ast": 3,
+   "ast": 4,
    "tc": 3,
    "blk": 1,
    "tk": 2,

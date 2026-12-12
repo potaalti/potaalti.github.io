@@ -1814,7 +1814,7 @@
    "ad": "Yiğitcan Saybir",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
+   "vp": -1,
    "saniye": 339,
    "mac": 1,
    "sayi": 0,
@@ -1833,7 +1833,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   },
   "227173": {

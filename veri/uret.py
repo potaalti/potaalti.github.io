@@ -585,6 +585,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
     tist_yol = CIKTI / lig / "takim-istatistik.json"
     tist = json.loads(tist_yol.read_text(encoding="utf-8")) if tist_yol.exists() else {}
     mac_takim = {}
+    takim_sure = {}
     for p in oyuncular.values():
         for x in p["maclar"]:
             if x["durum"] != "bitti":
@@ -596,6 +597,14 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             for a in ("iki", "uc", "sa"):
                 v[a][0] += x[a][0]
                 v[a][1] += x[a][1]
+            # Yerli sayı ve süre (takım liderleri, Gelişmiş; kullanıcı 2026-12-12): Türk oyuncuların takımdaki toplamı;
+            # devşirmeleri site süzer (ortak.js devsirmeMi), o yüzden adıyla
+            ts = takim_sure.setdefault(x["takim"], {"sn": 0, "yerli": {}})
+            ts["sn"] += x["sn"]
+            if p["id"] in turkler:
+                y = ts["yerli"].setdefault(p["id"], [0, 0, p["ad"]])
+                y[0] += x["sayi"]
+                y[1] += x["sn"]
     rakip_toplam = {}
     for (mac, _), v in mac_takim.items():
         r = rakip_toplam.setdefault(v["rakip"], {**{a: 0 for a in ALANLAR}, "iki": [0, 0], "uc": [0, 0], "sa": [0, 0]})
@@ -614,6 +623,8 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             "ort": {a: ort(t["toplam"][a], n) for a in ALANLAR}, "atis": {a: t["toplam"][a] for a in ("iki", "uc", "sa")},
             # Takım liderleri (toplam): oyuncuların kutu skor toplamı ve kutu skoru olan maç sayısı
             "toplam": {a: t["toplam"][a] for a in ALANLAR}, "kutuMac": n, "rakipToplam": rakip_toplam.get(t["id"]),
+            # {sn: oyuncuların toplam süresi, yerli: {id: [sayı, saniye, ad]}}
+            "sure": takim_sure.get(t["id"]) if turkler else None,
             "kadro": sorted((o for o in oyuncu_ozet if o["takim"] == t["id"]), key=lambda o: -o["dk"]),
             "maclar": t["maclar"],
         })

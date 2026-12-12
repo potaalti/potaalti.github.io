@@ -52,7 +52,7 @@
    "evSkor": "20",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "19",
+   "depSkor": "21",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963902",
@@ -2594,10 +2594,10 @@
    "ad": "Filip Barna",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 0,
+   "vp": 2,
    "saniye": 242,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -2612,8 +2612,8 @@
     0
    ],
    "sa": [
-    2,
-    3
+    4,
+    5
    ]
   }
  }

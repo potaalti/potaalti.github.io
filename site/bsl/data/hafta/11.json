@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "16",
+   "evSkor": "18",
    "dep": "ANADOLU EFES",
    "depId": 265990,
    "depSkor": "32",
@@ -2620,12 +2620,12 @@
    "ad": "Jerome Robinson Jr.",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": -3,
+   "vp": -2,
    "saniye": 324,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -2646,10 +2646,10 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": -3,
+   "vp": -1,
    "saniye": 606,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -2664,8 +2664,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "502492": {

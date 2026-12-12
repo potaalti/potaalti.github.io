@@ -3977,8 +3977,8 @@
   "sureOrt": "01:46",
   "foto": "https://tbf.org.tr/res/8d4a3bec-eedf-4ce6-b794-16b3a926f808_77web.webp",
   "boy": null,
-  "mevkiTahmini": null,
-  "ribOrt": 0.0,
+  "mevkiTahmini": "on",
+  "ribOrt": 0.3,
   "astOrt": 0.0
  },
  {

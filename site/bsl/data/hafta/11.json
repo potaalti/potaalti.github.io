@@ -24,13 +24,13 @@
    "evSkor": "26",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
-   "depSkor": "36",
+   "depSkor": "38",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963900",
    "canliDurum": {
     "periyot": 2,
-    "saat": "07:42",
+    "saat": "07:44",
     "uzatma": false
    }
   },
@@ -1242,10 +1242,10 @@
    "ad": "Talen Horton-Tucker",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 7,
+   "vp": 9,
    "saniye": 368,
    "mac": 1,
-   "sayi": 8,
+   "sayi": 10,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -1260,8 +1260,8 @@
     1
    ],
    "sa": [
-    5,
-    6
+    7,
+    8
    ]
   },
   "378292": {

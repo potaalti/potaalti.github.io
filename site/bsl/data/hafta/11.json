@@ -72,7 +72,7 @@
    "fiba": "2963903",
    "canliDurum": {
     "periyot": 3,
-    "saat": "01:20",
+    "saat": "01:18",
     "uzatma": false
    }
   },
@@ -3218,7 +3218,7 @@
    "ad": "Erkan Yılmaz",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 8,
+   "vp": 7,
    "saniye": 804,
    "mac": 1,
    "sayi": 4,
@@ -3237,7 +3237,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   }
  }

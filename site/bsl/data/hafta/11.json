@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "24",
+   "evSkor": "25",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
    "depSkor": "28",
@@ -2022,10 +2022,10 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 3,
+   "vp": 4,
    "saniye": 861,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 0,
    "ast": 1,
    "tc": 1,
@@ -2040,8 +2040,8 @@
     4
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "500079": {

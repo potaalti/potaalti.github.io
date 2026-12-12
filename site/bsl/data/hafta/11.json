@@ -72,7 +72,7 @@
    "fiba": "2963903",
    "canliDurum": {
     "periyot": 2,
-    "saat": "07:37",
+    "saat": "06:58",
     "uzatma": false
    }
   },
@@ -2673,7 +2673,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 0,
-   "saniye": 302,
+   "saniye": 341,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2750,11 +2750,11 @@
    "ad": "Berkan Durmaz",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 365,
+   "vp": 1,
+   "saniye": 404,
    "mac": 1,
    "sayi": 3,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2854,8 +2854,8 @@
    "ad": "Buğrahan Tuncer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 365,
+   "vp": -2,
+   "saniye": 404,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -2865,11 +2865,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    2
+    4
    ],
    "sa": [
     0,
@@ -2880,13 +2880,13 @@
    "ad": "Dyshawn Pierre",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 269,
+   "vp": 1,
+   "saniye": 308,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
    "ast": 0,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -2907,7 +2907,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 5,
-   "saniye": 441,
+   "saniye": 480,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -3011,7 +3011,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 0,
-   "saniye": 539,
+   "saniye": 578,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3063,7 +3063,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 2,
-   "saniye": 249,
+   "saniye": 288,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3114,11 +3114,11 @@
    "ad": "Georgios Papagiannis",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 4,
-   "saniye": 546,
+   "vp": 6,
+   "saniye": 585,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 4,
    "ast": 0,
    "tc": 0,
    "blk": 1,
@@ -3192,15 +3192,15 @@
    "ad": "Matthew Strazel",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 3,
-   "saniye": 204,
+   "vp": 1,
+   "saniye": 243,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     0,
     1
@@ -3211,7 +3211,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   },
   "157002": {
@@ -3219,14 +3219,14 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 6,
-   "saniye": 249,
+   "saniye": 288,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
-   "tk": 0,
+   "blk": 1,
+   "tk": 1,
    "uc": [
     0,
     0

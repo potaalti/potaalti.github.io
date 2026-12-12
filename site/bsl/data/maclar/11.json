@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "7",
+   "evSkor": "9",
    "dep": "TOFAŞ",
    "depId": 265995,
    "depSkor": "4",
@@ -44,7 +44,7 @@
    "fiba": "2963901",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:30",
+    "saat": "07:13",
     "uzatma": false
    }
   },

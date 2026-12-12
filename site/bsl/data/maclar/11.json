@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "55",
+   "evSkor": "58",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
    "depSkor": "80",
@@ -30,7 +30,7 @@
    "fiba": "2963900",
    "canliDurum": {
     "periyot": 3,
-    "saat": "01:10",
+    "saat": "01:05",
     "uzatma": false
    }
   },

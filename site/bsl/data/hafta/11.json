@@ -21,16 +21,16 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "1",
+   "evSkor": "3",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
-   "depSkor": "6",
+   "depSkor": "8",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963900",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:33",
+    "saat": "07:03",
     "uzatma": false
    }
   },
@@ -749,7 +749,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 1,
-   "saniye": 148,
+   "saniye": 177,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -775,7 +775,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": -2,
-   "saniye": 148,
+   "saniye": 177,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -800,11 +800,11 @@
    "ad": "Boubacar Toure",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 0,
-   "saniye": 148,
+   "vp": 3,
+   "saniye": 177,
    "mac": 1,
-   "sayi": 1,
-   "rib": 0,
+   "sayi": 3,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -814,8 +814,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     1,
@@ -827,7 +827,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 1,
-   "saniye": 148,
+   "saniye": 177,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -852,8 +852,8 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 0,
-   "saniye": 148,
+   "vp": -1,
+   "saniye": 177,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -867,7 +867,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -1061,7 +1061,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 148,
+   "saniye": 177,
    "mac": 1,
    "sayi": 1,
    "rib": 1,
@@ -1087,7 +1087,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": -1,
-   "saniye": 148,
+   "saniye": 177,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1113,7 +1113,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 6,
-   "saniye": 148,
+   "saniye": 177,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -1138,10 +1138,10 @@
    "ad": "Will Clyburn",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 4,
-   "saniye": 148,
+   "vp": 6,
+   "saniye": 177,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 5,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -1152,8 +1152,8 @@
     1
    ],
    "sah": [
-    1,
-    1
+    2,
+    2
    ],
    "sa": [
     0,
@@ -1165,7 +1165,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": -1,
-   "saniye": 148,
+   "saniye": 177,
    "mac": 1,
    "sayi": 0,
    "rib": 1,

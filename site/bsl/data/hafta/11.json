@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "19",
+   "evSkor": "20",
    "dep": "TOFAŞ",
    "depId": 265995,
    "depSkor": "14",
@@ -1528,10 +1528,10 @@
    "ad": "Aleksa Avramovic",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 1,
+   "vp": 2,
    "saniye": 143,
    "mac": 1,
-   "sayi": 1,
+   "sayi": 2,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -1546,8 +1546,8 @@
     1
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "358272": {

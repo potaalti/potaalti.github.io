@@ -60,7 +60,7 @@
   {
    "id": 346355,
    "tarih": "2026-12-12T20:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
    "evSkor": "63",
@@ -69,12 +69,7 @@
    "depSkor": "84",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963903",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963903"
   },
   {
    "id": 346356,

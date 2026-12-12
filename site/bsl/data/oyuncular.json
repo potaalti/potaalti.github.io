@@ -4261,9 +4261,9 @@
   "sureOrt": "01:45",
   "foto": "https://tbf.org.tr/res/06628c39-09a4-4caf-a487-484a7a2ce819_galatasaray_0002_4.webp",
   "boy": null,
-  "mevkiTahmini": null,
+  "mevkiTahmini": "arka",
   "ribOrt": 0.0,
-  "astOrt": 0.0
+  "astOrt": 0.5
  },
  {
   "id": "443749",
@@ -4905,9 +4905,9 @@
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/da0a4e53-e7c8-4c9f-98ad-4ade4e596e7e_16.webp",
   "boy": null,
-  "mevkiTahmini": "on",
+  "mevkiTahmini": "arka",
   "ribOrt": 1.0,
-  "astOrt": 0.0
+  "astOrt": 1.0
  },
  {
   "id": "791041",

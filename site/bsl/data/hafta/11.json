@@ -38,7 +38,7 @@
    "evSkor": "93",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "81",
+   "depSkor": "82",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963901",
@@ -1710,13 +1710,13 @@
    "ad": "Tre'shawn Thurman",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 5,
+   "vp": 4,
    "saniye": 831,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
    "ast": 2,
-   "tc": 1,
+   "tc": 0,
    "blk": 0,
    "tk": 2,
    "uc": [
@@ -1944,13 +1944,13 @@
    "ad": "Chasson Randle",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 12,
+   "vp": 14,
    "saniye": 1227,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 11,
    "rib": 4,
    "ast": 3,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 1,
    "uc": [
@@ -1962,8 +1962,8 @@
     8
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "197570": {

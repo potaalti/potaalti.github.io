@@ -66,13 +66,13 @@
    "evSkor": "0",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "3",
+   "depSkor": "5",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963903",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:02",
+    "saat": "07:08",
     "uzatma": false
    }
   },
@@ -2621,7 +2621,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": -2,
-   "saniye": 117,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2646,8 +2646,8 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 117,
+   "vp": -1,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2657,11 +2657,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2673,14 +2673,14 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 0,
-   "saniye": 117,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 1,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     1
@@ -2698,8 +2698,8 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 2,
-   "saniye": 117,
+   "vp": 1,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2713,7 +2713,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2725,7 +2725,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 0,
-   "saniye": 117,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2932,11 +2932,11 @@
    "ad": "Darius Karutasu",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 0,
-   "saniye": 117,
+   "vp": 2,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2959,7 +2959,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 4,
-   "saniye": 117,
+   "saniye": 172,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -2985,7 +2985,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 1,
-   "saniye": 117,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3010,14 +3010,14 @@
    "ad": "Cameron Payne",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 0,
-   "saniye": 117,
+   "vp": 1,
+   "saniye": 172,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
@@ -3025,7 +3025,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -3036,13 +3036,13 @@
    "ad": "Kai Jones",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 0,
-   "saniye": 117,
+   "vp": 3,
+   "saniye": 172,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -3050,8 +3050,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,

@@ -108,13 +108,13 @@
    "evSkor": "21",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
-   "depSkor": "22",
+   "depSkor": "24",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2963906",
    "canliDurum": {
     "periyot": 2,
-    "saat": "09:13",
+    "saat": "08:55",
     "uzatma": false
    }
   }
@@ -4545,7 +4545,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 4,
-   "saniye": 575,
+   "saniye": 595,
    "mac": 1,
    "sayi": 7,
    "rib": 1,
@@ -4597,7 +4597,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 6,
-   "saniye": 449,
+   "saniye": 469,
    "mac": 1,
    "sayi": 2,
    "rib": 4,
@@ -4623,7 +4623,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 3,
-   "saniye": 314,
+   "saniye": 334,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4752,8 +4752,8 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 1,
-   "saniye": 207,
+   "vp": 0,
+   "saniye": 227,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4763,11 +4763,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -4779,7 +4779,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 1,
-   "saniye": 314,
+   "saniye": 334,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -4804,11 +4804,11 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 4,
-   "saniye": 646,
+   "vp": 5,
+   "saniye": 666,
    "mac": 1,
    "sayi": 5,
-   "rib": 1,
+   "rib": 2,
    "ast": 2,
    "tc": 0,
    "blk": 0,
@@ -4830,10 +4830,10 @@
    "ad": "Victor Bailey Jr.",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": -1,
-   "saniye": 646,
+   "vp": 1,
+   "saniye": 666,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 2,
    "tc": 1,
@@ -4844,8 +4844,8 @@
     2
    ],
    "sah": [
-    0,
-    2
+    1,
+    3
    ],
    "sa": [
     0,
@@ -4883,7 +4883,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 2,
-   "saniye": 587,
+   "saniye": 607,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -5039,7 +5039,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 5,
-   "saniye": 176,
+   "saniye": 196,
    "mac": 1,
    "sayi": 6,
    "rib": 1,
@@ -5091,7 +5091,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 1,
-   "saniye": 207,
+   "saniye": 227,
    "mac": 1,
    "sayi": 0,
    "rib": 1,

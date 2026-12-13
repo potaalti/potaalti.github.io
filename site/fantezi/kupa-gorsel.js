@@ -133,7 +133,7 @@ export async function kupaTabloGorseli({ lig = 'bsl', baslik, ust, serit, satirl
   const x = 50, w = G - 100;
   const sut = { ad: x + 100, son: 560, g: 790, b: 855, m: 915, mg: 984 };
   const bas = (m, xx, hiza = 'center') => yaz(g, m, xx, y + 14, { font: '600 17px Oswald', renk: 'rgba(255,255,255,0.45)', hiza });
-  bas('TAKIM', sut.ad, 'left'); bas('SON MAÇLAR', sut.son, 'left'); bas('G', sut.g); bas('B', sut.b); bas('M', sut.m); bas('GAL.', sut.mg);
+  bas('TAKIM', sut.ad, 'left'); bas('SON MAÇLAR', sut.son, 'left'); bas('G', sut.g); bas('B', sut.b); bas('M', sut.m); bas('GALİBİYET', sut.mg);
   y += 40;
   satirlar.forEach((s, k) => {
     const orta = y + satirH / 2;
@@ -181,15 +181,25 @@ export async function kupaTabloGorseli({ lig = 'bsl', baslik, ust, serit, satirl
 // Tek kupa maçı (kullanıcı 2026-12-07: herkes maçını paylaşabilsin): skor, 9 kategori (kazanan altın), iki takımın box score'u.
 // ev/dep: { ad, menajer } (dep null: haftanın ortalaması); kategoriler: [{ ad, ev, dep, kazanan: 1 | -1 | 0 }] (ev/dep yazı);
 // kutular: [{ ad, durum, oyuncular: [{ ad, yedek, sayildi, durum, d: [DK, SY, RB, AS, TÇ, BL, TK, 3S, SH, SA, VP] }], toplam: [...] }]
-export async function kupaMacGorseli({ lig = 'bsl', baslik, ust, serit, not, ev, dep, a, b, berabere, kategoriler, kutular }) {
+// parca (Instagram 4:5 kaydırmalı gönderi, kullanıcı 2026-12-13): 'ust' yalnız skor ve kategoriler, 'kutu' yalnız box score'lar; ikisi de 1080×1350
+export async function kupaMacGorseli({ lig = 'bsl', baslik, ust, serit, not, ev, dep, a, b, berabere, kategoriler, kutular, parca }) {
   const L = GORSEL_LIGLERI[lig] ?? GORSEL_LIGLERI.bsl;
   await Promise.all([yaziTipleri(), markaYazilari()]);
-  const basY = serit ? 262 : 212, katH = 46, satirH = 38;
+  const ustVar = parca !== 'kutu', kutuVar = parca !== 'ust';
+  if (!kutuVar) kutular = [];
+  const basY = serit ? 262 : 212, katH = parca === 'ust' ? 78 : 46, buyut = parca === 'ust' ? 1.3 : 1;
+  const altBosluk = not ? 120 : 92;
+  const ustYuk = ustVar ? 150 + kategoriler.length * katH + 10 + 18 : 0;
+  // 4:5'te box score'lar sığmazsa satırlar sıkışır
+  const satirSayisi = kutular.reduce((t, k) => t + k.oyuncular.length + 1, 0);
+  const satirH = parca === 'kutu' ? Math.min(42, Math.floor((YMIN - basY - 24 - altBosluk - kutular.length * (64 + 34 + 20 + 18)) / Math.max(1, satirSayisi))) : 38;
   const kutuH = k => 64 + 34 + (k.oyuncular.length + 1) * satirH + 20;
-  const Y = Math.max(YMIN, Math.ceil(basY + 24 + 150 + kategoriler.length * katH + 30 + kutular.reduce((t, k) => t + kutuH(k) + 18, 0) + (not ? 120 : 92)));
+  const icerik = ustYuk + kutular.reduce((t, k) => t + kutuH(k) + 18, 0);
+  const Y = parca ? YMIN : Math.max(YMIN, Math.ceil(basY + 24 + icerik + 12 + altBosluk));
   const c = tuval(Y), g = c.getContext('2d');
   zemin(g, L, Y);
   let y = baslikCiz(g, L, { ust, baslik, serit }) + 24;
+  if (parca) y += Math.max(0, Math.floor((Y - altBosluk - y - icerik) / 2));
   const x = 50, w = G - 100, cx = G / 2;
   const kart = (yy, hh) => {
     g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 22; g.shadowOffsetY = 8;
@@ -198,6 +208,7 @@ export async function kupaMacGorseli({ lig = 'bsl', baslik, ust, serit, not, ev,
   };
   // Skor ve kategoriler tek kartta
   const ustH = 150 + kategoriler.length * katH + 10;
+  if (ustVar) {
   kart(y, ustH);
   const evK = a > b, depK = b > a, adGen = 330;
   const takim = (t, sag, kazandi, kaybetti) => {
@@ -218,14 +229,15 @@ export async function kupaMacGorseli({ lig = 'bsl', baslik, ust, serit, not, ev,
   kategoriler.forEach((k, i) => {
     const orta = ky + katH / 2;
     if (i % 2 === 0) { g.save(); yuvarlak(g, x + 24, ky + 3, w - 48, katH - 6, 12); g.fillStyle = 'rgba(255,255,255,0.045)'; g.fill(); g.restore(); }
-    const deger = (v, xx, hiza, kazandi) => yaz(g, v, xx, orta + 1, { font: kazandi ? '700 26px Oswald' : '600 24px Oswald', renk: kazandi ? ALTIN[0] : 'rgba(255,255,255,0.75)', hiza });
-    deger(k.ev, cx - 150, 'right', k.kazanan > 0);
-    yaz(g, k.ad.toLocaleUpperCase('tr'), cx, orta + 1, { font: '600 18px Oswald', renk: 'rgba(255,255,255,0.5)', hiza: 'center' });
-    deger(k.dep, cx + 150, 'left', k.kazanan < 0);
-    if (k.kazanan) { g.beginPath(); g.arc(k.kazanan > 0 ? cx - 112 : cx + 112, orta, 5, 0, Math.PI * 2); g.fillStyle = ALTIN[0]; g.fill(); }
+    const deger = (v, xx, hiza, kazandi) => yaz(g, v, xx, orta + 1, { font: kazandi ? `700 ${Math.round(26 * buyut)}px Oswald` : `600 ${Math.round(24 * buyut)}px Oswald`, renk: kazandi ? ALTIN[0] : 'rgba(255,255,255,0.75)', hiza });
+    deger(k.ev, cx - 150 * buyut, 'right', k.kazanan > 0);
+    yaz(g, k.ad.toLocaleUpperCase('tr'), cx, orta + 1, { font: `600 ${Math.round(18 * buyut)}px Oswald`, renk: 'rgba(255,255,255,0.5)', hiza: 'center' });
+    deger(k.dep, cx + 150 * buyut, 'left', k.kazanan < 0);
+    if (k.kazanan) { g.beginPath(); g.arc(k.kazanan > 0 ? cx - 112 * buyut : cx + 112 * buyut, orta, 5 * buyut, 0, Math.PI * 2); g.fillStyle = ALTIN[0]; g.fill(); }
     ky += katH;
   });
   y += ustH + 18;
+  }
   // Box score'lar
   const BAS = ['DK', 'SY', 'RB', 'AS', 'TÇ', 'BL', 'TK', '3S', 'SH', 'SA', 'VP'];
   const adX = x + 28, ilkSut = x + 330, sutW = (x + w - 28 - ilkSut) / BAS.length;

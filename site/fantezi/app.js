@@ -16,7 +16,7 @@ import { kupaHaftaGorseli, kupaTabloGorseli, kupaMacGorseli } from './kupa-gorse
 import { KAYNAK as TBL_VERI, kaynakSec } from '../ortak.js';
 
 // Aynı motor iki lig için çalışır. BSL: draftla kurulur, As 3 Ön + 2 Arka ve Türk kuralı.
-// TBL: kadrolar eski TBL Fantezi Ligi'nden içe aktarılır (draft yok), As'ta en fazla 2 yabancı, fantezi hafta numaraları.
+// TBL: kadrolar eski TBL Fantezi Ligi'nden içe aktarılır (draft yok), kadroda en fazla 2 yabancı, fantezi hafta numaraları.
 const LIG = {
   kod: 'bsl', kisa: 'BSL', ad: 'Pota Altı BSL Fantezi Ligi', yerelProje: 'demo-bsl-draft',
   kural: 'bsl', draft: true, mevki: true, takas: true, hareketler: true, fanteziHaftasi: false, iceAktar: null, ...LIG_AYARI,
@@ -115,7 +115,7 @@ const havuzBilgi = pid => {
 const kural = () => ({ tur: LIG.kural, esnek: !!LIG.esnekDizilis, asOn: S.ayar.asOn ?? 3, asArka: S.ayar.asArka ?? 2, yedek: S.ayar.yedekSayisi, enFazlaYabanci: S.ayar.asEnFazlaYabanci ?? 2 });
 // Kuralın kısa anlatımı (değişiklik ekranlarında)
 const kuralCumlesi = () => (LIG.kural === 'tbl'
-  ? `As'ta en fazla ${kural().enFazlaYabanci} yabancı oyuncu olabilir`
+  ? `Kadroda en fazla ${kural().enFazlaYabanci} yabancı oyuncu olabilir`
   : `${dizilisMetni()}; As'ta ve Yedekte en az 1'er Türk`);
 // BSL: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka (kullanıcı 2026-12-04)
 const dizilisMetni = () => (kural().esnek ? `As ${kural().asOn} Ön + ${kural().asArka} Arka ya da ${kural().asArka} Ön + ${kural().asOn} Arka olabilir`
@@ -137,7 +137,7 @@ function dizilisDegisimi(k, hedefOn) {
   let enIyi = null;
   for (const a of k.as.filter(p => (mevki(p) === 'on') !== (girenMevki === 'on'))) {
     for (const y of k.yedek.filter(p => (mevki(p) === 'on') === (girenMevki === 'on'))) {
-      if (dizilisSorunu({ as: k.as.map(p => (p === a ? y : p)), yedek: k.yedek.map(p => (p === y ? a : p)) })) continue;
+      if (dizilisSorunu({ as: k.as.map(p => (p === a ? y : p)), yedek: k.yedek.map(p => (p === y ? a : p)) }, k)) continue;
       const fark = (oyuncu(y).vpOrt ?? 0) - (oyuncu(a).vpOrt ?? 0);
       if (!enIyi || fark > enIyi.fark) enIyi = { a, y, fark };
     }
@@ -167,7 +167,14 @@ const izinliTipler = tid => C.izinliTipler(S.kadrolar[tid]?.tip, kadroTablosu ??
 // Takımın sıradaki seçimi kısıtlıysa açıklaması ("sadece Türk Arka oyuncu"), değilse null
 const secimKisiti = tid => C.kisitMetni(izinliTipler(tid));
 // Takasla eksik kalan kadro tamamlanana kadar diziliş kuralına bakılmaz (boş yer boştakilerden doldurulur)
-const dizilisSorunu = k => (asama() === 'sezon' && kadroSayisi(k) < kadroBoyu() ? null : C.dizilisHatasi(k.as.map(bilgi), k.yedek.map(bilgi), kural()));
+// onceki (değişiklikten önceki kadro) verilirse TBL'de yabancı sayısını artırmayan değişiklik geçer: sınırı aşmış kadro
+// kilitlenmez, yabancı bırakarak düzelebilir ama yabancı alamaz
+const yabanciSayisi = k => [...k.as, ...k.yedek].filter(p => !bilgi(p).turk).length;
+const dizilisSorunu = (k, onceki) => {
+  if (asama() === 'sezon' && kadroSayisi(k) < kadroBoyu()) return null;
+  const hata = C.dizilisHatasi(k.as.map(bilgi), k.yedek.map(bilgi), kural());
+  return hata && LIG.kural === 'tbl' && onceki && yabanciSayisi(k) <= yabanciSayisi(onceki) ? null : hata;
+};
 // Fazla oyuncuyu bırakma süresi: takasın geçerli olduğu haftanın ilk maçı ({ hafta, ms }); bilinmiyorsa null
 function fazlaSonu(tid) {
   const g = [...(S.kadrolar[tid]?.gecmis ?? [])].reverse().find(x => x.tur === 'takas');
@@ -2215,12 +2222,12 @@ function sahaKarti(tid, kGuncel, secilebilir) {
     return secimModu ? `<button class="${sinif}" data-is="sec-${rol}" data-id="${esc(p)}" aria-pressed="${secili}">${ic}</button>`
       : `<a class="${sinif}" href="#/oyuncu/${esc(p)}" data-is="oyuncu-panel" data-id="${esc(p)}">${ic}</a>`;
   };
-  const yabanci = LIG.kural === 'tbl' ? k.as.filter(p => !turkMu(p)).length : null;
+  const yabanci = LIG.kural === 'tbl' ? [...k.as, ...k.yedek].filter(p => !turkMu(p)).length : null;
   let cubuk = '';
   if (secimModu) {
     const asP = k.as.includes(S.ui.secAs) ? S.ui.secAs : null;
     const yP = k.yedek.includes(S.ui.secYedek) ? S.ui.secYedek : null;
-    const sorun = asP && yP ? dizilisSorunu({ as: k.as.map(p => (p === asP ? yP : p)), yedek: k.yedek.map(p => (p === yP ? asP : p)) }) : null;
+    const sorun = asP && yP ? dizilisSorunu({ as: k.as.map(p => (p === asP ? yP : p)), yedek: k.yedek.map(p => (p === yP ? asP : p)) }, k) : null;
     cubuk = `<div class="degisim-cubugu">
       <span>${asP ? `<b>${esc(oyuncu(asP).ad)}</b> yedeğe` : 'Yedeğe geçecek As\'ı seç'} ⇄ ${yP ? `<b>${esc(oyuncu(yP).ad)}</b> As'a` : 'As\'a geçecek Yedeği seç'}</span>
       ${sorun ? `<span class="kirmizi-yazi kucuk">Olmaz: ${esc(sorun)}</span>` : ''}
@@ -2233,7 +2240,7 @@ function sahaKarti(tid, kGuncel, secilebilir) {
         <small>${sonuc ? `${sonuc.sira}. sırada · ` : ''}${LIG.fanteziHaftasi ? `${LIG.kisa} ${gez.n}. hafta · ` : ''}${hd ? `${hd.bitti}/${hd.toplam} maç bitti${hd.canli ? ' · <span class="canli-yazi">canlı</span>' : ''}` : 'başlamadı · VP ortalamaları'}</small></div>
       ${ok('›', gez.sonraki)}</div>` : '';
   return `<div class="kart saha-kart">
-    <div class="baslik-satir"><h2>Kadro</h2>${yabanci != null ? `<span class="rozet ${yabanci > kural().enFazlaYabanci ? 'uyari' : ''}">As'ta yabancı: ${yabanci}/${kural().enFazlaYabanci}</span>` : ''}</div>
+    <div class="baslik-satir"><h2>Kadro</h2>${yabanci != null ? `<span class="rozet ${yabanci > kural().enFazlaYabanci ? 'uyari' : ''}">Yabancı: ${yabanci}/${kural().enFazlaYabanci}</span>` : ''}</div>
     ${secimModu ? '' : gezgin}
     ${(() => {
       // BSL: Ön oyuncular üst sırada (pota tarafı), Arka oyuncular alt sırada (kullanıcı 2026-12-04)
@@ -2530,10 +2537,10 @@ function talepHucresi(pid, td, hakVar) {
 }
 
 // ---------- Takas ----------
-function takasSorunu(verenId, alanId, verenYeni, alanYeni) {
-  const v = dizilisSorunu(verenYeni);
+function takasSorunu(verenId, alanId, verenYeni, alanYeni, verenEski = S.kadrolar[verenId], alanEski = S.kadrolar[alanId]) {
+  const v = dizilisSorunu(verenYeni, verenEski);
   if (v) return `Bu takas olmaz: ${takimAdi(verenId)} kadrosunda ${v}.`;
-  const a = dizilisSorunu(alanYeni);
+  const a = dizilisSorunu(alanYeni, alanEski);
   if (a) return `Bu takas olmaz: ${takimAdi(alanId)} kadrosunda ${a}.`;
   return null;
 }
@@ -2692,7 +2699,7 @@ function gorunumKurallar() {
   return `<div class="kart kurallar"><h2>Kurallar</h2>
     ${tbl ? `<h3>Kadrolar</h3><ul>
       <li>${a.takimSayisi} takım; her takımda ${a.asSayisi} As + ${a.yedekSayisi} Yedek. Kadrolar sezon başında belirlendi (draft yok).</li>
-      <li>As'ta en fazla ${kural().enFazlaYabanci} yabancı oyuncu olabilir (TÜRKİYE ve KKTC oyuncuları Türk sayılır); Yedekte sınır yok.</li>
+      <li>Kadroda (As ve Yedek birlikte) en fazla ${kural().enFazlaYabanci} yabancı oyuncu olabilir (TÜRKİYE ve KKTC oyuncuları Türk sayılır).</li>
     </ul>` : `<h3>Draft</h3><ul>
       <li>${a.takimSayisi} takım. Draft sırası sistemde kurayla belirlenir ve herkese canlı gösterilir.</li>
       <li>Yılan draft: 1. tur 1→${a.takimSayisi}, 2. tur ${a.takimSayisi}→1, 3. tur yine 1→${a.takimSayisi}…</li>
@@ -2719,7 +2726,7 @@ function gorunumKurallar() {
       ${LIG.otomatikYerine ? `<li>Fantezi takımındaki yabancı bir oyuncunun lisansı düşer ve ${LIG.kisa} takımı yerine yabancı bir oyuncu alırsa, yeni oyuncu fantezi takımına <b>otomatik</b> geçer; ${hakAdi()}ndan düşmez. Yerine kimse gelmezse takım boştakilerden oyuncu almak zorundadır (bu da hakkından düşmez).</li>` : ''}
       <li>Yöneticiler gerektiğinde her takımın kadrosunu düzenleyebilir${LIG.hareketler ? "; yaptıkları değişiklikler Hareketler'de görünür" : ''}.</li>
       ${ortakHak() ? '' : `<li>Her takım sezon boyunca ${hakSayisi(a.degisiklikHakki)} As–Yedek değişikliği yapabilir.</li>`}
-      <li>${tbl ? `As–Yedek değişikliği${LIG.takas ? ', takas' : ''} ve serbest oyuncu sonrasında da As'ta en fazla ${kural().enFazlaYabanci} yabancı kalmalı.`
+      <li>${tbl ? `As–Yedek değişikliği${LIG.takas ? ', takas' : ''} ve serbest oyuncu sonrasında da kadroda en fazla ${kural().enFazlaYabanci} yabancı kalmalı.`
         : `Diziliş, As–Yedek değişikliği, takas ve serbest oyuncu sonrasında da ${dizilisMetni()} ve As'ta en az 1, Yedekte en az 1 Türk kalmalı.`}</li>
       <li>Kadro değişiklikleri, ilk maçı henüz başlamamış ilk haftadan itibaren geçerlidir (hafta ortasında yapılan değişiklik bir sonraki haftadan sayılır). Geçmiş haftalar değişmez.</li>
     </ul>
@@ -3612,7 +3619,7 @@ async function eylem(is, id, el) {
       const yP = deger('dg-yedek') || S.ui.secYedek;
       if (!asP || !yP) return bildir('Bir As ve bir Yedek seç.', true);
       const kk = S.kadrolar[benimTakimim()];
-      const turkHata = dizilisSorunu({ as: kk.as.map(p => (p === asP ? yP : p)), yedek: kk.yedek.map(p => (p === yP ? asP : p)) });
+      const turkHata = dizilisSorunu({ as: kk.as.map(p => (p === asP ? yP : p)), yedek: kk.yedek.map(p => (p === yP ? asP : p)) }, kk);
       if (turkHata) return bildir(`Bu değişiklik olmaz: ${turkHata}.`, true);
       if (asama() === 'kadro') { // sezon öncesi: diziliş serbest, hak harcanmaz
         if (kadroKilitli()) return bildir(`${S.ayar.baslangicHaftasi}. hafta başladı; As–Yedek değişikliği sezon başlayınca açılır.`, true);
@@ -3677,7 +3684,7 @@ async function eylem(is, id, el) {
       if (!birak) return bildir('Kazanırsan bırakacağın oyuncuyu seç.', true);
       const tid = benimTakimim();
       const al = oyuncu(S.ui.faAl);
-      const sorun = dizilisSorunu(C.yerineKoy(S.kadrolar[tid], birak, al.id));
+      const sorun = dizilisSorunu(C.yerineKoy(S.kadrolar[tid], birak, al.id), S.kadrolar[tid]);
       if (sorun) return bildir(`Bu değişiklik olmaz: ${sorun}.`, true);
       await D.talepEt(al.id, tid, birak);
       S.ui.faAl = null;
@@ -3702,7 +3709,7 @@ async function eylem(is, id, el) {
       if (son && son.ms <= simdi()) return bildir('Süre doldu; oyuncu otomatik bırakılacak.', true);
       const h = etkinHafta();
       if (!confirm(`${oyuncu(pid).ad} bırakılacak (${hf(h)}. haftadan itibaren). Onaylıyor musun?`)) return;
-      await D.fazlaBirak(tid, pid, h, { kontrol: y => { const x = dizilisSorunu(y); return x && `Bu oyuncu bırakılamaz: ${x}.`; } });
+      await D.fazlaBirak(tid, pid, h, { kontrol: (y, o) => { const x = dizilisSorunu(y, o); return x && `Bu oyuncu bırakılamaz: ${x}.`; } });
       return bildir(`${oyuncu(pid).ad} bırakıldı`);
     }
     case 'fa-onayla': {
@@ -3714,7 +3721,7 @@ async function eylem(is, id, el) {
         if (talepDurumu(al.id)) return bildir(`${al.ad} talep süresinde; doğrudan alınamaz.`, true);
         const h = etkinHafta();
         if (!confirm(`${al.ad} kadrona eklenecek (${hf(h)}. haftadan itibaren, hak kullanılmaz). Onaylıyor musun?`)) return;
-        await D.eksikTamamla(tid, al, h, y => { const x = dizilisSorunu(y); return x && `Bu ekleme olmaz: ${x}.`; });
+        await D.eksikTamamla(tid, al, h, (y, o) => { const x = dizilisSorunu(y, o); return x && `Bu ekleme olmaz: ${x}.`; });
         S.ui.faAl = null;
         return bildir(`${al.ad} takımına katıldı`);
       }
@@ -3723,7 +3730,7 @@ async function eylem(is, id, el) {
       const al = oyuncu(S.ui.faAl);
       if (talepDurumu(al.id)) return bildir(`${al.ad} talep süresinde; doğrudan alınamaz.`, true);
       const yeni = C.yerineKoy(S.kadrolar[tid], birak, al.id);
-      const turkHata = dizilisSorunu(yeni);
+      const turkHata = dizilisSorunu(yeni, S.kadrolar[tid]);
       if (turkHata) return bildir(`Bu değişiklik olmaz: ${turkHata}.`, true);
       const h = etkinHafta();
       const zorunlu = zorunluBekleyen(tid).includes(birak);
@@ -3766,7 +3773,7 @@ async function eylem(is, id, el) {
       const t = S.teklifler[id];
       const h = etkinHafta();
       if (!confirm(`${takimAdi(t.veren)} ⇄ ${takimAdi(t.alan)} takasını onaylıyor musun? ${hf(h)}. haftadan itibaren geçerli olacak.`)) return;
-      await D.takasOnayla(id, h, (v, a) => takasSorunu(t.veren, t.alan, v, a), { uid: S.uid, takim: S.ben });
+      await D.takasOnayla(id, h, (v, a, vEski, aEski) => takasSorunu(t.veren, t.alan, v, a, vEski, aEski), { uid: S.uid, takim: S.ben });
       return bildir('Takas onaylandı, oyuncular yer değiştirdi');
     }
     case 'takas-reddet': {

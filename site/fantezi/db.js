@@ -549,7 +549,7 @@ export async function eksikTamamla(tid, al, hafta, kontrol) {
     if (alS.exists()) throw new Hata(`${al.ad} artık serbest değil.`);
     if (beklemede(bS.data())) throw new Hata(`${al.ad} talep süresinde, henüz alınamaz.`);
     const yeni = k.as.length < ayar.asSayisi ? { as: [...k.as, al.id], yedek: k.yedek } : { as: k.as, yedek: [...k.yedek, al.id] };
-    const sorun = kontrol?.(yeni);
+    const sorun = kontrol?.(yeni, k);
     if (sorun) throw new Hata(sorun);
     tx.update(ref, { ...yeni, sonFa: al.id, gecmis: [...k.gecmis, { hafta, ...yeni, tur: 'ekleme' }] });
     tx.set(yol('alinan', al.id), { takim: tid, fa: true });
@@ -569,7 +569,7 @@ export async function fazlaBirak(tid, pid, hafta, { otomatik = false, kontrol } 
     if (![...k.as, ...k.yedek].includes(pid)) throw new Hata('Kadro değişmiş, sayfayı yenile.');
     const cikar = x => ({ as: x.as.filter(p => p !== pid), yedek: x.yedek.filter(p => p !== pid) });
     const yeni = cikar(k);
-    const sorun = kontrol?.(yeni);
+    const sorun = kontrol?.(yeni, k);
     if (sorun) throw new Hata(sorun);
     const gecmis = otomatik ? k.gecmis.map(g => (g.hafta >= hafta ? { ...g, ...cikar(g) } : g))
       : [...k.gecmis, { hafta, ...yeni, tur: 'birakma' }];
@@ -647,7 +647,7 @@ export async function talepKurasi(pid, hafta, kontrol) {
     const gecerli = alinmis ? [] : talipler.filter(t => {
       const k = kadrolar[t];
       const birak = b.talepler[t];
-      return k && [...k.as, ...k.yedek].includes(birak) && k.fa < ayar.faHakki && !kontrol?.(yerineKoy(k, birak, pid));
+      return k && [...k.as, ...k.yedek].includes(birak) && k.fa < ayar.faHakki && !kontrol?.(yerineKoy(k, birak, pid), k);
     });
     tx.delete(bRef);
     if (!gecerli.length) {
@@ -812,7 +812,7 @@ export async function takasReddet(id, kim) {
 }
 
 // Yönetici onayı: iki takımın kadrosu ve oyuncuların takımı tek işlemde değişir.
-// kontrol(verenYeni, alanYeni) kural ihlali varsa hata mesajı döndürür (ör. Türk oyuncu kalmıyor).
+// kontrol(verenYeni, alanYeni, verenEski, alanEski) kural ihlali varsa hata mesajı döndürür (ör. Türk oyuncu kalmıyor).
 export async function takasOnayla(id, hafta, kontrol, kim) {
   return F.runTransaction(db, async tx => {
     const tRef = yol('teklifler', id);
@@ -828,7 +828,7 @@ export async function takasOnayla(id, hafta, kontrol, kim) {
       throw new Hata('Tekliftaki oyunculardan biri artık o takımda değil.');
     }
     const yeni = takasKadrolari(v, a, t.verilen, t.alinan);
-    const sorun = kontrol?.(yeni.veren, yeni.alan);
+    const sorun = kontrol?.(yeni.veren, yeni.alan, v, a);
     if (sorun) throw new Hata(sorun);
     tx.update(vRef, { ...yeni.veren, sonTeklif: id, gecmis: [...v.gecmis, { hafta, ...yeni.veren, tur: 'takas' }] });
     tx.update(aRef, { ...yeni.alan, sonTeklif: id, gecmis: [...a.gecmis, { hafta, ...yeni.alan, tur: 'takas' }] });

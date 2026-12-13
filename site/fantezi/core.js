@@ -144,11 +144,11 @@ export function dizilisOner(oyuncular, k = varsayilanKural) {
 }
 
 // Diziliş kurala uyuyor mu? as/yedek: [{ mevki, turk }]. Uymuyorsa hata metni döner.
-// k.tur 'tbl': As'ta en fazla k.enFazlaYabanci yabancı (mevki ve Yedek serbest)
+// k.tur 'tbl': kadroda (As + Yedek) en fazla k.enFazlaYabanci yabancı, mevki serbest (kullanıcı 2026-12-14; önceden yalnız As sayılıyordu)
 export function dizilisHatasi(as, yedek, k = varsayilanKural) {
   if (k.tur === 'tbl') {
-    const yabanci = as.filter(o => !o.turk).length;
-    return yabanci > (k.enFazlaYabanci ?? 2) ? `As'ta en fazla ${k.enFazlaYabanci ?? 2} yabancı oyuncu olabilir (şu an ${yabanci})` : null;
+    const yabanci = [...as, ...yedek].filter(o => !o.turk).length;
+    return yabanci > (k.enFazlaYabanci ?? 2) ? `Kadroda en fazla ${k.enFazlaYabanci ?? 2} yabancı oyuncu olabilir (şu an ${yabanci})` : null;
   }
   const on = as.filter(o => o.mevki === 'on').length;
   // k.esnek (BSL, kullanıcı 2026-12-04): As 2 Ön + 3 Arka da olabilir 3 Ön + 2 Arka da (asOn/asArka ikisi)

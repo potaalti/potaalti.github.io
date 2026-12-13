@@ -722,3 +722,15 @@ tr.bulunan > td { background: color-mix(in srgb, var(--vurgu) 14%, transparent);
 tr.bulunan.ikinci > td { background: color-mix(in srgb, #f59e0b 24%, transparent); }
 .lider-listesi li.bulunan.ikinci { background: color-mix(in srgb, #f59e0b 24%, transparent); }
 .lider-listesi li.tl-ayrac, .izgara.esit .lider-listesi li.tl-ayrac { justify-content: center; color: var(--soluk); padding: 0; min-height: 0; border-top: 0; line-height: 1; }
+
+/* Açık / Koyu tema düğmesi (site/tema.js; kullanıcı 2026-12-14): telefonda başlığın sağında simge, bilgisayarda yan menünün altında */
+.tema-dugme { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 999px; padding: 6px 8px;
+  background: rgba(255, 255, 255, .16); color: #fff; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; }
+.tema-dugme .ikon { font-size: 1rem; line-height: 1; }
+.tema-yazi { display: none; }
+@media (max-width: 1099px) { .fantezi-grup + .tema-dugme { margin-left: auto; } }
+@media (min-width: 1100px) {
+  .tema-dugme { margin-top: auto; align-self: stretch; border-radius: 12px; padding: 10px 14px; background: rgba(255, 255, 255, .09); color: rgba(255, 255, 255, .85); }
+  .tema-dugme:hover { background: rgba(255, 255, 255, .16); color: #fff; }
+  .tema-yazi { display: inline; }
+}

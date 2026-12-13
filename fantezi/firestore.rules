@@ -411,6 +411,13 @@ service cloud.firestore {
         && request.resource.data.son == request.time;
     }
 
+    // ---------- Tema seçimi (site/tema.js; kullanıcı 2026-12-14): kişi yalnız kendi ayarını okur/yazar ----------
+    match /ayar/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['tema']) && request.resource.data.tema in ['acik', 'koyu'];
+    }
+
     // ---------- Sunucu saati (geri sayımın herkeste aynı olması için) ----------
     match /saat/{uid} {
       allow read: if request.auth != null && request.auth.uid == uid;

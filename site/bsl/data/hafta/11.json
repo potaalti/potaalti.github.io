@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "50",
+   "evSkor": "51",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
    "depSkor": "41",
@@ -3972,10 +3972,10 @@
    "ad": "Martynas Sajus",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 6,
+   "vp": 7,
    "saniye": 801,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 4,
    "ast": 0,
    "tc": 0,
@@ -3990,8 +3990,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "736260": {

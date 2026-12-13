@@ -165,7 +165,15 @@ function secenekOklari(sayfa) {
   });
 }
 
+// TBF verisiyle çizilen sayfaların altında kaynak (kullanıcı 2026-12-14: "veriler TBF'den alınmıştır gibi yazı")
+const TBF_SAYFA = new Set(['takim', 'oyuncu', 'mac', 'maclar']); // lig sayfası ve ana sayfada altBilgi() yazıyor
 function gorunum() {
+  const html = gorunumIc();
+  const [s, a] = rota();
+  const tbf = S.meta && TBF_SAYFA.has(s) && (s !== 'maclar' || LIGLER[a]);
+  return tbf ? `${html}<p class="kaynak-not">Veriler TBF'den alınmıştır.</p>` : html;
+}
+function gorunumIc() {
   if (S.hata) return `<div class="kart"><p class="bos">${esc(S.hata)}</p></div>`;
   if (!S.meta) return '<p class="bos">Yükleniyor…</p>';
   const [s, a, b] = rota();
@@ -1341,7 +1349,7 @@ function tabloKarti(lig, ilk = null) {
       ${th('atilan', 'A', 'dar-gizle')}${th('yenilen', 'Y', 'dar-gizle')}${th('averaj', 'Av.')}${ilk ? '' : '<th>Son 5</th>'}</tr></thead>
     <tbody>${satirlar}</tbody></table></div>
     ${yer ? '' : bolgeLejanti(lig, !ilk)}
-    ${ilk ? '' : `<p class="soluk kucuk" style="margin:8px 0 0">O: oynanan · G: galibiyet · M: mağlubiyet · A/Y: atılan/yenilen sayı · Av.: averaj. ${yer ? 'Sıralama galibiyet yüzdesine göre, eşitlikte galibiyet sayısı, sonra averaj.' : `${lig === 'tbl' ? 'G%: galibiyet yüzdesi. Sıralama galibiyet yüzdesine göre' : 'Sıralama galibiyete göre'}; eşitlikte iki maç da oynandıysa ikili averaj, yoksa genel averaj.`} A, Y ya da Av. başlığına dokununca o sütuna göre sıralanır; üçüncü dokunuş resmi sıraya döner.</p>`}</div>`;
+    ${ilk ? '' : '<p class="soluk kucuk" style="margin:8px 0 0">Başlığa dokununca o sütuna göre sıralanır.</p>'}</div>`;
 }
 
 // Yerli liderler: bütün oyuncuların ortalamalarından (en az eşik kadar maç), oyuncu rehberinde Türk olanlar; rehber
@@ -2150,7 +2158,7 @@ function gorunumFantezi() {
 
 function altBilgi() {
   const g = S.meta?.guncelleme;
-  return `<p class="alt-bilgi">Veriler: TBF · İstatistikler ${g ? tarihSaat(g) : '-'} itibarıyla · Canlı skorlar maç saatlerinde yarım dakikada bir yenilenir${yoneticiMi() ? ' · <a href="#/durum">Sistem durumu</a> · <a href="#/istatistik">Ziyaret istatistikleri</a> · <a href="#/uyeler">Üyeler</a>' : ''}${S.oturum ? ' · <a role="button" tabindex="0" data-is="cikis" style="cursor:pointer">Çıkış yap</a>' : ''}</p>`;
+  return `<p class="alt-bilgi">Veriler TBF'den alınmıştır · İstatistikler ${g ? tarihSaat(g) : '-'} itibarıyla · Canlı skorlar maç saatlerinde yarım dakikada bir yenilenir${yoneticiMi() ? ' · <a href="#/durum">Sistem durumu</a> · <a href="#/istatistik">Ziyaret istatistikleri</a> · <a href="#/uyeler">Üyeler</a>' : ''}${S.oturum ? ' · <a role="button" tabindex="0" data-is="cikis" style="cursor:pointer">Çıkış yap</a>' : ''}</p>`;
 }
 
 // ---------- Avrupa'daki temsilcilerimiz (2026-11-12) ----------

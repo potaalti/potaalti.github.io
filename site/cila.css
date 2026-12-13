@@ -734,3 +734,6 @@ tr.bulunan.ikinci > td { background: color-mix(in srgb, #f59e0b 24%, transparent
   .tema-dugme:hover { background: rgba(255, 255, 255, .16); color: #fff; }
   .tema-yazi { display: inline; }
 }
+
+/* TBF kaynak notu (sayfa altı) */
+.kaynak-not { margin: 18px auto 6px; text-align: center; font-size: .78rem; color: var(--soluk); }

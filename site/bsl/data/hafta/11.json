@@ -108,7 +108,7 @@
    "evSkor": "44",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
-   "depSkor": "56",
+   "depSkor": "57",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2963906",
@@ -4545,7 +4545,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 5,
-   "saniye": 1495,
+   "saniye": 1496,
    "mac": 1,
    "sayi": 7,
    "rib": 5,
@@ -4597,7 +4597,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 14,
-   "saniye": 1063,
+   "saniye": 1062,
    "mac": 1,
    "sayi": 4,
    "rib": 8,
@@ -4911,7 +4911,7 @@
    "vp": 21,
    "saniye": 1135,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 14,
    "ast": 1,
    "tc": 1,
@@ -4926,8 +4926,8 @@
     5
    ],
    "sa": [
-    1,
-    1
+    2,
+    3
    ]
   },
   "779011": {

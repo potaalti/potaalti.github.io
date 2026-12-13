@@ -80,7 +80,7 @@
    "evSkor": "95",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "81",
+   "depSkor": "82",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963904",
@@ -3637,7 +3637,7 @@
    "vp": 23,
    "saniye": 1693,
    "mac": 1,
-   "sayi": 21,
+   "sayi": 22,
    "rib": 5,
    "ast": 5,
    "tc": 0,
@@ -3652,8 +3652,8 @@
     11
    ],
    "sa": [
-    5,
-    7
+    6,
+    9
    ]
   },
   "590409": {

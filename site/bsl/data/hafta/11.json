@@ -88,7 +88,7 @@
   {
    "id": 346359,
    "tarih": "2026-12-13T15:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
    "evSkor": "87",
@@ -97,12 +97,7 @@
    "depSkor": "81",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963905",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963905"
   },
   {
    "id": 346360,
@@ -4177,11 +4172,11 @@
    ]
   },
   "470574": {
-   "ad": "Keye Van Der Vuurst",
+   "ad": "Keye Van der Vuurst",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 1,
-   "saniye": 256,
+   "saniye": 257,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4307,7 +4302,7 @@
    ]
   },
   "359434": {
-   "ad": "Errick Mccollum",
+   "ad": "Errick McCollum",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 9,
@@ -4333,7 +4328,7 @@
    ]
   },
   "667498": {
-   "ad": "James Webb Iii",
+   "ad": "James Webb III",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 15,

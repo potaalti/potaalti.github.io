@@ -1,0 +1,95 @@
+{
+ "hafta": 15,
+ "guncelleme": "2026-12-13T22:04:42.174Z",
+ "notlar": [
+  "Muhammet Engin Kalkan (Balıkesir Büyükşehir Belediye Spor): formalı fotoğrafı yok, TBF'de vesikalık var",
+  "Alp Karahan (Gaziantep Basketbol): formalı fotoğrafı yok, TBF'de vesikalık var"
+ ],
+ "gorseller": [
+  {
+   "dosya": "01-15-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "15. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-deandre-pinckney.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "DeAndre Pinckney",
+   "takim": "GÖZTEPE ISONEM",
+   "vp": 44
+  },
+  {
+   "dosya": "03-yerli-mvp-m-engin-kalkan.jpg",
+   "tur": "yerli",
+   "baslik": "Yerli MVP",
+   "oyuncu": "M. Engin Kalkan",
+   "takim": "BALIKESİR BÜYÜKŞEHİR BELEDİYE SPOR",
+   "vp": 34
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-tyler-harris.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Tyler Harris",
+   "takim": "MKE ANKARAGÜCÜ",
+   "vp": 24
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-omer-yasir-kucuk.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Ömer Yasir Küçük",
+   "takim": "KONYA BÜYÜKŞEHİR BELEDİYESİ SPOR",
+   "vp": 36
+  },
+  {
+   "dosya": "06-yerli-5.jpg",
+   "tur": "besli",
+   "baslik": "Yerli 5",
+   "oyuncular": [
+    "Eray Akyüz",
+    "Oğuzhan Tosun",
+    "Alp Karahan",
+    "M. Engin Kalkan",
+    "Tolga Kaan Birer"
+   ]
+  },
+  {
+   "dosya": "07-yabanci-5.jpg",
+   "tur": "besli",
+   "baslik": "Yabancı 5",
+   "oyuncular": [
+    "Kahlil Dukes",
+    "Tavian Dunn-Martin",
+    "Kruize Pinkins",
+    "DeAndre Pinckney",
+    "Jamari Traylor"
+   ]
+  },
+  {
+   "dosya": "08-mansiyon-5-i-i.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – I",
+   "oyuncular": [
+    "Sam Sessoms",
+    "Stefan Moody",
+    "Erik Pratt",
+    "Justyn Hamilton",
+    "Jeremiah Tilmon"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5-i-ii.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – II",
+   "oyuncular": [
+    "Cem Küçüközkan",
+    "Tobin Carberry",
+    "Demircan Demir",
+    "Ata Özbek",
+    "Hakan Yapar"
+   ]
+  }
+ ]
+}

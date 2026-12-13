@@ -357,7 +357,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 3.1,
-  "astOrt": 6.1
+  "astOrt": 6.2
  },
  {
   "id": "606624",
@@ -1345,7 +1345,7 @@
   "boy": null,
   "mevkiTahmini": "on",
   "ribOrt": 4.2,
-  "astOrt": 1.7
+  "astOrt": 1.8
  },
  {
   "id": "779010",
@@ -2955,7 +2955,7 @@
   "foto": "https://tbf.org.tr/res/426381e3-413d-4a85-a20d-1764887f818f_denizlibasket_0002_15.webp",
   "boy": 209,
   "mevkiTahmini": "on",
-  "ribOrt": 1.8,
+  "ribOrt": 1.9,
   "astOrt": 0.8
  },
  {

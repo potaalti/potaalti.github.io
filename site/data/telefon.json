@@ -1,10 +1,9 @@
 {
- "zaman": "2026-12-13T09:14:59",
- "tblDongu": false,
- "tblKayitYasi": 39515,
+ "zaman": "2026-12-13T10:01:23",
+ "tblDongu": true,
+ "tblKayitYasi": 21,
  "tblSonCommit": "2026-12-12 22:15:37 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
-  "  Hafta 11: 8/8 maç bitti, 189 oyuncu",
   "  Hafta 12: 8/8 maç bitti, 188 oyuncu",
   "  Hafta 13: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 14: 8/8 maç bitti, 191 oyuncu",
@@ -28,6 +27,7 @@
   "BSL: güncel hafta 11, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 279 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
-  "=== 22:16 maç saati bitti, normal düzene dönüldü ==="
+  "=== 22:16 maç saati bitti, normal düzene dönüldü ===",
+  "=== 10:01 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
  ]
 }

@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "93",
+   "evSkor": "95",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "81",
@@ -3270,10 +3270,10 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 26,
+   "vp": 28,
    "saniye": 1772,
    "mac": 1,
-   "sayi": 17,
+   "sayi": 19,
    "rib": 3,
    "ast": 10,
    "tc": 2,
@@ -3288,8 +3288,8 @@
     11
    ],
    "sa": [
-    2,
-    4
+    4,
+    6
    ]
   },
   "778726": {

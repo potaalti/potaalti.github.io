@@ -119,6 +119,7 @@ function ciz() {
   const kaydir = [...document.querySelectorAll('#icerik .tablo-kap, #icerik .secenekler')].map(e => e.scrollLeft);
   const sayfa = location.hash;
   $('#icerik').innerHTML = gorunum();
+  secenekOklari(sayfa);
   if (sayfa === ciz.sonSayfa) {
     document.querySelectorAll('#icerik .tablo-kap, #icerik .secenekler').forEach((e, i) => { if (kaydir[i]) e.scrollLeft = kaydir[i]; });
   }
@@ -133,6 +134,35 @@ function ciz() {
     el.focus();
     try { el.setSelectionRange(secim, secim); } catch { /* arama dışı */ }
   }
+}
+
+// Yana taşan seçenek şeritlerine ‹ › (kullanıcı 2026-12-13: bilgisayarda hafta şeridi kaydırılamıyordu; dokunmatikte gizli).
+// Yeni sayfada seçili seçenek ortaya kaydırılır
+function secenekOklari(sayfa) {
+  if (secenekOklari.sayfa !== sayfa) { secenekOklari.sayfa = sayfa; secenekOklari.ortalanan = new Set(); }
+  [...document.querySelectorAll('#icerik .secenekler')].forEach((s, i) => {
+    // Şerit sayfada ilk kez görününce (veri sonradan gelse de) seçili seçenek ortaya
+    const ortala = () => {
+      const a = !secenekOklari.ortalanan.has(i) && s.querySelector('.aktif');
+      if (a) { secenekOklari.ortalanan.add(i); const r = s.getBoundingClientRect(), ar = a.getBoundingClientRect(); s.scrollLeft += ar.left + ar.width / 2 - (r.left + r.width / 2); }
+    };
+    if (s.scrollWidth <= s.clientWidth + 4) { ortala(); return; }
+    const kap = document.createElement('div');
+    kap.className = 'secenek-kap';
+    s.before(kap);
+    const ok = (yon, isaret) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'secenek-ok'; b.textContent = isaret; b.setAttribute('aria-label', yon < 0 ? 'Sola kaydır' : 'Sağa kaydır');
+      b.onclick = () => s.scrollBy({ left: yon * s.clientWidth * 0.7, behavior: 'smooth' });
+      return b;
+    };
+    const sol = ok(-1, '‹'), sag = ok(1, '›');
+    kap.append(sol, s, sag);
+    const guncelle = () => { sol.disabled = s.scrollLeft <= 2; sag.disabled = s.scrollLeft + s.clientWidth >= s.scrollWidth - 2; };
+    s.addEventListener('scroll', guncelle, { passive: true });
+    ortala(); // taşındıktan sonra (taşımak kaydırmayı sıfırlar)
+    guncelle();
+  });
 }
 
 function gorunum() {
@@ -583,16 +613,34 @@ function artieksiKarti(lig, istenen) {
   const donem = istenen === 'sezon' ? 'sezon' : haftalar.includes(Number(istenen)) ? Number(istenen) : haftalar.at(-1) ?? 'sezon';
   const cipler = `<div class="secenekler">${['sezon', ...haftalar].map(k =>
     `<a class="secenek ${k === donem ? 'aktif' : ''}" href="#/lig/${lig}/artieksi/${k}">${k === 'sezon' ? 'Sezon' : `${k}. hafta`}</a>`).join('')}</div>`;
+  const sekmeSec = `<div style="margin-bottom:10px"><span class="ld-dugmeler">${[['pm', '+/-'], ['deger', 'Değerli +/-']].map(([k, ad]) => `<button class="ld-sec${(S.ui.aeTur ?? 'pm') === k ? ' aktif' : ''}" data-is="ae-tur" data-id="${k}">${ad}</button>`).join('')}</span></div>`;
+  if (S.ui.aeTur === 'deger') return `${cipler}<div class="kart">${sekmeSec}${degerliKarti(lig, donem)}</div>`;
   const liste = artieksiListesi(d, donem);
   const satirlar = liste.map(k => `<a class="f-satir" href="#/oyuncu/${lig}/${k.id}">
       <span class="f-sira ${k.sira <= 3 ? `s${k.sira}` : ''}">${k.sira}</span>
       <div class="ad"><strong>${esc(k.ad)}</strong><small>${esc(baslik(k.takim))}${donem === 'sezon' ? ` · ${k.mac} maç` : ''}</small></div>
       <div class="f-sayi"><strong>${isaretli(k.pm)}</strong><small>+/-</small></div></a>`).join('');
   const anahtar = `${lig}-${donem}`;
-  return `${cipler}<div class="kart"><div class="baslik-satir"><h2>${donem === 'sezon' ? 'Sezon' : `${donem}. hafta`} · +/- ilk 10</h2>
+  return `${cipler}<div class="kart">${sekmeSec}<div class="baslik-satir"><h2>${donem === 'sezon' ? 'Sezon' : `${donem}. hafta`} · +/- ilk 10</h2>
     ${liste.length && yoneticiMi() ? `<span class="satir"><button class="secenek" data-is="ae-paylas" data-id="${anahtar}">📤 Paylaş</button><button class="secenek" data-is="ae-indir" data-id="${anahtar}">⬇ İndir</button></span>` : ''}</div>
     ${satirlar || '<p class="bos">Henüz veri yok.</p>'}
     <p class="soluk kucuk" style="margin-bottom:0">Eşit +/-'de takımının skor farkı daha kötü olan üstte.</p></div>`;
+}
+const isaretliSayi = v => `${v > 0 ? '+' : ''}${sayi(v)}`;
+function degerliKarti(lig, donem) {
+  const liste = degerliListesi(lig, donem);
+  if (!liste) return '<p class="bos">Yükleniyor…</p>';
+  const sezon = donem === 'sezon';
+  // Sağda büyük değer; altında iki hap: sahadayken ve kenardayken takımın farkı (sezonda maç başı)
+  const hap = (ad, v) => `<span class="dg-hap ${v > 0 ? 'arti' : v < 0 ? 'eksi' : ''}">${ad} ${isaretliSayi(v)}</span>`;
+  const satirlar = liste.map(k => `<a class="f-satir dg-satir" href="#/oyuncu/${lig}/${k.id}">
+      <span class="f-sira ${k.sira <= 3 ? `s${k.sira}` : ''}">${k.sira}</span>
+      <div class="ad"><strong>${esc(k.ad)}</strong><small>${esc(takimKisa(lig, k.takim))}${sezon ? ` · ${k.mac} maç` : ''}</small>
+        <span class="dg-haplar">${hap('Sahada', k.sahada)}${hap('Kenarda', k.kenarda)}</span></div>
+      <div class="f-sayi"><strong class="dg-deger">${isaretliSayi(k.deger)}</strong><small>${sezon ? 'maç başı' : 'etki'}</small></div></a>`).join('');
+  return `<div class="baslik-satir"><h2>${sezon ? 'Sezonun' : `${donem}. haftanın`} en değerli +/-</h2></div>
+    ${satirlar || '<p class="bos">Henüz veri yok.</p>'}
+    <p class="soluk kucuk" style="margin-bottom:0">Sahadayken takımın farkı − kenardayken farkı.</p>`;
 }
 async function artieksiGorseliniPaylas(anahtar, indir) {
   const [lig, donem] = anahtar.split('-');
@@ -1347,9 +1395,6 @@ function tumLiderler(kod, esik, oyuncular, rehberHam, yayindaki) {
 // Listeye girmek için: liderler.json'daki maç eşiği, maç başı 15 dakika ve kartın kendi sınırı (maç başı deneme / asist)
 const OYUNCU_GELISMIS_DK = 15;
 const OYUNCU_GELISMIS = [
-  // En değerli +/- (kullanıcı 2026-12-13): sahadayken takımın farkı − kenardayken farkı; haftalık olanı son oynanan hafta
-  ['g-etki', 'Sezonun en değerli +/-', 'Maç başı: oyuncu sahadayken takımın farkı − kenardayken farkı'],
-  ['g-etkih', 'Haftanın en değerli +/-', 'Oyuncunun +/-\'si − kenardayken takımın farkı (en az 15 dakika)'],
   ['g-ts', 'Gerçek isabet (TS%)', 'Serbest atışlar da hesaba katılır'], ['g-efg', 'Etkili isabet (eFG%)', 'Üçlükler 1,5 sayılık atış sayılır'],
   ['g-iki', '2 sayı %'], ['g-uc', '3 sayı %'], ['g-sa', 'Serbest atış %'], ['g-astk', 'Asist / top kaybı'],
   ['g-usg', 'Hücum payı (USG%)', 'Sahadayken takım hücumlarının ne kadarını o bitiriyor (tahmin)'],
@@ -1363,7 +1408,6 @@ const oyuncuToplami = o => {
 // { liste, az }: az = sınırı tutmayanlar (adı aranınca sırasız çıkarlar)
 function gelismisLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli, lig) {
   const aktif = aktifBulucu(rehberHam), turkMu = turkBulucu(rehberHam);
-  if (kod === 'g-etkih') return haftaEtkiLiderleri(lig, oyuncular, aktif, turkMu, yalnizYerli);
   const oynayan = oyuncular.filter(o => o.mac > 0).map(o => ({ o, t: oyuncuToplami(o) }));
   const takim = {}; // takımın bütün bitirişleri ve dakikaları (hücum payı için)
   for (const { o, t } of oynayan) { const x = takim[o.takim] ??= { bitiris: 0, dk: 0 }; x.bitiris += t.bitiris; x.dk += t.dk; }
@@ -1377,7 +1421,6 @@ function gelismisLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli, lig) {
       case 'g-uc': return yuzde(o.uc, 2.5);
       case 'g-sa': return yuzde(o.sa, 2);
       case 'g-astk': return [t.tk ? t.ast / t.tk : null, mb(t.ast) >= 2.5, `${t.ast}/${t.tk}`];
-      case 'g-etki': { const e = o.top?.etki; return e ? [(e[0] - e[1]) / o.mac, true, `sahada ${isaretliSayi(e[0] / o.mac)} · kenarda ${isaretliSayi(e[1] / o.mac)}`] : [null, false]; }
       case 'g-usg': { const x = takim[o.takim]; return [t.dk && x.bitiris ? (100 * t.bitiris * (x.dk / 5)) / (t.dk * x.bitiris) : null, true]; }
       default: { const v = { 'g-s30': t.sayi, 'g-r30': t.rib, 'g-a30': t.ast }[kod]; return [t.dk ? (30 * v) / t.dk : null, true]; }
     }
@@ -1395,24 +1438,30 @@ function gelismisLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli, lig) {
   const sirala = (a, b) => b.deger - a.deger || payda(b) - payda(a) || a.ad.localeCompare(b.ad, 'tr');
   return { liste: liste.sort(sirala), az: az.sort(sirala) };
 }
-const isaretliSayi = v => `${v > 0 ? '+' : ''}${sayi(v)}`;
-const gelismisYazisi = (kod, v) => (kod.startsWith('g-etki') ? isaretliSayi(v) : kod === 'g-astk' ? v.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : /^g-.*30$/.test(kod) ? sayi(v) : `%${sayi(v)}`);
-// Haftanın en değerli +/-: son oynanan haftada en az 15 dakika oynayanlar; değer = +/- − (maç farkı − +/-)
-function haftaEtkiLiderleri(lig, oyuncular, aktif, turkMu, yalnizYerli) {
+const gelismisYazisi = (kod, v) => (kod === 'g-astk' ? v.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : /^g-.*30$/.test(kod) ? sayi(v) : `%${sayi(v)}`);
+// En değerli +/- (kullanıcı 2026-12-13, +/- sayfasında): oyuncu sahadayken takımın farkı (+/-) − kenardayken farkı (maç farkı − +/-).
+// Sezon: maç başı (oyuncular.json top.etki), liderlerdeki maç eşiği ve maç başı 15 dakika; hafta: o hafta en az 15 dakika.
+// TBF'de lisanslı görünse de takımdan ayrılan oyuncular elle (kullanıcı 2026-12-13: Washington)
+const LISANSSIZ_ELLE = new Set(['777502']);
+function degerliListesi(lig, donem) {
+  const oyuncular = ligVerisi(lig, 'oyuncular'), l = ligVerisi(lig, 'liderler'), t = ligVerisi(lig, 'tablo'); // tablo: takım adları
+  yukle(S.rehber, lig, rehberAdresi(lig));
   S.etkiHafta ??= {};
-  yukle(S.etkiHafta, lig, `data/${lig}/etki-hafta.json`, { bosDeger: { haftalar: {} } });
-  const hs = S.etkiHafta[lig]?.haftalar;
-  if (!hs) return { liste: [], az: [] };
-  const h = Math.max(...Object.keys(hs).map(Number));
-  const adlar = new Map(oyuncular.map(o => [String(o.id), o.ad]));
-  const liste = [];
-  for (const [id, [pm, fark, sn, n, takim]] of Object.entries(hs[h] ?? {})) {
-    const ad = adlar.get(id) ?? id;
-    if (sn < OYUNCU_GELISMIS_DK * 60 || !aktif(id) || (yalnizYerli && (!turkMu(id) || devsirmeMi(id, ad)))) continue;
-    liste.push({ id, ad, takim, mac: n, deger: 2 * pm - fark, alt: `+/- ${isaretli(pm)} · maç ${isaretli(fark)}`, atis: null });
+  if (donem !== 'sezon') yukle(S.etkiHafta, lig, `data/${lig}/etki-hafta.json`, { bosDeger: { haftalar: {} } });
+  if (!oyuncular || !l || !t || !S.rehber[lig] || (donem !== 'sezon' && !S.etkiHafta[lig])) return null;
+  const aktif = aktifBulucu(S.rehber[lig]);
+  const uygun = id => aktif(id) && !LISANSSIZ_ELLE.has(String(id));
+  let liste;
+  if (donem === 'sezon') {
+    liste = oyuncular.filter(o => o.top?.etki && o.mac >= l.esik && o.top.sn / o.mac >= OYUNCU_GELISMIS_DK * 60 && uygun(o.id))
+      .map(o => ({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: (o.top.etki[0] - o.top.etki[1]) / o.mac, sahada: o.top.etki[0] / o.mac, kenarda: o.top.etki[1] / o.mac }));
+  } else {
+    const adlar = new Map(oyuncular.map(o => [String(o.id), o.ad]));
+    liste = Object.entries(S.etkiHafta[lig].haftalar?.[donem] ?? {})
+      .filter(([id, [, , sn]]) => sn >= OYUNCU_GELISMIS_DK * 60 && uygun(id))
+      .map(([id, [pm, fark, , n, takim]]) => ({ id, ad: adlar.get(id) ?? id, takim, mac: n, deger: 2 * pm - fark, sahada: pm, kenarda: fark - pm }));
   }
-  liste.sort((a, b) => b.deger - a.deger || a.ad.localeCompare(b.ad, 'tr'));
-  return { liste, az: [], ad: `${h}. haftanın en değerli +/-` };
+  return liste.sort((a, b) => b.deger - a.deger || a.ad.localeCompare(b.ad, 'tr')).slice(0, 10).map((x, i) => ({ ...x, sira: i + 1 }));
 }
 function liderListesi(lig, k, kac, eslesme = () => 0) {
   const deger = x => (k.tur === 'gelismis' ? `${gelismisYazisi(k.id, x.deger)}${x.alt ? `<small class="mb-deger">${x.alt}</small>` : ''}` : k.tur === 'atis' ? `${x.atis[0]}<small class="soluk" style="font-weight:400"> / ${x.atis[1]}</small>` : k.tur === 'toplam' ? isaretli(x.deger) : sayi(x.deger));
@@ -2965,6 +3014,7 @@ document.addEventListener('click', e => {
   }
   if (el.dataset.is === 'uye-sil') { if (confirm(`${el.dataset.id} silinsin mi?`)) uyeIsle('sil', [el.dataset.id]); return; }
   if (el.dataset.is === 'ld-oyuncu-grup') { S.ui.oyuncuLiderGrup = el.dataset.id; ciz(); return; }
+  if (el.dataset.is === 'ae-tur') { S.ui.aeTur = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'ld-takim-grup') { S.ui.takimLiderGrup = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'rk-takim-grup') { S.ui.rekorTakimGrup = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'kart-ac') { S.ui.kartAcik ??= {}; S.ui.kartAcik[el.dataset.id] = !S.ui.kartAcik[el.dataset.id]; ciz(); return; }

@@ -100,7 +100,7 @@
    "fiba": "2963905",
    "canliDurum": {
     "periyot": 4,
-    "saat": "07:39",
+    "saat": "07:36",
     "uzatma": false
    }
   },
@@ -3920,7 +3920,7 @@
    "ad": "Will Cummings",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 13,
+   "vp": 12,
    "saniye": 1345,
    "mac": 1,
    "sayi": 13,
@@ -3939,7 +3939,7 @@
    ],
    "sa": [
     2,
-    2
+    3
    ]
   },
   "303549": {

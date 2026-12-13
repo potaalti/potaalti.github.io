@@ -180,12 +180,14 @@ const dizilisSorunu = (k, onceki) => {
 };
 // Fazla oyuncuyu bırakma süresi: takasın geçerli olduğu haftanın ilk maçı ({ hafta, ms }); bilinmiyorsa null
 function fazlaSonu(tid) {
-  const g = [...(S.kadrolar[tid]?.gecmis ?? [])].reverse().find(x => x.tur === 'takas');
+  const g = [...(S.kadrolar[tid]?.gecmis ?? [])].reverse().find(x => x.tur === 'takas' || x.tur === 'kura');
   const h = g && S.index?.haftalar?.find(x => x.hafta === g.hafta);
   return h?.ilkMac ? { hafta: g.hafta, iso: h.ilkMac, ms: new Date(h.ilkMac).getTime() } : null;
 }
 // Takımın son takasta aldığı oyuncular (süre dolunca bunlara dokunulmaz)
 function takasGelenleri(tid) {
+  const g = [...(S.kadrolar[tid]?.gecmis ?? [])].reverse().find(x => x.tur === 'takas' || x.tur === 'kura');
+  if (g?.tur === 'kura') return g.gelen ? [g.gelen] : []; // kura düzeltmesiyle gelen oyuncu otomatik bırakılmaz
   const t = S.teklifler[S.kadrolar[tid]?.sonTeklif];
   return !t ? [] : t.veren === tid ? t.alinan : t.verilen;
 }
@@ -276,6 +278,8 @@ function menajerBildirimleri() {
         : `${ad(h.alinan)} için talep kurasını ${takim(h.takim)} kazandı (${h.talipler.length} talip vardı).`, '#/hareketler');
     } else if (h.tur === 'talep-yok' && h.talipler?.includes(tid)) ekle(z, '🎲', `${ad(h.alinan)} için talebin o an kurala uymadığı için geçersiz sayıldı; oyuncu boştakilere düştü.`, '#/bostakiler');
     else if (h.tur === 'takas' && (h.takim === tid || h.veren === tid)) ekle(z, '✅', `Takas onaylandı: ${h.verilen.map(ad).join(', ')} ⇄ ${h.alinan.map(ad).join(', ')}.`, '#/kadrom');
+    else if (h.tur === 'kura-duzelt' && h.takim === tid) ekle(z, '🎉', `Kura düzeltildi: ${ad(h.alinan)} takımına katıldı. Kadronda 1 fazla oyuncu var; haftanın ilk maçına kadar birini bırak.`, '#/kadrom');
+    else if (h.tur === 'kura-duzelt' && h.onceki === tid) ekle(z, '🛠️', `Talebini geri çektiğin için ${ad(h.alinan)} kurası düzeltildi: ${ad(h.geri)} takımına döndü.`, '#/hareketler');
     else if (h.tur === 'yonetici-birak' && h.takim === tid) ekle(z, '🛠️', `Yönetici ${ad(h.birakilan)} oyuncusunu kadrondan çıkardı.`, '#/hareketler');
     else if (['yonetici', 'yonetici-dizilis'].includes(h.tur) && h.takim === tid) ekle(z, '🛠️', 'Yönetici takımında değişiklik yaptı.', '#/hareketler');
     else if (h.tur === 'otomatik' && h.takim === tid) ekle(z, '🔁', `Lisansı düşen ${ad(h.birakilan)} yerine ${ad(h.alinan)} otomatik geçti.`, '#/kadrom');
@@ -693,6 +697,29 @@ function cizHemen() {
   document.title = benimSiram ? '🔔 Sıra sende! · Fantezi' : (S.ayar?.ad ?? LIG.ad);
   sayacGuncelle();
   takimimiKaydet();
+  kuraUyarisi();
+}
+
+// Kura düzeltmesiyle oyuncu gelen takıma bir kerelik uyarı (kullanıcı 2026-12-14): kadro fazla kaldıkça, bu cihazda bir kez
+function kuraUyarisi() {
+  const tid = benimTakimim();
+  if (!tid || !S.hareketler || kadroFarki(tid) <= 0 || document.querySelector('dialog.kura-uyari')) return;
+  const [id, h] = Object.entries(S.hareketler).find(([, x]) => x.tur === 'kura-duzelt' && x.takim === tid) ?? [];
+  const anahtar = `kuraUyari-${LIG.kod}-${id}`;
+  try { if (!h || localStorage.getItem(anahtar)) return; localStorage.setItem(anahtar, '1'); } catch { return; }
+  const d = document.createElement('dialog');
+  d.className = 'kura-uyari';
+  d.innerHTML = `<h3>⚠️ Bir oyuncu bırakmalısın</h3>
+    <p>${esc(oyuncu(h.alinan).ad)} talep kurasından takımına geçti, ama sistem hatası nedeniyle kurada bırakacağın oyuncu kaydedilemedi.</p>
+    <p>Kadronda 1 fazla oyuncu var: <b>haftanın ilk maçına kadar</b> serbest bırakmak için bir oyuncu seç. Seçmezsen yedeklerden VP ortalaması en düşük olan otomatik bırakılır.</p>
+    <div class="satir"><button class="btn ana" data-git="#/kadrom">Oyuncu seç</button><button class="btn" data-kapat>Kapat</button></div>`;
+  d.addEventListener('click', e => {
+    const git = e.target.closest('[data-git]');
+    if (git) location.hash = git.dataset.git;
+    if (git || e.target.closest('[data-kapat]') || e.target === d) { d.close(); d.remove(); }
+  });
+  document.body.append(d);
+  d.showModal();
 }
 
 // Benim takımımın oyuncuları bu tarayıcıda saklanır: ana uygulamanın maç sayfası da onları şeritle işaretler (aynı site)
@@ -2660,6 +2687,7 @@ function hareketSatiri(h) {
   else if (h.tur === 'ekleme') metin = `<b>${esc(takimAdi(h.takim))}</b> eksik kadrosuna boştakilerden ${ad(h.alinan)} ekledi.`;
   else if (h.tur === 'birakma') metin = `<b>${esc(takimAdi(h.takim))}</b> fazla oyuncusu ${ad(h.birakilan)} ${h.otomatik ? 'otomatik bırakıldı (süre doldu, yedeklerde VP ortalaması en düşük)' : 'bıraktı'}.`;
   else if (h.tur === 'yonetici') metin = `Yönetici, <b>${esc(takimAdi(h.takim))}</b> kadrosunda ${ad(h.birakilan)} yerine ${ad(h.alinan)} koydu.`;
+  else if (h.tur === 'kura-duzelt') metin = `Kura düzeltmesi: ${ad(h.alinan)} <b>${esc(takimAdi(h.takim))}</b> takımına geçti (<b>${esc(takimAdi(h.onceki))}</b> talebini geri çekmişti; ${ad(h.geri)} oraya döndü).`;
   else if (h.tur === 'yonetici-birak') metin = `Yönetici, ${ad(h.birakilan)} oyuncusunu <b>${esc(takimAdi(h.takim))}</b> kadrosundan çıkardı.`;
   else if (h.tur === 'yonetici-dizilis') metin = `Yönetici, <b>${esc(takimAdi(h.takim))}</b> dizilişini değiştirdi. As: ${h.as.map(ad).join(', ')} · Yedek: ${h.yedek.map(ad).join(', ')}`;
   else metin = esc(h.metin ?? h.tur);
@@ -4131,6 +4159,13 @@ function beklemeleriEsitle() {
     S.beklemeYazilan.add(`birak-${b.oyuncu}`);
     D.yoneticiBirak(b.takim, b.oyuncu, etkinHafta())
       .then(y => y && bildir(`${oyuncu(b.oyuncu).ad} ${takimAdi(b.takim)} kadrosundan çıkarıldı`)).catch(hataGoster);
+  }
+  for (const kd of LIG.kuraDuzelt ?? []) {
+    if (S.beklemeYazilan.has(`kura-${kd.oyuncu}`)) continue;
+    S.beklemeYazilan.add(`kura-${kd.oyuncu}`);
+    D.kuraDuzelt(kd, etkinHafta())
+      .then(y => y && bildir(`Kura düzeltildi: ${oyuncu(kd.oyuncu).ad} ${takimAdi(kd.yeni)} takımına geçti, ${oyuncu(kd.geri).ad} ${takimAdi(kd.eski)} takımına döndü`))
+      .catch(hataGoster);
   }
   for (const kd of LIG.kayitDuzelt ?? []) {
     if (S.beklemeYazilan.has(`kd-${kd.yeni.id}`)) continue;

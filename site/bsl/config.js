@@ -25,6 +25,9 @@ export const lig = {
   // Kullanıcı 2026-12-05: kapalı dönemde (eski önbellekli uygulamadan) yapılan serbest alımlar geri alınır; yönetici ekranı bir kez yapar
   // (Titan Yıldızları: Alex Perez → Melih Mahmutoğlu, Enes Berkay Taşkıran → Melih Tunca). Ballo değişikliği kalır.
   geriAl: [{ takim: 't06', birak: '441857', al: '27541' }, { takim: 't06', birak: '160245', al: '351474' }],
+  // Santi Yusta kurası (13 Ara 21.57; talipler Bilebilecek Miyim Altan ve Antalya.Net): Bilebilecek Miyim Altan talebini geri
+  // çekmişti (kullanıcı 2026-12-14). Yusta Antalya.Net'e geçer (fazladan; ilk maça kadar birini bırakır), James Webb III geri döner
+  kuraDuzelt: [{ oyuncu: '778403', eski: 't01', geri: '667498', yeni: 't03' }],
   // Transfer dönemi duyurusu kaldırıldı (kullanıcı 2026-12-14)
   duyurular: [],
   // Kullanıcı 2026-12-04: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka olabilir (takım seçer); As'ta en az 1 Türk

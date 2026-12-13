@@ -591,3 +591,10 @@ body.kamera-2 .ye-yan { padding-bottom: calc(2 * 19vw * 9 / 16 + 3.4vh); }
 .takip-alan td:last-child { width: 32%; }
 .takip-cubuk { display: block; height: 8px; background: var(--cizgi); border-radius: 4px; overflow: hidden; }
 .takip-cubuk i { display: block; height: 100%; background: var(--vurgu); border-radius: 4px; }
+
+/* Bir kerelik uyarı penceresi (kura düzeltmesi) */
+dialog.kura-uyari { max-width: 420px; width: calc(100% - 32px); border: 1px solid var(--cizgi); border-radius: 16px; padding: 20px; background: var(--kart); color: var(--yazi); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+dialog.kura-uyari::backdrop { background: rgba(0,0,0,.5); }
+dialog.kura-uyari h3 { margin: 0 0 10px; }
+dialog.kura-uyari p { margin: 0 0 10px; line-height: 1.45; }
+dialog.kura-uyari .satir { justify-content: flex-end; margin-top: 14px; }

@@ -690,6 +690,27 @@ export async function yoneticiOyuncuDegistir(tid, birak, al, hafta) {
   });
 }
 
+// Kura düzeltme (config: kuraDuzelt; kullanıcı 2026-12-14): talebini geri çektiği hâlde kurayı kazanmış sayılan takımdan (eski)
+// oyuncu alınır, onun bıraktığı oyuncu (geri) döner; oyuncu diğer talibe (yeni) fazladan eklenir, o takım haftanın ilk maçına
+// kadar bir oyuncu bırakır (bırakmazsa fazla oyuncu kuralı işler). Bir kez, durum hâlâ uyuyorsa
+export async function kuraDuzelt({ oyuncu, eski, geri, yeni }, hafta) {
+  return F.runTransaction(db, async tx => {
+    const eRef = yol('kadrolar', eski), yRef = yol('kadrolar', yeni);
+    const eK = (await tx.get(eRef)).data(), yK = (await tx.get(yRef)).data();
+    const aS = await tx.get(yol('alinan', oyuncu)), gS = await tx.get(yol('alinan', geri));
+    if (!eK || !yK || aS.data()?.takim !== eski || ![...eK.as, ...eK.yedek].includes(oyuncu) || gS.exists()) return false;
+    const eYeni = yerineKoy(eK, oyuncu, geri);
+    const yYeni = { as: yK.as, yedek: [...yK.yedek, oyuncu] };
+    tx.update(eRef, { ...eYeni, gecmis: [...eK.gecmis, { hafta, ...eYeni, tur: 'yonetici' }] });
+    tx.update(yRef, { ...yYeni, gecmis: [...yK.gecmis, { hafta, ...yYeni, tur: 'kura', gelen: oyuncu }] });
+    tx.set(yol('alinan', oyuncu), { takim: yeni, fa: true, talep: true });
+    tx.set(yol('alinan', geri), { takim: eski, yonetici: true });
+    tx.delete(yol('bekleme', geri));
+    hareket(tx, { tur: 'kura-duzelt', takim: yeni, alinan: oyuncu, onceki: eski, geri, hafta });
+    return true;
+  });
+}
+
 // Yönetici oyuncuyu kadrodan çıkarır, yerine kimse girmez (config: birak); oyuncunun talep süresi başlar, takım eksik kalır
 export async function yoneticiBirak(tid, pid, hafta) {
   return F.runTransaction(db, async tx => {

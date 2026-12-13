@@ -690,6 +690,22 @@ export async function yoneticiOyuncuDegistir(tid, birak, al, hafta) {
   });
 }
 
+// Yönetici oyuncuyu kadrodan çıkarır, yerine kimse girmez (config: birak); oyuncunun talep süresi başlar, takım eksik kalır
+export async function yoneticiBirak(tid, pid, hafta) {
+  return F.runTransaction(db, async tx => {
+    const ref = yol('kadrolar', tid);
+    const k = (await tx.get(ref)).data();
+    const d = (await tx.get(yol('lig', 'durum'))).data();
+    if (![...k.as, ...k.yedek].includes(pid)) return false;
+    const yeni = { as: k.as.filter(p => p !== pid), yedek: k.yedek.filter(p => p !== pid) };
+    tx.update(ref, { ...yeni, ...yoneticiGecmisi(k, yeni, hafta, d.asama === 'sezon') });
+    tx.delete(yol('alinan', pid));
+    if (d.asama === 'sezon') tx.set(yol('bekleme', pid), { zaman: simdi() });
+    hareket(tx, { tur: 'yonetici-birak', takim: tid, birakilan: pid, hafta });
+    return true;
+  });
+}
+
 // Kayıt düzeltme (config: kayitDuzelt): draft seçimindeki oyuncu baştan değiştirilmiş gibi yazılır; hareket/bildirim yok,
 // kadro geçmişinde de eski oyuncunun yerine yeni oyuncu geçer (değişiklik geçmiş haftalardan itibaren geçerli olur)
 export async function kayitDuzelt({ takim, secim, eski, yeni }) {

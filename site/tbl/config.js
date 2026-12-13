@@ -11,7 +11,7 @@ export const firebaseConfig = {
   appId: '1:493370099196:web:9f0d3af1defae497e41e79',
 };
 
-// Lig ayarı (ortak motor): draft yok, kadrolar eski TBL Fantezi Ligi'nden içe aktarılır; As'ta en fazla 2 yabancı.
+// Lig ayarı (ortak motor): draft yok, kadrolar eski TBL Fantezi Ligi'nden içe aktarılır; kadroda en fazla 2 yabancı.
 // Hafta numaraları fantezi haftasıdır (TBL'nin başlangıç haftası 1. hafta). ortakHak: serbest oyuncu ve As–Yedek değişikliği aynı transfer hakkından düşer
 export const lig = {
   kod: 'tbl', kisa: 'TBL', ad: 'Pota Altı TBL Fantezi Ligi', yerelProje: 'demo-tbl-fantezi',
@@ -30,7 +30,12 @@ export const lig = {
   // yönetici uygulamayı ilk açtığında 24 saatlik talep süreleri bir kez başlar (lig/ayar.acilisTalepleriBasladi)
   acilisTalepleri: ['123649', '225810', '778243'],
   // Fantezi ligden çıkarılan oyuncular: boştakilerde ve talepte görünmez, alınamaz; yönetici açınca beklemesi (talepleriyle) silinir
-  haricOyuncular: ['778243'], // Josh Nzeakor
+  haricOyuncular: ['778243', // Josh Nzeakor
+    '776569'], // Karl Gamble (Finalspor'dan ayrıldı; Gaziantep basketbol'dan çıkar, kullanıcı 2026-12-14)
+  // Yabancı sınırı düzeltmesi (kullanıcı 2026-12-14): Kervantep'in 12 Aralık'ta Erdem İlter'i bırakıp Emmanuel Akot'u alması
+  // geri alınır; Ricky Tarrant kadrodan çıkarılır (yerine Kervantep boştakilerden bırakmadan ekler)
+  geriAl: [{ takim: 't04', birak: '791000', al: '25674' }],
+  birak: [{ takim: 't04', oyuncu: '442487' }],
   // Kulübün veda ettiği, TBF lisansı henüz düşmeyen oyuncular (lisansı düşmüş sayılır; yabancıysa yerine gelen otomatik geçer)
   vedaEdenler: ['777504', // Christian Alexander Bradford (Balıkesir) -> yerine Tavian Dunn-Martin
     '777502'], // Isaiah Washington (Göztepe) -> yerine Tyrese Hunter (kullanıcı 2026-12-07)

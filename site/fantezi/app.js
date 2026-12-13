@@ -167,13 +167,15 @@ const izinliTipler = tid => C.izinliTipler(S.kadrolar[tid]?.tip, kadroTablosu ??
 // Takımın sıradaki seçimi kısıtlıysa açıklaması ("sadece Türk Arka oyuncu"), değilse null
 const secimKisiti = tid => C.kisitMetni(izinliTipler(tid));
 // Takasla eksik kalan kadro tamamlanana kadar diziliş kuralına bakılmaz (boş yer boştakilerden doldurulur)
-// onceki (değişiklikten önceki kadro) verilirse TBL'de yabancı sayısını artırmayan değişiklik geçer: sınırı aşmış kadro
-// kilitlenmez, yabancı bırakarak düzelebilir ama yabancı alamaz
-const yabanciSayisi = k => [...k.as, ...k.yedek].filter(p => !bilgi(p).turk).length;
+// onceki (değişiklikten önceki kadro) verilirse TBL'de kadroya yeni yabancı girmeyen değişiklik geçer: sınırı aşmış kadro
+// kilitlenmez (As–Yedek değişikliği, yabancı bırakıp Türk alma) ama yabancı alamaz
+const yabancilar = k => [...k.as, ...k.yedek].filter(p => !bilgi(p).turk);
 const dizilisSorunu = (k, onceki) => {
   if (asama() === 'sezon' && kadroSayisi(k) < kadroBoyu()) return null;
   const hata = C.dizilisHatasi(k.as.map(bilgi), k.yedek.map(bilgi), kural());
-  return hata && LIG.kural === 'tbl' && onceki && yabanciSayisi(k) <= yabanciSayisi(onceki) ? null : hata;
+  if (!hata || LIG.kural !== 'tbl' || !onceki) return hata;
+  const eski = new Set(yabancilar(onceki));
+  return yabancilar(k).every(p => eski.has(p)) ? null : hata;
 };
 // Fazla oyuncuyu bırakma süresi: takasın geçerli olduğu haftanın ilk maçı ({ hafta, ms }); bilinmiyorsa null
 function fazlaSonu(tid) {
@@ -273,7 +275,7 @@ function menajerBildirimleri() {
         : `${ad(h.alinan)} için talep kurasını ${takim(h.takim)} kazandı (${h.talipler.length} talip vardı).`, '#/hareketler');
     } else if (h.tur === 'talep-yok' && h.talipler?.includes(tid)) ekle(z, '🎲', `${ad(h.alinan)} için talebin o an kurala uymadığı için geçersiz sayıldı; oyuncu boştakilere düştü.`, '#/bostakiler');
     else if (h.tur === 'takas' && (h.takim === tid || h.veren === tid)) ekle(z, '✅', `Takas onaylandı: ${h.verilen.map(ad).join(', ')} ⇄ ${h.alinan.map(ad).join(', ')}.`, '#/kadrom');
-    else if (['yonetici', 'yonetici-dizilis'].includes(h.tur) && h.takim === tid) ekle(z, '🛠️', 'Yönetici takımında değişiklik yaptı.', '#/hareketler');
+    else if (['yonetici', 'yonetici-dizilis', 'yonetici-birak'].includes(h.tur) && h.takim === tid) ekle(z, '🛠️', 'Yönetici takımında değişiklik yaptı.', '#/hareketler');
     else if (h.tur === 'otomatik' && h.takim === tid) ekle(z, '🔁', `Lisansı düşen ${ad(h.birakilan)} yerine ${ad(h.alinan)} otomatik geçti.`, '#/kadrom');
     else if (h.tur === 'birakma' && h.otomatik && h.takim === tid) ekle(z, '✂️', `Kadron fazla kaldığı için ${ad(h.birakilan)} otomatik bırakıldı.`, '#/kadrom');
   }
@@ -2656,6 +2658,7 @@ function hareketSatiri(h) {
   else if (h.tur === 'ekleme') metin = `<b>${esc(takimAdi(h.takim))}</b> eksik kadrosuna boştakilerden ${ad(h.alinan)} ekledi.`;
   else if (h.tur === 'birakma') metin = `<b>${esc(takimAdi(h.takim))}</b> fazla oyuncusu ${ad(h.birakilan)} ${h.otomatik ? 'otomatik bırakıldı (süre doldu, yedeklerde VP ortalaması en düşük)' : 'bıraktı'}.`;
   else if (h.tur === 'yonetici') metin = `Yönetici, <b>${esc(takimAdi(h.takim))}</b> kadrosunda ${ad(h.birakilan)} yerine ${ad(h.alinan)} koydu.`;
+  else if (h.tur === 'yonetici-birak') metin = `Yönetici, ${ad(h.birakilan)} oyuncusunu <b>${esc(takimAdi(h.takim))}</b> kadrosundan çıkardı.`;
   else if (h.tur === 'yonetici-dizilis') metin = `Yönetici, <b>${esc(takimAdi(h.takim))}</b> dizilişini değiştirdi. As: ${h.as.map(ad).join(', ')} · Yedek: ${h.yedek.map(ad).join(', ')}`;
   else metin = esc(h.metin ?? h.tur);
   return `<div class="teklif"><div class="kucuk soluk">${h.zaman ? tarih(h.zaman) : ''}${h.hafta ? ` · ${hf(h.hafta)}. haftadan geçerli` : ''}</div>${metin}</div>`;
@@ -4119,6 +4122,14 @@ function beklemeleriEsitle() {
       .then(() => bildir(`Geri alındı: ${oyuncu(ga.al).ad} ${takimAdi(ga.takim)} takımına döndü, ${oyuncu(ga.birak).ad} boşa çıktı`))
       .catch(hataGoster);
   }
+  // Kadrodan çıkarma (config: birak [{ takim, oyuncu }]): yerine kimse girmez, takım boştakilerden bırakmadan ekler; bir kez
+  for (const b of LIG.birak ?? []) {
+    const k = S.kadrolar[b.takim];
+    if (!k || ![...k.as, ...k.yedek].includes(b.oyuncu) || S.beklemeYazilan.has(`birak-${b.oyuncu}`)) continue;
+    S.beklemeYazilan.add(`birak-${b.oyuncu}`);
+    D.yoneticiBirak(b.takim, b.oyuncu, etkinHafta())
+      .then(y => y && bildir(`${oyuncu(b.oyuncu).ad} ${takimAdi(b.takim)} kadrosundan çıkarıldı`)).catch(hataGoster);
+  }
   for (const kd of LIG.kayitDuzelt ?? []) {
     if (S.beklemeYazilan.has(`kd-${kd.yeni.id}`)) continue;
     S.beklemeYazilan.add(`kd-${kd.yeni.id}`);
@@ -4458,7 +4469,8 @@ function otomatikYerineAdaylari() {
   }
   for (const [takim, cik] of cikanlar) {
     const gel = (gelenler.get(takim) ?? []).sort((a, b) => a.zaman.localeCompare(b.zaman));
-    cik.forEach((c, i) => { if (gel[i]) eslesmeler.push({ ...c, giren: gel[i].id }); });
+    // Yabancı sınırını aşmış fantezi takımına yerine gelen yabancı otomatik geçmez (kullanıcı 2026-12-14)
+    cik.forEach((c, i) => { if (gel[i] && !(LIG.kural === 'tbl' && S.kadrolar[c.tid] && yabancilar(S.kadrolar[c.tid]).length > kural().enFazlaYabanci)) eslesmeler.push({ ...c, giren: gel[i].id }); });
   }
   return eslesmeler;
 }

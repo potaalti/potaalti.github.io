@@ -2139,9 +2139,9 @@ function avAnaBolum(idx, bugunUstte = false) {
 // ---------- Fantezi ----------
 function fantezKartlari() {
   return `<a class="kart fantezi-kart bsl" href="bsl/"><span class="fantezi-etiket">BSL</span><strong>BSL Fantezi Ligi ›</strong>
-      <span class="soluk">Canlı draft, takaslar, talep kurası, haftalık puanlama. Katıl üyelerine özel.</span></a>
+      <span class="soluk">Puan durumu, kadron, takaslar ve talep kurası. Katıl üyelerine özel.</span></a>
     <a class="kart fantezi-kart tbl" href="tbl/"><span class="fantezi-etiket">TBL</span><strong>TBL Fantezi Ligi ›</strong>
-      <span class="soluk">Puan durumu, kadron, serbest oyuncu ve talep kurası. Menajerler kendi değişikliklerini yapar.</span></a>`;
+      <span class="soluk">Puan durumu, kadron, takaslar ve talep kurası. Katıl üyelerine özel.</span></a>`;
 }
 function gorunumFantezi() {
   return `<div class="sayfa-baslik"><h1>Fantezi ligleri</h1><p class="soluk">Pota Altı'nın fantezi ligleri. Menajerler davet linkiyle ve Google hesabıyla girer.</p></div>

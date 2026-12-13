@@ -667,8 +667,22 @@ h3 small.koc { font-weight: 500; font-size: .78rem; color: var(--soluk); margin-
 .dg-bugun-satir { background: var(--vurgu-acik); }
 
 /* Liderler: Oyuncular | Takımlar seçimi */
-.ld-tur { margin: 0 0 12px; }
-.ld-tur .ld-sec { font-size: .95rem; padding: 6px 16px; }
+/* Sekme seçimleri bölmeli anahtar (kullanıcı 2026-12-14): Oyuncular | Takımlar ortada büyük, Temel | Gelişmiş altında */
+.ld-tur { display: flex; justify-content: center; margin: 2px 0 14px; }
+.ld-tur .ld-dugmeler, .tl-ust > .ld-dugmeler { gap: 2px; padding: 4px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 99px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+.ld-tur .ld-sec, .tl-ust > .ld-dugmeler .ld-sec { border: none; transition: background .15s, color .15s, box-shadow .15s; }
+.ld-tur .ld-sec { font-size: .95rem; padding: 8px 20px; min-width: 118px; }
+.tl-ust > .ld-dugmeler .ld-sec { font-size: .85rem; padding: 5px 14px; min-width: 84px; }
+.ld-tur .ld-sec:not(.aktif):hover, .tl-ust > .ld-dugmeler .ld-sec:not(.aktif):hover { color: var(--yazi); background: var(--zemin); }
+.ld-tur .ld-sec.aktif, .tl-ust > .ld-dugmeler .ld-sec.aktif { box-shadow: 0 2px 8px color-mix(in srgb, var(--vurgu) 35%, transparent); }
+.ld-tur.kucuk-tur { justify-content: flex-start; margin-bottom: 10px; }
+.ld-tur.kucuk-tur .ld-sec { font-size: .85rem; padding: 5px 14px; min-width: 0; }
+.lig-sayfa .tl-ust { justify-content: center; }
+.lig-sayfa .ld-aciklama { text-align: center; margin: 0 0 12px; }
+/* Rekorlar: hafta seçimi */
+.rk-hafta { display: flex; justify-content: center; margin: -4px 0 10px; }
+.rk-hafta select { font: inherit; font-size: .88rem; font-weight: 600; padding: 7px 14px; border-radius: 99px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); cursor: pointer; }
+.rk-hafta select.secili { border-color: var(--vurgu); color: var(--vurgu); box-shadow: 0 0 0 3px color-mix(in srgb, var(--vurgu) 15%, transparent); }
 
 /* Takım liderleri: kartlar aynı boyda, takım adları tek satır (sığmazsa …) */
 .takim-lider-izgara { align-items: stretch; }

@@ -613,7 +613,7 @@ function artieksiKarti(lig, istenen) {
   const donem = istenen === 'sezon' ? 'sezon' : haftalar.includes(Number(istenen)) ? Number(istenen) : haftalar.at(-1) ?? 'sezon';
   const cipler = `<div class="secenekler">${['sezon', ...haftalar].map(k =>
     `<a class="secenek ${k === donem ? 'aktif' : ''}" href="#/lig/${lig}/artieksi/${k}">${k === 'sezon' ? 'Sezon' : `${k}. hafta`}</a>`).join('')}</div>`;
-  const sekmeSec = `<div style="margin-bottom:10px"><span class="ld-dugmeler">${[['pm', '+/-'], ['deger', 'Değerli +/-']].map(([k, ad]) => `<button class="ld-sec${(S.ui.aeTur ?? 'pm') === k ? ' aktif' : ''}" data-is="ae-tur" data-id="${k}">${ad}</button>`).join('')}</span></div>`;
+  const sekmeSec = `<div class="ld-tur kucuk-tur"><span class="ld-dugmeler">${[['pm', '+/-'], ['deger', 'Değerli +/-']].map(([k, ad]) => `<button class="ld-sec${(S.ui.aeTur ?? 'pm') === k ? ' aktif' : ''}" data-is="ae-tur" data-id="${k}">${ad}</button>`).join('')}</span></div>`;
   if (S.ui.aeTur === 'deger') return `${cipler}<div class="kart">${sekmeSec}${degerliKarti(lig, donem)}</div>`;
   const liste = artieksiListesi(d, donem);
   const satirlar = liste.map(k => `<a class="f-satir" href="#/oyuncu/${lig}/${k.id}">
@@ -1628,9 +1628,9 @@ function oyuncuLiderleriKarti(lig) {
   if (araniyor || grup === 'g') yukle(S.rehber, lig, rehberAdresi(lig));
   const hepsi = (araniyor || grup === 'g') && S.rehber[lig] ? ligVerisi(lig, 'oyuncular') : null;
   const kategoriler = grup === 'g' ? OYUNCU_GELISMIS.map(([id, ad, aciklama]) => ({ id, ad, aciklama, tur: 'gelismis', liste: [] })) : l.kategoriler;
-  return `<p class="soluk kucuk">${grup === 'g' ? `En az ${l.esik} maç ve maç başı ${OYUNCU_GELISMIS_DK} dakika; yüzdelerde yeterli deneme de gerekir.` : `Maç başı ortalamalar (+/- ve 3 sayılık: sezon toplamı). Listeye girmek için en az ${l.esik} maç oynamış olmak gerekir.`}</p>
-    <div class="baslik-satir tl-ust" style="margin-bottom:8px">${girisli ? `${grupDugmeleri('ld-oyuncu-grup', grup)}
+  return `<div class="baslik-satir tl-ust" style="margin-bottom:8px">${girisli ? `${grupDugmeleri('ld-oyuncu-grup', grup)}
     <input type="search" id="ld-ara" data-ui="liderAra" placeholder="Oyuncu ya da takım ara" value="${esc(S.ui.liderAra ?? '')}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
+    <p class="soluk kucuk ld-aciklama">${grup === 'g' ? `En az ${l.esik} maç ve maç başı ${OYUNCU_GELISMIS_DK} dakika; yüzdelerde yeterli deneme de gerekir.` : `Maç başı ortalamalar (+/- ve 3 sayılık: sezon toplamı). Listeye girmek için en az ${l.esik} maç oynamış olmak gerekir.`}</p>
     <div class="izgara esit">${kategoriler.map(k => {
       // "Yerli"ye dokununca kartın listesi yalnız yerli oyunculara döner (kullanıcı 2026-11-16), "Tümü" geri getirir
       const yerli = !!S.ui.liderYerli[`${lig}|${k.id}`];
@@ -2505,9 +2505,16 @@ function rekorKarti(lig) {
   const eslesme = x => bul(tur === 'mac' ? [x.ev, x.dep].flatMap(t => [takimAdi(lig, t), takimKisa(lig, t)])
     : [...(tur === 'oyuncu' ? [x.ad] : []), takimAdi(lig, x.takim), takimKisa(lig, x.takim)]);
   const elli = araniyor ? ligVerisi(lig, 'rekorlar50') : null;
+  // Hafta seçimi (kullanıcı 2026-12-14): o haftanın maçlarından ilk 10'a girenler gerçek sıralarıyla; girmeyen kart gizlenir
+  const haftalar = [...new Set([...d.oyuncu, ...d.takim, ...(d.mac ?? [])].flatMap(k => k.liste.map(x => x.hafta)).filter(Boolean))].sort((a, b) => b - a);
+  const rkHafta = girisli && haftalar.includes(Number(S.ui.rekorHafta)) ? Number(S.ui.rekorHafta) : null;
   // Kartın satırları: görünen ilk 5/10, aramada altına ilk 50'de bulunanlar
   const satirlar = (liste50, liste, kac, satir, yerli = null) => {
     if (yerli === 'bekle') return '<p class="bos">Yükleniyor…</p>';
+    if (rkHafta) {
+      const bu = (yerli ?? liste).slice(0, 10).map((x, i) => [x, i]).filter(([x]) => x.hafta === rkHafta);
+      return bu.length ? `<ol class="lider-listesi">${bu.map(([x, i]) => satir(x, i)).join('')}</ol>` : null;
+    }
     const tum = yerli ?? liste50 ?? liste;
     const ekler = araniyor ? tum.map((x, i) => [x, i]).filter(([x, i]) => i >= kac && eslesme(x)) : [];
     return `<ol class="lider-listesi">${tum.slice(0, kac).map((x, i) => satir(x, i)).join('')}${ekler.length ? `<li class="tl-ayrac">…</li>${ekler.map(([x, i]) => satir(x, i)).join('')}` : ''}${tum.length ? '' : '<li class="bos">Henüz yok</li>'}</ol>`;
@@ -2538,24 +2545,28 @@ function rekorKarti(lig) {
     return `${bas(x, i)}<span class="ad"><a href="#/mac/${lig}/${x.mac}"><b>${esc(takimKisa(lig, x.ev))} ${x.evSkor}-${x.depSkor} ${esc(takimKisa(lig, x.dep))}</b></a>
       <small>${x.hafta}. hafta${ek}</small></span><span class="deger">${macRekorDegeri(k.id, x.deger)}</span></li>`;
   });
-  const dd = satirlar(elli?.dd, d.dd, kartKac(`${lig}|rk|dd|dd`), (x, i) => `${bas(x, i)}
+  const dd = rkHafta ? null : satirlar(elli?.dd, d.dd, kartKac(`${lig}|rk|dd|dd`), (x, i) => `${bas(x, i)}
     <span class="ad"><a href="#/oyuncu/${lig}/${x.oyuncu}" class="oyuncu-link"><b>${esc(x.ad)}</b></a><small><a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a>${x.td ? ` · ${x.td} triple-double` : ''}</small></span>
     <span class="deger">${x.dd}</span></li>`, yerliListe('dd', 'dd'));
   // Yöneticiye her kategori için ayrı görsel (ilk 10, takım logolu)
   const dugme = (grup, id) => (!yoneticiMi() ? '' : `<button class="secenek kart-indir" data-is="rk-indir" data-id="${lig}|${grup}|${id}|${YERLI_GRUP.has(grup) && yerliMi(id) ? 1 : 0}" title="Görseli indir">⬇</button>`);
-  const kart = (ad, grup, id, ic) => `<div class="kart" style="margin:0"><div class="baslik-satir"><h3>${esc(ad)}${YERLI_GRUP.has(grup) && yerliMi(id) ? ' <small class="soluk">· Yerli</small>' : ''}</h3><span class="kart-dugmeler">${YERLI_GRUP.has(grup) ? yerliDugme(id) : ''}<span class="sag">${dugme(grup, id)}${kartAcDugme(`${lig}|rk|${grup}|${id}`)}</span></span></div>${ic}</div>`;
+  const kart = (ad, grup, id, ic) => ic == null ? '' : `<div class="kart" style="margin:0"><div class="baslik-satir"><h3>${esc(ad)}${YERLI_GRUP.has(grup) && yerliMi(id) ? ' <small class="soluk">· Yerli</small>' : ''}</h3><span class="kart-dugmeler">${YERLI_GRUP.has(grup) ? yerliDugme(id) : ''}<span class="sag">${dugme(grup, id)}${rkHafta ? '' : kartAcDugme(`${lig}|rk|${grup}|${id}`)}</span></span></div>${ic}</div>`;
   const rkGrup = girisli && S.ui.rekorTakimGrup === 'g' ? 'g' : 't';
   const secim = `<div class="ld-tur"><span class="ld-dugmeler">${[['oyuncu', 'Oyuncular'], ['takim', 'Takımlar'], ...(d.mac ? [['mac', 'Maçlar']] : [])].map(([k, ad]) => `<button class="ld-sec${tur === k ? ' aktif' : ''}" data-is="rk-tur" data-id="${k}">${ad}</button>`).join('')}</span></div>`;
-  return `${secim}<p class="soluk kucuk">Bu sezonun biten maçlarından. Maça dokununca kutu skor açılır.</p>
+  const haftaSec = girisli && haftalar.length ? `<div class="rk-hafta"><select data-ui="rekorHafta" aria-label="Hafta" class="${rkHafta ? 'secili' : ''}">
+      <option value="">Bütün sezon</option>${haftalar.map(h => `<option value="${h}" ${h === rkHafta ? 'selected' : ''}>${h}. hafta ilk 10'a girenler</option>`).join('')}</select></div>` : '';
+  // Hafta seçiliyken hiç kart kalmayan ızgara yerine kısa not
+  const izgara = ic => (ic.trim() ? `<div class="izgara esit">${ic}</div>` : `<p class="bos">${rkHafta}. haftadan bu bölümde ilk 10'a giren yok.</p>`);
+  return `${secim}${haftaSec}<p class="soluk kucuk ld-aciklama">${rkHafta ? `${rkHafta}. haftanın maçlarından ilk 10'a girenler, sezon sıralarıyla.` : 'Bu sezonun biten maçlarından. Maça dokununca kutu skor açılır.'}</p>
     ${tur === 'oyuncu' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Tek maçta en çok</h2>${girisli ? `<input type="search" id="rk-ara" data-ui="rekorAra" placeholder="Oyuncu ya da takım ara" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama')}</div>
-    <div class="izgara esit">${d.oyuncu.map(k => kart(k.ad, 'oyuncu', k.id, oyuncuListesi(k))).join('')}
-      ${kart(yerliMi('dd') ? 'Double-double' : `Double-double · sezonda ${d.ddToplam}`, 'dd', 'dd', dd)}</div>`
+    ${izgara(`${d.oyuncu.map(k => kart(k.ad, 'oyuncu', k.id, oyuncuListesi(k))).join('')}
+      ${kart(yerliMi('dd') ? 'Double-double' : `Double-double · sezonda ${d.ddToplam}`, 'dd', 'dd', dd)}`)}`
     : tur === 'mac' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Maç rekorları <small class="soluk">· iki takımın toplamı</small></h2>${d.macUz ? `<span class="ld-dugmeler">${[[0, 'Uzatma dahil'], [1, 'Uzatmasız']].map(([v, ad]) => `<button class="ld-sec${!!v === uzsiz ? ' aktif' : ''}" data-is="rk-uzatma" data-id="${v}">${ad}</button>`).join('')}</span>` : ''}${girisli ? `${grupDugmeleri('rk-takim-grup', rkGrup)}
     <input type="search" id="rk-mac-ara" data-ui="rekorMacAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
-    <div class="izgara esit">${d[uzsiz ? 'macUz' : 'mac'].filter(k => GELISMIS_MAC_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, macGrup, k.id, macListesi(k))).join('')}</div>`
+    ${izgara(d[uzsiz ? 'macUz' : 'mac'].filter(k => GELISMIS_MAC_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, macGrup, k.id, macListesi(k))).join(''))}`
     : `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Takım rekorları</h2>${girisli ? `${grupDugmeleri('rk-takim-grup', rkGrup)}
     <input type="search" id="rk-takim-ara" data-ui="rekorTakimAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
-    <div class="izgara esit">${d.takim.filter(k => GELISMIS_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, 'takim', k.id, takimListesi(k))).join('')}</div>`}`;
+    ${izgara(d.takim.filter(k => GELISMIS_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, 'takim', k.id, takimListesi(k))).join(''))}`}`;
 }
 
 async function rekorGorselPaylas(anahtar, indir) {

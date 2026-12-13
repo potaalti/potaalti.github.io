@@ -88,16 +88,21 @@
   {
    "id": 346359,
    "tarih": "2026-12-13T15:30:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": null,
+   "evSkor": "2",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963905"
+   "fiba": "2963905",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:30",
+    "uzatma": false
+   }
   },
   {
    "id": 346360,

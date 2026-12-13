@@ -636,7 +636,7 @@ function degerliKarti(lig, donem) {
   const satirlar = liste.map(k => `<a class="f-satir dg-satir" href="#/oyuncu/${lig}/${k.id}">
       <span class="f-sira ${k.sira <= 3 ? `s${k.sira}` : ''}">${k.sira}</span>
       <div class="ad"><strong>${esc(k.ad)}</strong><small>${esc(takimKisa(lig, k.takim))}${sezon ? ` · ${k.mac} maç` : ''}</small>
-        <span class="dg-haplar">${hap('Sahada', k.sahada)}${hap('Kenarda', k.kenarda)}<span class="dg-hap toplam">Toplam ${isaretliSayi((Math.round(k.sahada * 10) + Math.round(k.kenarda * 10)) / 10)}</span></span></div>
+        <span class="dg-haplar">${hap('Sahada', k.sahada)}${hap('Kenarda', k.kenarda)}<span class="dg-hap toplam">${sezon ? 'Maç farkı (ort.)' : 'Maç farkı'} ${isaretliSayi((Math.round(k.sahada * 10) + Math.round(k.kenarda * 10)) / 10)}</span></span></div>
       <div class="f-sayi"><strong class="dg-deger">${isaretliSayi(k.deger)}</strong><small>${sezon ? 'maç başı' : 'etki'}</small></div></a>`).join('');
   return `<div class="baslik-satir"><h2>${sezon ? 'Sezonun' : `${donem}. haftanın`} en değerli +/-</h2></div>
     ${satirlar || '<p class="bos">Henüz veri yok.</p>'}

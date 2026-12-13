@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "18",
+   "evSkor": "21",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
    "depSkor": "16",
@@ -114,7 +114,7 @@
    "fiba": "2963906",
    "canliDurum": {
     "periyot": 1,
-    "saat": "01:11",
+    "saat": "01:08",
     "uzatma": false
    }
   }
@@ -4597,7 +4597,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 4,
-   "saniye": 332,
+   "saniye": 335,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -4623,7 +4623,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 3,
-   "saniye": 197,
+   "saniye": 200,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4701,7 +4701,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 5,
-   "saniye": 197,
+   "saniye": 200,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -4753,7 +4753,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 0,
-   "saniye": 90,
+   "saniye": 93,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4778,10 +4778,10 @@
    "ad": "Jaylen Nowell",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 1,
-   "saniye": 197,
+   "vp": 4,
+   "saniye": 200,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 3,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -4792,12 +4792,12 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "778996": {
@@ -4805,7 +4805,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 1,
-   "saniye": 529,
+   "saniye": 532,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4831,7 +4831,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -1,
-   "saniye": 529,
+   "saniye": 532,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4883,7 +4883,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 2,
-   "saniye": 470,
+   "saniye": 473,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -5039,7 +5039,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 3,
-   "saniye": 59,
+   "saniye": 62,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -5091,7 +5091,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 90,
+   "saniye": 93,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

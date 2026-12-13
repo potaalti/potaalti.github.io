@@ -171,7 +171,8 @@ const secimKisiti = tid => C.kisitMetni(izinliTipler(tid));
 // kilitlenmez (As–Yedek değişikliği, yabancı bırakıp Türk alma) ama yabancı alamaz
 const yabancilar = k => [...k.as, ...k.yedek].filter(p => !bilgi(p).turk);
 const dizilisSorunu = (k, onceki) => {
-  if (asama() === 'sezon' && kadroSayisi(k) < kadroBoyu()) return null;
+  // Eksik kadroda mevki kuralına bakılmaz; TBL'nin yabancı sınırı her zaman geçerli
+  if (LIG.kural !== 'tbl' && asama() === 'sezon' && kadroSayisi(k) < kadroBoyu()) return null;
   const hata = C.dizilisHatasi(k.as.map(bilgi), k.yedek.map(bilgi), kural());
   if (!hata || LIG.kural !== 'tbl' || !onceki) return hata;
   const eski = new Set(yabancilar(onceki));
@@ -250,7 +251,7 @@ function menajerBildirimleri() {
   const zorunlu = zorunluBekleyen(tid);
   if (zorunlu.length) ekle(simdi(), '⚠️', `${zorunlu.map(p => `${ad(p)} (${cikisNedeni(p)})`).join(', ')} takımından çıkarıldı: yerine boştakilerden oyuncu eklemelisin.`, '#/bostakiler', true);
   const fark = kadroFarki(tid);
-  if (fark < 0) ekle(simdi(), '➕', `Kadronda ${-fark} oyuncu eksik: boştakilerden kimseyi bırakmadan ekleyebilirsin.`, '#/bostakiler', true);
+  if (fark < 0) ekle(simdi(), '➕', `Kadronda ${-fark} oyuncu eksik: boştakilerden kimseyi bırakmadan takviye yap.`, '#/bostakiler', true);
   if (fark > 0) { const son = fazlaSonu(tid); ekle(simdi(), '⚠️', `Kadronda ${fark} fazla oyuncu var: ${son && son.ms > simdi() ? `${gunSaat(son.iso)}'e kadar` : 'hemen'} bırakmalısın, yoksa yedeklerden VP ortalaması en düşük olan otomatik bırakılır.`, '#/kadrom', true); }
   for (const t of Object.values(S.teklifler)) {
     if (t.durum === 'bekliyor' && t.alan === tid) ekle(ms(t.zaman), '🔄', `${takim(t.veren)} sana takas teklif etti: ${t.verilen.map(ad).join(', ')} ⇄ ${t.alinan.map(ad).join(', ')}. Yanıtını bekliyor.`, '#/takas', true);
@@ -275,7 +276,8 @@ function menajerBildirimleri() {
         : `${ad(h.alinan)} için talep kurasını ${takim(h.takim)} kazandı (${h.talipler.length} talip vardı).`, '#/hareketler');
     } else if (h.tur === 'talep-yok' && h.talipler?.includes(tid)) ekle(z, '🎲', `${ad(h.alinan)} için talebin o an kurala uymadığı için geçersiz sayıldı; oyuncu boştakilere düştü.`, '#/bostakiler');
     else if (h.tur === 'takas' && (h.takim === tid || h.veren === tid)) ekle(z, '✅', `Takas onaylandı: ${h.verilen.map(ad).join(', ')} ⇄ ${h.alinan.map(ad).join(', ')}.`, '#/kadrom');
-    else if (['yonetici', 'yonetici-dizilis', 'yonetici-birak'].includes(h.tur) && h.takim === tid) ekle(z, '🛠️', 'Yönetici takımında değişiklik yaptı.', '#/hareketler');
+    else if (h.tur === 'yonetici-birak' && h.takim === tid) ekle(z, '🛠️', `Yönetici ${ad(h.birakilan)} oyuncusunu kadrondan çıkardı.`, '#/hareketler');
+    else if (['yonetici', 'yonetici-dizilis'].includes(h.tur) && h.takim === tid) ekle(z, '🛠️', 'Yönetici takımında değişiklik yaptı.', '#/hareketler');
     else if (h.tur === 'otomatik' && h.takim === tid) ekle(z, '🔁', `Lisansı düşen ${ad(h.birakilan)} yerine ${ad(h.alinan)} otomatik geçti.`, '#/kadrom');
     else if (h.tur === 'birakma' && h.otomatik && h.takim === tid) ekle(z, '✂️', `Kadron fazla kaldığı için ${ad(h.birakilan)} otomatik bırakıldı.`, '#/kadrom');
   }

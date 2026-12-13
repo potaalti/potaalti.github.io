@@ -33,9 +33,10 @@ export const lig = {
   haricOyuncular: ['778243', // Josh Nzeakor
     '776569'], // Karl Gamble (Finalspor'dan ayrıldı; Gaziantep basketbol'dan çıkar, kullanıcı 2026-12-14)
   // Yabancı sınırı düzeltmesi (kullanıcı 2026-12-14): Kervantep'in 12 Aralık'ta Erdem İlter'i bırakıp Emmanuel Akot'u alması
-  // geri alınır; Ricky Tarrant kadrodan çıkarılır (yerine Kervantep boştakilerden bırakmadan ekler)
+  // geri alınır; Ricky Tarrant (Kervantep) ve Scoochie Smith (Gaziantep basketbol) kadrodan çıkarılır, takımlar boştakilerden
+  // bırakmadan takviye yapar
   geriAl: [{ takim: 't04', birak: '791000', al: '25674' }],
-  birak: [{ takim: 't04', oyuncu: '442487' }],
+  birak: [{ takim: 't04', oyuncu: '442487' }, { takim: 't11', oyuncu: '736200' }],
   // Kulübün veda ettiği, TBF lisansı henüz düşmeyen oyuncular (lisansı düşmüş sayılır; yabancıysa yerine gelen otomatik geçer)
   vedaEdenler: ['777504', // Christian Alexander Bradford (Balıkesir) -> yerine Tavian Dunn-Martin
     '777502'], // Isaiah Washington (Göztepe) -> yerine Tyrese Hunter (kullanıcı 2026-12-07)

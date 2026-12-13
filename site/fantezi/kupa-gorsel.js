@@ -133,7 +133,7 @@ export async function kupaTabloGorseli({ lig = 'bsl', baslik, ust, serit, satirl
   const x = 50, w = G - 100;
   const sut = { ad: x + 100, son: 560, g: 790, b: 855, m: 915, mg: 984 };
   const bas = (m, xx, hiza = 'center') => yaz(g, m, xx, y + 14, { font: '600 17px Oswald', renk: 'rgba(255,255,255,0.45)', hiza });
-  bas('TAKIM', sut.ad, 'left'); bas('SON MAÇLAR', sut.son, 'left'); bas('G', sut.g); bas('B', sut.b); bas('M', sut.m); bas('MAÇ', sut.mg);
+  bas('TAKIM', sut.ad, 'left'); bas('SON MAÇLAR', sut.son, 'left'); bas('G', sut.g); bas('B', sut.b); bas('M', sut.m); bas('GAL.', sut.mg);
   y += 40;
   satirlar.forEach((s, k) => {
     const orta = y + satirH / 2;

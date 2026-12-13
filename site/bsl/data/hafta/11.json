@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "95",
+   "evSkor": "99",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "82",
@@ -86,7 +86,7 @@
    "fiba": "2963904",
    "canliDurum": {
     "periyot": 4,
-    "saat": "01:03",
+    "saat": "00:39",
     "uzatma": false
    }
   },
@@ -3245,7 +3245,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 5,
-   "saniye": 1114,
+   "saniye": 1138,
    "mac": 1,
    "sayi": 8,
    "rib": 0,
@@ -3270,13 +3270,13 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 28,
-   "saniye": 1791,
+   "vp": 32,
+   "saniye": 1815,
    "mac": 1,
-   "sayi": 19,
+   "sayi": 21,
    "rib": 3,
-   "ast": 10,
-   "tc": 2,
+   "ast": 11,
+   "tc": 3,
    "blk": 1,
    "tk": 1,
    "uc": [
@@ -3288,8 +3288,8 @@
     11
    ],
    "sa": [
-    4,
-    6
+    6,
+    8
    ]
   },
   "778726": {
@@ -3297,7 +3297,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 19,
-   "saniye": 1416,
+   "saniye": 1440,
    "mac": 1,
    "sayi": 14,
    "rib": 6,
@@ -3322,10 +3322,10 @@
    "ad": "Kris Bankston",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 17,
-   "saniye": 1204,
+   "vp": 19,
+   "saniye": 1228,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 14,
    "rib": 4,
    "ast": 1,
    "tc": 1,
@@ -3336,8 +3336,8 @@
     0
    ],
    "sah": [
-    5,
-    8
+    6,
+    9
    ],
    "sa": [
     2,
@@ -3426,11 +3426,11 @@
    "ad": "Uros Trifunovic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 9,
-   "saniye": 1406,
+   "vp": 10,
+   "saniye": 1430,
    "mac": 1,
    "sayi": 11,
-   "rib": 5,
+   "rib": 6,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -3583,7 +3583,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 8,
-   "saniye": 2001,
+   "saniye": 2025,
    "mac": 1,
    "sayi": 10,
    "rib": 5,
@@ -3635,7 +3635,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 23,
-   "saniye": 1693,
+   "saniye": 1717,
    "mac": 1,
    "sayi": 22,
    "rib": 5,
@@ -3739,7 +3739,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 19,
+   "saniye": 43,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3791,7 +3791,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 12,
-   "saniye": 1428,
+   "saniye": 1451,
    "mac": 1,
    "sayi": 7,
    "rib": 6,

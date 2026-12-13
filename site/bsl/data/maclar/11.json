@@ -91,16 +91,16 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "48",
+   "evSkor": "50",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
-   "depSkor": "38",
+   "depSkor": "41",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963905",
    "canliDurum": {
     "periyot": 3,
-    "saat": "06:54",
+    "saat": "06:39",
     "uzatma": false
    }
   },

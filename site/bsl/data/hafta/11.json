@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "33",
+   "evSkor": "36",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
    "depSkor": "31",
@@ -114,7 +114,7 @@
    "fiba": "2963906",
    "canliDurum": {
     "periyot": 2,
-    "saat": "02:31",
+    "saat": "01:57",
     "uzatma": false
    }
   }
@@ -4492,12 +4492,12 @@
    "ad": "Devon Dotson",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 4,
-   "saniye": 614,
+   "vp": 5,
+   "saniye": 648,
    "mac": 1,
    "sayi": 7,
    "rib": 0,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -4518,10 +4518,10 @@
    "ad": "Daquan Jeffries",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 1,
-   "saniye": 465,
+   "vp": 4,
+   "saniye": 499,
    "mac": 1,
-   "sayi": 1,
+   "sayi": 4,
    "rib": 2,
    "ast": 0,
    "tc": 0,
@@ -4532,12 +4532,12 @@
     1
    ],
    "sah": [
-    0,
-    2
+    1,
+    3
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "501381": {
@@ -4545,7 +4545,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 6,
-   "saniye": 978,
+   "saniye": 1012,
    "mac": 1,
    "sayi": 7,
    "rib": 3,
@@ -4570,11 +4570,11 @@
    "ad": "Furkan Korkmaz",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": -1,
-   "saniye": 762,
+   "vp": 0,
+   "saniye": 796,
    "mac": 1,
    "sayi": 4,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -4597,7 +4597,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 13,
-   "saniye": 755,
+   "saniye": 789,
    "mac": 1,
    "sayi": 4,
    "rib": 7,
@@ -4805,7 +4805,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 2,
-   "saniye": 947,
+   "saniye": 981,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -4856,8 +4856,8 @@
    "ad": "John Meeks",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 7,
-   "saniye": 883,
+   "vp": 6,
+   "saniye": 917,
    "mac": 1,
    "sayi": 7,
    "rib": 3,
@@ -4871,7 +4871,7 @@
    ],
    "sah": [
     3,
-    3
+    4
    ],
    "sa": [
     1,
@@ -4883,7 +4883,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 5,
-   "saniye": 811,
+   "saniye": 845,
    "mac": 1,
    "sayi": 6,
    "rib": 1,
@@ -4909,7 +4909,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 6,
-   "saniye": 639,
+   "saniye": 673,
    "mac": 1,
    "sayi": 2,
    "rib": 6,
@@ -4935,7 +4935,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -1,
-   "saniye": 38,
+   "saniye": 72,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

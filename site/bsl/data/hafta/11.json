@@ -100,7 +100,7 @@
    "fiba": "2963905",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:04",
+    "saat": "04:18",
     "uzatma": false
    }
   },
@@ -3869,21 +3869,21 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 296,
+   "saniye": 342,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -3895,7 +3895,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 7,
-   "saniye": 296,
+   "saniye": 342,
    "mac": 1,
    "sayi": 6,
    "rib": 0,
@@ -3972,11 +3972,11 @@
    "ad": "Martynas Sajus",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 5,
-   "saniye": 296,
+   "vp": 6,
+   "saniye": 342,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 1,
@@ -4077,7 +4077,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 4,
-   "saniye": 64,
+   "saniye": 110,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -4155,7 +4155,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 46,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4233,7 +4233,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 0,
-   "saniye": 296,
+   "saniye": 342,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -4259,7 +4259,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 1,
-   "saniye": 296,
+   "saniye": 342,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -4310,8 +4310,8 @@
    "ad": "Errick Mccollum",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 0,
-   "saniye": 80,
+   "vp": -1,
+   "saniye": 126,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4325,7 +4325,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -4337,7 +4337,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 0,
-   "saniye": 60,
+   "saniye": 106,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4389,10 +4389,10 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": -1,
-   "saniye": 80,
+   "saniye": 126,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -4403,7 +4403,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,

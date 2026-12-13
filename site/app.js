@@ -2551,7 +2551,7 @@ function rekorKarti(lig) {
   const macGrup = uzsiz ? 'macuz' : 'mac';
   const macListesi = k => satirlar(elli?.[uzsiz ? 'macUz' : 'mac']?.find(y => y.id === k.id)?.liste, k.liste, kartKac(`${lig}|rk|${macGrup}|${k.id}`), (x, i) => {
     const kazanan = x.evSkor > x.depSkor ? x.ev : x.dep;
-    const ek = (k.id === 'donus' ? ` · ${esc(takimKisa(lig, kazanan))} ${x.deger} sayı geriden` : x.deneme != null ? ` · ${x.deger}/${x.deneme}` : '')
+    const ek = (k.id === 'donus' ? ` · ${esc(takimKisa(lig, kazanan))} ${x.deger} sayı geriden` : x.isabet != null ? ` · ${x.isabet}/${x.deger}` : x.deneme != null ? ` · ${x.deger}/${x.deneme}` : '')
       + (x.son ? ` · uzatmada ${x.son[0]}-${x.son[1]}` : '');
     // Takım adları uzun: adlar iki satıra kadar sarar, skor alt satırda hep görünür (kullanıcı 2026-12-14)
     return `${bas(x, i)}<span class="ad mac-rekor"><a href="#/mac/${lig}/${x.mac}"><b>${esc(takimKisa(lig, x.ev))} – ${esc(takimKisa(lig, x.dep))}</b></a>

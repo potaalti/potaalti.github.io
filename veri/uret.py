@@ -853,10 +853,11 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
     # Uzatmasız: uzatmalı maçlarda skor kartları 40. dakika skoruyla; istatistik kartlarına uzatmalı maçlar girmez (uzatmadakini ayıramayız)
     normal = normal_sure_skorlari(lig, [m["x"] | {"id": m["x"]["mac"]} for m in macs if m["uzatma"]])
     secili = [macs]  # mac_kategorileri hangi maç listesiyle çağrıldıysa
-    def mac_rekor(anah, ad, f, az=False, deneme=None, ikinci=None):
+    def mac_rekor(anah, ad, f, az=False, deneme=None, ikinci=None, isabet=None):
         uygun = [m for m in secili[0] if f(m) is not None]
         sirali = sorted(uygun, key=lambda m: ((f(m) if az else -f(m)), (ikinci(m) if ikinci else 0), -m["x"]["hafta"], m["x"]["mac"]))[:REKOR_KAC]
-        return {"id": anah, "ad": ad, "liste": [{**m["x"], "deger": f(m), **({"deneme": deneme(m)} if deneme else {})} for m in sirali]}
+        return {"id": anah, "ad": ad, "liste": [{**m["x"], "deger": f(m), **({"deneme": deneme(m)} if deneme else {}),
+                                               **({"isabet": isabet(m)} if isabet else {})} for m in sirali]}
     top = lambda a: (lambda m: m["e"][a] + m["d"][a])
     top2 = lambda a, i: (lambda m: m["e"][a][i] + m["d"][a][i])
     toplam_skor = lambda m: m["x"]["evSkor"] + m["x"]["depSkor"]
@@ -876,7 +877,8 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
         mac_rekor("ucluk", "En çok üçlük", top2("uc", 0), deneme=top2("uc", 1)),
         mac_rekor("azucluk", "En az üçlük", top2("uc", 0), az=True, deneme=top2("uc", 1)),
         mac_rekor("ucd", "En çok üçlük denemesi", top2("uc", 1)),
-        mac_rekor("sa", "En çok serbest atış", top2("sa", 0), deneme=top2("sa", 1)),
+        # Serbest atış denemeye göre, isabeti yanında (kullanıcı 2026-12-14); eşitlikte isabeti çok olan üstte
+        mac_rekor("sa", "En çok serbest atış", top2("sa", 1), ikinci=lambda m: -top2("sa", 0)(m), isabet=top2("sa", 0)),
         mac_rekor("tk", "En çok top kaybı", top("tk")),
         mac_rekor("tkaz", "En az top kaybı", top("tk"), az=True),
         mac_rekor("faul", "En çok faul", top("faul")),

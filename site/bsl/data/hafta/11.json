@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "40",
+   "evSkor": "42",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
    "depSkor": "41",
@@ -114,7 +114,7 @@
    "fiba": "2963906",
    "canliDurum": {
     "periyot": 3,
-    "saat": "07:25",
+    "saat": "06:33",
     "uzatma": false
    }
   }
@@ -4519,7 +4519,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 2,
-   "saniye": 771,
+   "saniye": 823,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -4545,7 +4545,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 5,
-   "saniye": 1284,
+   "saniye": 1336,
    "mac": 1,
    "sayi": 7,
    "rib": 4,
@@ -4623,7 +4623,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 1,
-   "saniye": 590,
+   "saniye": 642,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4700,15 +4700,15 @@
    "ad": "Conor Morgan",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 9,
-   "saniye": 520,
+   "vp": 8,
+   "saniye": 572,
    "mac": 1,
    "sayi": 5,
    "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 1,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     1,
     2
@@ -4752,11 +4752,11 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 4,
-   "saniye": 690,
+   "vp": 7,
+   "saniye": 742,
    "mac": 1,
-   "sayi": 3,
-   "rib": 0,
+   "sayi": 5,
+   "rib": 1,
    "ast": 2,
    "tc": 1,
    "blk": 0,
@@ -4766,8 +4766,8 @@
     3
    ],
    "sah": [
-    1,
-    3
+    2,
+    4
    ],
    "sa": [
     0,
@@ -4804,8 +4804,8 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 4,
-   "saniye": 1253,
+   "vp": 3,
+   "saniye": 1305,
    "mac": 1,
    "sayi": 5,
    "rib": 3,
@@ -4815,11 +4815,11 @@
    "tk": 3,
    "uc": [
     1,
-    3
+    4
    ],
    "sah": [
     2,
-    8
+    9
    ],
    "sa": [
     0,
@@ -4857,7 +4857,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 11,
-   "saniye": 1189,
+   "saniye": 1241,
    "mac": 1,
    "sayi": 13,
    "rib": 3,
@@ -4883,7 +4883,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 4,
-   "saniye": 1117,
+   "saniye": 1169,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -4908,13 +4908,13 @@
    "ad": "Mahir Ağva",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 13,
-   "saniye": 828,
+   "vp": 14,
+   "saniye": 880,
    "mac": 1,
    "sayi": 4,
    "rib": 11,
    "ast": 0,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -5039,7 +5039,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 11,
-   "saniye": 830,
+   "saniye": 882,
    "mac": 1,
    "sayi": 10,
    "rib": 4,

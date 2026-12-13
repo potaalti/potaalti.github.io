@@ -2555,7 +2555,7 @@ function rekorKarti(lig) {
   const rkGrup = girisli && S.ui.rekorTakimGrup === 'g' ? 'g' : 't';
   const secim = `<div class="ld-tur"><span class="ld-dugmeler">${[['oyuncu', 'Oyuncular'], ['takim', 'Takımlar'], ...(d.mac ? [['mac', 'Maçlar']] : [])].map(([k, ad]) => `<button class="ld-sec${tur === k ? ' aktif' : ''}" data-is="rk-tur" data-id="${k}">${ad}</button>`).join('')}</span></div>`;
   const haftaSec = girisli && haftalar.length ? `<div class="rk-hafta"><select data-ui="rekorHafta" aria-label="Hafta" class="${rkHafta ? 'secili' : ''}">
-      <option value="">Bütün sezon</option>${haftalar.map(h => `<option value="${h}" ${h === rkHafta ? 'selected' : ''}>${h}. hafta ilk 10'a girenler</option>`).join('')}</select></div>` : '';
+      <option value="">Bütün sezon</option>${haftalar.map(h => `<option value="${h}" ${h === rkHafta ? 'selected' : ''}>${h}. hafta</option>`).join('')}</select></div>` : '';
   // Hafta seçiliyken hiç kart kalmayan ızgara yerine kısa not
   const izgara = ic => (ic.trim() ? `<div class="izgara esit">${ic}</div>` : `<p class="bos">${rkHafta}. haftadan bu bölümde ilk 10'a giren yok.</p>`);
   return `${secim}${haftaSec}<p class="soluk kucuk ld-aciklama">${rkHafta ? `${rkHafta}. haftanın maçlarından ilk 10'a girenler, sezon sıralarıyla.` : 'Bu sezonun biten maçlarından. Maça dokununca kutu skor açılır.'}</p>

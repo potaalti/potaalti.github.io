@@ -100,7 +100,7 @@
    "fiba": "2963905",
    "canliDurum": {
     "periyot": 3,
-    "saat": "07:37",
+    "saat": "07:23",
     "uzatma": false
    }
   },
@@ -4284,7 +4284,7 @@
    "ad": "Muhsin Yaşar",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 0,
+   "vp": -1,
    "saniye": 508,
    "mac": 1,
    "sayi": 0,
@@ -4292,7 +4292,7 @@
    "ast": 0,
    "tc": 0,
    "blk": 1,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0

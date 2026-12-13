@@ -595,7 +595,7 @@ function gorunumLig(lig, sekme, donem) {
     case 'odul': icerik = new URLSearchParams(location.search).has('uret') && yoneticiMi() ? odulUretici(lig, donem) : odulKarti(lig, donem); break;
     default: icerik = tabloKarti(lig);
   }
-  return `<div class="dar">${baslikHtml}${sekmeler}${icerik}${altBilgi()}</div>`;
+  return `<div class="dar lig-sayfa">${baslikHtml}${sekmeler}${icerik}${altBilgi()}</div>`;
 }
 
 // +/- liderleri (herkese açık): haftalık ya da sezon boyu +/- toplamı, ilk 10 (10. ile aynı +/- yapanlar da girer).
@@ -631,12 +631,12 @@ function degerliKarti(lig, donem) {
   const liste = degerliListesi(lig, donem);
   if (!liste) return '<p class="bos">Yükleniyor…</p>';
   const sezon = donem === 'sezon';
-  // Sağda büyük değer; altında iki hap: sahadayken ve kenardayken takımın farkı (sezonda maç başı)
+  // Sağda büyük değer; altında haplar: sahadayken ve kenardayken takımın farkı, toplamı (takımın maç farkı; sezonda maç başı)
   const hap = (ad, v) => `<span class="dg-hap ${v > 0 ? 'arti' : v < 0 ? 'eksi' : ''}">${ad} ${isaretliSayi(v)}</span>`;
   const satirlar = liste.map(k => `<a class="f-satir dg-satir" href="#/oyuncu/${lig}/${k.id}">
       <span class="f-sira ${k.sira <= 3 ? `s${k.sira}` : ''}">${k.sira}</span>
       <div class="ad"><strong>${esc(k.ad)}</strong><small>${esc(takimKisa(lig, k.takim))}${sezon ? ` · ${k.mac} maç` : ''}</small>
-        <span class="dg-haplar">${hap('Sahada', k.sahada)}${hap('Kenarda', k.kenarda)}</span></div>
+        <span class="dg-haplar">${hap('Sahada', k.sahada)}${hap('Kenarda', k.kenarda)}<span class="dg-hap toplam">Toplam ${isaretliSayi((Math.round(k.sahada * 10) + Math.round(k.kenarda * 10)) / 10)}</span></span></div>
       <div class="f-sayi"><strong class="dg-deger">${isaretliSayi(k.deger)}</strong><small>${sezon ? 'maç başı' : 'etki'}</small></div></a>`).join('');
   return `<div class="baslik-satir"><h2>${sezon ? 'Sezonun' : `${donem}. haftanın`} en değerli +/-</h2></div>
     ${satirlar || '<p class="bos">Henüz veri yok.</p>'}

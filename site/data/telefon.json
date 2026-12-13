@@ -1,12 +1,9 @@
 {
- "zaman": "2026-12-13T19:00:42",
- "tblDongu": true,
- "tblKayitYasi": 31,
- "tblSonCommit": "2026-12-13 19:00:08 +0300 Veriler güncellendi (telefon)",
+ "zaman": "2026-12-13T23:47:13",
+ "tblDongu": false,
+ "tblKayitYasi": 278,
+ "tblSonCommit": "2026-12-13 23:42:10 +0300 Veriler güncellendi (pc)",
  "tblKayit": [
-  "  Hafta 10: 8/8 maç bitti, 189 oyuncu",
-  "  Hafta 11: 8/8 maç bitti, 189 oyuncu",
-  "  Hafta 12: 8/8 maç bitti, 188 oyuncu",
   "  Hafta 13: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 14: 8/8 maç bitti, 191 oyuncu",
   "  346028: TBF'de boş olan away FIBA'dan dolduruldu",
@@ -14,7 +11,7 @@
   "BSL: güncel hafta 11, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 279 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
-  "=== 2026-12-13 18:59 ===",
+  "=== 2026-12-13 19:50 ===",
   "Güncel TBL haftası: 15",
   "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
@@ -28,6 +25,9 @@
   "  Hafta 15: 8/8 maç bitti, 191 oyuncu",
   "BSL: güncel hafta 11, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 279 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi."
+  "GitHub'a gönderildi.",
+  "=== 19:51 maç saati bitti, normal düzene dönüldü ===",
+  "=== 2026-12-13 23:42 ===",
+  "Bilgisayar çekiyor; telefon bu turu atladı."
  ]
 }

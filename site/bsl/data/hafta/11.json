@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "70",
+   "evSkor": "71",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
    "depSkor": "70",
@@ -3868,10 +3868,10 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 1,
+   "vp": 2,
    "saniye": 1073,
    "mac": 1,
-   "sayi": 1,
+   "sayi": 2,
    "rib": 5,
    "ast": 0,
    "tc": 0,
@@ -3886,8 +3886,8 @@
     4
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "778460": {

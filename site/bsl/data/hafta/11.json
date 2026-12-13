@@ -94,13 +94,13 @@
    "evSkor": "81",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
-   "depSkor": "72",
+   "depSkor": "78",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963905",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:59",
+    "saat": "02:01",
     "uzatma": false
    }
   },
@@ -3868,8 +3868,8 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 3,
-   "saniye": 1206,
+   "vp": 2,
+   "saniye": 1264,
    "mac": 1,
    "sayi": 2,
    "rib": 5,
@@ -3879,11 +3879,11 @@
    "tk": 1,
    "uc": [
     0,
-    4
+    5
    ],
    "sah": [
     0,
-    4
+    5
    ],
    "sa": [
     2,
@@ -3895,7 +3895,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 33,
-   "saniye": 1925,
+   "saniye": 1983,
    "mac": 1,
    "sayi": 28,
    "rib": 5,
@@ -3921,7 +3921,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 14,
-   "saniye": 1622,
+   "saniye": 1680,
    "mac": 1,
    "sayi": 16,
    "rib": 2,
@@ -3973,7 +3973,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 9,
-   "saniye": 1357,
+   "saniye": 1415,
    "mac": 1,
    "sayi": 5,
    "rib": 6,
@@ -4103,7 +4103,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 6,
-   "saniye": 746,
+   "saniye": 804,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -4206,12 +4206,12 @@
    "ad": "Mike Davis Jr.",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 9,
-   "saniye": 1296,
+   "vp": 10,
+   "saniye": 1354,
    "mac": 1,
    "sayi": 15,
    "rib": 3,
-   "ast": 2,
+   "ast": 3,
    "tc": 0,
    "blk": 2,
    "tk": 3,
@@ -4258,22 +4258,22 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 6,
-   "saniye": 1178,
+   "vp": 10,
+   "saniye": 1236,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 12,
    "rib": 3,
-   "ast": 2,
+   "ast": 3,
    "tc": 0,
    "blk": 0,
    "tk": 2,
    "uc": [
-    2,
-    4
+    3,
+    5
    ],
    "sah": [
-    2,
-    8
+    3,
+    9
    ],
    "sa": [
     3,
@@ -4311,7 +4311,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 10,
-   "saniye": 1393,
+   "saniye": 1451,
    "mac": 1,
    "sayi": 11,
    "rib": 2,
@@ -4362,11 +4362,11 @@
    "ad": "Kevin Yebo",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 9,
-   "saniye": 1231,
+   "vp": 10,
+   "saniye": 1289,
    "mac": 1,
    "sayi": 7,
-   "rib": 7,
+   "rib": 8,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -4388,22 +4388,22 @@
    "ad": "Dallas Moore",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 23,
-   "saniye": 1833,
+   "vp": 26,
+   "saniye": 1890,
    "mac": 1,
-   "sayi": 18,
+   "sayi": 21,
    "rib": 2,
    "ast": 5,
    "tc": 2,
    "blk": 0,
    "tk": 0,
    "uc": [
-    4,
-    6
+    5,
+    7
    ],
    "sah": [
-    7,
-    11
+    8,
+    12
    ],
    "sa": [
     0,

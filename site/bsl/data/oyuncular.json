@@ -546,7 +546,7 @@
   "foto": "https://tbf.org.tr/res/c4c9ba1b-02ee-4479-b73d-1adbbb1ad500_turktelekom_0003_30.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.4,
+  "ribOrt": 4.5,
   "astOrt": 0.8
  },
  {
@@ -1039,9 +1039,9 @@
   "sureOrt": "16:56",
   "foto": "https://tbf.org.tr/res/04f1aea7-430e-430b-b387-0169e5ae1f40_tylercook.webp",
   "boy": null,
-  "mevkiTahmini": "on",
+  "mevkiTahmini": "arka",
   "ribOrt": 4.5,
-  "astOrt": 2.0
+  "astOrt": 2.5
  },
  {
   "id": "418533",

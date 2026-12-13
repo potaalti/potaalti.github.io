@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "79",
+   "evSkor": "81",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "74",
@@ -86,7 +86,7 @@
    "fiba": "2963904",
    "canliDurum": {
     "periyot": 4,
-    "saat": "05:35",
+    "saat": "05:22",
     "uzatma": false
    }
   },

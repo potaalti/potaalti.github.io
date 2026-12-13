@@ -584,8 +584,8 @@
   "foto": "https://tbf.org.tr/res/3f90ba5d-4797-4175-9de4-39bbd26bf8b6_turktelekom_0004_28.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 6.6,
-  "astOrt": 0.6
+  "ribOrt": 6.0,
+  "astOrt": 0.5
  },
  {
   "id": "778080",
@@ -832,7 +832,7 @@
   "boy": 191,
   "mevkiTahmini": "arka",
   "ribOrt": 4.2,
-  "astOrt": 4.5
+  "astOrt": 4.6
  },
  {
   "id": "411597",

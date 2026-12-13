@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "70",
+   "evSkor": "73",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
    "depSkor": "71",
@@ -4518,22 +4518,22 @@
    "ad": "Daquan Jeffries",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 12,
+   "vp": 15,
    "saniye": 1535,
    "mac": 1,
-   "sayi": 13,
+   "sayi": 16,
    "rib": 5,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    2,
-    6
+    3,
+    7
    ],
    "sah": [
-    4,
-    10
+    5,
+    11
    ],
    "sa": [
     3,
@@ -4752,12 +4752,12 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 10,
+   "vp": 11,
    "saniye": 1515,
    "mac": 1,
    "sayi": 10,
    "rib": 2,
-   "ast": 5,
+   "ast": 6,
    "tc": 1,
    "blk": 0,
    "tk": 1,

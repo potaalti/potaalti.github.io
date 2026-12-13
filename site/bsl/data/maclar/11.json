@@ -74,16 +74,21 @@
   {
    "id": 346356,
    "tarih": "2026-12-13T13:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963904"
+   "fiba": "2963904",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:58",
+    "uzatma": false
+   }
   },
   {
    "id": 346359,

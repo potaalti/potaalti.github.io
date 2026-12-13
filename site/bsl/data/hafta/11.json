@@ -77,16 +77,16 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "6",
+   "evSkor": "8",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "5",
+   "depSkor": "6",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963904",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:07",
+    "saat": "07:32",
     "uzatma": false
    }
   },
@@ -3245,7 +3245,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 114,
+   "saniye": 158,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3270,10 +3270,10 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 1,
-   "saniye": 114,
+   "vp": 3,
+   "saniye": 158,
    "mac": 1,
-   "sayi": 1,
+   "sayi": 3,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -3284,8 +3284,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     1,
@@ -3296,11 +3296,11 @@
    "ad": "Anthony Lamb",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 2,
-   "saniye": 114,
+   "vp": 3,
+   "saniye": 158,
    "mac": 1,
    "sayi": 2,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -3323,7 +3323,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 114,
+   "saniye": 158,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3349,7 +3349,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 3,
-   "saniye": 114,
+   "saniye": 158,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -3557,7 +3557,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 114,
+   "saniye": 158,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3582,8 +3582,8 @@
    "ad": "Brandon Boston Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 0,
-   "saniye": 114,
+   "vp": -1,
+   "saniye": 158,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3597,7 +3597,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -3609,7 +3609,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 2,
-   "saniye": 114,
+   "saniye": 158,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3634,10 +3634,10 @@
    "ad": "Tyler Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 4,
-   "saniye": 114,
+   "vp": 5,
+   "saniye": 158,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 4,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -3652,8 +3652,8 @@
     1
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "590409": {
@@ -3661,7 +3661,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 114,
+   "saniye": 158,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

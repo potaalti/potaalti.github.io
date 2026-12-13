@@ -77,16 +77,16 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "6",
+   "evSkor": "8",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "5",
+   "depSkor": "6",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963904",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:07",
+    "saat": "07:32",
     "uzatma": false
    }
   },

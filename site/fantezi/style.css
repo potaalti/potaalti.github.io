@@ -455,6 +455,14 @@ body.yayin-kamera .ys-kart { width: 74vw; }
 .kupa-tablo td { vertical-align: middle; }
 .kupa-tablo td.kazanan, .kupa-kategori td.kazanan { font-weight: 800; color: var(--yazi); }
 .kupa-tablo tr.playoff-cizgi td { border-bottom: 2px solid var(--vurgu); }
+/* Kupa puan durumu: son 5 maç (yeşil galibiyet, sarı beraberlik, kırmızı mağlubiyet; süren hafta soluk) */
+.kupa-tablo .form-bas, .kupa-tablo .form-hucre { text-align: right; white-space: nowrap; }
+.kupa-form { display: inline-flex; gap: 3px; vertical-align: middle; }
+.kupa-form i { font-style: normal; width: 18px; height: 18px; border-radius: 4px; display: grid; place-items: center; font-size: .65rem; font-weight: 800; color: #fff; }
+.kupa-form i.form-g { background: #16a34a; }
+.kupa-form i.form-b { background: #ca8a04; }
+.kupa-form i.form-m { background: #dc2626; }
+.kupa-form i.surer { opacity: .45; }
 .kupa-kategori { width: 100%; margin: 2px 0 6px; }
 .kupa-kategori td { padding: 4px 6px; border: 0; }
 .kupa-kategori td:first-child { text-align: right; width: 38%; }

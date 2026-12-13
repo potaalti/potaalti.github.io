@@ -2905,12 +2905,29 @@ function gorunumKupaMac(h, i) {
     ${kupaKutuTablosu(s.ev, haftalar, s.ta)}${s.dep ? kupaKutuTablosu(s.dep, haftalar, s.tb) : ''}</div>`;
 }
 // Kupa puan durumu (kullanıcı 2026-12-09): G/B/M kategori sayısı (puan = G), en sağda kazanılan maç; sezon başlamadan da sıfırlarla görünür
-function kupaTabloHtml(tablo, tk, duzenliBitti, gorsel = false) {
+// Son 5 maç (kullanıcı 2026-12-13): skorda önde yeşil, berabere sarı, geride kırmızı; soldan sağa eskiden yeniye, süren hafta soluk
+function kupaSon5(k) {
+  const son = new Map();
+  for (const { h, s } of k.sonuclar) {
+    const surer = !(S.haftalar[h] && C.haftaDurumu(S.haftalar[h]).tamamlandi);
+    for (const x of s) {
+      for (const [id, a, b] of [[x.ev, x.a, x.b], [x.dep, x.b, x.a]]) {
+        if (!id) continue;
+        if (!son.has(id)) son.set(id, []);
+        son.get(id).push({ r: a > b ? 'g' : a < b ? 'm' : 'b', h, skor: `${a}-${b}`, surer });
+      }
+    }
+  }
+  return son;
+}
+const FORM_AD = { g: 'Galibiyet', b: 'Beraberlik', m: 'Mağlubiyet' };
+const kupaFormHtml = liste => `<span class="kupa-form">${(liste ?? []).slice(-5).map(f => `<i class="form-${f.r}${f.surer ? ' surer' : ''}" title="${kh(f.h)}. hafta: ${f.skor} ${FORM_AD[f.r].toLocaleLowerCase('tr')}${f.surer ? ' (sürüyor)' : ''}">${f.r.toLocaleUpperCase('tr')}</i>`).join('')}</span>`;
+function kupaTabloHtml(tablo, tk, duzenliBitti, gorsel = false, son5 = null) {
   return `<div class="kart"><div class="baslik-satir"><h3>Puan durumu</h3>${gorsel ? paylasDugmeleri('kupatablo') : ''}</div><div class="tablo-kap"><table class="kupa-tablo">
-    <thead><tr><th class="sayi">#</th><th>Takım</th><th class="sayi" title="Kazanılan kategori">G</th><th class="sayi" title="Berabere kategori">B</th><th class="sayi" title="Kaybedilen kategori">M</th><th class="sayi" title="Kazanılan maç">Maç</th></tr></thead>
+    <thead><tr><th class="sayi">#</th><th>Takım</th><th class="sayi" title="Kazanılan kategori">G</th><th class="sayi" title="Berabere kategori">B</th><th class="sayi" title="Kaybedilen kategori">M</th><th class="sayi" title="Kazanılan maç">Maç</th>${son5 ? '<th class="form-bas">Son 5</th>' : ''}</tr></thead>
     <tbody>${tablo.map(x => `<tr class="tikla ${x.id === benimTakimim() ? 'ben' : ''} ${x.sira === tk.boyut ? 'playoff-cizgi' : ''}" data-is="git" data-yol="#/takim/${x.id}">
       <td class="sayi"><span class="madalya m${x.sira}">${x.sira}</span></td><td><b>${esc(takimAdi(x.id))}</b></td>
-      <td class="sayi"><b>${x.g}</b></td><td class="sayi">${x.b}</td><td class="sayi">${x.m}</td><td class="sayi soluk">${x.mg}</td></tr>`).join('')}</tbody></table></div>
+      <td class="sayi"><b>${x.g}</b></td><td class="sayi">${x.b}</td><td class="sayi">${x.m}</td><td class="sayi soluk">${x.mg}</td>${son5 ? `<td class="form-hucre">${kupaFormHtml(son5.get(x.id))}</td>` : ''}</tr>`).join('')}</tbody></table></div>
     <p class="soluk kucuk ipucu">Sıra kazanılan kategoriye göre. İlk ${tk.boyut} play-off${duzenliBitti ? '' : ' (şu anki sıraya göre)'}.</p></div>`;
 }
 function gorunumKupa(secilen) {
@@ -2975,7 +2992,7 @@ function gorunumKupa(secilen) {
   const finalBitti = f && fTur.haftalar.every(x => S.haftalar[x] && C.haftaDurumu(S.haftalar[x]).tamamlandi);
   const sampiyon = finalBitti ? (f.b > f.a ? f.dep : f.ev) : null;
   const duzenliBitti = k.plan.tk.duzenli.every(x => k.oynanan.has(x));
-  const tablo = kupaTabloHtml(k.tablo, k.plan.tk, duzenliBitti, true);
+  const tablo = kupaTabloHtml(k.tablo, k.plan.tk, duzenliBitti, true, kupaSon5(k));
   return `<div class="kart">${baslik}
     ${gezgin(h)}
     ${sampiyon ? `<div class="uyari-kutu">🏆 Şampiyon: <b>${esc(takimAdi(sampiyon))}</b></div>` : ''}

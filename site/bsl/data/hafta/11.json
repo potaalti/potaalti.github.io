@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "51",
+   "evSkor": "52",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
    "depSkor": "41",
@@ -3894,10 +3894,10 @@
    "ad": "Brandon Taylor",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 15,
+   "vp": 16,
    "saniye": 1233,
    "mac": 1,
-   "sayi": 13,
+   "sayi": 14,
    "rib": 2,
    "ast": 7,
    "tc": 2,
@@ -3912,8 +3912,8 @@
     8
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "411169": {
@@ -3946,12 +3946,12 @@
    "ad": "Buğra Çal",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 6,
+   "vp": 7,
    "saniye": 493,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
-   "ast": 2,
+   "ast": 3,
    "tc": 0,
    "blk": 1,
    "tk": 1,

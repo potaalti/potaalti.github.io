@@ -541,8 +541,12 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             "iki": atis["iki"], "uc": atis["uc"], "sa": atis["sa"],
             **({"dogum": dogumlar[p["id"]]} if p["id"] in dogumlar else {}),
         }
-        # top: yuvarlanmamış toplamlar (liderlerde Gelişmiş: oranlar ve 30 dakika değerleri)
-        oyuncu_ozet.append({**p["ozet"], "top": {**{a: top[a] for a in ("sn", "rib", "ast", "tk")}, "etki": etki}})
+        # top: yuvarlanmamış toplamlar (liderlerde Gelişmiş: oranlar ve 30 dakika değerleri). yedek: [yedekten girdiği maç, o maçlarda
+        # sayı]; takimSayi: oynadığı maçlarda takımının sayısı (Gelişmiş: en skorer yedek, takımın sayı payı; kullanıcı 2026-12-14)
+        yedekten = [x for x in biten if not x["ilk5"]]
+        takim_sayi = sum(int(x["skor"]) for x in biten if x.get("skor") not in (None, ""))
+        oyuncu_ozet.append({**p["ozet"], "top": {**{a: top[a] for a in ("sn", "rib", "ast", "tk")}, "etki": etki,
+                                                 "yedek": [len(yedekten), sum(x["sayi"] for x in yedekten)], "takimSayi": takim_sayi}})
         yaz(CIKTI / lig / "oyuncu" / f"{p['id']}.json", {"ozet": p["ozet"], "gorsel": gorsel(p), "maclar": sorted(p["maclar"], key=lambda x: x["tarih"])})
 
     # ---------- Puan tablosu: galibiyet, eşitlikte sayı averajı ----------
@@ -576,12 +580,17 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
         ("sayi", "Sayı", "ort"), ("rib", "Ribaund", "ort"), ("hr", "Hücum ribaundu", "ort"), ("ast", "Asist", "ort"), ("vp", "Verimlilik (VP)", "ort"),
         ("tc", "Top çalma", "ort"), ("blk", "Blok", "ort"), ("pm", "+/- (toplam)", "toplam"), ("dk", "Süre (dk)", "ort"),
         ("uc", "3 sayılık (isabet)", "atis"),
+        # kullanıcı 2026-12-14: top kaybı, faul (en çok yapan), blok + top çalma
+        ("tk", "Top kaybı", "ort"), ("faul", "Faul", "ort"), ("tcblk", "Blok + top çalma", "ort"),
     ]
     liderler = {"esik": esik, "kategoriler": []}
     for anah, ad, tur in kategoriler:
         if tur == "atis":
             sirali = sorted(uygun, key=lambda o: (-o[anah][0], o[anah][1]))
             deger = lambda o: o[anah][0]
+        elif anah == "tcblk":
+            deger = lambda o: round(o["tc"] + o["blk"], 1)  # noqa: E731
+            sirali = sorted(uygun, key=lambda o: -deger(o))
         else:
             sirali = sorted(uygun, key=lambda o: -o[anah])
             deger = lambda o: o[anah]
@@ -608,8 +617,10 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
                 v[a][1] += x[a][1]
             # Yerli sayı ve süre (takım liderleri, Gelişmiş; kullanıcı 2026-12-12): Türk oyuncuların takımdaki toplamı;
             # devşirmeleri site süzer (ortak.js devsirmeMi), o yüzden adıyla
-            ts = takim_sure.setdefault(x["takim"], {"sn": 0, "yerli": {}})
+            ts = takim_sure.setdefault(x["takim"], {"sn": 0, "yedekSn": 0, "yerli": {}})
             ts["sn"] += x["sn"]
+            if not x["ilk5"]:
+                ts["yedekSn"] += x["sn"]  # yedeklerin süre payı (takım Gelişmiş; kullanıcı 2026-12-14)
             if p["id"] in turkler:
                 y = ts["yerli"].setdefault(p["id"], [0, 0, p["ad"]])
                 y[0] += x["sayi"]

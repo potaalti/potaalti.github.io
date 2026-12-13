@@ -1398,7 +1398,9 @@ const OYUNCU_GELISMIS = [
   ['g-ts', 'Gerçek isabet (TS%)', 'Serbest atışlar da hesaba katılır'], ['g-efg', 'Etkili isabet (eFG%)', 'Üçlükler 1,5 sayılık atış sayılır'],
   ['g-iki', '2 sayı %'], ['g-uc', '3 sayı %'], ['g-sa', 'Serbest atış %'], ['g-astk', 'Asist / top kaybı'],
   ['g-usg', 'Hücum payı (USG%)', 'Sahadayken takım hücumlarının ne kadarını o bitiriyor (tahmin)'],
-  ['g-s30', '30 dakikada sayı'], ['g-r30', '30 dakikada ribaund'], ['g-a30', '30 dakikada asist'],
+  // kullanıcı 2026-12-14
+  ['g-yedek', 'En skorer yedek', 'Yedekten girdiği maçlarda maç başı sayı'],
+  ['g-pay', 'Takımın sayı payı', 'Oynadığı maçlarda takımının sayılarının yüzde kaçını attı'],
 ];
 const oyuncuToplami = o => {
   const atis = o.iki[1] + o.uc[1];
@@ -1421,6 +1423,9 @@ function gelismisLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli, lig) {
       case 'g-uc': return yuzde(o.uc, 2.5);
       case 'g-sa': return yuzde(o.sa, 2);
       case 'g-astk': return [t.tk ? t.ast / t.tk : null, mb(t.ast) >= 2.5, `${t.ast}/${t.tk}`];
+      // Yedekten en az eşik kadar maç (liderlerdeki maç eşiği)
+      case 'g-yedek': { const y = o.top?.yedek; return y?.[0] ? [y[1] / y[0], y[0] >= esik, `yedekten ${y[0]} maç`] : [null, false]; }
+      case 'g-pay': return [o.top?.takimSayi ? (100 * t.sayi) / o.top.takimSayi : null, true];
       case 'g-usg': { const x = takim[o.takim]; return [t.dk && x.bitiris ? (100 * t.bitiris * (x.dk / 5)) / (t.dk * x.bitiris) : null, true]; }
       default: { const v = { 'g-s30': t.sayi, 'g-r30': t.rib, 'g-a30': t.ast }[kod]; return [t.dk ? (30 * v) / t.dk : null, true]; }
     }
@@ -1438,7 +1443,7 @@ function gelismisLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli, lig) {
   const sirala = (a, b) => b.deger - a.deger || payda(b) - payda(a) || a.ad.localeCompare(b.ad, 'tr');
   return { liste: liste.sort(sirala), az: az.sort(sirala) };
 }
-const gelismisYazisi = (kod, v) => (kod === 'g-astk' ? v.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : /^g-.*30$/.test(kod) ? sayi(v) : `%${sayi(v)}`);
+const gelismisYazisi = (kod, v) => (kod === 'g-yedek' ? sayi(v) : kod === 'g-astk' ? v.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : /^g-.*30$/.test(kod) ? sayi(v) : `%${sayi(v)}`);
 // En değerli +/- (kullanıcı 2026-12-13, +/- sayfasında): oyuncu sahadayken takımın farkı (+/-) − kenardayken farkı (maç farkı − +/-).
 // Sezon: maç başı (oyuncular.json top.etki), liderlerdeki maç eşiği ve maç başı 15 dakika; hafta: o hafta en az 15 dakika.
 // TBF'de lisanslı görünse de takımdan ayrılan oyuncular elle (kullanıcı 2026-12-13: Washington)
@@ -1501,10 +1506,12 @@ const TAKIM_LIDER = [
   ['hro', 'Hücum ribaundu yüzdesi', 1, 'g', 1], ['tko', 'Top kaybı yüzdesi', -1, 'g', 1], ['ucp', 'Üçlük payı', 1, 'g', 1],
   // Yerli oyuncuların maç başı sayısı ve süresi (kullanıcı 2026-12-12; süre yalnız BSL'de); devşirmeler yerli sayılmaz
   ['yerliSayi', 'Yerli sayısı', 1, 'g'], ['yerliSure', 'Yerlilere süre', 1, 'g', 0, 'bsl'],
+  // kullanıcı 2026-12-14: rotasyon derinliği ve skor dağılımı
+  ['yedekSure', 'Yedeklerin süre payı', 1, 'g'], ['skorcu', '10+ sayı ortalayan oyuncu', 1, 'g'],
 ];
-const YUZDE_LIDER = new Set(['iki%', 'uc%', 'sa%', 'efg', 'ts', 'astor', 'hro', 'tko', 'ucp']);
+const YUZDE_LIDER = new Set(['iki%', 'uc%', 'sa%', 'efg', 'ts', 'astor', 'hro', 'tko', 'ucp', 'yedekSure']);
 // Başlığın üzerine gelince açıklama
-const TAKIM_LIDER_ACIKLAMA = { yerliSayi: 'Yerli oyuncuların maç başı sayısı (devşirmeler hariç)', yerliSure: 'Yerli oyuncuların maç başı toplam süresi (devşirmeler hariç)', hv: '100 hücumda atılan sayı', sv: '100 hücumda yenilen sayı', net: 'Hücum verimliliği − savunma verimliliği', tempo: 'Maç başı hücum sayısı', efg: 'Üçlükler 1,5 sayılık atış sayılır', ts: 'Serbest atışlar da hesaba katılır', astor: 'İsabetli basketlerin asistli olanları', hro: 'Kaçan atışların geri alınanları', tko: '100 hücumda top kaybı', ucp: 'Atışların üçlük olanları' };
+const TAKIM_LIDER_ACIKLAMA = { yedekSure: 'Takımın oyuncu süresinin yedeklere düşen payı', skorcu: 'Maç başı 10 ve üstü sayı ortalayan oyuncu sayısı (takımın maçlarının en az yarısında oynamış)', yerliSayi: 'Yerli oyuncuların maç başı sayısı (devşirmeler hariç)', yerliSure: 'Yerli oyuncuların maç başı toplam süresi (devşirmeler hariç)', hv: '100 hücumda atılan sayı', sv: '100 hücumda yenilen sayı', net: 'Hücum verimliliği − savunma verimliliği', tempo: 'Maç başı hücum sayısı', efg: 'Üçlükler 1,5 sayılık atış sayılır', ts: 'Serbest atışlar da hesaba katılır', astor: 'İsabetli basketlerin asistli olanları', hro: 'Kaçan atışların geri alınanları', tko: '100 hücumda top kaybı', ucp: 'Atışların üçlük olanları' };
 const TAKIM_LIDER_KAC = 5; // her istatistikte ilk 5 takım; her kartın kendi "Tümü" düğmesi o kartı açar (kullanıcı 2026-11-27)
 const ILERI_LIDER = ['ba', 'hh', 'is', 'tks', 'benc'];
 function takimLiderVerisi(lig) {
@@ -1532,8 +1539,10 @@ function takimLiderVerisi(lig) {
     const r = x.rakipToplam;
     const yerliler = x.sure ? Object.entries(x.sure.yerli).filter(([id, [, , ad]]) => !devsirmeMi(id, ad)).map(([, v]) => v) : null;
     const yerli = yerliler && { sayi: yerliler.reduce((a, v) => a + v[0], 0), sn: yerliler.reduce((a, v) => a + v[1], 0), toplamSn: x.sure.sn };
+    const yedekPay = x.sure?.yedekSn != null && x.sure.sn ? (100 * x.sure.yedekSn) / x.sure.sn : null;
+    const skorcu = x.kadro ? x.kadro.filter(o => o.mac >= Math.ceil(n / 2) && o.sayi >= 10).length : null;
     return {
-      id: x.id, ad: x.ad, n, ileriN, yenilen: sira?.yenilen ?? null, o: sira?.o ?? x.o, yerli,
+      id: x.id, ad: x.ad, n, ileriN, yenilen: sira?.yenilen ?? null, o: sira?.o ?? x.o, yerli, yedekPay, skorcu,
       // Kendi istatistikleri ve rakiplerinin ona karşı yaptıkları (izin verilen; takimlar.json rakipToplam)
       kendi: { top, atis: x.atis, ileri },
       rakip: r ? { top: r, atis: { iki: r.iki, uc: r.uc, sa: r.sa }, ileri: ileriR } : null,
@@ -1551,6 +1560,8 @@ function takimLiderDegeri(x, kod, mod, izin = false) {
   }
   if (kod === 'ucI') return { deger: bol(atis.uc[0], x.n) };
   if (kod === 'sayi' && izin) return { deger: x.yenilen == null ? null : bol(x.yenilen, x.o) };
+  if (kod === 'yedekSure') return { deger: x.yedekPay };
+  if (kod === 'skorcu') return { deger: x.skorcu };
   if (kod === 'yerliSayi') return { deger: x.yerli && x.n ? x.yerli.sayi / x.n : null };
   if (kod === 'yerliSure') return { deger: x.yerli && x.n ? x.yerli.sn / 60 / x.n : null, pay: x.yerli?.toplamSn ? (100 * x.yerli.sn) / x.yerli.toplamSn : null };
   if (ILERI_LIDER.includes(kod)) return { deger: x.ileriN ? bol(ileri[kod], x.ileriN) : null };

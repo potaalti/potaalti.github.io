@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "59",
+   "evSkor": "61",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "59",
@@ -3452,10 +3452,10 @@
    "ad": "Tony Taylor",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 2,
+   "vp": 4,
    "saniye": 782,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 2,
    "ast": 2,
    "tc": 1,
@@ -3470,8 +3470,8 @@
     5
    ],
    "sa": [
-    0,
-    1
+    2,
+    3
    ]
   },
   "778727": {

@@ -1831,7 +1831,6 @@ function kupaMacVerisi(k, n, ust, takim, durumSeridi) {
     bilgi: {
       tur: 'kupamac', lig: LIG.kod, ust, baslik: po ? po.ad : `${kh(h)}. HAFTA`, paylasimBaslik: LIG.kupa.ad,
       serit: durumSeridi(po ? po.oy.at(-1) : h),
-      not: 'Soluk: sayılmayan oyuncu',
       ev: takim(s.ev), dep: takim(s.dep), a: s.a, b: s.b, berabere: s.berabere,
       kategoriler: C.KUPA_KATEGORILERI.map((kt, j) => ({ ad: kt.ad, ev: kupaDeger(s.ta, kt) + kesir(s.ta, kt), dep: kupaDeger(s.tb, kt) + kesir(s.tb, kt), kazanan: Math.sign(s.sonuclar[j]) })),
       kutular: [s.ev, s.dep].filter(Boolean).map(kutu),
@@ -2864,8 +2863,7 @@ function kupaKutuTablosu(id, haftalar, toplam) {
     <tbody>${liste.map(o => `<tr class="${o.sayildi ? '' : 'sayilmadi'}"><td>${oyuncuLinki(o.id, kisaAd(oyuncu(o.id).ad))}${o.rol === 'yedek' ? ' <span class="rozet">Y</span>' : ''}${durumYazi(o)}</td>
       <td class="sayi">${o.saniye ? Math.round(o.saniye / 60) : '–'}</td>${KUTU_SAYI.filter(a => a !== 'tk').map(a => `<td class="sayi">${deger(o, a)}</td>`).join('')}
       <td class="sayi">${deger(o, 'tk')}</td>${KUTU_ATIS.map(a => `<td class="sayi">${deger(o, a)}</td>`).join('')}<td class="sayi"><b>${o.stat || o.vp ? sayi(o.vp) : '–'}</b></td></tr>`).join('')}
-    ${toplam ? `<tr class="toplam"><td>Sayılan ${LIG.kupa.sayilan}</td><td></td>${['sayi', 'rib', 'ast', 'tc', 'blk', 'tk'].map(a => `<td class="sayi">${toplam[a]}</td>`).join('')}${KUTU_ATIS.map(a => `<td class="sayi">${atis(toplam[a])}</td>`).join('')}<td></td></tr>` : ''}</tbody></table></div>
-    <p class="soluk kucuk ipucu">Soluk: kupada sayılmayan oyuncu.</p></div>`;
+    ${toplam ? `<tr class="toplam"><td>Sayılan ${LIG.kupa.sayilan}</td><td></td>${['sayi', 'rib', 'ast', 'tc', 'blk', 'tk'].map(a => `<td class="sayi">${toplam[a]}</td>`).join('')}${KUTU_ATIS.map(a => `<td class="sayi">${atis(toplam[a])}</td>`).join('')}<td></td></tr>` : ''}</tbody></table></div></div>`;
 }
 // Kupa maçı sayfası (#/kupa/<hafta>/<eşleşme>): skor, 9 kategori, iki takımın box score'u
 function gorunumKupaMac(h, i) {

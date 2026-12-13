@@ -74,7 +74,7 @@
   {
    "id": 346356,
    "tarih": "2026-12-13T13:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
    "evSkor": "99",
@@ -83,12 +83,7 @@
    "depSkor": "82",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2963904",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2963904"
   },
   {
    "id": 346359,

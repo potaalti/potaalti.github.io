@@ -2542,8 +2542,9 @@ function rekorKarti(lig) {
     const kazanan = x.evSkor > x.depSkor ? x.ev : x.dep;
     const ek = (k.id === 'donus' ? ` · ${esc(takimKisa(lig, kazanan))} ${x.deger} sayı geriden` : x.deneme != null ? ` · ${x.deger}/${x.deneme}` : '')
       + (x.son ? ` · uzatmada ${x.son[0]}-${x.son[1]}` : '');
-    return `${bas(x, i)}<span class="ad"><a href="#/mac/${lig}/${x.mac}"><b>${esc(takimKisa(lig, x.ev))} ${x.evSkor}-${x.depSkor} ${esc(takimKisa(lig, x.dep))}</b></a>
-      <small>${x.hafta}. hafta${ek}</small></span><span class="deger">${macRekorDegeri(k.id, x.deger)}</span></li>`;
+    // Takım adları uzun: adlar iki satıra kadar sarar, skor alt satırda hep görünür (kullanıcı 2026-12-14)
+    return `${bas(x, i)}<span class="ad mac-rekor"><a href="#/mac/${lig}/${x.mac}"><b>${esc(takimKisa(lig, x.ev))} – ${esc(takimKisa(lig, x.dep))}</b></a>
+      <small><b class="mr-skor">${x.evSkor}-${x.depSkor}</b> · ${x.hafta}. hafta${ek}</small></span><span class="deger">${macRekorDegeri(k.id, x.deger)}</span></li>`;
   });
   const dd = rkHafta ? null : satirlar(elli?.dd, d.dd, kartKac(`${lig}|rk|dd|dd`), (x, i) => `${bas(x, i)}
     <span class="ad"><a href="#/oyuncu/${lig}/${x.oyuncu}" class="oyuncu-link"><b>${esc(x.ad)}</b></a><small><a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a>${x.td ? ` · ${x.td} triple-double` : ''}</small></span>

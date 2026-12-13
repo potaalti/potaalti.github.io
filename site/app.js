@@ -2487,9 +2487,15 @@ function gorunumAvrupa(kod, tur, id) {
 }
 
 // ---------- Sezon rekorları (data/<lig>/rekorlar.json, veri/uret.py) ----------
-const rekorDegeri = (id, v) => (id === 'fark' ? `+${v}` : id === 'seri' ? `${v} G` : id === 'seyirci' ? binlik(v) : id === 'iseri' ? `${v}-0` : v);
+// Seri kartları (kullanıcı 2026-12-14: mağlubiyet, evde ve deplasmanda galibiyet serisi eklendi)
+const SERI_REKOR = new Set(['seri', 'mseri', 'evseri', 'depseri']);
+const rekorDegeri = (id, v) => (id === 'fark' ? `+${v}` : id === 'mseri' ? `${v} M` : SERI_REKOR.has(id) ? `${v} G` : id === 'seyirci' ? binlik(v) : id === 'iseri' ? `${v}-0` : v);
 // Oyuncu tek maç rekoru: +/- işaretli, süre "38:12" (veride yazı olarak)
-const oyuncuRekorDegeri = (id, v) => (id === 'pm' ? isaretli(v) : id === 'fg' ? `%${v}` : v);
+const oyuncuRekorDegeri = (id, v) => (['pm', 'etki'].includes(id) ? isaretli(v) : id === 'fg' ? `%${v}` : ['genc', 'yasli'].includes(id) ? `${v} yaş` : id === 'cseri' ? `${v} maç` : v);
+// Oyuncu rekor kartında değerin altındaki küçük satır
+const oyuncuRekorAlt = (id, x) => (ATIS_REKOR.includes(id) && x.deneme != null ? `${x.isabet ?? x.deger}/${x.deneme}`
+  : id === 'etki' ? `+/- ${isaretli(x.pm)} · maç ${isaretli(x.fark)}` : id === 'sra' ? x.sra.join('-')
+  : ['genc', 'yasli'].includes(id) ? `${x.ay} ay · ${x.sayi} sayı` : '');
 const ATIS_REKOR = ['iki', 'uc', 'sa', 'fg', 'ucd'];
 // Takım rekorlarında gelişmiş olanlar (FIBA LiveStats ileri istatistikleri)
 const GELISMIS_REKOR = new Set(['ba', 'hh', 'is', 'tks', 'benc', 'iseri']);
@@ -2540,11 +2546,11 @@ function rekorKarti(lig) {
   const macBilgi = x => `${x.hafta}. hafta · ${x.evde ? '' : '@ '}${esc(takimKisa(lig, x.rakip))}`;
   const oyuncuListesi = k => satirlar(elli?.oyuncu.find(y => y.id === k.id)?.liste, k.liste, kartKac(`${lig}|rk|oyuncu|${k.id}`), (x, i) => `${bas(x, i)}
     <span class="ad"><a href="#/oyuncu/${lig}/${x.oyuncu}" class="oyuncu-link"><b>${esc(x.ad)}</b></a>
-      <small><a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a> · <a href="#/mac/${lig}/${x.mac}">${macBilgi(x)}</a></small></span>
-    <span class="deger">${oyuncuRekorDegeri(k.id, x.deger)}${ATIS_REKOR.includes(k.id) && x.deneme != null ? `<small class="mb-deger">${x.isabet ?? x.deger}/${x.deneme}</small>` : ''}</span></li>`, yerliListe('oyuncu', k.id));
+      <small><a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a> · ${x.mac ? `<a href="#/mac/${lig}/${x.mac}">${macBilgi(x)}</a>` : x.suruyor ? 'seri sürüyor' : 'sezon içinde'}</small></span>
+    <span class="deger">${oyuncuRekorDegeri(k.id, x.deger)}${oyuncuRekorAlt(k.id, x) ? `<small class="mb-deger">${oyuncuRekorAlt(k.id, x)}</small>` : ''}</span></li>`, yerliListe('oyuncu', k.id));
   const takimListesi = k => satirlar(elli?.takim.find(y => y.id === k.id)?.liste, k.liste, kartKac(`${lig}|rk|takim|${k.id}`), (x, i) => `${bas(x, i)}
     <span class="ad"><a href="#/takim/${lig}/${x.takim}"><b>${esc(takimKisa(lig, x.takim))}</b></a>
-      <small>${k.id === 'seri' ? (x.suruyor ? 'seri sürüyor' : 'sezon içinde') : `<a href="#/mac/${lig}/${x.mac}">${x.hafta}. hafta · ${esc(takimKisa(lig, x.rakip))} · ${x.skor}-${x.rakipSkor}${x.deneme != null ? ` · ${x.deneme} deneme` : ''}</a>`}</small></span>
+      <small>${SERI_REKOR.has(k.id) ? (x.suruyor ? 'seri sürüyor' : 'sezon içinde') : `<a href="#/mac/${lig}/${x.mac}">${x.hafta}. hafta · ${esc(takimKisa(lig, x.rakip))} · ${x.skor}-${x.rakipSkor}${x.deneme != null ? ` · ${x.deneme} deneme` : ''}</a>`}</small></span>
     <span class="deger">${rekorDegeri(k.id, x.deger)}</span></li>`);
   // Uzatmasız (kullanıcı 2026-12-11): uzatmalı maçlar skor kartlarında 40. dakika skoruyla, istatistik kartlarında hiç yok
   const uzsiz = !!S.ui.rekorUzatmasiz && !!d.macUz;
@@ -2593,8 +2599,9 @@ async function rekorGorselPaylas(anahtar, indir) {
   let baslik, satirlar;
   if (grup === 'oyuncu') {
     const k = d.oyuncu.find(x => x.id === id);
-    baslik = `${on}TEK MAÇTA EN ÇOK ${k.ad.toLocaleUpperCase('tr')}`;
-    satirlar = (yerli?.slice(0, 10) ?? k.liste).map(x => ({ ad: x.ad, id: x.oyuncu, yerli: turk(x.oyuncu), alt: `${T(x.takim)} · ${x.hafta}. hafta · ${x.evde ? '' : '@ '}${T(x.rakip)}${x.deneme != null ? ` · ${x.isabet ?? x.deger}/${x.deneme}` : ''}`,
+    // Kullanıcı 2026-12-14 eklenenler: "TEK MAÇTA EN ÇOK" kalıbına uymayanlar
+    baslik = `${on}${['etki', 'sra'].includes(id) ? 'TEK MAÇTA ' : ['cseri', 'genc', 'yasli'].includes(id) ? '' : 'TEK MAÇTA EN ÇOK '}${k.ad.toLocaleUpperCase('tr')}`;
+    satirlar = (yerli?.slice(0, 10) ?? k.liste).map(x => ({ ad: x.ad, id: x.oyuncu, yerli: turk(x.oyuncu), alt: id === 'cseri' ? `${T(x.takim)} · ${x.suruyor ? 'seri sürüyor' : 'sezon içinde'}` : `${T(x.takim)} · ${x.hafta}. hafta · ${x.evde ? '' : '@ '}${T(x.rakip)}${x.deneme != null ? ` · ${x.isabet ?? x.deger}/${x.deneme}` : ''}`,
       deger: oyuncuRekorDegeri(id, x.deger), logo: logolar.get(x.takim) }));
   } else if (grup === 'dd') {
     baslik = `${on}EN ÇOK DOUBLE-DOUBLE`;
@@ -2612,7 +2619,7 @@ async function rekorGorselPaylas(anahtar, indir) {
     const k = d.takim.find(x => x.id === id);
     baslik = k.ad.toLocaleUpperCase('tr');
     satirlar = k.liste.map(x => ({ ad: T(x.takim), yerli: true, logo: logolar.get(x.takim),
-      alt: id === 'seri' ? (x.suruyor ? 'Seri sürüyor' : 'Sezon içinde') : `${x.hafta}. hafta · ${T(x.rakip)} · ${x.skor}-${x.rakipSkor}${x.deneme != null ? ` · ${x.deneme} deneme` : ''}`,
+      alt: SERI_REKOR.has(id) ? (x.suruyor ? 'Seri sürüyor' : 'Sezon içinde') : `${x.hafta}. hafta · ${T(x.rakip)} · ${x.skor}-${x.rakipSkor}${x.deneme != null ? ` · ${x.deneme} deneme` : ''}`,
       deger: rekorDegeri(id, x.deger) }));
   }
   const blob = await RG.rekorGorseli({ lig, baslik, satirlar });

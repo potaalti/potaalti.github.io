@@ -448,13 +448,13 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             kutu = oku(kaynak, f"mac/{m['id']}.json", kalici=m["durum"] == "bitti")
             if m["durum"] == "bitti":
                 es, ds = sayi(m.get("evSkor")), sayi(m.get("depSkor"))
-                for t, a, y in ((ev, es, ds), (dep, ds, es)):
+                for t, a, y, evde in ((ev, es, ds, True), (dep, ds, es, False)):
                     t["o"] += 1
                     t["atilan"] += a
                     t["yenilen"] += y
                     kazandi = a > y
                     t["g" if kazandi else "m"] += 1
-                    t["seri"].append({"id": m["id"], "s": "G" if kazandi else "M", "tarih": m["tarih"]})
+                    t["seri"].append({"id": m["id"], "s": "G" if kazandi else "M", "tarih": m["tarih"], "evde": evde})
             if not kutu:
                 continue
             for taraf, t, rakip in (("ev", ev, dep), ("dep", dep, ev)):
@@ -747,6 +747,51 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
         ucd = sorted(satirlar, key=lambda px: (-px[1]["uc"][1], -px[1]["uc"][0], px[1]["tarih"]))
         oyuncu.append({"id": "ucd", "ad": "3 sayılık deneme", "liste": rekor_listesi(
             ucd, lambda x: x["uc"][1], lambda x: {"isabet": x["uc"][0], "deneme": x["uc"][1]})})
+        # Kullanıcı 2026-12-14: tek maçta en değerli +/- (sahadayken takımın farkı − kenardayken farkı = 2 × +/- − maç farkı;
+        # en az 15 dakika), sayı + ribaund + asist, art arda çift hane sayı serisi, 20+ sayı atan en genç / en yaşlı
+        mfark = lambda x: int(x["skor"]) - int(x["rakipSkor"]) if x.get("skor") not in (None, "") and x.get("rakipSkor") not in (None, "") else None  # noqa: E731
+        etkili = [px for px in satirlar if px[1]["sn"] >= 900 and mfark(px[1]) is not None]
+        etki = lambda x: 2 * x["pm"] - mfark(x)  # noqa: E731
+        oyuncu.append({"id": "etki", "ad": "En değerli +/-", "liste": rekor_listesi(
+            sorted(etkili, key=lambda px: (-etki(px[1]), px[1]["tarih"])), etki, lambda x: {"pm": x["pm"], "fark": mfark(x)})})
+        sra = lambda x: x["sayi"] + x["rib"] + x["ast"]  # noqa: E731
+        oyuncu.append({"id": "sra", "ad": "Sayı + ribaund + asist", "liste": rekor_listesi(
+            sorted(satirlar, key=lambda px: (-sra(px[1]), px[1]["tarih"])), sra, lambda x: {"sra": [x["sayi"], x["rib"], x["ast"]]})})
+        maclari = {}
+        for p, x in satirlar:
+            maclari.setdefault(p["id"], (p, []))[1].append(x)
+        seriler = []
+        for p, xs in maclari.values():
+            xs.sort(key=lambda x: x["tarih"])
+            en = su = 0
+            for x in xs:
+                su = su + 1 if x["sayi"] >= 10 else 0
+                en = max(en, su)
+            if en >= 2:
+                seriler.append({"oyuncu": p["id"], "ad": p["ad"], "takim": xs[-1]["takim"], "deger": en, "suruyor": su == en})
+        oyuncu.append({"id": "cseri", "ad": "Art arda çift hane sayı", "liste": sorted(seriler, key=lambda k: (-k["deger"], not k["suruyor"], k["ad"]))[:kac]})
+        def yas(p, x):
+            d = (p.get("ozet") or {}).get("dogum")
+            if not d:
+                return None
+            try:
+                g, t = datetime.strptime(d[:10], "%Y-%m-%d"), datetime.strptime(x["tarih"][:10], "%Y-%m-%d")
+            except ValueError:
+                return None
+            yil = t.year - g.year - ((t.month, t.day) < (g.month, g.day))
+            ay = (t.month - g.month - (t.day < g.day)) % 12
+            return (t - g).days, yil, ay
+        yirmi = [(p, x, yas(p, x)) for p, x in satirlar if x["sayi"] >= 20 and yas(p, x)]
+        for anah, ad, yon in (("genc", "20+ sayı atan en genç", 1), ("yasli", "20+ sayı atan en yaşlı", -1)):
+            birer, liste = set(), []
+            for p, x, (gun, yil, ay) in sorted(yirmi, key=lambda pxy: (yon * pxy[2][0], pxy[1]["tarih"])):
+                if p["id"] in birer:
+                    continue  # oyuncu bir kez: en genç/en yaşlı olduğu maçla
+                birer.add(p["id"])
+                liste.append((p, x, yil, ay))
+            oyuncu.append({"id": anah, "ad": ad, "liste": [{"oyuncu": p["id"], "ad": p["ad"], "takim": x["takim"], "rakip": x["rakip"],
+                                                           "mac": x["mac"], "hafta": x["hafta"], "evde": x["evde"], "deger": yil, "ay": ay,
+                                                           "sayi": x["sayi"]} for p, x, yil, ay in liste[:kac]]})
         cift = {}
         for p, x in satirlar:
             on = sum(1 for a in ("sayi", "rib", "ast", "tc", "blk") if x[a] >= 10)
@@ -762,14 +807,20 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
     biten = [m for m in maclar if m["durum"] == "bitti"]
     skorlar = [{"takim": t, "rakip": r_, "mac": m["id"], "hafta": m["hafta"], "skor": sayi(a), "rakipSkor": sayi(b)}
                for m in biten for t, r_, a, b in ((m["ev"], m["dep"], m["evSkor"], m["depSkor"]), (m["dep"], m["ev"], m["depSkor"], m["evSkor"]))]
-    seriler = []
-    for t in takimlar.values():
-        en, su = 0, 0
-        for x in sorted(t["seri"], key=lambda x: x["tarih"]):
-            su = su + 1 if x["s"] == "G" else 0
-            en = max(en, su)
-        if en:
-            seriler.append({"takim": t["id"], "deger": en, "suruyor": su == en})
+    # Seriler: galibiyet, mağlubiyet, evde ve deplasmanda galibiyet (kullanıcı 2026-12-14)
+    def takim_serileri(sonuc, yer=None):
+        liste = []
+        for t in takimlar.values():
+            en, su = 0, 0
+            for x in sorted(t["seri"], key=lambda x: x["tarih"]):
+                if yer is not None and x.get("evde") is not yer:
+                    continue
+                su = su + 1 if x["s"] == sonuc else 0
+                en = max(en, su)
+            if en:
+                liste.append({"takim": t["id"], "deger": en, "suruyor": su == en})
+        return sorted(liste, key=lambda x: (-x["deger"], not x["suruyor"]))[:REKOR_KAC]
+    seriler = takim_serileri("G")
     # Takımın bir maçta attığı üçlük (oyuncuların toplamı) ve sezonun en kalabalık maçları (seyirci.json, ev sahibine yazılır)
     ucluk = {}
     for p, x in satirlar:
@@ -904,7 +955,10 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
                                                              for x in sorted(skorlar, key=lambda x: (-(x["skor"] - x["rakipSkor"]), x["mac"]))[:REKOR_KAC]]},
         {"id": "ucluk", "ad": "Bir maçta en çok üçlük", "liste": sorted(ucluk.values(), key=lambda x: (-x["deger"], x["deneme"], x["mac"]))[:REKOR_KAC]},
         {"id": "seyirci", "ad": "En kalabalık maç", "liste": sorted(kalabalik, key=lambda x: (-x["deger"], x["mac"]))[:REKOR_KAC]},
-        {"id": "seri", "ad": "En uzun galibiyet serisi", "liste": sorted(seriler, key=lambda x: (-x["deger"], not x["suruyor"]))[:REKOR_KAC]},
+        {"id": "seri", "ad": "En uzun galibiyet serisi", "liste": seriler},
+        {"id": "mseri", "ad": "En uzun mağlubiyet serisi", "liste": takim_serileri("M")},
+        {"id": "evseri", "ad": "Evde en uzun galibiyet serisi", "liste": takim_serileri("G", True)},
+        {"id": "depseri", "ad": "Deplasmanda en uzun galibiyet serisi", "liste": takim_serileri("G", False)},
         {"id": "dusuk", "ad": "En düşük skor", "liste": [{**x, "deger": x["skor"]} for x in sorted(skorlar, key=lambda x: (x["skor"], x["mac"]))[:REKOR_KAC]]},
         {"id": "yenilen", "ad": "En az sayı yenen", "liste": [{**x, "deger": x["rakipSkor"]}
                                                            for x in sorted(skorlar, key=lambda x: (x["rakipSkor"], x["mac"]))[:REKOR_KAC]]},

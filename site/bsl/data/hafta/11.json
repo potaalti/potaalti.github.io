@@ -86,7 +86,7 @@
    "fiba": "2963904",
    "canliDurum": {
     "periyot": 1,
-    "saat": "00:55",
+    "saat": "00:00",
     "uzatma": false
    }
   },
@@ -3245,7 +3245,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 4,
-   "saniye": 471,
+   "saniye": 525,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -3375,7 +3375,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 232,
+   "saniye": 286,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -3426,8 +3426,8 @@
    "ad": "Uros Trifunovic",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": -1,
-   "saniye": 159,
+   "vp": -2,
+   "saniye": 213,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3437,11 +3437,11 @@
    "tk": 1,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -3452,13 +3452,13 @@
    "ad": "Tony Taylor",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": -1,
-   "saniye": 176,
+   "vp": 0,
+   "saniye": 230,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
    "ast": 0,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -3530,8 +3530,8 @@
    "ad": "Göktuğ Baş",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 0,
-   "saniye": 0,
+   "vp": -1,
+   "saniye": 54,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3545,7 +3545,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -3582,11 +3582,11 @@
    "ad": "Brandon Boston Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 3,
-   "saniye": 461,
+   "vp": 4,
+   "saniye": 515,
    "mac": 1,
    "sayi": 4,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -3765,7 +3765,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 254,
+   "saniye": 308,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3790,11 +3790,11 @@
    "ad": "Royce Hamm Jr.",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 1,
-   "saniye": 254,
+   "vp": 2,
+   "saniye": 308,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -3816,15 +3816,15 @@
    "ad": "Ege Arar",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 1,
-   "saniye": 234,
+   "vp": 0,
+   "saniye": 288,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0

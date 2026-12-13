@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "54",
+   "evSkor": "56",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
    "depSkor": "51",
@@ -100,7 +100,7 @@
    "fiba": "2963905",
    "canliDurum": {
     "periyot": 3,
-    "saat": "03:26",
+    "saat": "02:41",
     "uzatma": false
    }
   },

@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "6",
+   "evSkor": "8",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
-   "depSkor": "2",
+   "depSkor": "4",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2963906",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:03",
+    "saat": "07:18",
     "uzatma": false
    }
   }
@@ -4493,7 +4493,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 3,
-   "saniye": 116,
+   "saniye": 162,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -4519,7 +4519,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 0,
-   "saniye": 116,
+   "saniye": 162,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4545,7 +4545,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 2,
-   "saniye": 116,
+   "saniye": 162,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -4571,12 +4571,12 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 0,
-   "saniye": 116,
+   "saniye": 162,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
    "ast": 0,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -4585,7 +4585,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -4596,11 +4596,11 @@
    "ad": "Mady Sissoko",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 0,
-   "saniye": 116,
+   "vp": 3,
+   "saniye": 162,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
+   "sayi": 2,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -4610,8 +4610,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -4804,12 +4804,12 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
-   "saniye": 116,
+   "vp": 1,
+   "saniye": 162,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 2,
@@ -4831,7 +4831,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 116,
+   "saniye": 162,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4856,15 +4856,15 @@
    "ad": "John Meeks",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
-   "saniye": 116,
+   "vp": -1,
+   "saniye": 162,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0
@@ -4883,7 +4883,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 0,
-   "saniye": 116,
+   "saniye": 162,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4908,10 +4908,10 @@
    "ad": "Mahir Ağva",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
-   "saniye": 116,
+   "vp": 2,
+   "saniye": 162,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -4922,8 +4922,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,

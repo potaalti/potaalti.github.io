@@ -114,7 +114,7 @@
    "fiba": "2963906",
    "canliDurum": {
     "periyot": 4,
-    "saat": "00:20",
+    "saat": "00:08",
     "uzatma": false
    }
   }
@@ -4493,7 +4493,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 14,
-   "saniye": 1519,
+   "saniye": 1531,
    "mac": 1,
    "sayi": 12,
    "rib": 5,
@@ -4519,7 +4519,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 15,
-   "saniye": 1572,
+   "saniye": 1584,
    "mac": 1,
    "sayi": 16,
    "rib": 5,
@@ -4545,7 +4545,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 11,
-   "saniye": 2214,
+   "saniye": 2226,
    "mac": 1,
    "sayi": 12,
    "rib": 6,
@@ -4701,7 +4701,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 14,
-   "saniye": 1484,
+   "saniye": 1496,
    "mac": 1,
    "sayi": 7,
    "rib": 8,
@@ -4753,7 +4753,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 14,
-   "saniye": 1552,
+   "saniye": 1564,
    "mac": 1,
    "sayi": 13,
    "rib": 2,
@@ -4805,7 +4805,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 8,
-   "saniye": 2278,
+   "saniye": 2290,
    "mac": 1,
    "sayi": 5,
    "rib": 5,
@@ -4831,7 +4831,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 1,
-   "saniye": 1490,
+   "saniye": 1502,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -4857,7 +4857,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 20,
-   "saniye": 2122,
+   "saniye": 2134,
    "mac": 1,
    "sayi": 26,
    "rib": 3,
@@ -4909,7 +4909,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 24,
-   "saniye": 1612,
+   "saniye": 1624,
    "mac": 1,
    "sayi": 8,
    "rib": 18,
@@ -5038,8 +5038,8 @@
    "ad": "Ty  Brewer",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 16,
-   "saniye": 1706,
+   "vp": 15,
+   "saniye": 1718,
    "mac": 1,
    "sayi": 15,
    "rib": 5,
@@ -5049,11 +5049,11 @@
    "tk": 0,
    "uc": [
     3,
-    8
+    9
    ],
    "sah": [
     6,
-    11
+    12
    ],
    "sa": [
     0,

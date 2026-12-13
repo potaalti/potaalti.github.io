@@ -518,8 +518,17 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
     dogumlar = json.loads(gorsel_yol.read_text(encoding="utf-8")).get("dogum", {}) if gorsel_yol.exists() else {}
 
     oyuncu_ozet = []
+    # En değerli +/- (kullanıcı 2026-12-13): oyuncu sahadayken takımın farkı (+/-) − kenardayken farkı (maç farkı − +/-).
+    # Sezon: oyuncular.json top.etki = [sahada toplam, kenarda toplam]; hafta: etki-hafta.json {hafta: {id: [+/-, maç farkı, sn, maç, takım]}}
+    mac_farki = lambda x: int(x["skor"]) - int(x["rakipSkor"]) if x.get("skor") not in (None, "") and x.get("rakipSkor") not in (None, "") else None  # noqa: E731
+    etki_hafta = {}
     for p in oyuncular.values():
         biten = [x for x in p["maclar"] if x["durum"] == "bitti" and x["sn"] > 0]
+        farkli = [x for x in biten if mac_farki(x) is not None]
+        etki = [sum(x["pm"] for x in farkli), sum(mac_farki(x) - x["pm"] for x in farkli)]
+        for x in farkli:
+            e = etki_hafta.setdefault(str(x["hafta"]), {}).setdefault(p["id"], [0, 0, 0, 0, x["takim"]])
+            e[0] += x["pm"]; e[1] += mac_farki(x); e[2] += x["sn"]; e[3] += 1
         n = len(biten)
         top = {a: sum(x[a] for x in biten) for a in ALANLAR + ["pm", "sn"]}
         atis = {a: [sum(x[a][0] for x in biten), sum(x[a][1] for x in biten)] for a in ("iki", "uc", "sa")}
@@ -533,7 +542,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             **({"dogum": dogumlar[p["id"]]} if p["id"] in dogumlar else {}),
         }
         # top: yuvarlanmamış toplamlar (liderlerde Gelişmiş: oranlar ve 30 dakika değerleri)
-        oyuncu_ozet.append({**p["ozet"], "top": {a: top[a] for a in ("sn", "rib", "ast", "tk")}})
+        oyuncu_ozet.append({**p["ozet"], "top": {**{a: top[a] for a in ("sn", "rib", "ast", "tk")}, "etki": etki}})
         yaz(CIKTI / lig / "oyuncu" / f"{p['id']}.json", {"ozet": p["ozet"], "gorsel": gorsel(p), "maclar": sorted(p["maclar"], key=lambda x: x["tarih"])})
 
     # ---------- Puan tablosu: galibiyet, eşitlikte sayı averajı ----------
@@ -636,6 +645,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
         yaz(CIKTI / lig / "liderler.json", liderler)
     yaz(CIKTI / lig / "oyuncular.json", sorted(oyuncu_ozet, key=lambda o: o["ad"]))
     yaz(CIKTI / lig / "takimlar.json", {"takimlar": takim_ozet, "maclar": maclar_hepsi})
+    yaz(CIKTI / lig / "etki-hafta.json", {"haftalar": etki_hafta})
     takim_istatistik_uret(lig, maclar_hepsi)
     ileri_istatistik_uret(lig, maclar_hepsi)
     rekor_uret(lig, oyuncular, takimlar, maclar_hepsi, turkler)

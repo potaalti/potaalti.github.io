@@ -80,7 +80,7 @@
    "evSkor": "48",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "37",
+   "depSkor": "38",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2963904",
@@ -3556,12 +3556,12 @@
    "ad": "Marcus Keene",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 8,
+   "vp": 9,
    "saniye": 691,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -3634,10 +3634,10 @@
    "ad": "Tyler Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 12,
+   "vp": 13,
    "saniye": 876,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 4,
    "ast": 3,
    "tc": 0,
@@ -3652,8 +3652,8 @@
     8
    ],
    "sa": [
-    2,
-    4
+    3,
+    5
    ]
   },
   "590409": {

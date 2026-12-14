@@ -727,6 +727,25 @@ export async function yoneticiBirak(tid, pid, hafta) {
   });
 }
 
+// Yönetici ekleme (config: ekle [{ takim, oyuncu }]): kadrosu eksik takıma boştaki oyuncu kimse bırakılmadan eklenir
+// (As'ta boş yer varsa As'a, yoksa Yedeğe); hak kullanılmaz, beklemesi varsa silinir
+export async function yoneticiEkle(tid, pid, hafta, tamKadro) {
+  return F.runTransaction(db, async tx => {
+    const ref = yol('kadrolar', tid);
+    const k = (await tx.get(ref)).data();
+    const d = (await tx.get(yol('lig', 'durum'))).data();
+    const ayar = (await tx.get(yol('lig', 'ayar'))).data();
+    if (!k || [...k.as, ...k.yedek].includes(pid) || k.as.length + k.yedek.length >= tamKadro) return false;
+    if ((await tx.get(yol('alinan', pid))).exists()) return false;
+    const yeni = k.as.length < ayar.asSayisi ? { as: [...k.as, pid], yedek: k.yedek } : { as: k.as, yedek: [...k.yedek, pid] };
+    tx.update(ref, { ...yeni, ...yoneticiGecmisi(k, yeni, hafta, d.asama === 'sezon') });
+    tx.set(yol('alinan', pid), { takim: tid, fa: true });
+    tx.delete(yol('bekleme', pid));
+    hareket(tx, { tur: 'yonetici', takim: tid, alinan: pid, hafta });
+    return true;
+  });
+}
+
 // Kayıt düzeltme (config: kayitDuzelt): draft seçimindeki oyuncu baştan değiştirilmiş gibi yazılır; hareket/bildirim yok,
 // kadro geçmişinde de eski oyuncunun yerine yeni oyuncu geçer (değişiklik geçmiş haftalardan itibaren geçerli olur)
 export async function kayitDuzelt({ takim, secim, eski, yeni }) {

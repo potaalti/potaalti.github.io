@@ -4177,6 +4177,14 @@ function beklemeleriEsitle() {
     D.yoneticiBirak(b.takim, b.oyuncu, etkinHafta())
       .then(y => y && bildir(`${oyuncu(b.oyuncu).ad} ${takimAdi(b.takim)} kadrosundan çıkarıldı`)).catch(hataGoster);
   }
+  // Kadroya ekleme (config: ekle [{ takim, oyuncu }]): kimse bırakılmadan, kadro eksikse; bir kez
+  for (const e of LIG.ekle ?? []) {
+    const k = S.kadrolar[e.takim];
+    if (!k || sahip.has(e.oyuncu) || kadroSayisi(k) >= kadroBoyu() || S.beklemeYazilan.has(`ekle-${e.oyuncu}`)) continue;
+    S.beklemeYazilan.add(`ekle-${e.oyuncu}`);
+    D.yoneticiEkle(e.takim, e.oyuncu, etkinHafta(), kadroBoyu())
+      .then(y => y && bildir(`${oyuncu(e.oyuncu).ad} ${takimAdi(e.takim)} kadrosuna eklendi`)).catch(hataGoster);
+  }
   for (const kd of LIG.kuraDuzelt ?? []) {
     if (S.beklemeYazilan.has(`kura-${kd.oyuncu}`)) continue;
     S.beklemeYazilan.add(`kura-${kd.oyuncu}`);

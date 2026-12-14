@@ -37,6 +37,8 @@ export const lig = {
   // bırakmadan takviye yapar
   geriAl: [{ takim: 't04', birak: '791000', al: '25674' }],
   birak: [{ takim: 't04', oyuncu: '442487' }, { takim: 't11', oyuncu: '736200' }],
+  // Yönetici açınca bir kez: Ömer Utku Al Gaziantep basketbol'a kimse bırakılmadan eklenir (kullanıcı 2026-12-14)
+  ekle: [{ takim: 't11', oyuncu: '153295' }],
   // Kulübün veda ettiği, TBF lisansı henüz düşmeyen oyuncular (lisansı düşmüş sayılır; yabancıysa yerine gelen otomatik geçer)
   vedaEdenler: ['777504', // Christian Alexander Bradford (Balıkesir) -> yerine Tavian Dunn-Martin
     '777502'], // Isaiah Washington (Göztepe) -> yerine Tyrese Hunter (kullanıcı 2026-12-07)

@@ -737,3 +737,8 @@ tr.bulunan.ikinci > td { background: color-mix(in srgb, #f59e0b 24%, transparent
 
 /* TBF kaynak notu (sayfa altı) */
 .kaynak-not { margin: 18px auto 6px; text-align: center; font-size: .78rem; color: var(--soluk); }
+
+/* Kupa puan durumunda seçili haftanın rakibi (kullanıcı 2026-12-14) */
+tr.rakip td { background: color-mix(in srgb, var(--turuncu) 13%, transparent) !important; }
+.rakip-etiket { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: .68rem; font-weight: 700; vertical-align: 1px;
+  color: var(--turuncu); background: color-mix(in srgb, var(--turuncu) 16%, transparent); }

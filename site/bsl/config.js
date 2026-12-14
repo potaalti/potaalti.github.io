@@ -28,6 +28,8 @@ export const lig = {
   // Santi Yusta kurası (13 Ara 21.57; talipler Bilebilecek Miyim Altan ve Antalya.Net): Bilebilecek Miyim Altan talebini geri
   // çekmişti (kullanıcı 2026-12-14). Yusta Antalya.Net'e geçer (fazladan; ilk maça kadar birini bırakır), James Webb III geri döner
   kuraDuzelt: [{ oyuncu: '778403', eski: 't01', geri: '667498', yeni: 't03' }],
+  // Kullanıcı 2026-12-14: Santi Yusta talep kurası ve kura düzeltmesi hareketleri listeden silinsin
+  hareketSil: ['4xSeb2uhHcvUQOHhmNzr', '8KQb4WoXy392ok5XnsvY'],
   // Transfer dönemi duyurusu kaldırıldı (kullanıcı 2026-12-14)
   duyurular: [],
   // Kullanıcı 2026-12-04: As 2 Ön + 3 Arka ya da 3 Ön + 2 Arka olabilir (takım seçer); As'ta en az 1 Türk

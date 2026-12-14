@@ -704,13 +704,19 @@ function cizHemen() {
 function kuraUyarisi() {
   const tid = benimTakimim();
   if (!tid || !S.hareketler || kadroFarki(tid) <= 0 || document.querySelector('dialog.kura-uyari')) return;
-  const [id, h] = Object.entries(S.hareketler).find(([, x]) => x.tur === 'kura-duzelt' && x.takim === tid) ?? [];
-  const anahtar = `kuraUyari-${LIG.kod}-${id}`;
-  try { if (!h || localStorage.getItem(anahtar)) return; localStorage.setItem(anahtar, '1'); } catch { return; }
+  // Kura düzeltmesiyle gelen oyuncu takımın kadro geçmişinden (tur 'kura'); hareket kaydı silinse de uyarı çıkar (kullanıcı 2026-12-14
+  // hareketleri sildirdi). Daha önce hareket kimliğiyle görülmüşse (kuraUyari-<lig>-<hareket>) yine çıkmaz
+  const h = [...(S.kadrolar[tid]?.gecmis ?? [])].reverse().find(x => x.tur === 'kura' && x.gelen);
+  if (!h) return;
+  const on = `kuraUyari-${LIG.kod}-`, anahtar = `${on}kura-${h.gelen}`;
+  try {
+    if (Object.keys(localStorage).some(k => k.startsWith(on))) return;
+    localStorage.setItem(anahtar, '1');
+  } catch { return; }
   const d = document.createElement('dialog');
   d.className = 'kura-uyari';
   d.innerHTML = `<h3>⚠️ Bir oyuncu bırakmalısın</h3>
-    <p>${esc(oyuncu(h.alinan).ad)} talep kurasından takımına geçti, ama sistem hatası nedeniyle kurada bırakacağın oyuncu kaydedilemedi.</p>
+    <p>${esc(oyuncu(h.gelen).ad)} talep kurasından takımına geçti, ama sistem hatası nedeniyle kurada bırakacağın oyuncu kaydedilemedi.</p>
     <p>Kadronda 1 fazla oyuncu var: <b>haftanın ilk maçına kadar</b> serbest bırakmak için bir oyuncu seç. Seçmezsen yedeklerden VP ortalaması en düşük olan otomatik bırakılır.</p>
     <div class="satir"><button class="btn ana" data-git="#/kadrom">Oyuncu seç</button><button class="btn" data-kapat>Kapat</button></div>`;
   d.addEventListener('click', e => {

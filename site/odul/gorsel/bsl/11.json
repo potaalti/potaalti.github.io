@@ -1,0 +1,104 @@
+{
+ "hafta": 11,
+ "guncelleme": "2026-12-14T19:46:01.444Z",
+ "notlar": [],
+ "gorseller": [
+  {
+   "dosya": "01-11-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "11. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-brandon-taylor.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Brandon Taylor",
+   "takim": "BURSASPOR BASKETBOL",
+   "vp": 38
+  },
+  {
+   "dosya": "03-kazanan-yerli-mvp-dogus-ozdemiroglu.jpg",
+   "tur": "yerli",
+   "baslik": "Kazanan Yerli MVP",
+   "oyuncu": "Doğuş Özdemiroğlu",
+   "takim": "TÜRK TELEKOM",
+   "vp": 31
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-zach-hankins.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Zach Hankins",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "vp": 32
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-mahir-agva.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Mahir Ağva",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "vp": 23
+  },
+  {
+   "dosya": "06-altin-5.jpg",
+   "tur": "besli",
+   "baslik": "Altın 5",
+   "oyuncular": [
+    "Jordon Crawford",
+    "Brandon Taylor",
+    "Doğuş Özdemiroğlu",
+    "Filip Barna",
+    "Dario Saric"
+   ]
+  },
+  {
+   "dosya": "07-gumus-5.jpg",
+   "tur": "besli",
+   "baslik": "Gümüş 5",
+   "oyuncular": [
+    "Marcquise Reed",
+    "Talen Horton-Tucker",
+    "Anthony Lamb",
+    "Fabian White",
+    "Kris Bankston"
+   ]
+  },
+  {
+   "dosya": "08-bronz-5.jpg",
+   "tur": "besli",
+   "baslik": "Bronz 5",
+   "oyuncular": [
+    "Cam Payne",
+    "Trent Forrest",
+    "Johnny Davis",
+    "Shavon Shields",
+    "Trevion Williams"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5",
+   "oyuncular": [
+    "Will Cummings",
+    "Scottie Wilbekin",
+    "Daquan Jeffries",
+    "Isiaha Mike",
+    "Martynas Sajus"
+   ]
+  },
+  {
+   "dosya": "10-kaybedenler-kulubu.jpg",
+   "tur": "besli",
+   "baslik": "Kaybedenler Kulübü",
+   "oyuncular": [
+    "Zach Hankins",
+    "Briante Weber",
+    "Dallas Moore",
+    "Marcus Keene",
+    "Tyler Cook"
+   ]
+  }
+ ]
+}

@@ -4440,7 +4440,7 @@ const VERI = LIG.kod !== 'tbl' ? {
     return { ...h, guncelleme: kaynak?.guncelleme ?? h.guncelleme };
   },
   rehber: async () => Object.entries(await jsonGetir(`${TBL_VERI}/oyuncular.json`))
-    .map(([id, o]) => ({ id, ...o, takimId: takimKimligi(o.takim), turk: TURK_ULKELER.has(o.ulke) })),
+    .map(([id, o]) => ({ id, ...o, takimId: takimKimligi(o.takim), turk: !o.ulke || TURK_ULKELER.has(o.ulke) })), // uyruğu bilinmeyen (hiç maç oynamamış) Türk sayılır (kullanıcı 2026-12-14)
   hafta: async n => tblHaftaCevir(await jsonGetir(`${TBL_VERI}/hafta/${n}.json`)),
   maclar: async n => (await jsonGetir(`${TBL_VERI}/maclar/tbl-${n}.json`)).maclar.map(macCevir),
   oyuncuMaclari: async pid => { const d = await jsonGetir(`${TBL_VERI}/oyuncu/${pid}.json`); return Array.isArray(d) ? d : d.maclar ?? []; },

@@ -742,3 +742,51 @@ tr.bulunan.ikinci > td { background: color-mix(in srgb, #f59e0b 24%, transparent
 tr.rakip td { background: color-mix(in srgb, var(--turuncu) 13%, transparent) !important; }
 .rakip-etiket { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: .68rem; font-weight: 700; vertical-align: 1px;
   color: var(--turuncu); background: color-mix(in srgb, var(--turuncu) 16%, transparent); }
+
+/* Maç tahmini (yönetici, tahmin.js): ev sahibi vurgu rengi, deplasman turuncu */
+.tm-ust { display: flex; justify-content: space-between; gap: 12px; font-weight: 700; }
+.tm-ust a { color: inherit; min-width: 0; }
+.tm-ihtimal { display: flex; height: 36px; border-radius: 18px; overflow: hidden; margin: 10px 0 8px; font-weight: 800; color: #fff; }
+.tm-ihtimal span { display: flex; align-items: center; padding: 0 12px; min-width: 54px; }
+.tm-ihtimal .ev { background: var(--vurgu); color: var(--vurgu-uzeri); }
+.tm-ihtimal .dep { background: var(--turuncu); justify-content: flex-end; }
+.tm-ozet { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: .88rem; color: var(--soluk); }
+.tm-ozet b { color: var(--yazi); }
+.tm-parca { display: grid; grid-template-columns: 1fr minmax(110px, 160px) 1fr; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--cizgi); font-size: .85rem; }
+.tm-parca .ad { text-align: center; color: var(--soluk); line-height: 1.2; }
+.tm-parca .iz { display: flex; align-items: center; gap: 6px; height: 14px; }
+.tm-parca .iz.sol { justify-content: flex-end; }
+.tm-parca .iz i { display: block; height: 100%; border-radius: 7px; max-width: 70%; }
+.tm-parca .iz.sol i { background: var(--vurgu); }
+.tm-parca .iz.sag i { background: var(--turuncu); }
+.tm-parca .iz b { font-size: .82rem; font-variant-numeric: tabular-nums; }
+.tm-uclu { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; gap: 8px; }
+.tm-uclu small { display: block; color: var(--soluk); font-size: .76rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-uclu b { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+.tm-uclu div:first-child b { color: var(--vurgu); }
+.tm-uclu div:last-child b { color: var(--turuncu); }
+.tm-grafik { margin-top: 8px; }
+.tm-egri { width: 100%; height: auto; display: block; }
+.tm-egri text { fill: var(--soluk); font-size: 12px; }
+.tm-egri .izgara { stroke: var(--cizgi); }
+.tm-egri .orta { stroke: var(--soluk); stroke-dasharray: 2 4; }
+.tm-egri .egri { fill: none; stroke: var(--vurgu); stroke-width: 3; stroke-linejoin: round; }
+.tm-egri .nokta { fill: var(--kart); stroke: var(--vurgu); stroke-width: 3; }
+.tm-egri line.tm-ev { stroke: var(--vurgu); }
+.tm-egri line.tm-dep { stroke: var(--turuncu); }
+.tm-ev-yazi { color: var(--vurgu); fill: var(--vurgu) !important; font-weight: 700; }
+.tm-dep-yazi { color: var(--turuncu); fill: var(--turuncu) !important; font-weight: 700; }
+.tm-mini { display: inline-flex; width: 64px; height: 8px; border-radius: 4px; overflow: hidden; vertical-align: middle; }
+.tm-mini i:first-child { background: var(--vurgu); }
+.tm-mini i:last-child { background: var(--turuncu); }
+.tm-liste-sag { display: flex; align-items: center; gap: 8px; }
+.tm-liste-sag strong { min-width: 42px; }
+table.tm th, table.tm td { padding: 6px 7px; font-size: .84rem; white-space: nowrap; }
+.tm-iyi { color: var(--yesil); font-weight: 700; }
+.tm-kotu { color: var(--kirmizi); font-weight: 700; }
+.ipucu { color: var(--soluk); font-size: .76rem; margin: 6px 0 0; }
+.tm-bag { display: block; font-weight: 700; color: var(--yazi); } .tm-bag small { font-weight: 500; margin-left: 6px; }
+table.tm.sar td:first-child, table.tm.sar th:first-child { white-space: normal; }
+.tm-alt { display: block; font-size: .72rem; font-weight: 600; color: var(--soluk); }
+.tm-alt-baslik { font-size: .78rem; font-weight: 700; color: var(--soluk); margin: 12px 0 2px; }
+.ileri-takimlar.sar span { white-space: normal; }

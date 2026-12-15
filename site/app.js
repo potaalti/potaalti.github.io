@@ -15,6 +15,7 @@ import * as AG from './avrupa-gorsel.js';
 import * as RG from './rekor-gorsel.js';
 import * as LG from './lider-gorsel.js';
 import * as PR from './program.js';
+import * as TM from './tahmin.js';
 
 const YEREL = ['localhost', '127.0.0.1'].includes(location.hostname);
 // Sıra önemli: BSL üst lig olduğu için her yerde (menü, fikstür, seçiciler) önce gelir ve varsayılan ligdir
@@ -101,7 +102,7 @@ const menuListesi = () => [...MENU.slice(0, 4), ['avrupa', 'Avrupa', '🌍'], ..
 function menuCiz() {
   const aktif = aktifMenu();
   const bag = ([y, ad, ikon]) => `<a href="${y === 'fantezi' ? fanteziAdresi() : `#/${y}`}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`;
-  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['dogum', 'Doğum günleri', '🎂'], ['uyeler', 'Üyeler', '🔑'], ['takip', 'Üye takibi', '📈']] : [])].map(bag).join('');
+  $('#menu').innerHTML = [...menuListesi(), ...(yoneticiMi() ? [['durum', 'Durum', '🛠️'], ['istatistik', 'İstatistik', '📊'], ['tahmin', 'Maç tahmini', '🔮'], ['dogum', 'Doğum günleri', '🎂'], ['uyeler', 'Üyeler', '🔑'], ['takip', 'Üye takibi', '📈']] : [])].map(bag).join('');
   // Telefonun alt menüsü 5 düğme (kullanıcı 2026-12-04): Avrupa ve Yayın ana sayfadan ve yan menüden açılır
   $('#alt-menu').innerHTML = MENU.filter(([y]) => y !== 'yayin').map(bag).join('');
 }
@@ -193,6 +194,7 @@ function gorunumIc() {
     case 'uyeler': return `<div class="dar">${gorunumUyeler()}</div>`;
     case 'takip': return `<div class="dar">${gorunumTakipSecim()}</div>`;
     case 'dogum': return `<div class="dar">${gorunumDogum()}</div>`;
+    case 'tahmin': return `<div class="dar">${gorunumTahmin(a, b)}</div>`;
     case 'avrupa': return `<div class="dar">${gorunumAvrupa(a, b, rota()[3])}</div>`;
     case 'fantezi':
       if (a === 'tbl') { location.replace('tbl/'); return ''; } // eski adres: TBL Fantezi artık kendi sayfasında
@@ -368,7 +370,7 @@ function gorunumMac(lig, id) {
       <a class="${kazananSinifi(m, 'dep')}" href="#/takim/${lig}/${takimAnahtari(m.dep)}">${esc(baslik(m.dep))}</a></div>
       <p class="soluk kucuk" style="margin:10px 0 0;text-align:center"><span class="lig-etiket">${LIGLER[lig].kisa}</span> ${hafta}. hafta · ${bilgi}</p></div>`;
   const yayin = macYayini(lig, m);
-  if (!kutu && m.durum === 'oynanmadi') return `${ust}${yayin}${macOnu(lig, m)}`;
+  if (!kutu && m.durum === 'oynanmadi') return `${ust}${yayin}${yoneticiMi() ? `<a class="kart tm-bag" href="#/tahmin/${lig}/${m.id}">🔮 Maç tahmini <small class="soluk">kazanma ihtimali, tempo, eşleşmeler</small></a>` : ''}${macOnu(lig, m)}`;
   if (!kutu) return `${ust}${yayin}<p class="bos">${kutu === null ? 'Kutu skor henüz gelmedi.' : 'Yükleniyor…'}</p>`;
   // Maç bitince (TBF kesinleştirmeden önceki "Maç sonu · kesinleşiyor" dahil) sahada işareti kalkar
   const canli = m.durum === 'canli' && !canliYazisi(m).startsWith('Maç sonu');
@@ -2719,6 +2721,21 @@ function macOnu(lig, m) {
       <p class="soluk kucuk" style="margin:8px 0 0;text-align:center">Sezon maç başı ortalamaları; vurgulu olan o istatistikte daha iyi.</p></div>
     ${aralarinda.length ? `<div class="kart"><h3>Bu sezonki karşılaşmaları</h3><div class="tablo-kap"><table><tbody>${aralarinda.map(x => macSatir(evId, x)).join('')}</tbody></table></div></div>` : ''}
     <div class="iki-sutun">${takimKarti(evId, te, se)}${takimKarti(depId, td, sd)}</div>`;
+}
+
+// ---------- Maç tahmini (yönetici, #/tahmin/<lig>[/<maçId>]; model ve sayfa tahmin.js'te) ----------
+function gorunumTahmin(a, b) {
+  if (!yoneticiMi()) return '<p class="bos">Bu sayfa yöneticiye özel.</p>';
+  const lig = LIGLER[a] ? a : 'bsl';
+  const takimlar = ligVerisi(lig, 'takimlar');
+  const tablo = ligVerisi(lig, 'tablo');
+  ileriIstatistigi(lig, 0);
+  const avrupa = lig === 'bsl' ? ['el', 'ec', 'bcl', 'fec'].map(av) : [];
+  if (!takimlar || !tablo || S.ileriIst[lig] === undefined) return '<p class="bos">Yükleniyor…</p>';
+  return TM.gorunum(lig, b ? Number(b) : null, {
+    takimlar, ileri: S.ileriIst[lig] ?? {}, avrupa: avrupa.filter(Boolean), ciz, ligler: LIGLER,
+    ad: id => takimAdi(lig, id), kisa: id => takimKisa(lig, id),
+  });
 }
 
 // ---------- Sistem durumu (yönetici, #/durum) ----------

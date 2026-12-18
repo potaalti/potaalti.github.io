@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "TRABZONSPOR",
    "evId": 266029,
-   "evSkor": "49",
+   "evSkor": "52",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "49",
@@ -16,7 +16,7 @@
    "fiba": "2967538",
    "canliDurum": {
     "periyot": 3,
-    "saat": "02:50",
+    "saat": "02:29",
     "uzatma": false
    }
   },

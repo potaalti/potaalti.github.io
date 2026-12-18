@@ -16,10 +16,16 @@
 // takım değiştirip gelenler, + yöneticinin işaretlemesi). Kadronun değeri sezon ortalamasından ne kadar sapıyor:
 // 0,4 × sapma, ±1,5 VP ölü bölgeyle (küçük oynamalar gürültü). Geriye dönük (lisans yerine "sezonun kalanında yine
 // oynadı"): log-kayıp BSL 0,617 → 0,615, TBL 0,629 → 0,601; isabet değişmiyor.
+// Zaaf eşleşmesi (2026-12-19, kullanıcı: "kim kimin zaafına oynar"): 10 kalemde (boyalı alan, hızlı hücum, ikinci şans,
+// top kaybından sayı, benç, üçlük, ikilik isabeti, serbest atış, hücum ribaundu, top kaybı) takımın sezon gücü z ×
+// rakibin sezon zaafı z (ikisi de pozitifse), toplamı iki yönün farkı; 0,25 ×. Geriye dönük: isabet BSL %64,6 → %66,2,
+// TBL %65,6 → %68,8; log-kayıp BSL 0,615 → 0,610, TBL değişmiyor. Denenip girmeyenler: son 5 maçın değerleri (TBL'de
+// bozuyor), şut bölgesi eşleşmesi (kısa / orta / köşe / üçlük; BSL'de etkisiz, TBL'de bozuyor), istatistik formu (son 3/5/8
+// maçta 100 hücumda net). Kartta son 5 ve şut bölgeleri bilgi olarak durur.
 import { KAYNAK, esc, sayi, baslik, getir, gunSaat, sureSn } from './ortak.js';
 
 const AYAR = { lam: 8, guc: 0.5, verim: 0.5, form: 0.15, saha: 0.2, ceyrek4: -0.6, tempoLam: 200, sigma: { bsl: 12, tbl: 13 }, ilkHafta: 4,
-  kadro: 0.4, kadroOlu: 1.5, kadroOnc: 600, yeniSn: 900 };
+  kadro: 0.4, kadroOlu: 1.5, kadroOnc: 600, yeniSn: 900, zaaf: 0.25 };
 const olu = (x, z) => (x > z ? x - z : x < -z ? x + z : 0);
 
 // ---------- Yardımcılar ----------
@@ -65,7 +71,7 @@ function yan(s, skor) {
 }
 const hucumSayisi = x => x.fga + 0.44 * x.fta - x.orb + x.tov;
 
-function oyunlariKur(maclar, kutular, ileri) {
+function oyunlariKur(maclar, kutular, ileri, bolge) {
   return maclar.filter(m => m.durum === 'bitti' && kutular[m.id]).map(m => {
     const k = kutular[m.id];
     const es = Number(m.evSkor) || Number(k.ev?.skor) || 0, ds = Number(m.depSkor) || Number(k.dep?.skor) || 0;
@@ -74,8 +80,14 @@ function oyunlariKur(maclar, kutular, ileri) {
     return { id: m.id, hafta: m.hafta, tarih: m.tarih, zaman: Date.parse(m.tarih), ev: m.ev, dep: m.dep, E, D, mar: es - ds, pos,
       net: (100 * (es - ds)) / pos, q4: E.q.length >= 4 && D.q.length >= 4 ? E.q[3] - D.q[3] : 0,
       ileri: ileri?.[m.id] ?? null, oyE: k.ev?.oyuncular ?? [], oyD: k.dep?.oyuncular ?? [],
-      snE: sureHaritasi(k.ev?.oyuncular), snD: sureHaritasi(k.dep?.oyuncular) };
+      snE: sureHaritasi(k.ev?.oyuncular), snD: sureHaritasi(k.dep?.oyuncular), bz: bolgeOzeti(bolge?.[m.id]) };
   }).filter(g => g.pos > 40).sort((a, b) => a.zaman - b.zaman);
+}
+// Şut bölgeleri (veri/uret.py sut_bolge_uret): { ev: { formaNo: { k: [isabet, deneme], o, kc, u } }, dep } → takım toplamı + oyuncular
+function bolgeOzeti(b) {
+  if (!b?.ev || !b?.dep) return null;
+  const topla = o => Object.fromEntries(BOLGE.map(([k]) => [k, [0, 1].map(i => top(Object.values(o).map(x => x[k]?.[i] ?? 0)))]));
+  return { ev: topla(b.ev), dep: topla(b.dep), oyE: b.ev, oyD: b.dep };
 }
 const sureHaritasi = oy => new Map((oy ?? []).map(p => [String(p.id), sureSn(p.sure) || 0]).filter(([, s]) => s > 0));
 
@@ -146,7 +158,9 @@ function modelKur(oy, takimlar) {
     return (o.deg + x.lgo * on * 0.8) / (o.sn + on);
   };
   for (const t of takimlar) { const x = oyun[t]; x.sezon = x.n ? top(Object.keys(x.sn).map(id => oran(t, id) * x.sn[id])) / x.n : 0; }
-  return { oy, takimlar, lg, r, rn, rq, ta, tempo, duz, form, saha, egim, verim, lgR, oyun, oyuncu, oran, p10: yuzdelik(0.1), p50: yuzdelik(0.5), p90: yuzdelik(0.9) };
+  const profil = Object.fromEntries(takimlar.filter(t => ta[t].length).map(t => [t, takimProfili(t, ta[t])]));
+  return { oy, takimlar, lg, r, rn, rq, ta, tempo, duz, form, saha, egim, verim, lgR, oyun, oyuncu, oran, profil, zaafZ: zaafZ(profil),
+    p10: yuzdelik(0.1), p50: yuzdelik(0.5), p90: yuzdelik(0.9) };
 }
 
 // ---------- Kadro ----------
@@ -218,6 +232,7 @@ function tahminEt(M, ev, dep, lig, kd = null) {
     verim: (AYAR.verim * (M.rn.r[ev] - M.rn.r[dep]) * tempo) / 100,
     form: AYAR.form * (M.form(ev) - M.form(dep)),
     kadro: kd ? AYAR.kadro * (kd.ev.toplam - kd.dep.toplam) : 0,
+    zaaf: AYAR.zaaf * (zaafPuani(M.zaafZ, ev, dep) - zaafPuani(M.zaafZ, dep, ev)),
     saha: AYAR.saha * (M.saha(ev, true) - M.saha(dep, false)),
     ceyrek4: AYAR.ceyrek4 * (M.rq.r[ev] - M.rq.r[dep]),
     ev: AYAR.guc * M.r.h + (AYAR.verim * M.rn.h * tempo) / 100 + AYAR.ceyrek4 * M.rq.h,
@@ -319,6 +334,118 @@ function ileriOrt(M, t) {
   return v;
 }
 
+// ---------- Zaaf eşleşmeleri ----------
+// Takımın kalem kalem profili: [güçlü yanı (kendi), zaafı (rakibine verdiği)]; ikisi de "çok = o yönde fazla"
+function takimProfili(t, gs) {
+  const n = gs.length || 1, ic = gs.map(g => (g.ev === t ? [g.E, g.D] : [g.D, g.E]));
+  const pg = f => [top(ic.map(([a]) => f(a))) / n, top(ic.map(([, b]) => f(b))) / n];
+  const oran = (pay, payda) => [top(ic.map(([a, b]) => pay(a, b))) / Math.max(1, top(ic.map(([a, b]) => payda(a, b)))),
+    top(ic.map(([a, b]) => pay(b, a))) / Math.max(1, top(ic.map(([a, b]) => payda(b, a))))];
+  const il = gs.filter(g => g.ileri?.ev && g.ileri?.dep);
+  const ia = (k, biz) => ort(il.map(g => ((g.ev === t) === biz ? g.ileri.ev[k] : g.ileri.dep[k]) ?? 0));
+  const bz = gs.filter(g => g.bz);
+  const bt = (k, biz, i) => ort(bz.map(g => ((g.ev === t) === biz ? g.bz.ev : g.bz.dep)[k][i]));
+  const tv = oran(a => a.tov, a => a.fga + 0.44 * a.fta + a.tov);
+  const p = { uc: pg(x => x.tpm), sa: pg(x => x.fta), iki: oran(a => a.fgm - a.tpm, a => a.fga - a.tpa),
+    orb: oran((a, b) => a.orb, (a, b) => a.orb + b.drb), tov: [tv[1], tv[0]] };
+  for (const k of ['ba', 'hh', 'is', 'tks', 'benc']) p[k] = il.length ? [ia(k, true), ia(k, false)] : null;
+  for (const [k, c] of BOLGE) p[k] = bz.length >= 2 ? [c * bt(k, true, 0), c * bt(k, false, 0)] : null;
+  // Atışların bölgelere dağılımı (kendi / rakibine izin verdiği), bilgi için
+  const pay = biz => { const a = Object.fromEntries(BOLGE.map(([k]) => [k, bt(k, biz, 1)])), s = top(Object.values(a)) || 1; return Object.fromEntries(BOLGE.map(([k]) => [k, a[k] / s])); };
+  p.pay = bz.length >= 2 ? [pay(true), pay(false)] : null;
+  return p;
+}
+const BOLGE = [['k', 2], ['o', 2], ['kc', 3], ['u', 3]];
+// [anahtar, başlık, güçlü ifade, zaaf ifadesi, biçim, oyuncu ölçüsü]
+const ZAAF = [
+  ['k', 'Kısa mesafe sayısı', 'kısadan en çok atan', 'kısadan en çok yiyen', sayi, 'k'],
+  ['o', 'Orta mesafe sayısı', 'ortadan en çok atan', 'ortadan en çok yiyen', sayi, 'o'],
+  ['kc', 'Köşe üçlük sayısı', 'köşeden en çok atan', 'köşeden en çok yiyen', sayi, 'kc'],
+  ['u', 'Üçlük (köşe dışı)', 'en çok atan', 'en çok yiyen', sayi, 'u'],
+  ['ba', 'Boyalı alan sayısı', 'en çok atan', 'en çok yiyen', sayi, 'iki'],
+  ['hh', 'Hızlı hücum sayısı', 'en çok atan', 'en çok yiyen', sayi, 'tc'],
+  ['is', 'İkinci şans sayısı', 'en çok bulan', 'en çok veren', sayi, 'hr'],
+  ['tks', 'Top kaybından sayı', 'en çok bulan', 'en çok yiyen', sayi, 'tc'],
+  ['benc', 'Benç sayısı', 'en çok atan', 'en çok yiyen', sayi, 'yedek'],
+  ['uc', 'Üçlük isabeti (maç başı)', 'en çok atan', 'en çok yiyen', sayi, 'uc'],
+  ['iki', 'İkilik isabeti', 'en isabetli', 'en çok izin veren', yuz1, 'iki'],
+  ['sa', 'Serbest atış denemesi', 'en çok kullanan', 'en çok veren', sayi, 'sa'],
+  ['orb', 'Hücum ribaundu', 'en iyi', 'savunma ribaundunda en zayıf', yuz1, 'hr'],
+  ['tov', 'Top kaybı', 'rakibe en çok yaptıran', 'en çok yapan', yuz1, 'tc'],
+];
+// Modele giren kalemler (geriye dönük denemeyle seçildi)
+const ZAAF_MODEL = new Set(['ba', 'hh', 'is', 'tks', 'benc', 'uc', 'iki', 'sa', 'orb', 'tov']);
+// Lig içinde z puanları: {takım: {kalem: [güç z, zaaf z]}}
+function zaafZ(P) {
+  const Z = Object.fromEntries(Object.keys(P).map(t => [t, {}]));
+  for (const [k] of ZAAF) for (const i of [0, 1]) {
+    const ts = Object.keys(P).filter(t => P[t][k]);
+    if (ts.length < 4) continue;
+    const v = ts.map(t => P[t][k][i]), o = ort(v), s = Math.sqrt(ort(v.map(x => (x - o) ** 2))) || 1;
+    for (const t of ts) (Z[t][k] ??= [null, null])[i] = (P[t][k][i] - o) / s;
+  }
+  return Z;
+}
+// A'nın güçlü yanlarının B'nin zaaflarına denk gelmesi: Σ max(0, zGüç) × max(0, zZaaf)
+const zaafCarpimi = (Z, A, B, k) => { const g = Z[A]?.[k]?.[0], z = Z[B]?.[k]?.[1]; return g == null || z == null ? 0 : Math.max(0, g) * Math.max(0, z); };
+const zaafPuani = (Z, A, B) => top([...ZAAF_MODEL].map(k => zaafCarpimi(Z, A, B, k)));
+const OLCU_AD = { k: 'kısa sayı', o: 'orta sayı', kc: 'köşe üçlük sayı', u: 'üçlük sayı', iki: 'ikilik', uc: 'üçlük', sa: 'SA', hr: 'h.rib', tc: 'top çalma', yedek: 'sayı (yedek)' };
+// Oyuncuların bu takımdaki maç başı değerleri (bölge sayıları FIBA şutlarından, forma numarasıyla eşlenir)
+function oyuncuOlculeri(M, t) {
+  const o = {};
+  for (const g of M.ta[t]) {
+    const evde = g.ev === t, bo = g.bz ? (evde ? g.bz.oyE : g.bz.oyD) : null;
+    for (const p of evde ? g.oyE : g.oyD) {
+      if (!sureSn(p.sure)) continue;
+      const x = (o[String(p.id)] ??= { ad: p.ad, mac: 0, bmac: 0, iki: 0, uc: 0, sa: 0, hr: 0, tc: 0, yedekSayi: 0, yedekMac: 0, k: 0, o: 0, kc: 0, u: 0 });
+      x.mac++; x.iki += p.iki?.[0] ?? 0; x.uc += p.uc?.[0] ?? 0; x.sa += p.sa?.[1] ?? 0; x.hr += p.hr ?? 0; x.tc += p.tc ?? 0;
+      if (!p.ilk5) { x.yedekSayi += p.sayi ?? 0; x.yedekMac++; }
+      if (bo) { const b = bo[String(p.no)]; x.bmac++; if (b) for (const [k, c] of BOLGE) x[k] += c * (b[k]?.[0] ?? 0); }
+    }
+  }
+  return o;
+}
+function zaafKarti(M, m, t, kd, adE, adD, ctx) {
+  const takimlar = M.takimlar.filter(x => M.ta[x].length);
+  const P = M.profil, Z = M.zaafZ;
+  const P5 = Object.fromEntries(takimlar.map(x => [x, takimProfili(x, M.ta[x].slice(-5))])), Z5 = zaafZ(P5);
+  const sira = (Pp, k, i, v) => takimlar.filter(x => Pp[x]?.[k] && Pp[x][k][i] > v + 1e-9).length + 1;
+  const adlar = Object.fromEntries(ctx.takimlar.takimlar.flatMap(x => (x.kadro ?? []).map(o => [String(o.id), o.ad])));
+  const kisaAd = (id, ad) => (adlar[id] ?? baslik(ad)).split(' ').filter(x => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(x)).slice(-1)[0] ?? ad;
+  const ESI = { ba: 'ic', k: 'ic', iki: 'ic', uc: 'dis', u: 'dis' };
+  const yon = (A, B, adA, adB, sinifA, sinifB, kadroA) => {
+    const oy = oyuncuOlculeri(M, A);
+    const adaylar = ZAAF.map(([k, bas, gIfade, zIfade, f, olcu]) => {
+      if (!P[A]?.[k] || !P[B]?.[k]) return null;
+      const sezon = zaafCarpimi(Z, A, B, k), son5 = zaafCarpimi(Z5, A, B, k);
+      const g = Z[A][k]?.[0] ?? 0, z = Z[B][k]?.[1] ?? 0, g5 = Z5[A]?.[k]?.[0] ?? 0, z5 = Z5[B]?.[k]?.[1] ?? 0;
+      if (Math.max(g, g5) < 0.25 || Math.max(z, z5) < 0.25 || Math.max(sezon, son5) < 0.15) return null;
+      return { k, bas, gIfade, zIfade, f, olcu, puan: Math.max(sezon, son5),
+        gS: [P[A][k][0], sira(P, k, 0, P[A][k][0])], zS: [P[B][k][1], sira(P, k, 1, P[B][k][1])],
+        g5: P5[A]?.[k] ? [P5[A][k][0], sira(P5, k, 0, P5[A][k][0])] : null, z5: P5[B]?.[k] ? [P5[B][k][1], sira(P5, k, 1, P5[B][k][1])] : null,
+        payA: P[A].pay?.[0][k], payB: P[B].pay?.[1][k] };
+    }).filter(Boolean).sort((a, b) => b.puan - a.puan).filter((x, i, l) => !ESI[x.k] || l.findIndex(y => ESI[y.k] === ESI[x.k]) === i).slice(0, 3);
+    const kim = olcu => Object.entries(oy).filter(([id, x]) => kadroA.has(id) && (olcu !== 'yedek' || x.yedekMac >= Math.max(2, x.mac / 2)))
+      .map(([id, x]) => [kisaAd(id, x.ad), olcu === 'yedek' ? x.yedekSayi / Math.max(1, x.yedekMac) : x[olcu] / Math.max(1, BOLGE.some(([k]) => k === olcu) ? x.bmac : x.mac)])
+      .filter(([, v]) => v >= 0.5).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([a, v]) => `${esc(a)} ${sayi(v)}`).join(' · ');
+    const iki = (x, d5) => `<b>${x[1]}.</b> <small>(${d5.f(x[0])})</small>`;
+    const satir = x => {
+      const o = kim(x.olcu);
+      const pay = x.payA != null && x.payB != null ? ` · <small>atış payı %${Math.round(x.payA * 100)}</small>` : '';
+      return `<div class="tm-zaaf"><div class="bas">${x.bas}</div>
+        <div class="ikili"><span><b class="${sinifB}">${adB}</b> ${x.zIfade} ${iki(x.zS, x)}${x.z5 ? ` <small class="soluk">son 5: ${x.z5[1]}.</small>` : ''}</span>
+        <span><b class="${sinifA}">${adA}</b> ${x.gIfade} ${iki(x.gS, x)}${x.g5 ? ` <small class="soluk">son 5: ${x.g5[1]}.</small>` : ''}${pay}</span></div>
+        ${o ? `<div class="kim">→ ${o} <small>${OLCU_AD[x.olcu]}</small></div>` : ''}</div>`;
+    };
+    return `<p class="tm-alt-baslik"><span class="${sinifA}">${adA}</span> için fırsatlar</p>${adaylar.map(satir).join('') || '<p class="soluk kucuk" style="margin:4px 0">Belirgin bir fırsat yok.</p>'}`;
+  };
+  const etki = t.parca.zaaf;
+  return `<div class="kart"><h3>Kim kimin zaafına oynar?</h3>
+    <p class="tm-favori" style="margin:0 0 4px">Tahmine etkisi: ${Math.abs(etki) < 0.05 ? '<b>yok</b>' : `<b class="${etki > 0 ? 'tm-ev-yazi' : 'tm-dep-yazi'}">${etki > 0 ? adE : adD} ${isaret(Math.abs(etki))}</b> sayı`}</p>
+    ${yon(m.ev, m.dep, adE, adD, 'tm-ev-yazi', 'tm-dep-yazi', kd.ev.son)}${yon(m.dep, m.ev, adD, adE, 'tm-dep-yazi', 'tm-ev-yazi', kd.dep.son)}
+    <p class="ipucu">Sıra: ${takimlar.length} takım içinde · maç başı · oyuncular beklenen kadrodan · şut bölgeleri (kısa, orta, köşe, üçlük) yalnız bilgi, tahmine girmez</p></div>`;
+}
+
 // ---------- Görünüm ----------
 const ligSecimi = (lig, ligler, ek = '') => `<div class="secenekler">${Object.entries(ligler).map(([k, v]) =>
   `<a class="secenek ${k === lig ? 'aktif' : ''}" href="#/tahmin/${k}${ek}">${v.kisa}</a>`).join('')}</div>`;
@@ -333,7 +460,7 @@ export function gorunum(lig, macId, ctx0) {
     return `<h1>Maç tahmini</h1>${ligSecimi(lig, ctx.ligler)}<div class="kart"><p class="bos">Maç verileri yükleniyor… ${gelen}/${bitenler.length}</p></div>`;
   }
   const takimIds = T.takimlar.map(t => t.id);
-  const oy = onbellek(`oy|${lig}|${bitenler.length}|${Object.keys(ctx.ileri).length}`, () => oyunlariKur(T.maclar, d.kutular, ctx.ileri));
+  const oy = onbellek(`oy|${lig}|${bitenler.length}|${Object.keys(ctx.ileri).length}|${Object.keys(ctx.bolge ?? {}).length}`, () => oyunlariKur(T.maclar, d.kutular, ctx.ileri, ctx.bolge));
   const K = karne(lig, oy, takimIds);
   if (macId) {
     const m = T.maclar.find(x => Number(x.id) === macId);
@@ -349,7 +476,7 @@ export function gorunum(lig, macId, ctx0) {
 }
 
 // Takım / saha ayrımı: kalemler dört başlıkta toplanır (liste satırındaki gerekçe ve "Neden?" için)
-const GRUP = [['güç', p => p.guc + p.verim + p.ceyrek4], ['form', p => p.form], ['kadro', p => p.kadro], ['saha', p => p.ev + p.saha]];
+const GRUP = [['güç', p => p.guc + p.verim + p.ceyrek4], ['form', p => p.form], ['kadro', p => p.kadro], ['eşleşme', p => p.zaaf], ['saha', p => p.ev + p.saha]];
 const favori = (t, m) => (t.ihtimal >= 0.5 ? m.ev : m.dep);
 // Favorinin lehine en büyük iki gerekçe: "güç +7,5 · saha +2,8"
 function gerekce(t) {
@@ -428,7 +555,7 @@ function macSayfasi(lig, m, M, K, oy, ctx) {
   const favYazi = p < 0.55 ? '<b>Başa baş</b> maç' : `<b class="${favRenk(t, m)}">${esc(ctx.ad(fav))}</b> ${etiket.toLowerCase()}`;
   const ts = t.tarafsiz, tsAd = ts >= 0.5 ? adE : adD;
   // Modelin parçaları: ev lehine sola, deplasman lehine sağa; takım kalemleri ile saha kalemleri ayrı
-  const TAKIM = [['guc', 'Güç (rakibe göre fark)'], ['verim', 'Verim (100 hücumda)'], ['form', 'Form (son 5)'], ['kadro', 'Kadro durumu'], ['ceyrek4', '4. çeyrek düzeltmesi']];
+  const TAKIM = [['guc', 'Güç (rakibe göre fark)'], ['verim', 'Verim (100 hücumda)'], ['form', 'Form (son 5)'], ['kadro', 'Kadro durumu'], ['zaaf', 'Zaaf eşleşmesi'], ['ceyrek4', '4. çeyrek düzeltmesi']];
   const SAHA = [['ev', 'Ev sahibi avantajı'], ['saha', 'İç saha / deplasman']];
   const toplamT = top(TAKIM.map(([k]) => t.parca[k])), toplamS = top(SAHA.map(([k]) => t.parca[k]));
   const enBuyuk = Math.max(4, Math.abs(toplamT), Math.abs(toplamS), ...[...TAKIM, ...SAHA].map(([k]) => Math.abs(t.parca[k])));
@@ -451,7 +578,7 @@ function macSayfasi(lig, m, M, K, oy, ctx) {
         <span>10+ farkla: ${adE} <b>${yuzde(t.yollar[0])}</b> · ${adD} <b>${yuzde(t.yollar[3])}</b></span></div>
       <div class="tm-ozet" style="margin-top:4px"><span>Dinlenme: ${adE} <b>${dinlenme(ev)}</b> · ${adD} <b>${dinlenme(dep)}</b></span></div>
       <p class="soluk kucuk" style="margin:8px 0 0;text-align:center"><span class="lig-etiket">${ctx.ligler[lig].kisa}</span> ${m.hafta}. hafta · ${esc(gunSaat(m.tarih))} · <a href="#/mac/${lig}/${m.id}">maç sayfası</a></p></div>`;
-  return `${ust}${kalemKarti(M, m, t, kd, adE, adD)}${neden}${tempoKarti(lig, M, t, ctx)}${sezonKarti(M, ev, dep, adE, adD)}${sahaKarti(M, ev, dep, adE, adD)}
+  return `${ust}${kalemKarti(M, m, t, kd, adE, adD)}${zaafKarti(M, m, t, kd, adE, adD, ctx)}${neden}${tempoKarti(lig, M, t, ctx)}${sezonKarti(M, ev, dep, adE, adD)}${sahaKarti(M, ev, dep, adE, adD)}
     ${faktorKarti(M, ev, dep, adE, adD)}${ileriKarti(M, ev, dep, adE, adD)}${ceyrekKarti(M, ev, dep, adE, adD)}${formKarti(lig, M, ev, dep, ctx)}
     ${oyuncuKarti(lig, M, ev, kd.ev, m, ctx)}${oyuncuKarti(lig, M, dep, kd.dep, m, ctx)}${aralarinda(lig, M, m, ctx)}`;
 }

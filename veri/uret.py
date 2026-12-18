@@ -170,7 +170,7 @@ def fiba_ileri(tm):
 def ileri_istatistik_uret(lig, maclar, en_fazla=60):
     """Biten maçların gelişmiş takım istatistikleri (FIBA LiveStats, maç başına bir kez; dosyadaki maç bir daha çekilmez).
     FIBA maç numarası TBF'nin haftalık maç listesinden (genuisId) alınır; numarası olmayan maç null yazılır, tekrar sorulmaz.
-    Şut haritası ve sayı sayı akış kullanıcı isteğiyle alınmaz."""
+    Şut haritası ve sayı sayı akış kullanıcı isteğiyle alınmaz (tahmin için yalnız şut bölgesi özeti: sut_bolge_uret)."""
     yol = CIKTI / lig / "ileri-istatistik.json"
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     # Koç sonradan eklendi (2026-11-12): koçu olmayan eski kayıtlar da bir kez yeniden çekilir
@@ -204,6 +204,77 @@ def ileri_istatistik_uret(lig, maclar, en_fazla=60):
             continue
         kayit[k], degisti = {"ev": {**fiba_ileri(tm["1"]), "koc": tm["1"].get("coach") or None},
                              "dep": {**fiba_ileri(tm["2"]), "koc": tm["2"].get("coach") or None}}, True
+    if degisti or not yol.exists():
+        yaz(yol, kayit)
+
+
+# Şut bölgeleri (maç tahmininin zaaf eşleşmesi için, kullanıcı 2026-12-19: "en çok kısadan sayı yiyordur, karşısı kısa
+# ağırlıklıdır"). Şut haritasının kendisi tutulmaz: maç başına forma numarası → bölge → [isabet, deneme].
+# FIBA koordinatı: x saha boyu, y eni (0-100); pota x 5,625 / 94,375, y 50. Sınırlar 209 maçın dağılımından:
+# k kısa (2,5 m içi ya da turnike/smaç/tip-in), o orta (diğer ikilik), kc köşe üçlük, u diğer üçlük
+YAKIN_SUT = {"layup", "drivinglayup", "reverselayup", "dunk", "alleyoop", "alleyoopdunk", "tipin", "tipinlayup", "tipindunk",
+             "putback", "putbackdunk", "putbacklayup", "eurostep"}
+
+
+def sut_bolgesi(s):
+    x, y = float(s.get("x") or 0), float(s.get("y") or 0)
+    dx = abs(x - (94.375 if x > 50 else 5.625)) / 100 * 28
+    dy = abs(y - 50) / 100 * 15
+    if s.get("actionType") == "3pt":
+        return "kc" if dy >= 6.0 and dx < 2.5 else "u"
+    return "k" if math.hypot(dx, dy) < 2.5 or s.get("subType") in YAKIN_SUT else "o"
+
+
+def sut_bolge_ozeti(d):
+    """FIBA data.json → {"ev": {formaNo: {bölge: [isabet, deneme]}}, "dep": {...}} (tm 1 ev sahibi)."""
+    tm = d.get("tm") or {}
+    if "1" not in tm or "2" not in tm:
+        return None
+    sonuc = {}
+    for t, yan in (("1", "ev"), ("2", "dep")):
+        oy = {str(p.get("pno")): str(p.get("shirtNumber") or "") for p in (tm[t].get("pl") or {}).values()}
+        ozet = {}
+        for s in tm[t].get("shot") or []:
+            if s.get("actionType") not in ("2pt", "3pt"):
+                continue
+            no = oy.get(str(s.get("p"))) or str(s.get("shirtNumber") or "")
+            b = ozet.setdefault(no, {}).setdefault(sut_bolgesi(s), [0, 0])
+            b[0] += 1 if s.get("r") else 0
+            b[1] += 1
+        sonuc[yan] = ozet
+    return sonuc
+
+
+def sut_bolge_uret(lig, maclar, en_fazla=60):
+    """Biten maçların şut bölgesi özeti (data/<lig>/sut-bolge.json), maç başına bir kez; FIBA numarası yoksa null."""
+    yol = CIKTI / lig / "sut-bolge.json"
+    kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
+    eksik = [m for m in maclar if m["durum"] == "bitti" and str(m["id"]) not in kayit][:en_fazla]
+    fiba_no = {}
+    for h in sorted({m["hafta"] for m in eksik}):
+        try:
+            for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
+                fiba_no[str(x["matchId"])] = x.get("genuisId")
+        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada
+            print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
+    degisti = False
+    for m in eksik:
+        k = str(m["id"])
+        if k not in fiba_no:
+            continue
+        if not fiba_no[k]:
+            kayit[k], degisti = None, True
+            continue
+        try:
+            req = urllib.request.Request(FIBA_URL.format(fiba_no[k]), headers={"User-Agent": TARAYICI})
+            with urllib.request.urlopen(req, timeout=30) as yanit:
+                ozet = sut_bolge_ozeti(json.load(yanit))
+            time.sleep(0.3)
+        except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
+            print(f"{lig}: şut bölgeleri alınamadı ({k}):", e)
+            break
+        if ozet and (ozet["ev"] or ozet["dep"]):
+            kayit[k], degisti = ozet, True
     if degisti or not yol.exists():
         yaz(yol, kayit)
 
@@ -659,6 +730,10 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
     yaz(CIKTI / lig / "etki-hafta.json", {"haftalar": etki_hafta})
     takim_istatistik_uret(lig, maclar_hepsi)
     ileri_istatistik_uret(lig, maclar_hepsi)
+    try:
+        sut_bolge_uret(lig, maclar_hepsi)
+    except Exception as e:  # noqa: BLE001 - tahmin sayfasının ek verisi; hata öteki çıktıları durdurmasın
+        print(f"{lig}: şut bölgeleri üretilemedi:", e)
     rekor_uret(lig, oyuncular, takimlar, maclar_hepsi, turkler)
     fark_akisi_uret(lig, maclar_hepsi)
     if gunluk or not (CIKTI / lig / "seyirci.json").exists():

@@ -807,5 +807,11 @@ button.tm-durum { cursor: pointer; }
 tr.tm-yok td { opacity: .55; }
 tr.tm-yok td:first-child { opacity: 1; }
 tr.tm-yok td:first-child a { opacity: .55; text-decoration: line-through; }
+.tm-zaaf { padding: 8px 0; border-top: 1px solid var(--cizgi); font-size: .86rem; line-height: 1.35; }
+.tm-zaaf .bas { font-weight: 800; margin-bottom: 2px; }
+.tm-zaaf .ikili { display: flex; flex-direction: column; gap: 1px; color: var(--soluk); }
+.tm-zaaf .ikili b:not([class]) { color: var(--yazi); }
+.tm-zaaf .kim { font-size: .8rem; margin-top: 3px; color: var(--yazi); }
+.tm-zaaf .kim small { color: var(--soluk); }
 .tm-sifirla { background: none; border: 0; padding: 0; color: var(--vurgu); font: inherit; font-weight: 700; cursor: pointer; }
 .ileri-takimlar.sar span { white-space: normal; }

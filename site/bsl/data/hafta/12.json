@@ -10,7 +10,7 @@
    "evSkor": "40",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "31",
+   "depSkor": "32",
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967538",
@@ -548,14 +548,14 @@
    "ast": 0,
    "tc": 0,
    "blk": 1,
-   "tk": 1,
+   "tk": 0,
    "uc": [
     0,
     0
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -699,7 +699,7 @@
    "vp": 11,
    "saniye": 504,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 11,
    "rib": 2,
    "ast": 0,
    "tc": 1,
@@ -714,8 +714,8 @@
     5
    ],
    "sa": [
-    4,
-    4
+    5,
+    6
    ]
   }
  }

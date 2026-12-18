@@ -2748,11 +2748,17 @@ function gorunumTahmin(a, b) {
   const takimlar = ligVerisi(lig, 'takimlar');
   const tablo = ligVerisi(lig, 'tablo');
   ileriIstatistigi(lig, 0);
+  yukle(S.rehber, lig, rehberAdresi(lig));
   const avrupa = lig === 'bsl' ? ['el', 'ec', 'bcl', 'fec'].map(av) : [];
-  if (!takimlar || !tablo || S.ileriIst[lig] === undefined) return '<p class="bos">Yükleniyor…</p>';
+  if (!takimlar || !tablo || S.ileriIst[lig] === undefined || S.rehber[lig] === undefined) return '<p class="bos">Yükleniyor…</p>';
+  // Kadro: oyuncu rehberinde lisansı düşen (aktif: false) ya da başka takıma geçen oyuncu beklenen kadroda yok
+  const rh = S.rehber[lig], rehber = new Map((Array.isArray(rh) ? rh : Object.entries(rh ?? {}).map(([id, v]) => ({ id, ...v }))).map(r => [String(r.id), r]));
+  const resmiAd = id => takimlar.takimlar.find(t => t.id === id)?.ad;
   return TM.gorunum(lig, b ? Number(b) : null, {
     takimlar, ileri: S.ileriIst[lig] ?? {}, avrupa: avrupa.filter(Boolean), ciz, ligler: LIGLER,
     ad: id => takimAdi(lig, id), kisa: id => takimKisa(lig, id),
+    kadroda: (oid, t) => { const r = rehber.get(String(oid)), ad = resmiAd(t); return !r || (r.aktif !== false && (!r.takim || !ad || r.takim === ad)); },
+    gelenler: t => { const ad = resmiAd(t); return ad ? [...rehber.values()].filter(r => r.aktif !== false && r.takim === ad).map(r => String(r.id)) : []; },
   });
 }
 
@@ -3068,6 +3074,7 @@ document.addEventListener('click', e => {
     S.ui.seyirciSirala = { k: el.dataset.id, yon: o.k === el.dataset.id ? -o.yon : 1 };
     ciz();
   }
+  if (el.dataset.is === 'tm-kadro') { TM.kadroIsaretle(el.dataset.id); ciz(); return; }
   if (el.dataset.is === 'kutu-donem') { S.ui.kutuDonem = el.dataset.id; ciz(); }
   if (el.dataset.is === 'kutu-sirala') { S.ui.kutuSirala = ME.kutuSiralamaDegistir(S.ui.kutuSirala, el.dataset.id); ciz(); }
   // Paylaş / İndir yalnızca yöneticiye (kullanıcı kararı 2026-11-09); ödül üreticisi (?uret) zaten yöneticiye

@@ -11,9 +11,16 @@
 // farkları çöp zaman ve faul oyunuyla yanıltıyor); ötekiler sayfada kıyas olarak durur.
 // Tempo: maçın temposu takımların temposundan pek kestirilemiyor, ama tempo bilinince takımların tempo duyarlılığı
 // (100 hücumda verimin maç temposuyla değişimi, ridge λ 200) tahmini iyileştiriyor: senaryolar bundan.
+// Kadro (2026-12-19, kullanıcı: "sanki ev sahibi deplasman o kadar gibi duruyor"): oyuncuların sezondaki VP/dk'sı ×
+// beklenen dakikası (son 5 maçtaki ortalama süre); beklenen kadro = son 3 maçta oynayıp hâlâ lisanslı olanlar (+ ligde
+// takım değiştirip gelenler, + yöneticinin işaretlemesi). Kadronun değeri sezon ortalamasından ne kadar sapıyor:
+// 0,4 × sapma, ±1,5 VP ölü bölgeyle (küçük oynamalar gürültü). Geriye dönük (lisans yerine "sezonun kalanında yine
+// oynadı"): log-kayıp BSL 0,617 → 0,615, TBL 0,629 → 0,601; isabet değişmiyor.
 import { KAYNAK, esc, sayi, baslik, getir, gunSaat, sureSn } from './ortak.js';
 
-const AYAR = { lam: 8, guc: 0.5, verim: 0.5, form: 0.15, saha: 0.2, ceyrek4: -0.6, tempoLam: 200, sigma: { bsl: 12, tbl: 13 }, ilkHafta: 4 };
+const AYAR = { lam: 8, guc: 0.5, verim: 0.5, form: 0.15, saha: 0.2, ceyrek4: -0.6, tempoLam: 200, sigma: { bsl: 12, tbl: 13 }, ilkHafta: 4,
+  kadro: 0.4, kadroOlu: 1.5, kadroOnc: 600, yeniSn: 900 };
+const olu = (x, z) => (x > z ? x - z : x < -z ? x + z : 0);
 
 // ---------- Yardımcılar ----------
 const top = a => a.reduce((x, y) => x + y, 0);
@@ -66,9 +73,11 @@ function oyunlariKur(maclar, kutular, ileri) {
     const pos = (hucumSayisi(E) + hucumSayisi(D)) / 2;
     return { id: m.id, hafta: m.hafta, tarih: m.tarih, zaman: Date.parse(m.tarih), ev: m.ev, dep: m.dep, E, D, mar: es - ds, pos,
       net: (100 * (es - ds)) / pos, q4: E.q.length >= 4 && D.q.length >= 4 ? E.q[3] - D.q[3] : 0,
-      ileri: ileri?.[m.id] ?? null, oyE: k.ev?.oyuncular ?? [], oyD: k.dep?.oyuncular ?? [] };
+      ileri: ileri?.[m.id] ?? null, oyE: k.ev?.oyuncular ?? [], oyD: k.dep?.oyuncular ?? [],
+      snE: sureHaritasi(k.ev?.oyuncular), snD: sureHaritasi(k.dep?.oyuncular) };
   }).filter(g => g.pos > 40).sort((a, b) => a.zaman - b.zaman);
 }
+const sureHaritasi = oy => new Map((oy ?? []).map(p => [String(p.id), sureSn(p.sure) || 0]).filter(([, s]) => s > 0));
 
 // ---------- Model ----------
 // Rakip gücüne göre puan (ridge): değer(ev bakışı) ≈ r_ev − r_dep + h; h ev sahibi avantajı (küçük örnekte 3'e çekilir)
@@ -117,20 +126,108 @@ function modelKur(oy, takimlar) {
     verim[t] = h ? { o: (100 * top(s.map(g => (g.ev === t ? g.E.p : g.D.p)))) / h, d: (100 * top(s.map(g => (g.ev === t ? g.D.p : g.E.p)))) / h } : { o: 0, d: 0 };
   }
   const lgR = (100 * top(oy.map(g => g.E.p + g.D.p))) / (2 * top(oy.map(g => g.pos)));
-  return { oy, takimlar, lg, r, rn, rq, ta, tempo, duz, form, saha, egim, verim, lgR, p10: yuzdelik(0.1), p50: yuzdelik(0.5), p90: yuzdelik(0.9) };
+  // Oyuncu değerleri: takım içinde VP ve süre toplamları (oyuncu başka takımdan geldiyse ligdeki bütün maçları)
+  const oyun = {}, oyuncu = {};
+  for (const t of takimlar) {
+    const x = { deg: {}, sn: {}, n: ta[t].length };
+    for (const g of ta[t]) for (const p of g.ev === t ? g.oyE : g.oyD) {
+      const s = sureSn(p.sure), id = String(p.id);
+      if (!s) continue;
+      x.deg[id] = (x.deg[id] ?? 0) + (Number(p.vp) || 0); x.sn[id] = (x.sn[id] ?? 0) + s;
+      const o = (oyuncu[id] ??= { ad: p.ad, deg: 0, sn: 0 });
+      o.deg += Number(p.vp) || 0; o.sn += s; o.takim = t;
+    }
+    const ts = top(Object.values(x.sn));
+    x.lgo = ts ? top(Object.values(x.deg)) / ts : 0; x.ort = x.n ? ts / x.n : 12000;
+    oyun[t] = x;
+  }
+  const oran = (t, id) => {
+    const x = oyun[t], on = AYAR.kadroOnc, o = x.sn[id] ? { deg: x.deg[id], sn: x.sn[id] } : oyuncu[id] ?? { deg: 0, sn: 0 };
+    return (o.deg + x.lgo * on * 0.8) / (o.sn + on);
+  };
+  for (const t of takimlar) { const x = oyun[t]; x.sezon = x.n ? top(Object.keys(x.sn).map(id => oran(t, id) * x.sn[id])) / x.n : 0; }
+  return { oy, takimlar, lg, r, rn, rq, ta, tempo, duz, form, saha, egim, verim, lgR, oyun, oyuncu, oran, p10: yuzdelik(0.1), p50: yuzdelik(0.5), p90: yuzdelik(0.9) };
 }
 
-function tahminEt(M, ev, dep, lig) {
+// ---------- Kadro ----------
+// Beklenen kadronun değeri (maç başı VP): oyuncunun son 5 takım maçındaki ortalama süresi (oynamadığı maç 0; hiç
+// oynamadıysa 15 dk), toplam süre takımın maç başı süresine ölçeklenir
+function kadroDegeri(M, t, ids) {
+  const x = M.oyun[t], son = M.ta[t].slice(-5), bek = new Map();
+  for (const id of ids) {
+    const d = son.map(g => (g.ev === t ? g.snE : g.snD).get(id) ?? 0);
+    bek.set(id, d.some(v => v > 0) ? top(d) / son.length : AYAR.yeniSn);
+  }
+  const olc = x.ort / (top([...bek.values()]) || 1);
+  let deger = 0;
+  for (const [id, s] of bek) deger += M.oran(t, id) * s * olc;
+  return { deger, bek, olc };
+}
+// oto: modelin varsaydığı kadro; son: yöneticinin işaretlemeleriyle (oynamayacak / oynayacak)
+function kadroKalemi(M, t, oto, son) {
+  const x = M.oyun[t];
+  if (!x || x.n < 3 || !oto.size) return { otoEtki: 0, elle: 0, toplam: 0, ham: 0, a: null, b: null };
+  const a = kadroDegeri(M, t, oto), ayni = oto.size === son.size && [...oto].every(id => son.has(id));
+  const b = ayni ? a : kadroDegeri(M, t, son);
+  const otoF = olu(a.deger - x.sezon, AYAR.kadroOlu), elle = b.deger - a.deger;
+  return { otoEtki: otoF, elle, toplam: otoF + elle, ham: a.deger - x.sezon, a, b };
+}
+// Biten maç (geriye dönük deneme): son 3 maçta oynayanlardan sezonun kalanında bu takımda yine oynayanlar (lisans yerine)
+function pencereKadro(oy, g, t) {
+  const tum = oy.filter(x => x.ev === t || x.dep === t), i = tum.findIndex(x => x.id === g.id);
+  const sn = x => (x.ev === t ? x.snE : x.snD), sonra = new Set(tum.slice(i).flatMap(x => [...sn(x).keys()]));
+  return new Set(tum.slice(Math.max(0, i - 3), i).flatMap(x => [...sn(x).keys()]).filter(id => sonra.has(id)));
+}
+// Oynanacak maç: son 3 maçta oynayıp hâlâ lisanslı ve bu takımda olanlar + ligde başka takımda oynayıp bu takıma geçenler
+function varsayilanKadro(M, t, ctx) {
+  const ids = new Set();
+  for (const g of M.ta[t].slice(-3)) for (const id of (g.ev === t ? g.snE : g.snD).keys()) if (ctx.kadroda(id, t)) ids.add(id);
+  for (const id of ctx.gelenler?.(t) ?? []) if (M.oyuncu[id] && M.oyuncu[id].takim !== t) ids.add(String(id));
+  return ids;
+}
+const ELLE = 'potaAltiTahminKadro';
+const elleOku = () => { try { return JSON.parse(localStorage.getItem(ELLE)) || {}; } catch { return {}; } };
+// Yönetici dokunuşu (app.js data-is="tm-kadro"): "<lig>:<maç>|<oyuncu>|cikar|ekle|sifirla"
+export function kadroIsaretle(veri) {
+  const [k, id, yon] = String(veri).split('|'), v = elleOku();
+  const e = { cikar: new Set(v[k]?.cikar ?? []), ekle: new Set(v[k]?.ekle ?? []) };
+  if (yon === 'sifirla') { e.cikar.clear(); e.ekle.clear(); }
+  else if (e[yon]) e[yon].has(id) ? e[yon].delete(id) : e[yon].add(id);
+  delete v[k];
+  if (e.cikar.size + e.ekle.size) v[k] = { cikar: [...e.cikar], ekle: [...e.ekle] };
+  const anahtarlar = Object.keys(v);
+  for (const a of anahtarlar.slice(0, Math.max(0, anahtarlar.length - 40))) delete v[a];
+  try { localStorage.setItem(ELLE, JSON.stringify(v)); } catch { /* gizli pencere */ }
+}
+function kadroHazirla(M, oy, m, ctx) {
+  const bitti = m.durum === 'bitti', e = bitti ? {} : elleOku()[`${ctx.lig}:${m.id}`] ?? {};
+  const cik = new Set(e.cikar ?? []), ekle = new Set(e.ekle ?? []);
+  const bir = t => {
+    const oto = bitti ? pencereKadro(oy, m, t) : varsayilanKadro(M, t, ctx);
+    // Yönetici: işaretlenen oyuncu çıkar; kadroda görünmeyen ama bu takımda oynamış oyuncu eklenebilir
+    const son = new Set([...oto, ...[...ekle].filter(id => M.oyun[t]?.sn[id])].filter(id => !cik.has(id)));
+    return { oto, son, ...kadroKalemi(M, t, oto, son) };
+  };
+  return { ev: bir(m.ev), dep: bir(m.dep), elle: cik.size + ekle.size > 0 };
+}
+
+function tahminEt(M, ev, dep, lig, kd = null) {
   const tempo = (M.tempo(ev) + M.tempo(dep)) / 2;
   const parca = {
     guc: AYAR.guc * (M.r.r[ev] - M.r.r[dep]),
     verim: (AYAR.verim * (M.rn.r[ev] - M.rn.r[dep]) * tempo) / 100,
     form: AYAR.form * (M.form(ev) - M.form(dep)),
+    kadro: kd ? AYAR.kadro * (kd.ev.toplam - kd.dep.toplam) : 0,
     saha: AYAR.saha * (M.saha(ev, true) - M.saha(dep, false)),
     ceyrek4: AYAR.ceyrek4 * (M.rq.r[ev] - M.rq.r[dep]),
     ev: AYAR.guc * M.r.h + (AYAR.verim * M.rn.h * tempo) / 100 + AYAR.ceyrek4 * M.rq.h,
   };
   const fark = top(Object.values(parca)), sigma = AYAR.sigma[lig];
+  // Saha olmasa (ev avantajı ve iç saha / deplasman ayrımı düşülünce)
+  const tarafsiz = phi((fark - parca.ev - parca.saha) / sigma);
+  // Kazanma yolları: ev 10+, ev 1-9, dep 1-9, dep 10+ (normal dağılım, yarım sayı sınırlarıyla)
+  const F = x => phi((x - fark) / sigma);
+  const yollar = [1 - F(9.5), F(9.5) - F(0), F(0) - F(-9.5), F(-9.5)];
   const b = (M.egim(ev) - M.egim(dep)) / 2, n0 = (fark * 100) / tempo;
   // Tempo P'de: 100 hücumdaki fark duyarlılık kadar kayar, fark P/100 ile ölçeklenir, belirsizlik √P ile büyür
   // (beklenen tempoda ana tahminle aynı)
@@ -141,8 +238,9 @@ function tahminEt(M, ev, dep, lig) {
     const kay = (f - (se - sd)) / 2; se += kay; sd -= kay;
     return { P, fark: f, ihtimal: phi(f / (sigma * Math.sqrt(P / tempo))), skor: [Math.round(se), Math.round(sd)] };
   };
-  return { ev, dep, tempo, parca, fark, ihtimal: phi(fark / sigma), senaryo, skor: senaryo(tempo).skor };
+  return { ev, dep, tempo, parca, fark, ihtimal: phi(fark / sigma), senaryo, skor: senaryo(tempo).skor, tarafsiz, yollar, kd };
 }
+const favoriEtiketi = p => { const q = Math.max(p, 1 - p); return q < 0.55 ? 'Başa baş' : q < 0.65 ? 'Hafif favori' : q < 0.8 ? 'Favori' : 'Net favori'; };
 
 // Model önbelleği: aynı veriyle bir kez kurulur
 const ONB = new Map();
@@ -156,7 +254,10 @@ function karne(lig, oy, takimlar) {
       if (w < AYAR.ilkHafta) continue;
       const M = modelKur(oy.filter(g => g.hafta < w), takimlar);
       if (!M) continue;
-      for (const g of oy.filter(x => x.hafta === w)) sonuc.push({ g, t: tahminEt(M, g.ev, g.dep, lig) });
+      for (const g of oy.filter(x => x.hafta === w)) {
+        const kd = ['ev', 'dep'].map(y => { const ids = pencereKadro(oy, g, g[y]); return kadroKalemi(M, g[y], ids, ids); });
+        sonuc.push({ g, t: tahminEt(M, g.ev, g.dep, lig, { ev: kd[0], dep: kd[1] }) });
+      }
     }
     const n = sonuc.length, dogru = sonuc.filter(x => (x.t.fark > 0) === (x.g.mar > 0)).length;
     return { sonuc, n, dogru, ev: sonuc.filter(x => x.g.mar > 0).length };
@@ -223,8 +324,8 @@ const ligSecimi = (lig, ligler, ek = '') => `<div class="secenekler">${Object.en
   `<a class="secenek ${k === lig ? 'aktif' : ''}" href="#/tahmin/${k}${ek}">${v.kisa}</a>`).join('')}</div>`;
 const miniCubuk = p => `<span class="tm-mini"><i style="width:${Math.round(p * 100)}%"></i><i style="width:${100 - Math.round(p * 100)}%"></i></span>`;
 
-export function gorunum(lig, macId, ctx) {
-  const { takimlar: T } = ctx;
+export function gorunum(lig, macId, ctx0) {
+  const ctx = { ...ctx0, lig }, { takimlar: T } = ctx;
   const bitenler = T.maclar.filter(m => m.durum === 'bitti').map(m => m.id);
   const d = kutulariYukle(lig, bitenler, ctx.ciz);
   const gelen = bitenler.filter(id => id in d.kutular).length;
@@ -244,32 +345,44 @@ export function gorunum(lig, macId, ctx) {
     return macSayfasi(lig, m, M, K, oy, ctx);
   }
   const M = onbellek(`m|${lig}|${oy.length}|${oy.at(-1)?.id}`, () => modelKur(oy, takimIds));
-  return listeSayfasi(lig, M, K, ctx);
+  return listeSayfasi(lig, M, K, oy, ctx);
 }
 
-function listeSayfasi(lig, M, K, ctx) {
+// Takım / saha ayrımı: kalemler dört başlıkta toplanır (liste satırındaki gerekçe ve "Neden?" için)
+const GRUP = [['güç', p => p.guc + p.verim + p.ceyrek4], ['form', p => p.form], ['kadro', p => p.kadro], ['saha', p => p.ev + p.saha]];
+const favori = (t, m) => (t.ihtimal >= 0.5 ? m.ev : m.dep);
+// Favorinin lehine en büyük iki gerekçe: "güç +7,5 · saha +2,8"
+function gerekce(t) {
+  const y = t.ihtimal >= 0.5 ? 1 : -1;
+  return GRUP.map(([ad, f]) => [ad, y * f(t.parca)]).filter(([, v]) => Math.abs(v) >= 0.5).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 2)
+    .map(([ad, v]) => `${ad} <span class="${v > 0 ? 'tm-iyi' : 'tm-kotu'}">${isaret(v)}</span>`).join(' · ');
+}
+const favRenk = (t, m) => (favori(t, m) === m.ev ? 'tm-ev-yazi' : 'tm-dep-yazi');
+
+function listeSayfasi(lig, M, K, oy, ctx) {
   const T = ctx.takimlar;
   if (!M) return `<h1>Maç tahmini</h1>${ligSecimi(lig, ctx.ligler)}<div class="kart"><p class="bos">Henüz yeterli maç yok.</p></div>`;
   const kalan = T.maclar.filter(m => m.durum !== 'bitti');
   const haftalar = [...new Set(kalan.map(m => m.hafta))].sort((a, b) => a - b).slice(0, 2);
   const satir = m => {
-    const t = tahminEt(M, m.ev, m.dep, lig);
-    return `<a class="f-satir" href="#/tahmin/${lig}/${m.id}"><div class="ad"><strong>${esc(ctx.kisa(m.ev))} – ${esc(ctx.kisa(m.dep))}</strong>
-      <small>${esc(gunSaat(m.tarih))}${m.durum === 'canli' ? ' · <span class="canli-yazi">canlı</span>' : ''}</small></div>
-      <div class="f-sayi tm-liste-sag">${miniCubuk(t.ihtimal)}<strong>${yuzde(t.ihtimal)}</strong><small>${t.skor[0]}–${t.skor[1]}</small></div></a>`;
+    const kd = kadroHazirla(M, oy, m, ctx), t = tahminEt(M, m.ev, m.dep, lig, kd), fav = favori(t, m), p = Math.max(t.ihtimal, 1 - t.ihtimal);
+    const ad = id => (id === fav ? `<span class="${favRenk(t, m)}">${esc(ctx.kisa(id))}</span>` : esc(ctx.kisa(id)));
+    return `<a class="f-satir" href="#/tahmin/${lig}/${m.id}"><div class="ad"><strong>${ad(m.ev)} – ${ad(m.dep)}</strong>
+      <small>${esc(gunSaat(m.tarih))}${m.durum === 'canli' ? ' · <span class="canli-yazi">canlı</span>' : ''}${gerekce(t) ? ` · ${gerekce(t)}` : ''}</small></div>
+      <div class="f-sayi tm-liste-sag">${miniCubuk(t.ihtimal)}<span class="tm-fav"><b class="${favRenk(t, m)}">${yuzde(p)}</b><small>${p < 0.55 ? 'başa baş' : `${t.skor[0]}–${t.skor[1]}`}</small></span></div></a>`;
   };
   const yaklasan = haftalar.map(h => `<div class="kart"><h3>${h}. hafta</h3>${kalan.filter(m => m.hafta === h).sort((a, b) => a.tarih.localeCompare(b.tarih)).map(satir).join('')}</div>`).join('')
     || '<div class="kart"><p class="bos">Oynanacak maç yok.</p></div>';
   // Model karnesi: son biten haftanın tahminleri
   const sonHafta = K.sonuc.at(-1)?.g.hafta;
   const karneSatir = ({ g, t }) => {
-    const tuttu = (t.fark > 0) === (g.mar > 0);
-    return `<tr class="tikla" onclick="location.hash='#/tahmin/${lig}/${g.id}'"><td>${esc(ctx.kisa(g.ev))} – ${esc(ctx.kisa(g.dep))}</td>
-      <td class="sayi">${yuzde(t.ihtimal)}</td><td class="sayi">${g.E.p}–${g.D.p}</td><td class="sayi">${tuttu ? '<span class="yesil-yazi">✓</span>' : '<span class="kirmizi-yazi">✗</span>'}</td></tr>`;
+    const tuttu = (t.fark > 0) === (g.mar > 0), ad = id => (id === favori(t, g) ? `<span class="${favRenk(t, g)}">${esc(ctx.kisa(id))}</span>` : esc(ctx.kisa(id)));
+    return `<tr class="tikla" onclick="location.hash='#/tahmin/${lig}/${g.id}'"><td>${ad(g.ev)} – ${ad(g.dep)}</td>
+      <td class="sayi">${yuzde(Math.max(t.ihtimal, 1 - t.ihtimal))}</td><td class="sayi">${g.E.p}–${g.D.p}</td><td class="sayi">${tuttu ? '<span class="yesil-yazi">✓</span>' : '<span class="kirmizi-yazi">✗</span>'}</td></tr>`;
   };
   const karneKart = K.n ? `<div class="kart"><h3>Model karnesi</h3>
     <div class="tm-ozet"><span>Bu sezon <b>${yuzde(K.dogru / K.n)}</b> isabet (${K.dogru}/${K.n})</span><span>Hep ev sahibi: ${yuzde(K.ev / K.n)}</span></div>
-    <div class="tablo-kap"><table class="tm"><thead><tr><th>${sonHafta}. hafta</th><th class="sayi">Ev</th><th class="sayi">Skor</th><th></th></tr></thead>
+    <div class="tablo-kap"><table class="tm sar"><thead><tr><th>${sonHafta}. hafta</th><th class="sayi">Favori</th><th class="sayi">Skor</th><th></th></tr></thead>
     <tbody>${K.sonuc.filter(x => x.g.hafta === sonHafta).map(karneSatir).join('')}</tbody></table></div></div>` : '';
   // Güç sıralaması
   const sira = [...M.takimlar].filter(t => M.ta[t].length).sort((a, b) => M.rn.r[b] - M.rn.r[a]);
@@ -292,7 +405,7 @@ const kiyas = (ad, a, b, f, buyukIyi = true) => {
 };
 
 function macSayfasi(lig, m, M, K, oy, ctx) {
-  const ev = m.ev, dep = m.dep, t = tahminEt(M, ev, dep, lig);
+  const ev = m.ev, dep = m.dep, kd = kadroHazirla(M, oy, m, ctx), t = tahminEt(M, ev, dep, lig, kd);
   const adE = esc(ctx.kisa(ev)), adD = esc(ctx.kisa(dep));
   const bitti = m.durum === 'bitti';
   const sonuc = bitti ? (() => {
@@ -310,24 +423,74 @@ function macSayfasi(lig, m, M, K, oy, ctx) {
     const son = Math.max(lig1, av);
     return son ? `${Math.floor((z - son) / 864e5)} gün${av > lig1 ? ' (Avrupa)' : ''}` : '–';
   };
-  // Modelin parçaları: ev lehine sola, deplasman lehine sağa
-  const PARCALAR = [['guc', 'Güç (rakibe göre fark)'], ['verim', 'Verim (100 hücumda)'], ['ev', 'Ev sahibi avantajı'], ['saha', 'İç saha / deplasman'], ['form', 'Form (son 5)'], ['ceyrek4', '4. çeyrek düzeltmesi']];
-  const enBuyuk = Math.max(4, ...PARCALAR.map(([k]) => Math.abs(t.parca[k])));
-  const parca = ([k, ad]) => {
-    const v = t.parca[k], w = Math.round((Math.abs(v) / enBuyuk) * 100);
-    return `<div class="tm-parca"><div class="iz sol">${v > 0.05 ? `<b>${isaret(v)}</b><i style="width:${w}%"></i>` : ''}</div><div class="ad">${ad}</div>
+  // Favori ve sahasız ihtimal
+  const p = Math.max(t.ihtimal, 1 - t.ihtimal), fav = favori(t, m), etiket = favoriEtiketi(t.ihtimal);
+  const favYazi = p < 0.55 ? '<b>Başa baş</b> maç' : `<b class="${favRenk(t, m)}">${esc(ctx.ad(fav))}</b> ${etiket.toLowerCase()}`;
+  const ts = t.tarafsiz, tsAd = ts >= 0.5 ? adE : adD;
+  // Modelin parçaları: ev lehine sola, deplasman lehine sağa; takım kalemleri ile saha kalemleri ayrı
+  const TAKIM = [['guc', 'Güç (rakibe göre fark)'], ['verim', 'Verim (100 hücumda)'], ['form', 'Form (son 5)'], ['kadro', 'Kadro durumu'], ['ceyrek4', '4. çeyrek düzeltmesi']];
+  const SAHA = [['ev', 'Ev sahibi avantajı'], ['saha', 'İç saha / deplasman']];
+  const toplamT = top(TAKIM.map(([k]) => t.parca[k])), toplamS = top(SAHA.map(([k]) => t.parca[k]));
+  const enBuyuk = Math.max(4, Math.abs(toplamT), Math.abs(toplamS), ...[...TAKIM, ...SAHA].map(([k]) => Math.abs(t.parca[k])));
+  const cubuk = (v, ad, sinif = '') => {
+    const w = Math.round((Math.abs(v) / enBuyuk) * 100);
+    return `<div class="tm-parca ${sinif}"><div class="iz sol">${v > 0.05 ? `<b>${isaret(v)}</b><i style="width:${w}%"></i>` : ''}</div><div class="ad">${ad}</div>
       <div class="iz sag">${v < -0.05 ? `<i style="width:${w}%"></i><b>${isaret(-v)}</b>` : ''}</div></div>`;
   };
+  const neden = `<div class="kart"><h3>Neden?</h3><div class="ileri-takimlar"><span>${adE}</span><span>${adD}</span></div>
+    ${cubuk(toplamT, 'Takımlar', 'tm-toplam')}${TAKIM.map(([k, ad]) => cubuk(t.parca[k], ad)).join('')}
+    ${cubuk(toplamS, 'Saha', 'tm-toplam')}${SAHA.map(([k, ad]) => cubuk(t.parca[k], ad)).join('')}
+    ${cubuk(t.fark, 'Beklenen fark', 'tm-toplam tm-son')}
+    <p class="ipucu" style="text-align:center">Sayı: kalemin farka katkısı · model bu sezon ${yuzde(K.dogru / Math.max(1, K.n))} isabetli (${K.n} maç)</p></div>`;
   const ust = `<a class="geri" href="#/tahmin/${lig}">‹ Maç tahminleri</a>
     <div class="kart"><div class="tm-ust"><a href="#/takim/${lig}/${ev}">${esc(ctx.ad(ev))}</a><a href="#/takim/${lig}/${dep}" style="text-align:right">${esc(ctx.ad(dep))}</a></div>
       <div class="tm-ihtimal"><span class="ev" style="width:${Math.round(t.ihtimal * 100)}%">${yuzde(t.ihtimal)}</span><span class="dep" style="width:${100 - Math.round(t.ihtimal * 100)}%">${yuzde(1 - t.ihtimal)}</span></div>
-      <div class="tm-ozet"><span>Tahmini skor <b>${t.skor[0]}–${t.skor[1]}</b></span><span>Fark <b>${isaret(t.fark)}</b></span><span>Tempo <b>~${Math.round(t.tempo)}</b> hücum</span>${sonuc}</div>
+      <p class="tm-favori">${favYazi}</p>
+      <div class="tm-ozet"><span>Tahmini skor <b>${t.skor[0]}–${t.skor[1]}</b></span><span>Tempo <b>~${Math.round(t.tempo)}</b> hücum</span>${sonuc}</div>
+      <div class="tm-ozet" style="margin-top:4px"><span>Tarafsız sahada <b>${tsAd} ${yuzde(Math.max(ts, 1 - ts))}</b></span>
+        <span>10+ farkla: ${adE} <b>${yuzde(t.yollar[0])}</b> · ${adD} <b>${yuzde(t.yollar[3])}</b></span></div>
       <div class="tm-ozet" style="margin-top:4px"><span>Dinlenme: ${adE} <b>${dinlenme(ev)}</b> · ${adD} <b>${dinlenme(dep)}</b></span></div>
-      <p class="soluk kucuk" style="margin:8px 0 0;text-align:center"><span class="lig-etiket">${ctx.ligler[lig].kisa}</span> ${m.hafta}. hafta · ${esc(gunSaat(m.tarih))} · <a href="#/mac/${lig}/${m.id}">maç sayfası</a></p></div>
-    <div class="kart"><h3>Neden?</h3><div class="ileri-takimlar"><span>${adE}</span><span>${adD}</span></div>${PARCALAR.map(parca).join('')}
-      <p class="ipucu" style="text-align:center">Sayılar: o kalemin farka katkısı. Model bu sezon ${K.n} maçta ${yuzde(K.dogru / Math.max(1, K.n))} isabetli.</p></div>`;
-  return `${ust}${tempoKarti(lig, M, t, ctx)}${sezonKarti(M, ev, dep, adE, adD)}${sahaKarti(M, ev, dep, adE, adD)}${faktorKarti(M, ev, dep, adE, adD)}
-    ${ileriKarti(M, ev, dep, adE, adD)}${ceyrekKarti(M, ev, dep, adE, adD)}${formKarti(lig, M, ev, dep, ctx)}${oyuncuKarti(lig, M, ev, ctx)}${oyuncuKarti(lig, M, dep, ctx)}${aralarinda(lig, M, m, ctx)}`;
+      <p class="soluk kucuk" style="margin:8px 0 0;text-align:center"><span class="lig-etiket">${ctx.ligler[lig].kisa}</span> ${m.hafta}. hafta · ${esc(gunSaat(m.tarih))} · <a href="#/mac/${lig}/${m.id}">maç sayfası</a></p></div>`;
+  return `${ust}${kalemKarti(M, m, t, kd, adE, adD)}${neden}${tempoKarti(lig, M, t, ctx)}${sezonKarti(M, ev, dep, adE, adD)}${sahaKarti(M, ev, dep, adE, adD)}
+    ${faktorKarti(M, ev, dep, adE, adD)}${ileriKarti(M, ev, dep, adE, adD)}${ceyrekKarti(M, ev, dep, adE, adD)}${formKarti(lig, M, ev, dep, ctx)}
+    ${oyuncuKarti(lig, M, ev, kd.ev, m, ctx)}${oyuncuKarti(lig, M, dep, kd.dep, m, ctx)}${aralarinda(lig, M, m, ctx)}`;
+}
+
+// Kalem kalem: hangi takım nerede önde (saha da kalemlerden biri)
+function kalemKarti(M, m, t, kd, adE, adD) {
+  const ev = m.ev, dep = m.dep, fE = dortFaktor(M, ev), fD = dortFaktor(M, dep), iE = ileriOrt(M, ev), iD = ileriOrt(M, dep);
+  const yakin = id => { const a = ayrik(M, id, g => Math.abs(g.mar) <= 5); return a.n ? a.g / a.n : null; };
+  const evde = ayrik(M, ev, g => g.ev === ev), dista = ayrik(M, dep, g => g.dep === dep);
+  const ara = M.oy.filter(g => (g.ev === ev && g.dep === dep) || (g.ev === dep && g.dep === ev));
+  const araG = id => ara.filter(g => (g.ev === id ? g.mar > 0 : g.mar < 0)).length;
+  // [ad, ev, dep, biçim, büyük iyi mi]
+  const K = [
+    ['Güç (rakibe göre)', M.r.r[ev], M.r.r[dep], isaret, true],
+    ['Hücum (100 hücumda)', M.verim[ev].o, M.verim[dep].o, sayi, true],
+    ['Savunma (100 hücumda)', M.verim[ev].d, M.verim[dep].d, sayi, false],
+    ['Form (son 5)', M.form(ev), M.form(dep), isaret, true],
+    ['Kadro durumu', kd.ev.ham + kd.ev.elle, kd.dep.ham + kd.dep.elle, isaret, true],
+    ['Etkili şut %', fE.h.efg, fD.h.efg, yuz1, true],
+    ['Rakibe izin verilen şut %', fE.s.efg, fD.s.efg, yuz1, false],
+    ['Top kaybı oranı', fE.h.tov, fD.h.tov, yuz1, false],
+    ['Hücum ribaundu %', fE.h.orb, fD.h.orb, yuz1, true],
+    ['Savunma ribaundu %', 1 - fE.s.orb, 1 - fD.s.orb, yuz1, true],
+    ['Serbest atış oranı', fE.h.ftr, fD.h.ftr, yuz1, true],
+    ...(iE.n && iD.n ? [['Benç sayısı', iE.benc[0], iD.benc[0], sayi, true]] : []),
+    ...(yakin(ev) !== null && yakin(dep) !== null ? [['Yakın maç galibiyeti', yakin(ev), yakin(dep), yuzde, true]] : []),
+    ['Evinde / dışarıda (100 hücumda net)', evde.net, dista.net, isaret, true],
+    ...(ara.length ? [['Aralarındaki maçlar', araG(ev), araG(dep), v => `${v} G`, true]] : []),
+  ];
+  const yuvar = v => Math.round(v * 1000) / 1000;
+  let a = 0, b = 0;
+  const satirlar = K.map(([ad, x, y, f, iyi]) => {
+    const fark = yuvar(x) !== yuvar(y) && f(x) !== f(y);
+    if (fark) (iyi ? x > y : x < y) ? a++ : b++;
+    return kiyas(ad, x, y, f, fark ? iyi : null);
+  }).join('');
+  return `<div class="kart ileri-kart"><h3>Kim nerede önde?</h3>
+    <div class="tm-uclu"><div><small>${adE}</small><b>${a}</b></div><div><small>kalem</small><b style="color:var(--soluk)">${K.length}</b></div><div><small>${adD}</small><b>${b}</b></div></div>
+    <div class="ileri-takimlar" style="margin-top:8px"><span>${adE}</span><span>${adD}</span></div>${satirlar}</div>`;
 }
 
 function tempoKarti(lig, M, t, ctx) {
@@ -454,27 +617,42 @@ function formKarti(lig, M, ev, dep, ctx) {
     <p class="ipucu">Sağdaki sayı: rakip ve saha düşülünce kendi seviyesinin ne kadar üstünde/altında oynadığı</p></div>`;
 }
 
-function oyuncuKarti(lig, M, id, ctx) {
+function oyuncuKarti(lig, M, id, kd, m, ctx) {
   const { liste, macSayisi } = oyuncuListesi(M, id);
   const kadroAdi = Object.fromEntries((ctx.takimlar.takimlar.find(t => t.id === id)?.kadro ?? []).map(o => [String(o.id), o.ad]));
   for (const x of liste) x.ad = kadroAdi[String(x.id)] ?? baslik(x.ad);
   const sezonVp = x => x.vp / x.mac, son3 = x => (x.son.length ? ort(x.son) : null);
-  const goster = liste.filter(x => x.son5).sort((a, b) => b.sn / b.mac - a.sn / a.mac).slice(0, 9);
-  const yok = liste.filter(x => !x.sonMacta && x.dk >= 15 && x.mac >= 2);
+  const bitti = m.durum === 'bitti', k = `${ctx.lig}:${m.id}`;
+  const ayrildi = x => !bitti && !ctx.kadroda(String(x.id), id);
+  const goster = liste.filter(x => x.son5 || kd.son.has(String(x.id))).sort((a, b) => b.sn / b.mac - a.sn / a.mac).slice(0, 10);
   const yeni = macSayisi >= 6 ? liste.filter(x => x.mac <= 3 && x.son.length === x.mac) : [];
+  const gelen = [...new Set([...kd.oto, ...kd.son])].filter(p => M.oyuncu[p] && !liste.some(x => String(x.id) === p)).map(p => ({ id: p, ad: M.oyuncu[p].ad }));
+  // ✓ oynar / ✗ oynamaz: yönetici dokununca tahmin buna göre değişir (biten maçta yalnız gösterilir)
+  const durum = x => {
+    const pid = String(x.id), var_ = kd.son.has(pid), oto = kd.oto.has(pid);
+    if (!x.gelen && ayrildi(x)) return '<span class="tm-durum ayrildi" title="Lisansı düştü / takımdan ayrıldı">ayrıldı</span>';
+    if (bitti) return `<span class="tm-durum ${var_ ? 'var' : 'yok'}">${var_ ? '✓' : '✗'}</span>`;
+    return `<button class="tm-durum ${var_ ? 'var' : 'yok'}${var_ !== oto ? ' elle' : ''}" data-is="tm-kadro" data-id="${k}|${pid}|${oto ? 'cikar' : 'ekle'}"
+      title="${var_ ? 'Oynayacak (dokun: oynamayacak)' : 'Oynamayacak (dokun: oynayacak)'}">${var_ ? '✓' : '✗'}</button>`;
+  };
   const satir = x => {
-    const s3 = son3(x), fark = s3 === null ? 0 : s3 - sezonVp(x);
-    return `<tr><td><a href="#/oyuncu/${lig}/${x.id}" class="oyuncu-link">${esc(x.ad)}</a>${x.sonMacta ? '' : ' <small class="kirmizi-yazi" title="Son maçta oynamadı">●</small>'}</td>
+    const s3 = son3(x), fark = s3 === null ? 0 : s3 - sezonVp(x), yok = !kd.son.has(String(x.id));
+    return `<tr class="${yok ? 'tm-yok' : ''}"><td>${durum(x)} <a href="#/oyuncu/${lig}/${x.id}" class="oyuncu-link">${esc(x.ad)}</a>${x.sonMacta ? '' : ' <small class="kirmizi-yazi" title="Son maçta oynamadı">●</small>'}</td>
       <td class="sayi">${sayi(x.dk)}</td><td class="sayi">${sayi(x.sayi / x.mac)}</td><td class="sayi">${sayi(x.rib / x.mac)}</td><td class="sayi">${sayi(x.ast / x.mac)}</td>
       <td class="sayi"><b>${sayi(sezonVp(x))}</b></td><td class="sayi">${x.ts === null ? '–' : yuzde(x.ts)}</td><td class="sayi">${x.kul === null ? '–' : `%${Math.round(x.kul)}`}</td>
       <td class="sayi">${isaret(x.pm / x.mac)}</td><td class="sayi">${s3 === null ? '–' : `${sayi(s3)} <small class="${fark > 2 ? 'tm-iyi' : fark < -2 ? 'tm-kotu' : 'soluk'}">${fark > 2 ? '▲' : fark < -2 ? '▼' : '•'}</small>`}</td></tr>`;
   };
-  const notlar = [yok.length ? `Son maçta oynamadı: ${yok.map(x => `<b>${esc(x.ad)}</b> <small>(${sayi(x.dk)} dk)</small>`).join(', ')}` : '',
-    yeni.length ? `Yeni: ${yeni.map(x => `<b>${esc(x.ad)}</b>`).join(', ')}` : ''].filter(Boolean);
-  return `<div class="kart"><h3><a href="#/takim/${lig}/${id}">${esc(ctx.ad(id))}</a></h3><div class="tablo-kap"><table class="tm"><thead><tr><th>Oyuncu</th>
+  const etki = kd.ham + kd.elle;
+  const notlar = [yeni.length ? `Yeni: ${yeni.map(x => `<b>${esc(x.ad)}</b>`).join(', ')}` : '',
+    gelen.length ? `Ligde takım değiştirip geldi: ${gelen.map(g => `${durum({ id: g.id, gelen: true })} <b>${esc(baslik(g.ad))}</b>`).join(', ')}` : ''].filter(Boolean);
+  const elleVar = !bitti && ([...kd.son].some(p => !kd.oto.has(p)) || [...kd.oto].some(p => !kd.son.has(p)));
+  return `<div class="kart"><h3><a href="#/takim/${lig}/${id}">${esc(ctx.ad(id))}</a>
+    <small class="soluk" title="Beklenen kadronun sezon ortalamasına göre maç başı VP farkı"> kadro <span class="${etki > 0.5 ? 'tm-iyi' : etki < -0.5 ? 'tm-kotu' : ''}">${isaret(etki)}</span></small></h3>
+    <div class="tablo-kap"><table class="tm"><thead><tr><th>Oyuncu</th>
     <th class="sayi">Dk</th><th class="sayi">Sayı</th><th class="sayi">Rib</th><th class="sayi">Ast</th><th class="sayi">VP</th><th class="sayi" title="Gerçek şut yüzdesi">TS</th>
     <th class="sayi" title="Sahadayken hücumları bitirme payı">Kul.</th><th class="sayi">+/-</th><th class="sayi" title="Son 3 maç VP ortalaması">Son 3</th></tr></thead>
-    <tbody>${goster.map(satir).join('')}</tbody></table></div>${notlar.map(n => `<p class="kucuk" style="margin:8px 0 0">${n}</p>`).join('')}</div>`;
+    <tbody>${goster.map(satir).join('')}</tbody></table></div>${notlar.map(n => `<p class="kucuk" style="margin:8px 0 0">${n}</p>`).join('')}
+    ${bitti ? '' : `<p class="ipucu">✓/✗: maçta oynar mı · dokununca tahmin değişir${elleVar ? ` · <button class="tm-sifirla" data-is="tm-kadro" data-id="${k}||sifirla">sıfırla</button>` : ''}</p>`}</div>`;
 }
 
 function aralarinda(lig, M, m, ctx) {

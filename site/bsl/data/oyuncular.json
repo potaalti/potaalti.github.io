@@ -72,7 +72,7 @@
   "foto": "https://tbf.org.tr/res/204506a6-4405-4c63-9d1c-b3ae7c0d14d8_22.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 8.7,
+  "ribOrt": 8.8,
   "astOrt": 1.2
  },
  {
@@ -527,8 +527,8 @@
   "foto": "https://tbf.org.tr/res/9bfa0ec3-06e7-4679-82c2-f2d51eb0fb83_marcuskeene.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.2,
-  "astOrt": 5.2
+  "ribOrt": 2.3,
+  "astOrt": 5.3
  },
  {
   "id": "779278",
@@ -1420,7 +1420,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 2.2,
-  "astOrt": 1.6
+  "astOrt": 1.7
  },
  {
   "id": "359434",
@@ -1743,7 +1743,7 @@
   "boy": 194,
   "mevkiTahmini": "arka",
   "ribOrt": 3.0,
-  "astOrt": 2.2
+  "astOrt": 2.1
  },
  {
   "id": "227173",
@@ -4884,6 +4884,25 @@
   "sayiOrt": 0,
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/b9d5494e-1c21-446c-bc24-05698777c8fe_99b.webp",
+  "boy": null,
+  "mevkiTahmini": null,
+  "ribOrt": 0,
+  "astOrt": 0
+ },
+ {
+  "id": "609134",
+  "ad": "Phill Scrubb",
+  "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+  "takimId": 265994,
+  "takimKod": "ÇBK",
+  "ulke": "KANADA",
+  "turk": false,
+  "aktif": true,
+  "mac": 0,
+  "vpOrt": 0,
+  "sayiOrt": 0,
+  "sureOrt": "00:00:00",
+  "foto": "https://tbf.org.tr/res/fc4fcf3e-1ba6-4150-a6c7-78bf58b45f1d_08d9f363f2904a5fa9661fbb33d10eb5_PhilipScrubb.jpg",
   "boy": null,
   "mevkiTahmini": null,
   "ribOrt": 0,

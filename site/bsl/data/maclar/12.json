@@ -4,16 +4,21 @@
   {
    "id": 346363,
    "tarih": "2026-12-18T19:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "TRABZONSPOR",
    "evId": 266029,
-   "evSkor": null,
+   "evSkor": "2",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": null,
+   "depSkor": "2",
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2967538"
+   "fiba": "2967538",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "08:29",
+    "uzatma": false
+   }
   },
   {
    "id": 346367,

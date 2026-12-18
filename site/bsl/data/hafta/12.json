@@ -4,7 +4,7 @@
   {
    "id": 346363,
    "tarih": "2026-12-18T19:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "TRABZONSPOR",
    "evId": 266029,
    "evSkor": "80",
@@ -13,12 +13,7 @@
    "depSkor": "78",
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2967538",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2967538"
   },
   {
    "id": 346367,
@@ -120,6 +115,32 @@
   }
  ],
  "oyuncular": {
+  "791041": {
+   "ad": "Shaquille Harrison",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 9,
+   "saniye": 1914,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 7,
+   "ast": 6,
+   "tc": 1,
+   "blk": 1,
+   "tk": 3,
+   "uc": [
+    0,
+    4
+   ],
+   "sah": [
+    2,
+    11
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
   "735812": {
    "ad": "Brandon Boston Jr.",
    "takim": "TRABZONSPOR",
@@ -693,7 +714,7 @@
    ]
   },
   "781548": {
-   "ad": "Kj Simpson",
+   "ad": "KJ Simpson",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 11,

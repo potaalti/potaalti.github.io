@@ -4,7 +4,7 @@
   {
    "id": 346363,
    "tarih": "2026-12-18T19:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "TRABZONSPOR",
    "evId": 266029,
    "evSkor": "80",
@@ -13,12 +13,7 @@
    "depSkor": "78",
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2967538",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2967538"
   },
   {
    "id": 346367,

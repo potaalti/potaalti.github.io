@@ -7,16 +7,16 @@
    "durum": "canli",
    "ev": "TRABZONSPOR",
    "evId": 266029,
-   "evSkor": "38",
+   "evSkor": "39",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "27",
+   "depSkor": "29",
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967538",
    "canliDurum": {
     "periyot": 2,
-    "saat": "04:14",
+    "saat": "03:20",
     "uzatma": false
    }
   },

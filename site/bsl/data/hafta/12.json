@@ -7,16 +7,16 @@
    "durum": "canli",
    "ev": "TRABZONSPOR",
    "evId": 266029,
-   "evSkor": "40",
+   "evSkor": "45",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "36",
+   "depSkor": "42",
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967538",
    "canliDurum": {
     "periyot": 3,
-    "saat": "10:00",
+    "saat": "07:22",
     "uzatma": false
    }
   },
@@ -151,7 +151,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 3,
-   "saniye": 638,
+   "saniye": 796,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -176,37 +176,37 @@
    "ad": "Tyler Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 2,
-   "saniye": 695,
+   "vp": 5,
+   "saniye": 853,
    "mac": 1,
-   "sayi": 4,
-   "rib": 2,
+   "sayi": 7,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     0,
     0
    ],
    "sah": [
-    2,
-    5
+    3,
+    6
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "590409": {
    "ad": "Brady Manek",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": -1,
-   "saniye": 535,
+   "vp": 0,
+   "saniye": 693,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -254,12 +254,12 @@
    "ad": "Tolga Geçim",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 0,
-   "saniye": 0,
+   "vp": 3,
+   "saniye": 158,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -268,8 +268,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -410,10 +410,10 @@
    "ad": "Jerome Robinson Jr.",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 2,
-   "saniye": 254,
+   "vp": 4,
+   "saniye": 412,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -428,30 +428,30 @@
     3
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "250129": {
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": -1,
-   "saniye": 523,
+   "vp": 1,
+   "saniye": 681,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 2,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 2,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
-    0,
-    2
+    1,
+    4
    ],
    "sa": [
     0,
@@ -462,12 +462,12 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 9,
-   "saniye": 896,
+   "vp": 10,
+   "saniye": 1054,
    "mac": 1,
    "sayi": 6,
    "rib": 3,
-   "ast": 4,
+   "ast": 5,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -488,10 +488,10 @@
    "ad": "Oumar Ballo",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 4,
-   "saniye": 740,
+   "vp": 6,
+   "saniye": 898,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 4,
    "ast": 0,
    "tc": 0,
@@ -502,8 +502,8 @@
     0
    ],
    "sah": [
-    1,
-    2
+    2,
+    3
    ],
    "sa": [
     0,
@@ -514,8 +514,8 @@
    "ad": "Nikola Ivanovic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 8,
-   "saniye": 780,
+   "vp": 7,
+   "saniye": 938,
    "mac": 1,
    "sayi": 7,
    "rib": 0,
@@ -525,11 +525,11 @@
    "tk": 0,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     3,
-    3
+    4
    ],
    "sa": [
     0,

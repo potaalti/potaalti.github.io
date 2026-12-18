@@ -10,13 +10,13 @@
    "evSkor": "8",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "6",
+   "depSkor": "13",
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967538",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:40",
+    "saat": "04:15",
     "uzatma": false
    }
   },
@@ -125,7 +125,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 4,
-   "saniye": 260,
+   "saniye": 345,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -176,8 +176,8 @@
    "ad": "Tyler Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 3,
-   "saniye": 260,
+   "vp": 2,
+   "saniye": 345,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -191,7 +191,7 @@
    ],
    "sah": [
     2,
-    4
+    5
    ],
    "sa": [
     0,
@@ -228,8 +228,8 @@
    "ad": "Marcus Keene",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 0,
-   "saniye": 0,
+   "vp": -1,
+   "saniye": 85,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -243,7 +243,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -333,7 +333,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 85,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -436,12 +436,12 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 1,
-   "saniye": 260,
+   "vp": 2,
+   "saniye": 345,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -462,12 +462,12 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 2,
-   "saniye": 260,
+   "vp": 5,
+   "saniye": 345,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 1,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -480,19 +480,19 @@
     3
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "779274": {
    "ad": "Oumar Ballo",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 260,
+   "vp": 2,
+   "saniye": 345,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -514,22 +514,22 @@
    "ad": "Nikola Ivanovic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 260,
+   "vp": 3,
+   "saniye": 345,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 3,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -696,10 +696,10 @@
    "ad": "Kj Simpson",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 1,
-   "saniye": 6,
+   "vp": 3,
+   "saniye": 91,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 1,
@@ -710,8 +710,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,

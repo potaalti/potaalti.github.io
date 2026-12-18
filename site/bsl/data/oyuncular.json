@@ -3201,7 +3201,7 @@
   "boy": 191,
   "mevkiTahmini": "arka",
   "ribOrt": 1.0,
-  "astOrt": 1.6
+  "astOrt": 1.7
  },
  {
   "id": "378292",
@@ -3465,8 +3465,8 @@
   "foto": "https://tbf.org.tr/res/2e43e260-6c29-4b70-95fb-e492216636d5_galatasaray_0000_8.webp",
   "boy": 188,
   "mevkiTahmini": "arka",
-  "ribOrt": 0.4,
-  "astOrt": 0.8
+  "ribOrt": 0.3,
+  "astOrt": 0.7
  },
  {
   "id": "129295",

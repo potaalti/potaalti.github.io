@@ -16,7 +16,7 @@
    "fiba": "2967538",
    "canliDurum": {
     "periyot": 4,
-    "saat": "00:53",
+    "saat": "00:34",
     "uzatma": false
    }
   },
@@ -151,7 +151,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 5,
-   "saniye": 1732,
+   "saniye": 1751,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -177,7 +177,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 11,
-   "saniye": 1508,
+   "saniye": 1528,
    "mac": 1,
    "sayi": 13,
    "rib": 6,
@@ -203,7 +203,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 7,
-   "saniye": 1442,
+   "saniye": 1462,
    "mac": 1,
    "sayi": 6,
    "rib": 4,
@@ -229,7 +229,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 13,
-   "saniye": 1668,
+   "saniye": 1688,
    "mac": 1,
    "sayi": 21,
    "rib": 2,
@@ -437,7 +437,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 7,
-   "saniye": 1430,
+   "saniye": 1450,
    "mac": 1,
    "sayi": 7,
    "rib": 3,
@@ -462,8 +462,8 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 17,
-   "saniye": 1682,
+   "vp": 16,
+   "saniye": 1702,
    "mac": 1,
    "sayi": 13,
    "rib": 3,
@@ -473,11 +473,11 @@
    "tk": 1,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     4,
-    9
+    10
    ],
    "sa": [
     4,
@@ -515,7 +515,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 16,
-   "saniye": 1542,
+   "saniye": 1562,
    "mac": 1,
    "sayi": 16,
    "rib": 0,
@@ -593,7 +593,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": -3,
-   "saniye": 891,
+   "saniye": 911,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -697,7 +697,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 10,
-   "saniye": 1397,
+   "saniye": 1417,
    "mac": 1,
    "sayi": 13,
    "rib": 2,

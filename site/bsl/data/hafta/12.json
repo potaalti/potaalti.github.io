@@ -16,7 +16,7 @@
    "fiba": "2967538",
    "canliDurum": {
     "periyot": 2,
-    "saat": "08:24",
+    "saat": "08:02",
     "uzatma": false
    }
   },
@@ -151,7 +151,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 4,
-   "saniye": 231,
+   "saniye": 253,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -229,7 +229,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 5,
-   "saniye": 436,
+   "saniye": 458,
    "mac": 1,
    "sayi": 7,
    "rib": 0,
@@ -332,8 +332,8 @@
    "ad": "Troy Şav",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 1,
-   "saniye": 436,
+   "vp": 0,
+   "saniye": 458,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -343,11 +343,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -359,7 +359,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 5,
-   "saniye": 351,
+   "saniye": 373,
    "mac": 1,
    "sayi": 3,
    "rib": 3,
@@ -437,7 +437,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 2,
-   "saniye": 345,
+   "saniye": 367,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -541,7 +541,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 1,
-   "saniye": 267,
+   "saniye": 289,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -567,7 +567,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 1,
-   "saniye": 253,
+   "saniye": 275,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -593,7 +593,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": -1,
-   "saniye": 267,
+   "saniye": 289,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -697,7 +697,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 11,
-   "saniye": 442,
+   "saniye": 464,
    "mac": 1,
    "sayi": 10,
    "rib": 2,

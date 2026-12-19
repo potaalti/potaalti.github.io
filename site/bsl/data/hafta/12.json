@@ -30,7 +30,7 @@
    "fiba": "2967545",
    "canliDurum": {
     "periyot": 4,
-    "saat": "00:44",
+    "saat": "00:27",
     "uzatma": false
    }
   },
@@ -775,7 +775,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 17,
-   "saniye": 2057,
+   "saniye": 2075,
    "mac": 1,
    "sayi": 19,
    "rib": 5,
@@ -826,11 +826,11 @@
    "ad": "Matt Mitchell",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 3,
-   "saniye": 1151,
+   "vp": 4,
+   "saniye": 1169,
    "mac": 1,
    "sayi": 7,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 1,
@@ -853,7 +853,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 30,
-   "saniye": 1689,
+   "saniye": 1706,
    "mac": 1,
    "sayi": 16,
    "rib": 13,
@@ -879,9 +879,9 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 3,
-   "saniye": 987,
+   "saniye": 1004,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 5,
    "ast": 3,
    "tc": 1,
@@ -896,8 +896,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "217226": {
@@ -983,7 +983,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 10,
-   "saniye": 1104,
+   "saniye": 1121,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -1060,8 +1060,8 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 25,
-   "saniye": 1954,
+   "vp": 24,
+   "saniye": 1972,
    "mac": 1,
    "sayi": 26,
    "rib": 4,
@@ -1071,11 +1071,11 @@
    "tk": 2,
    "uc": [
     5,
-    8
+    9
    ],
    "sah": [
     10,
-    15
+    16
    ],
    "sa": [
     1,
@@ -1087,7 +1087,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 18,
-   "saniye": 2077,
+   "saniye": 2094,
    "mac": 1,
    "sayi": 15,
    "rib": 5,
@@ -1165,7 +1165,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 7,
-   "saniye": 1730,
+   "saniye": 1748,
    "mac": 1,
    "sayi": 5,
    "rib": 6,
@@ -1190,11 +1190,11 @@
    "ad": "Micheal Moore",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 8,
-   "saniye": 986,
+   "vp": 9,
+   "saniye": 1004,
    "mac": 1,
    "sayi": 7,
-   "rib": 5,
+   "rib": 6,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1269,7 +1269,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 5,
-   "saniye": 1526,
+   "saniye": 1544,
    "mac": 1,
    "sayi": 4,
    "rib": 2,

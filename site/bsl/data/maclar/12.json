@@ -32,21 +32,16 @@
   {
    "id": 346366,
    "tarih": "2026-12-19T15:30:00",
-   "durum": "canli",
+   "durum": "oynanmadi",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
-   "evSkor": "37",
+   "evSkor": null,
    "dep": "KARŞIYAKA",
    "depId": 266027,
-   "depSkor": "39",
+   "depSkor": null,
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2967546",
-   "canliDurum": {
-    "periyot": 3,
-    "saat": "10:00",
-    "uzatma": false
-   }
+   "fiba": "2967546"
   },
   {
    "id": 346369,

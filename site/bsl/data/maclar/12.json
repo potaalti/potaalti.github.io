@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
-   "evSkor": "14",
+   "evSkor": "16",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "25",
@@ -44,7 +44,7 @@
    "fiba": "2967546",
    "canliDurum": {
     "periyot": 2,
-    "saat": "07:45",
+    "saat": "07:13",
     "uzatma": false
    }
   },

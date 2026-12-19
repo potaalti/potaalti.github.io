@@ -690,6 +690,27 @@ export async function yoneticiOyuncuDegistir(tid, birak, al, hafta) {
   });
 }
 
+// Hatalı yönetici değişikliğini geri alma (config: degisimGeriAl [{ takim, cikan, geri, hafta, alinan }]; 2026-12-19: eski
+// geriAl adımı takasla gelen oyuncuyu yeniden çıkarmıştı): 'cikan' takımdan çıkar ve sahipsiz kalır (talep süresi açılmaz),
+// 'geri' aynı yuvaya döner, beklemesi (talepleriyle) silinir; o haftanın kadro geçmişinde de 'cikan' yerine 'geri' yazılır
+// (hafta puanı doğru oyuncudan). Yalnız durum hâlâ hatalı haldeyse; hak kullanılmaz
+export async function degisimGeriAl({ takim, cikan, geri, hafta, alinan }) {
+  return F.runTransaction(db, async tx => {
+    const ref = yol('kadrolar', takim);
+    const k = (await tx.get(ref)).data();
+    if (!k || ![...k.as, ...k.yedek].includes(cikan) || [...k.as, ...k.yedek].includes(geri)) return false;
+    if ((await tx.get(yol('alinan', geri))).exists()) return false;
+    const degis = l => l.map(p => (p === cikan ? geri : p));
+    const gecmis = (k.gecmis ?? []).map(g => (Number(g.hafta) === hafta ? { ...g, as: degis(g.as), yedek: degis(g.yedek) } : g));
+    tx.update(ref, { as: degis(k.as), yedek: degis(k.yedek), gecmis });
+    tx.delete(yol('alinan', cikan));
+    tx.set(yol('alinan', geri), { takim, ...(alinan ?? {}) });
+    tx.delete(yol('bekleme', geri));
+    hareket(tx, { tur: 'yonetici', takim, alinan: geri, birakilan: cikan, hafta });
+    return true;
+  });
+}
+
 // Kura düzeltme (config: kuraDuzelt; kullanıcı 2026-12-14): talebini geri çektiği hâlde kurayı kazanmış sayılan takımdan (eski)
 // oyuncu alınır, onun bıraktığı oyuncu (geri) döner; oyuncu diğer talibe (yeni) fazladan eklenir, o takım haftanın ilk maçına
 // kadar bir oyuncu bırakır (bırakmazsa fazla oyuncu kuralı işler). Bir kez, durum hâlâ uyuyorsa

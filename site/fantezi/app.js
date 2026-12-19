@@ -4188,6 +4188,15 @@ function beklemeleriEsitle() {
     D.yoneticiEkle(e.takim, e.oyuncu, etkinHafta(), kadroBoyu())
       .then(y => y && bildir(`${oyuncu(e.oyuncu).ad} ${takimAdi(e.takim)} kadrosuna eklendi`)).catch(hataGoster);
   }
+  // Hatalı yönetici değişikliğini geri alma (config: degisimGeriAl [{ takim, cikan, geri, hafta, alinan, son }]); bir kez
+  for (const dg of LIG.degisimGeriAl ?? []) {
+    const k = S.kadrolar[dg.takim], anahtar = `dga-${dg.takim}-${dg.geri}`;
+    if (!gecerli(dg) || !k || S.beklemeYazilan.has(anahtar) || ![...k.as, ...k.yedek].includes(dg.cikan) || sahip.has(dg.geri)) continue;
+    S.beklemeYazilan.add(anahtar);
+    D.degisimGeriAl(dg)
+      .then(y => y && bildir(`Düzeltildi: ${oyuncu(dg.geri).ad} ${takimAdi(dg.takim)} takımına döndü, ${oyuncu(dg.cikan).ad} boşa çıktı`))
+      .catch(hataGoster);
+  }
   // As–Yedek yer değiştirme (config: dizilis [{ takim, asa, yedege, son }]): hak kullanılmaz; oyuncular hâlâ eski yerindeyse, bir kez
   for (const dz of LIG.dizilis ?? []) {
     const k = S.kadrolar[dz.takim], anahtar = `diz-${dz.takim}-${[...dz.asa, ...dz.yedege].join('-')}`;
@@ -4199,7 +4208,7 @@ function beklemeleriEsitle() {
       .catch(hataGoster);
   }
   for (const kd of LIG.kuraDuzelt ?? []) {
-    if (S.beklemeYazilan.has(`kura-${kd.oyuncu}`)) continue;
+    if (!gecerli(kd) || S.beklemeYazilan.has(`kura-${kd.oyuncu}`)) continue;
     S.beklemeYazilan.add(`kura-${kd.oyuncu}`);
     D.kuraDuzelt(kd, etkinHafta())
       .then(y => y && bildir(`Kura düzeltildi: ${oyuncu(kd.oyuncu).ad} ${takimAdi(kd.yeni)} takımına geçti, ${oyuncu(kd.geri).ad} ${takimAdi(kd.eski)} takımına döndü`))

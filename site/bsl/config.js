@@ -24,10 +24,17 @@ export const lig = {
   topluTalep: true,
   // Kullanıcı 2026-12-05: kapalı dönemde (eski önbellekli uygulamadan) yapılan serbest alımlar geri alınır; yönetici ekranı bir kez yapar
   // (Titan Yıldızları: Alex Perez → Melih Mahmutoğlu, Enes Berkay Taşkıran → Melih Tunca). Ballo değişikliği kalır.
-  geriAl: [{ takim: 't06', birak: '441857', al: '27541' }, { takim: 't06', birak: '160245', al: '351474' }],
+  // 'son': tek seferlik adım bu zamandan sonra çalışmaz. 2026-12-19: Perez takasla Titan Yıldızları'na dönünce bu geriAl yeniden
+  // çalışıp onu boşa düşürdü; uygulanmış adımlar kapatıldı
+  geriAl: [{ takim: 't06', birak: '441857', al: '27541', son: '2026-12-08T00:00:00+03:00' },
+    { takim: 't06', birak: '160245', al: '351474', son: '2026-12-08T00:00:00+03:00' }],
+  // Kullanıcı 2026-12-19: hatalı geriAl geri alınır; Alex Perez (takasla gelmişti, Brandon Boston Jr. karşılığı) Titan Yıldızları'na
+  // döner, Melih Mahmutoğlu boşa çıkar (talep süresi açılmaz); 13. hafta kadro geçmişinde de Perez yazılır
+  degisimGeriAl: [{ takim: 't06', cikan: '27541', geri: '441857', hafta: 13, alinan: { teklif: 'WYHSQWROwFT5y34pmPTp' },
+    son: '2026-12-22T00:00:00+03:00' }],
   // Santi Yusta kurası (13 Ara 21.57; talipler Bilebilecek Miyim Altan ve Antalya.Net): Bilebilecek Miyim Altan talebini geri
   // çekmişti (kullanıcı 2026-12-14). Yusta Antalya.Net'e geçer (fazladan; ilk maça kadar birini bırakır), James Webb III geri döner
-  kuraDuzelt: [{ oyuncu: '778403', eski: 't01', geri: '667498', yeni: 't03' }],
+  kuraDuzelt: [{ oyuncu: '778403', eski: 't01', geri: '667498', yeni: 't03', son: '2026-12-15T00:00:00+03:00' }],
   // Kullanıcı 2026-12-14: Santi Yusta talep kurası ve kura düzeltmesi hareketleri listeden silinsin
   hareketSil: ['4xSeb2uhHcvUQOHhmNzr', '8KQb4WoXy392ok5XnsvY'],
   // Transfer dönemi duyurusu kaldırıldı (kullanıcı 2026-12-14)

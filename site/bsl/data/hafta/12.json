@@ -18,7 +18,7 @@
   {
    "id": 346367,
    "tarih": "2026-12-19T13:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
    "evSkor": "80",
@@ -27,12 +27,7 @@
    "depSkor": "78",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2967545",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2967545"
   },
   {
    "id": 346366,
@@ -957,7 +952,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 3,
-   "saniye": 1153,
+   "saniye": 1152,
    "mac": 1,
    "sayi": 0,
    "rib": 2,

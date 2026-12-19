@@ -1,0 +1,75 @@
+# Maç öncesi tahmin kaydı (veri/tahmin_kayit.mjs; kullanıcı 2026-12-20 "Kur"). Türkiye saatiyle 10:10–20:40 arası yarım saatte
+# bir: başlamasına 3 saatten az kalan maçın tahminini sitedeki modelle bir kez site/data/<lig>/tahmin-kayit.json'a yazar (sonra
+# değişmez) ve siteyi yayınlatır. Kaydedilecek maç yoksa hiçbir şey yapmaz. Kutu skorları ve TBL oyuncu rehberi tbl_fantezi_lig
+# deposundan (herkese açık) gelir. Maçlar 13:00–20:30 arası: her maça 6 deneme düşer (GitHub'ın zamanlayıcısı gecikebilir).
+# Bu dosya değişip gönderilince bir deneme çalışması yapılır: önümüzdeki 48 saatin maçlarıyla, hiçbir şey yazmadan.
+name: Maç öncesi tahmin kaydı
+
+on:
+  schedule:
+    - cron: '10,40 7-17 * * *'   # 10:10–20:40 (UTC+3)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tahmin-kayit.yml']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: tahmin-kayit
+  cancel-in-progress: false
+
+jobs:
+  kayit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TZ: Europe/Istanbul
+      SAAT: ${{ github.event_name == 'push' && '48' || '3' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: say
+        name: Kaydedilecek maç var mı
+        run: |
+          n=$(node veri/tahmin_kayit.mjs --say --saat "$SAAT")
+          echo "Kaydedilecek maç: $n"
+          echo "n=$n" >> "$GITHUB_OUTPUT"
+      - if: steps.say.outputs.n != '0'
+        uses: actions/checkout@v4
+        with:
+          repository: potaalti/tbl_fantezi_lig
+          path: tbl
+          sparse-checkout: site/data/mac
+          persist-credentials: false
+      - if: steps.say.outputs.n != '0'
+        name: Tahminleri kaydet
+        run: |
+          set +e
+          if [ "$GITHUB_EVENT_NAME" = push ]; then kuru=--kuru; else kuru=; fi
+          node veri/tahmin_kayit.mjs --tbl tbl/site/data --saat "$SAAT" $kuru
+          kod=$?
+          # 3: bir ligde veri eksik, o lig sonraki çalışmaya kaldı; yazılanlar yine gönderilir (deneme çalışmasında hata sayılır)
+          if [ $kod -eq 3 ] && [ "$GITHUB_EVENT_NAME" != push ]; then
+            echo "::warning::Bazı maçlar kaydedilemedi (veri eksik); sonraki çalışmada yeniden denenir"; exit 0
+          fi
+          exit $kod
+      - if: steps.say.outputs.n != '0' && github.event_name != 'push'
+        name: Kaydet ve yayınlat
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data/bsl/tahmin-kayit.json site/data/tbl/tahmin-kayit.json
+          if git diff --cached --quiet; then echo "Değişiklik yok"; exit 0; fi
+          git commit -q -m "Maç öncesi tahmin kaydı"
+          ok=0
+          for i in 1 2 3; do if git pull -q --rebase && git push -q; then ok=1; break; fi; sleep 10; done
+          if [ $ok != 1 ]; then echo "::error::Kayıt gönderilemedi"; exit 1; fi
+          # Bu iş kaydettiğinde "Siteyi yayınla" kendiliğinden başlamaz; elle başlatılır
+          gh workflow run yayinla.yml || true

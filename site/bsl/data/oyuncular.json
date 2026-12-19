@@ -945,7 +945,7 @@
   "foto": "https://tbf.org.tr/res/e42e87ca-e32d-4cb2-8b4b-018fbf988fdd_0.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.7,
+  "ribOrt": 1.8,
   "astOrt": 4.2
  },
  {
@@ -1476,7 +1476,7 @@
   "foto": "https://tbf.org.tr/res/c4d6a1f9-0b75-4202-a726-ddd014608978_2.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.2,
+  "ribOrt": 4.3,
   "astOrt": 0.4
  },
  {
@@ -2236,7 +2236,7 @@
   "boy": null,
   "mevkiTahmini": "on",
   "ribOrt": 3.2,
-  "astOrt": 0.5
+  "astOrt": 0.8
  },
  {
   "id": "470601",
@@ -2254,7 +2254,7 @@
   "foto": "https://tbf.org.tr/res/0eb22777-a612-41ce-bf00-4cdf88ecc7e6_88.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.7,
+  "ribOrt": 1.8,
   "astOrt": 2.1
  },
  {

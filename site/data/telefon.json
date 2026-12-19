@@ -1,11 +1,9 @@
 {
- "zaman": "2026-12-19T22:14:13",
+ "zaman": "2026-12-20T01:14:25",
  "tblDongu": false,
- "tblKayitYasi": 5655,
- "tblSonCommit": "2026-12-19 20:36:26 +0300 Canlı skor yedeği: maç saatinde 5 dakikada bir GitHub FIBA'dan canlı veriyi çeker",
+ "tblKayitYasi": 7447,
+ "tblSonCommit": "2026-12-19 23:01:03 +0300 Veriler güncellendi (pc)",
  "tblKayit": [
-  "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
-  "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
   "=== 20:25 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ===",
   "=== 2026-12-19 20:25 ===",
@@ -28,6 +26,8 @@
   "=== 20:27 maç saati bitti, normal düzene dönüldü ===",
   "=== 20:27 maç saati bitti, normal düzene dönüldü ===",
   "=== 2026-12-19 20:39 ===",
+  "Bilgisayar çekiyor; telefon bu turu atladı.",
+  "=== 2026-12-19 23:10 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı."
  ]
 }

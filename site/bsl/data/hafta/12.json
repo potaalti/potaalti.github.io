@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "78",
+   "evSkor": "80",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "75",
@@ -982,10 +982,10 @@
    "ad": "Alex Reese",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 10,
+   "vp": 12,
    "saniye": 1132,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 3,
    "ast": 2,
    "tc": 4,
@@ -1000,8 +1000,8 @@
     6
    ],
    "sa": [
-    0,
-    1
+    2,
+    3
    ]
   },
   "778183": {

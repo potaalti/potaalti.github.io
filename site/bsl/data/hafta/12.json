@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "ALİAĞA PETKİM SPOR",
    "evId": 266048,
-   "evSkor": "19",
+   "evSkor": "21",
    "dep": "KARŞIYAKA",
    "depId": 266027,
    "depSkor": "28",
@@ -1424,10 +1424,10 @@
    "ad": "Vrenz Bleijenbergh",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 5,
+   "vp": 6,
    "saniye": 744,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 4,
    "rib": 4,
    "ast": 1,
    "tc": 1,
@@ -1442,8 +1442,8 @@
     2
    ],
    "sa": [
-    1,
-    3
+    2,
+    4
    ]
   },
   "470691": {

@@ -44,7 +44,7 @@
    "fiba": "2967546",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:16",
+    "saat": "04:48",
     "uzatma": false
    }
   },
@@ -1373,7 +1373,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 0,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -1399,7 +1399,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 1,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1424,11 +1424,11 @@
    "ad": "Vrenz Bleijenbergh",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 1,
-   "saniye": 284,
+   "vp": 2,
+   "saniye": 312,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -1477,7 +1477,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 1,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1606,8 +1606,8 @@
    "ad": "Yiğit Onan",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 0,
-   "saniye": 0,
+   "vp": -1,
+   "saniye": 28,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1617,11 +1617,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -1685,21 +1685,21 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 4,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -1711,7 +1711,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 3,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1737,7 +1737,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -1763,7 +1763,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 2,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -1789,7 +1789,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 3,
-   "saniye": 284,
+   "saniye": 312,
    "mac": 1,
    "sayi": 2,
    "rib": 1,

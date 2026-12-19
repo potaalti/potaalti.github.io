@@ -1,13 +1,13 @@
-# Maç öncesi tahmin kaydı (veri/tahmin_kayit.mjs; kullanıcı 2026-12-20 "Kur"). Türkiye saatiyle 10:10–20:40 arası yarım saatte
-# bir: başlamasına 3 saatten az kalan maçın tahminini sitedeki modelle bir kez site/data/<lig>/tahmin-kayit.json'a yazar (sonra
-# değişmez) ve siteyi yayınlatır. Kaydedilecek maç yoksa hiçbir şey yapmaz. Kutu skorları ve TBL oyuncu rehberi tbl_fantezi_lig
-# deposundan (herkese açık) gelir. Maçlar 13:00–20:30 arası: her maça 6 deneme düşer (GitHub'ın zamanlayıcısı gecikebilir).
+# Maç öncesi tahmin kaydı (veri/tahmin_kayit.mjs; kullanıcı 2026-12-20 "Kur", sonra "günde 1 defa yeter"). Her gün Türkiye
+# saatiyle 10:10'da bir kez: o gün oynanacak (14 saat içinde başlayan) maçların tahminini sitedeki modelle bir kez
+# site/data/<lig>/tahmin-kayit.json'a yazar (sonra değişmez) ve siteyi yayınlatır. Maç yoksa hiçbir şey yapmaz. Kutu skorları
+# ve TBL oyuncu rehberi tbl_fantezi_lig deposundan (herkese açık) gelir. Maçlar 13:00'ten önce başlamıyor.
 # Bu dosya değişip gönderilince bir deneme çalışması yapılır: önümüzdeki 48 saatin maçlarıyla, hiçbir şey yazmadan.
 name: Maç öncesi tahmin kaydı
 
 on:
   schedule:
-    - cron: '10,40 7-17 * * *'   # 10:10–20:40 (UTC+3)
+    - cron: '10 7 * * *'   # her gün 10:10 (UTC+3)
   workflow_dispatch:
   push:
     branches: [main]
@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 10
     env:
       TZ: Europe/Istanbul
-      SAAT: ${{ github.event_name == 'push' && '48' || '3' }}
+      SAAT: ${{ github.event_name == 'push' && '48' || '14' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

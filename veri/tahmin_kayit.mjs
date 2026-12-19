@@ -2,8 +2,8 @@
 // geriye dönük bir deneme: model bu maçlarla ayarlandı, kadro da tahminle kuruluyor. Modelin gerçek isabetini ancak maçtan
 // önce verilip sonradan değişmeyen tahmin gösterir. Başlamasına SAAT saatten az kalan her maçın tahmini (sitedeki modelle,
 // yönetici ✗ işareti olmadan; sayfanın listesindeki yüzdeyle aynı) bir kez site/data/<lig>/tahmin-kayit.json'a yazılır, bir
-// daha değişmez. Sayfada karnenin "Maç öncesi kayıt" satırı bundan. GitHub'da .github/workflows/tahmin-kayit.yml yarım
-// saatte bir çalıştırır.
+// daha değişmez. Sayfada karnenin "Maç öncesi kayıt" satırı bundan. GitHub'da .github/workflows/tahmin-kayit.yml her gün
+// 10:10'da bir kez --saat 14 ile çalıştırır (o günün maçları; kullanıcı: "günde 1 defa yeter").
 //
 //   node veri/tahmin_kayit.mjs [--tbl <tbl_fantezi_lig site/data klasörü>] [--saat 3] [--kuru] [--say]
 //   --tbl  biten maçların kutu skorları ve TBL oyuncu rehberi (varsayılan: ../tbl-fantezi/site/data)

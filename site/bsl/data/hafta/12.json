@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "4",
+   "evSkor": "5",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "13",
@@ -30,7 +30,7 @@
    "fiba": "2967545",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:00",
+    "saat": "04:28",
     "uzatma": false
    }
   },
@@ -748,13 +748,13 @@
    "ad": "Boo Buie",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 2,
-   "saniye": 301,
+   "vp": 4,
+   "saniye": 338,
    "mac": 1,
-   "sayi": 2,
-   "rib": 1,
+   "sayi": 3,
+   "rib": 2,
    "ast": 0,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -766,8 +766,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "778161": {
@@ -853,7 +853,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 2,
-   "saniye": 301,
+   "saniye": 338,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -878,8 +878,8 @@
    "ad": "Mert Akay",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": -2,
-   "saniye": 145,
+   "vp": -3,
+   "saniye": 182,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -893,7 +893,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -983,7 +983,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 0,
-   "saniye": 69,
+   "saniye": 106,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1035,7 +1035,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 1,
-   "saniye": 69,
+   "saniye": 106,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1061,7 +1061,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 8,
-   "saniye": 301,
+   "saniye": 338,
    "mac": 1,
    "sayi": 9,
    "rib": 1,
@@ -1113,7 +1113,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 3,
-   "saniye": 301,
+   "saniye": 338,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -1138,11 +1138,11 @@
    "ad": "Buğra Çal",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 2,
-   "saniye": 301,
+   "vp": 3,
+   "saniye": 338,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -1164,22 +1164,22 @@
    "ad": "Martynas Sajus",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
-   "saniye": 301,
+   "vp": -1,
+   "saniye": 338,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
    "ast": 0,
    "tc": 1,
-   "blk": 0,
-   "tk": 0,
+   "blk": 1,
+   "tk": 1,
    "uc": [
     0,
     0
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -1347,7 +1347,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 26,
+   "saniye": 63,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

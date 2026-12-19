@@ -30,7 +30,7 @@
    "fiba": "2967545",
    "canliDurum": {
     "periyot": 1,
-    "saat": "00:57",
+    "saat": "00:33",
     "uzatma": false
    }
   },
@@ -749,7 +749,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 6,
-   "saniye": 542,
+   "saniye": 567,
    "mac": 1,
    "sayi": 5,
    "rib": 3,
@@ -774,8 +774,8 @@
    "ad": "Johnny Davis",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 2,
-   "saniye": 339,
+   "vp": 1,
+   "saniye": 364,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -793,7 +793,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   },
   "419874": {
@@ -956,8 +956,8 @@
    "ad": "Altan Çamoğlu",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 0,
-   "saniye": 72,
+   "vp": -1,
+   "saniye": 97,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -971,7 +971,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -982,14 +982,14 @@
    "ad": "Alex Reese",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 0,
-   "saniye": 310,
+   "vp": 2,
+   "saniye": 335,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
@@ -1035,7 +1035,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 6,
-   "saniye": 310,
+   "saniye": 335,
    "mac": 1,
    "sayi": 6,
    "rib": 1,
@@ -1087,7 +1087,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 9,
-   "saniye": 382,
+   "saniye": 407,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
@@ -1191,7 +1191,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 3,
-   "saniye": 107,
+   "saniye": 132,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -1269,7 +1269,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 107,
+   "saniye": 132,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1320,11 +1320,11 @@
    "ad": "Warren Washington",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
-   "saniye": 107,
+   "vp": 1,
+   "saniye": 132,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1346,8 +1346,8 @@
    "ad": "Bryce Brown",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
-   "saniye": 267,
+   "vp": -1,
+   "saniye": 292,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1361,7 +1361,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,

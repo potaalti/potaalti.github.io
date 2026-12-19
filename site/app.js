@@ -1532,14 +1532,15 @@ const TAKIM_LIDER = [
   ['ba', 'Boyalı alan sayısı', 1, 'g', 1], ['hh', 'Hızlı hücum sayısı', 1, 'g', 1], ['is', 'İkinci şans sayısı', 1, 'g', 1],
   ['tks', 'Top kaybından sayı', 1, 'g', 1], ['benc', 'Yedeklerden sayı', 1, 'g', 1],
   ['hro', 'Hücum ribaundu yüzdesi', 1, 'g', 1], ['tko', 'Top kaybı yüzdesi', -1, 'g', 1], ['ucp', 'Üçlük payı', 1, 'g', 1],
-  // Yerli oyuncuların maç başı sayısı ve süresi (kullanıcı 2026-12-12; süre yalnız BSL'de); devşirmeler yerli sayılmaz
+  // Yerli oyuncuların maç başı sayısı ve süresi (kullanıcı 2026-12-12; süre yalnız BSL'de); devşirmeler takımda yerli sayılır
+  // (kullanıcı 2026-12-19), oyuncu listelerinde değil
   ['yerliSayi', 'Yerli sayısı', 1, 'g'], ['yerliSure', 'Yerlilere süre', 1, 'g', 0, 'bsl'],
   // kullanıcı 2026-12-14: rotasyon derinliği ve skor dağılımı
   ['yedekSure', 'Yedeklerin süre payı', 1, 'g'], ['skorcu', '10+ sayı ortalayan oyuncu', 1, 'g'],
 ];
 const YUZDE_LIDER = new Set(['iki%', 'uc%', 'sa%', 'efg', 'ts', 'astor', 'hro', 'tko', 'ucp', 'yedekSure']);
 // Başlığın üzerine gelince açıklama
-const TAKIM_LIDER_ACIKLAMA = { yedekSure: 'Takımın oyuncu süresinin yedeklere düşen payı', skorcu: 'Maç başı 10 ve üstü sayı ortalayan oyuncu sayısı (takımın maçlarının en az yarısında oynamış)', yerliSayi: 'Yerli oyuncuların maç başı sayısı (devşirmeler hariç)', yerliSure: 'Yerli oyuncuların maç başı toplam süresi (devşirmeler hariç)', hv: '100 hücumda atılan sayı', sv: '100 hücumda yenilen sayı', net: 'Hücum verimliliği − savunma verimliliği', tempo: 'Maç başı hücum sayısı', efg: 'Üçlükler 1,5 sayılık atış sayılır', ts: 'Serbest atışlar da hesaba katılır', astor: 'İsabetli basketlerin asistli olanları', hro: 'Kaçan atışların geri alınanları', tko: '100 hücumda top kaybı', ucp: 'Atışların üçlük olanları' };
+const TAKIM_LIDER_ACIKLAMA = { yedekSure: 'Takımın oyuncu süresinin yedeklere düşen payı', skorcu: 'Maç başı 10 ve üstü sayı ortalayan oyuncu sayısı (takımın maçlarının en az yarısında oynamış)', yerliSayi: 'Yerli oyuncuların maç başı sayısı (devşirmeler dahil)', yerliSure: 'Yerli oyuncuların maç başı toplam süresi (devşirmeler dahil)', hv: '100 hücumda atılan sayı', sv: '100 hücumda yenilen sayı', net: 'Hücum verimliliği − savunma verimliliği', tempo: 'Maç başı hücum sayısı', efg: 'Üçlükler 1,5 sayılık atış sayılır', ts: 'Serbest atışlar da hesaba katılır', astor: 'İsabetli basketlerin asistli olanları', hro: 'Kaçan atışların geri alınanları', tko: '100 hücumda top kaybı', ucp: 'Atışların üçlük olanları' };
 const TAKIM_LIDER_KAC = 5; // her istatistikte ilk 5 takım; her kartın kendi "Tümü" düğmesi o kartı açar (kullanıcı 2026-11-27)
 const ILERI_LIDER = ['ba', 'hh', 'is', 'tks', 'benc'];
 function takimLiderVerisi(lig) {
@@ -1565,7 +1566,7 @@ function takimLiderVerisi(lig) {
     }
     const sira = tablo.find(r => r.id === x.id);
     const r = x.rakipToplam;
-    const yerliler = x.sure ? Object.entries(x.sure.yerli).filter(([id, [, , ad]]) => !devsirmeMi(id, ad)).map(([, v]) => v) : null;
+    const yerliler = x.sure ? Object.values(x.sure.yerli) : null;
     const yerli = yerliler && { sayi: yerliler.reduce((a, v) => a + v[0], 0), sn: yerliler.reduce((a, v) => a + v[1], 0), toplamSn: x.sure.sn };
     const yedekPay = x.sure?.yedekSn != null && x.sure.sn ? (100 * x.sure.yedekSn) / x.sure.sn : null;
     const skorcu = x.kadro ? x.kadro.filter(o => o.mac >= Math.ceil(n / 2) && o.sayi >= 10).length : null;

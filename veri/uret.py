@@ -687,7 +687,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
                 v[a][0] += x[a][0]
                 v[a][1] += x[a][1]
             # Yerli sayı ve süre (takım liderleri, Gelişmiş; kullanıcı 2026-12-12): Türk oyuncuların takımdaki toplamı;
-            # devşirmeleri site süzer (ortak.js devsirmeMi), o yüzden adıyla
+            # devşirmeler takımda yerli sayılır, oyuncu listelerinde site süzer (ortak.js devsirmeMi), o yüzden adıyla
             ts = takim_sure.setdefault(x["takim"], {"sn": 0, "yedekSn": 0, "yerli": {}})
             ts["sn"] += x["sn"]
             if not x["ilk5"]:

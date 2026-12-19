@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "64",
+   "evSkor": "65",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "61",
@@ -749,7 +749,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 17,
-   "saniye": 1531,
+   "saniye": 1532,
    "mac": 1,
    "sayi": 17,
    "rib": 3,
@@ -853,7 +853,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 21,
-   "saniye": 1343,
+   "saniye": 1342,
    "mac": 1,
    "sayi": 9,
    "rib": 11,
@@ -1034,10 +1034,10 @@
    "ad": "Filip Barna",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 8,
+   "vp": 9,
    "saniye": 1185,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 11,
    "rib": 2,
    "ast": 1,
    "tc": 0,
@@ -1052,8 +1052,8 @@
     7
    ],
    "sa": [
-    4,
-    4
+    5,
+    5
    ]
   },
   "510723": {

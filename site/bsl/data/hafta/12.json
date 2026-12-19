@@ -30,7 +30,7 @@
    "fiba": "2967545",
    "canliDurum": {
     "periyot": 3,
-    "saat": "00:22",
+    "saat": "00:03",
     "uzatma": false
    }
   },
@@ -749,7 +749,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 15,
-   "saniye": 1508,
+   "saniye": 1527,
    "mac": 1,
    "sayi": 15,
    "rib": 3,
@@ -801,7 +801,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 0,
-   "saniye": 193,
+   "saniye": 212,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -827,7 +827,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 3,
-   "saniye": 893,
+   "saniye": 912,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -853,14 +853,14 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 18,
-   "saniye": 1145,
+   "saniye": 1164,
    "mac": 1,
    "sayi": 7,
-   "rib": 9,
+   "rib": 10,
    "ast": 2,
    "tc": 1,
    "blk": 3,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     0,
     0
@@ -1035,7 +1035,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 6,
-   "saniye": 983,
+   "saniye": 1002,
    "mac": 1,
    "sayi": 8,
    "rib": 2,
@@ -1060,8 +1060,8 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 14,
-   "saniye": 1376,
+   "vp": 13,
+   "saniye": 1395,
    "mac": 1,
    "sayi": 14,
    "rib": 4,
@@ -1071,11 +1071,11 @@
    "tk": 2,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     6,
-    9
+    10
    ],
    "sa": [
     1,
@@ -1087,7 +1087,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 22,
-   "saniye": 1499,
+   "saniye": 1518,
    "mac": 1,
    "sayi": 15,
    "rib": 4,
@@ -1113,7 +1113,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 1,
-   "saniye": 1127,
+   "saniye": 1146,
    "mac": 1,
    "sayi": 8,
    "rib": 0,
@@ -1191,7 +1191,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 8,
-   "saniye": 870,
+   "saniye": 889,
    "mac": 1,
    "sayi": 7,
    "rib": 5,
@@ -1269,7 +1269,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 1,
-   "saniye": 948,
+   "saniye": 967,
    "mac": 1,
    "sayi": 2,
    "rib": 2,

@@ -30,7 +30,7 @@
    "fiba": "2967545",
    "canliDurum": {
     "periyot": 1,
-    "saat": "00:01",
+    "saat": "00:00",
     "uzatma": false
    }
   },
@@ -1268,7 +1268,7 @@
    "ad": "Ergi Tırpancı",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
+   "vp": -1,
    "saniye": 165,
    "mac": 1,
    "sayi": 0,
@@ -1279,11 +1279,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,

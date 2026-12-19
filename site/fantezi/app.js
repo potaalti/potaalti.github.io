@@ -4156,11 +4156,14 @@ function beklemeleriEsitle() {
       if (!sahip.has(pid) && !S.bekleme[pid] && S.rehber.get(pid)?.aktif !== false) eksik[pid] = new Date(simdi());
     }
   }
+  // Tek seferlik yönetici adımları (geriAl, birak, ekle, dizilis): 'son' verilmişse o zamandan sonra hiç çalışmaz
+  // (uygulandıktan sonra durum yeniden uyarsa adım tekrar çalışmasın diye)
+  const gecerli = x => !x.son || simdi() < Date.parse(x.son);
   // Geri alma (config: geriAl): takımın aldığı oyuncu (birak) çıkar, bıraktığı oyuncu (al) geri gelir; bir kez, durum hâlâ uyuyorsa
   const geriAlinan = new Set();
   for (const ga of LIG.geriAl ?? []) {
     const k = S.kadrolar[ga.takim];
-    if (!k || ![...k.as, ...k.yedek].includes(ga.birak) || sahip.has(ga.al)) continue;
+    if (!gecerli(ga) || !k || ![...k.as, ...k.yedek].includes(ga.birak) || sahip.has(ga.al)) continue;
     geriAlinan.add(ga.al);
     if (S.beklemeYazilan.has(`geriAl-${ga.birak}`)) continue;
     S.beklemeYazilan.add(`geriAl-${ga.birak}`);
@@ -4172,7 +4175,7 @@ function beklemeleriEsitle() {
   // Kadrodan çıkarma (config: birak [{ takim, oyuncu }]): yerine kimse girmez, takım boştakilerden bırakmadan ekler; bir kez
   for (const b of LIG.birak ?? []) {
     const k = S.kadrolar[b.takim];
-    if (!k || ![...k.as, ...k.yedek].includes(b.oyuncu) || S.beklemeYazilan.has(`birak-${b.oyuncu}`)) continue;
+    if (!gecerli(b) || !k || ![...k.as, ...k.yedek].includes(b.oyuncu) || S.beklemeYazilan.has(`birak-${b.oyuncu}`)) continue;
     S.beklemeYazilan.add(`birak-${b.oyuncu}`);
     D.yoneticiBirak(b.takim, b.oyuncu, etkinHafta())
       .then(y => y && bildir(`${oyuncu(b.oyuncu).ad} ${takimAdi(b.takim)} kadrosundan çıkarıldı`)).catch(hataGoster);
@@ -4180,10 +4183,20 @@ function beklemeleriEsitle() {
   // Kadroya ekleme (config: ekle [{ takim, oyuncu }]): kimse bırakılmadan, kadro eksikse; bir kez
   for (const e of LIG.ekle ?? []) {
     const k = S.kadrolar[e.takim];
-    if (!k || sahip.has(e.oyuncu) || kadroSayisi(k) >= kadroBoyu() || S.beklemeYazilan.has(`ekle-${e.oyuncu}`)) continue;
+    if (!gecerli(e) || !k || sahip.has(e.oyuncu) || kadroSayisi(k) >= kadroBoyu() || S.beklemeYazilan.has(`ekle-${e.oyuncu}`)) continue;
     S.beklemeYazilan.add(`ekle-${e.oyuncu}`);
     D.yoneticiEkle(e.takim, e.oyuncu, etkinHafta(), kadroBoyu())
       .then(y => y && bildir(`${oyuncu(e.oyuncu).ad} ${takimAdi(e.takim)} kadrosuna eklendi`)).catch(hataGoster);
+  }
+  // As–Yedek yer değiştirme (config: dizilis [{ takim, asa, yedege, son }]): hak kullanılmaz; oyuncular hâlâ eski yerindeyse, bir kez
+  for (const dz of LIG.dizilis ?? []) {
+    const k = S.kadrolar[dz.takim], anahtar = `diz-${dz.takim}-${[...dz.asa, ...dz.yedege].join('-')}`;
+    if (!gecerli(dz) || !k || S.beklemeYazilan.has(anahtar)) continue;
+    if (!dz.asa.every(p => k.yedek.includes(p)) || !dz.yedege.every(p => k.as.includes(p))) continue;
+    S.beklemeYazilan.add(anahtar);
+    D.yoneticiYerDegistir(dz.takim, dz.asa, dz.yedege, etkinHafta())
+      .then(y => y && bildir(`${takimAdi(dz.takim)}: ${dz.asa.map(p => oyuncu(p).ad).join(', ')} As'a, ${dz.yedege.map(p => oyuncu(p).ad).join(', ')} Yedeğe geçti`))
+      .catch(hataGoster);
   }
   for (const kd of LIG.kuraDuzelt ?? []) {
     if (S.beklemeYazilan.has(`kura-${kd.oyuncu}`)) continue;

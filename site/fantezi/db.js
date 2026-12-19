@@ -814,6 +814,22 @@ export async function yoneticiDizilis(tid, as, yedek, hafta) {
   });
 }
 
+// As–Yedek yer değiştirme (config: dizilis [{ takim, asa, yedege }]): asa[i] Yedek'ten As'a, yedege[i] As'tan Yedeğe, aynı
+// yuvaya geçer; hak kullanılmaz. Oyuncular o an eski yerlerinde değilse yazılmaz (kadroya başka ekleme olsa da çalışır)
+export async function yoneticiYerDegistir(tid, asa, yedege, hafta) {
+  return F.runTransaction(db, async tx => {
+    const ref = yol('kadrolar', tid);
+    const k = (await tx.get(ref)).data();
+    const d = (await tx.get(yol('lig', 'durum'))).data();
+    if (!k || asa.length !== yedege.length || !asa.every(p => k.yedek.includes(p)) || !yedege.every(p => k.as.includes(p))) return false;
+    const as = k.as.map(p => (yedege.includes(p) ? asa[yedege.indexOf(p)] : p));
+    const yedek = k.yedek.map(p => (asa.includes(p) ? yedege[asa.indexOf(p)] : p));
+    tx.update(ref, { as, yedek, ...yoneticiGecmisi(k, { as, yedek }, hafta, d.asama === 'sezon') });
+    hareket(tx, { tur: 'yonetici-dizilis', takim: tid, as, yedek, hafta });
+    return true;
+  });
+}
+
 // Kalan hakları ayarlar: fa (kullanılan serbest oyuncu), degisiklik (kullanılan As–Yedek değişikliği)
 export async function yoneticiHaklar(tid, { fa, degisiklik }) {
   await F.updateDoc(yol('kadrolar', tid), { fa, degisiklik });

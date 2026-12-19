@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "58",
+   "evSkor": "59",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "56",
@@ -748,10 +748,10 @@
    "ad": "Boo Buie",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 15,
+   "vp": 17,
    "saniye": 1527,
    "mac": 1,
-   "sayi": 15,
+   "sayi": 17,
    "rib": 3,
    "ast": 4,
    "tc": 1,
@@ -766,8 +766,8 @@
     11
    ],
    "sa": [
-    3,
-    4
+    5,
+    6
    ]
   },
   "778161": {

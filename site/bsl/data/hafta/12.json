@@ -24,13 +24,13 @@
    "evSkor": "11",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "16",
+   "depSkor": "17",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967545",
    "canliDurum": {
     "periyot": 1,
-    "saat": "02:42",
+    "saat": "02:27",
     "uzatma": false
    }
   },
@@ -1193,7 +1193,7 @@
    "vp": 0,
    "saniye": 18,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -1208,8 +1208,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "402930": {

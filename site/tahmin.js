@@ -34,6 +34,12 @@
 // sayısı ve o pozisyona yediği, rakiplerin normaline göre; A'nın sapması × B'nin savunma sapması, iki yönün farkı.
 // TBL: ayar ilk yarıda seçilip ikinci yarıda sınandı, tuttu → isabet 66 → 69 / 96, log-kayıp 0,565 → 0,537. BSL'de
 // (mevkiler %99 tamken bile) tutmadı, yalnız kart. Yalnız kısa–uzun ekseni iki ligde de etkisiz.
+// Seyirci (2026-12-19, kullanıcı: "taraftar deplasmana gitme… her şeyi hesaba kat"): ev sahibi avantajı, ev sahibinin önceki
+// iç saha maçlarındaki ortalama seyirciyle büyür / küçülür: ev × max(0, 1 + 2 z), z = log(ort. seyirci) − takımların
+// ortalaması (±1,5; data/<lig>/seyirci.json). BSL'de takım dışarıda bırakılarak, yarı yarıya ve haftadan haftaya ileri
+// sınandı; Türk Telekom ile Esenler çıkarılınca da tuttu (veri 4 diyor, yarısı alındı) → log-kayıp 0,573 → 0,526, isabet
+// 47 → 49 / 65. TBL'de tutmadı (0). Denenip girmeyenler: derbi (aynı il), deplasman mesafesi, salon doluluğu, dinlenme ve
+// Avrupa yorgunluğu, koç değişikliği, hakem üçlüsü, geçen sezon (kalan kadroyla), deplasman takımının taraftar gücü.
 import { KAYNAK, esc, sayi, baslik, getir, gunSaat, sureSn } from './ortak.js';
 
 const AYAR = { lam: 4, guc: 0.5, verim: 0.5, form: 0.15, saha: 0.2, ceyrek4: -0.6, tempoLam: 200, ilkHafta: 4,
@@ -43,7 +49,9 @@ const AYAR = { lam: 4, guc: 0.5, verim: 0.5, form: 0.15, saha: 0.2, ceyrek4: -0.
   // İhtimal: Φ(fark / σ), σ = s √(1 + G / n) (n: iki takımın oynadığı maç ort.); fark aralıkları gerçek fark dağılımıyla (marjSd)
   sigma: { s: 6, G: 8 }, marjSd: { bsl: 11.7, tbl: 13.2 }, surpriz: 0.04, // sürpriz payı: ihtimal %2–98 arası
   // Pozisyon eşleşmesi (sayı başına katsayı; BSL'de tutmadı)
-  pozisyon: { tbl: 0.0246, bsl: 0 } };
+  pozisyon: { tbl: 0.0246, bsl: 0 },
+  // Seyirci: ev sahibi avantajı × max(0, 1 + k z), z ev sahibinin iç saha seyircisi (log, takımların ortalamasına göre, ±1,5); TBL'de tutmadı
+  seyirci: { bsl: 2, tbl: 0 } };
 const olu = (x, z) => (x > z ? x - z : x < -z ? x + z : 0);
 
 // ---------- Yardımcılar ----------
@@ -89,7 +97,7 @@ function yan(s, skor) {
 }
 const hucumSayisi = x => x.fga + 0.44 * x.fta - x.orb + x.tov;
 
-function oyunlariKur(maclar, kutular, ileri, bolge, mevki) {
+function oyunlariKur(maclar, kutular, ileri, bolge, mevki, seyirci) {
   return maclar.filter(m => m.durum === 'bitti' && kutular[m.id]).map(m => {
     const k = kutular[m.id];
     const es = Number(m.evSkor) || Number(k.ev?.skor) || 0, ds = Number(m.depSkor) || Number(k.dep?.skor) || 0;
@@ -99,7 +107,7 @@ function oyunlariKur(maclar, kutular, ileri, bolge, mevki) {
       net: (100 * (es - ds)) / pos, q4: E.q.length >= 4 && D.q.length >= 4 ? E.q[3] - D.q[3] : 0,
       ileri: ileri?.[m.id] ?? null, oyE: k.ev?.oyuncular ?? [], oyD: k.dep?.oyuncular ?? [],
       snE: sureHaritasi(k.ev?.oyuncular), snD: sureHaritasi(k.dep?.oyuncular), bz: bolgeOzeti(bolge?.[m.id]),
-      poE: pozisyonSayisi(k.ev?.oyuncular, mevki), poD: pozisyonSayisi(k.dep?.oyuncular, mevki) };
+      poE: pozisyonSayisi(k.ev?.oyuncular, mevki), poD: pozisyonSayisi(k.dep?.oyuncular, mevki), sey: Number(seyirci?.[m.id]) || 0 };
   }).filter(g => g.pos > 40).sort((a, b) => a.zaman - b.zaman);
 }
 // Şut bölgeleri (veri/uret.py sut_bolge_uret): { ev: { formaNo: { k: [isabet, deneme], o, kc, u } }, dep } → takım toplamı + oyuncular
@@ -214,7 +222,12 @@ function modelKur(oy, takimlar) {
   const poz = Object.fromEntries(takimlar.map(t => [t, Object.fromEntries(POZ.map(([s]) => [s, {
     o: ort(ta[t].map(g => { const [a, , r] = yanP(g, t); return a[s] - hamD[r][s]; })),
     d: ort(ta[t].map(g => { const [, b, r] = yanP(g, t); return b[s] - hamO[r][s]; })) }]))]));
-  return { oy, takimlar, lg, r, rn, rq, ta, tempo, duz, form, saha, egim, sansPayi, poz, verim, lgR, oyun, oyuncu, oran, profil, zaafZ: zaafZ(profil),
+  // Seyirci: takımın iç saha maçlarındaki ortalama seyirci; z = log(ortalama) − takımların log ortalaması (±1,5)
+  const seyOrt = {};
+  for (const t of takimlar) { const s = ta[t].filter(g => g.ev === t && g.sey > 0).map(g => g.sey); if (s.length) seyOrt[t] = ort(s); }
+  const lgSey = ort(Object.values(seyOrt).map(v => Math.log(v)));
+  const seyZ = t => (seyOrt[t] ? Math.max(-1.5, Math.min(1.5, Math.log(seyOrt[t]) - lgSey)) : 0);
+  return { oy, takimlar, lg, r, rn, rq, ta, tempo, duz, form, saha, egim, sansPayi, poz, seyOrt, seyZ, verim, lgR, oyun, oyuncu, oran, profil, zaafZ: zaafZ(profil),
     p10: yuzdelik(0.1), p50: yuzdelik(0.5), p90: yuzdelik(0.9) };
 }
 
@@ -293,11 +306,13 @@ function tahminEt(M, ev, dep, lig, kd = null) {
     ceyrek4: B * AYAR.ceyrek4 * (M.rq.r[ev] - M.rq.r[dep]),
     ev: AYAR.guc * M.r.h + (AYAR.verim * M.rn.h * tempo) / 100 + B * AYAR.ceyrek4 * M.rq.h,
   };
+  // Seyirci: ev sahibi avantajı ev sahibinin seyircisiyle büyür / küçülür (sıfırın altına inmez)
+  parca.seyirci = parca.ev * Math.max(-1, (AYAR.seyirci[lig] ?? 0) * M.seyZ(ev));
   const n = (M.ta[ev].length + M.ta[dep].length) / 2;
   const fark = top(Object.values(parca)), sigma = AYAR.sigma.s * Math.sqrt(1 + AYAR.sigma.G / Math.max(1, n));
   const pay = f => (1 - AYAR.surpriz) * phi(f / sigma) + AYAR.surpriz / 2, ihtimal = pay(fark);
-  // Saha olmasa (ev avantajı ve iç saha / deplasman ayrımı düşülünce)
-  const tarafsiz = pay(fark - parca.ev - parca.saha);
+  // Saha olmasa (ev avantajı, seyirci ve iç saha / deplasman ayrımı düşülünce)
+  const tarafsiz = pay(fark - parca.ev - parca.seyirci - parca.saha);
   // Kazanma yolları: ev 10+, ev 1-9, dep 1-9, dep 10+ — farkın dağılımı (marjSd, yarım sayı sınırları) kazanma ihtimaline oranlanır
   const F = x => phi((x - fark) / AYAR.marjSd[lig]), f0 = Math.min(Math.max(F(0), 1e-6), 1 - 1e-6);
   const e10 = (ihtimal * (1 - F(9.5))) / (1 - f0), d10 = ((1 - ihtimal) * F(-9.5)) / f0;
@@ -539,8 +554,8 @@ export function gorunum(lig, macId, ctx0) {
     return `<h1>Maç tahmini</h1>${ligSecimi(lig, ctx.ligler)}<div class="kart"><p class="bos">Maç verileri yükleniyor… ${gelen}/${bitenler.length}</p></div>`;
   }
   const takimIds = T.takimlar.map(t => t.id);
-  const oy = onbellek(`oy|${lig}|${bitenler.length}|${Object.keys(ctx.ileri).length}|${Object.keys(ctx.bolge ?? {}).length}|${Object.keys(ctx.mevki ?? {}).length}`,
-    () => oyunlariKur(T.maclar, d.kutular, ctx.ileri, ctx.bolge, ctx.mevki));
+  const oy = onbellek(`oy|${lig}|${bitenler.length}|${Object.keys(ctx.ileri).length}|${Object.keys(ctx.bolge ?? {}).length}|${Object.keys(ctx.mevki ?? {}).length}|${Object.keys(ctx.seyirci ?? {}).length}`,
+    () => oyunlariKur(T.maclar, d.kutular, ctx.ileri, ctx.bolge, ctx.mevki, ctx.seyirci));
   const K = karne(lig, oy, takimIds);
   if (macId) {
     const m = T.maclar.find(x => Number(x.id) === macId);
@@ -556,7 +571,7 @@ export function gorunum(lig, macId, ctx0) {
 }
 
 // Takım / saha ayrımı: kalemler dört başlıkta toplanır (liste satırındaki gerekçe ve "Neden?" için)
-const GRUP = [['güç', p => p.guc + p.verim + p.ceyrek4], ['form', p => p.form], ['kadro', p => p.kadro], ['eşleşme', p => p.zaaf + p.pozisyon], ['saha', p => p.ev + p.saha]];
+const GRUP = [['güç', p => p.guc + p.verim + p.ceyrek4], ['form', p => p.form], ['kadro', p => p.kadro], ['eşleşme', p => p.zaaf + p.pozisyon], ['saha', p => p.ev + p.seyirci + p.saha]];
 const favori = (t, m) => (t.ihtimal >= 0.5 ? m.ev : m.dep);
 // Favorinin lehine en büyük iki gerekçe: "güç +7,5 · saha +2,8"
 function gerekce(t) {
@@ -637,7 +652,7 @@ function macSayfasi(lig, m, M, K, oy, ctx) {
   // Modelin parçaları: ev lehine sola, deplasman lehine sağa; takım kalemleri ile saha kalemleri ayrı
   const TAKIM = [['guc', 'Güç (rakibe göre fark)'], ['verim', 'Verim (100 hücumda)'], ['form', 'Form (son 5)'], ['kadro', 'Kadro durumu'], ['zaaf', 'Zaaf eşleşmesi'],
     ...(AYAR.pozisyon[lig] ? [['pozisyon', 'Pozisyon eşleşmesi']] : []), ['ceyrek4', '4. çeyrek düzeltmesi']];
-  const SAHA = [['ev', 'Ev sahibi avantajı'], ['saha', 'İç saha / deplasman']];
+  const SAHA = [['ev', 'Ev sahibi avantajı'], ...(AYAR.seyirci[lig] ? [['seyirci', 'Seyirci']] : []), ['saha', 'İç saha / deplasman']];
   const toplamT = top(TAKIM.map(([k]) => t.parca[k])), toplamS = top(SAHA.map(([k]) => t.parca[k]));
   const enBuyuk = Math.max(4, Math.abs(toplamT), Math.abs(toplamS), ...[...TAKIM, ...SAHA].map(([k]) => Math.abs(t.parca[k])));
   const cubuk = (v, ad, sinif = '') => {
@@ -771,6 +786,7 @@ function sahaKarti(M, ev, dep, adE, adD) {
     <div class="ileri-satir"><b>${e.g}-${e.m}</b><span>G-M</span><b>${d.g}-${d.m}</b></div>
     ${kiyas('Attığı', e.at, d.at, sayi)}${kiyas('Yediği', e.ye, d.ye, sayi, false)}${kiyas('Fark', e.fark, d.fark, isaret)}${kiyas('100 hücumda net', e.net, d.net, isaret)}
     <div class="ileri-satir"><b>${evGenel.g}-${evGenel.m}<small class="tm-alt">${isaret(evGenel.fark)}</small></b><span>Tersi: ${adE} dışarıda, ${adD} evinde</span><b>${depGenel.g}-${depGenel.m}<small class="tm-alt">${isaret(depGenel.fark)}</small></b></div>
+    ${M.seyOrt[ev] || M.seyOrt[dep] ? kiyas('Evindeki seyirci (ort.)', M.seyOrt[ev] ?? 0, M.seyOrt[dep] ?? 0, v => (v ? sayi(Math.round(v)) : '–'), null) : ''}
     <p class="ipucu" style="text-align:center">Ligde ev sahibi ${yuzde(lgEv)} kazanıyor, ortalama ${isaret(lgFark)}</p></div>`;
 }
 

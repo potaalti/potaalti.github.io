@@ -23,7 +23,7 @@ const LIGLER = { bsl: { kisa: 'BSL', ad: 'Basketbol Süper Ligi' }, tbl: { kisa:
 
 const S = {
   meta: null, index: null, hata: null,
-  tablo: {}, liderler: {}, rehber: {}, takimRenk: {}, takimIst: {}, ileriIst: {}, sutBolge: {}, mevki: {}, oyuncular: {}, takimlar: {}, oyuncu: {}, artieksi: {}, kariyer: {}, seyirci: {}, odul: {}, avrupa: {}, durum: {}, rekorlar: {}, rekorlar50: {}, rekorlaryerli: {}, istatistik: {}, // lig -> veri (oyuncu: lig -> id -> detay)
+  tablo: {}, liderler: {}, rehber: {}, takimRenk: {}, takimIst: {}, ileriIst: {}, sutBolge: {}, mevki: {}, oyuncular: {}, takimlar: {}, oyuncu: {}, artieksi: {}, kariyer: {}, seyirci: {}, tahminKayit: {}, odul: {}, avrupa: {}, durum: {}, rekorlar: {}, rekorlar50: {}, rekorlaryerli: {}, istatistik: {}, // lig -> veri (oyuncu: lig -> id -> detay)
   maclar: {}, // `${lig}-${hafta}` -> maç listesi
   kutular: {}, // maç id -> kutu skor (null: yok)
   farklar: {}, // maç id -> skor farkı grafiği verisi (biten maçlar, null: yok)
@@ -2753,13 +2753,14 @@ function gorunumTahmin(a, b) {
   yukle(S.sutBolge, lig, `data/${lig}/sut-bolge.json`, { bosDeger: {} });
   yukle(S.mevki, lig, `data/${lig}/mevki.json`, { bosDeger: {} });
   yukle(S.seyirci, lig, `data/${lig}/seyirci.json`, { bosDeger: { maclar: {} } });
+  yukle(S.tahminKayit, lig, `data/${lig}/tahmin-kayit.json`, { bosDeger: {} }); // maç öncesi kayıt (veri/tahmin_kayit.mjs); beklenmez
   const avrupa = lig === 'bsl' ? ['el', 'ec', 'bcl', 'fec'].map(av) : [];
   if (!takimlar || !tablo || S.ileriIst[lig] === undefined || S.rehber[lig] === undefined || S.sutBolge[lig] === undefined || S.mevki[lig] === undefined || S.seyirci[lig] === undefined) return '<p class="bos">Yükleniyor…</p>';
   // Kadro: oyuncu rehberinde lisansı düşen (aktif: false) ya da başka takıma geçen oyuncu beklenen kadroda yok
   const rh = S.rehber[lig], rehber = new Map((Array.isArray(rh) ? rh : Object.entries(rh ?? {}).map(([id, v]) => ({ id, ...v }))).map(r => [String(r.id), r]));
   const resmiAd = id => takimlar.takimlar.find(t => t.id === id)?.ad;
   return TM.gorunum(lig, b ? Number(b) : null, {
-    takimlar, ileri: S.ileriIst[lig] ?? {}, bolge: S.sutBolge[lig] ?? {}, mevki: S.mevki[lig] ?? {}, seyirci: S.seyirci[lig]?.maclar ?? {}, avrupa: avrupa.filter(Boolean), ciz, ligler: LIGLER,
+    takimlar, ileri: S.ileriIst[lig] ?? {}, bolge: S.sutBolge[lig] ?? {}, mevki: S.mevki[lig] ?? {}, seyirci: S.seyirci[lig]?.maclar ?? {}, kayit: S.tahminKayit[lig] ?? {}, avrupa: avrupa.filter(Boolean), ciz, ligler: LIGLER,
     ad: id => takimAdi(lig, id), kisa: id => takimKisa(lig, id),
     kadroda: (oid, t) => { const r = rehber.get(String(oid)), ad = resmiAd(t); return !r || (r.aktif !== false && (!r.takim || !ad || r.takim === ad)); },
     gelenler: t => { const ad = resmiAd(t); return ad ? [...rehber.values()].filter(r => r.aktif !== false && r.takim === ad).map(r => String(r.id)) : []; },

@@ -48,6 +48,14 @@
 // fark modelden → ort. hata 13,4 / 14,4. 10+ farkla kazanma fazla tahmin ediliyordu: fark dağılımı 11,7 / 13,2 → 10,5 / 11.
 // Denenip girmeyenler: güçlerde zaman ağırlığı (40–120 gün, BSL'de bozdu), uzatmalı maçı berabere sayma,
 // kadro ağırlığını büyütme; iç saha / deplasman kalemi etkisiz ama zararsız, kaldı.
+// Dürüst karne (2026-12-19, kullanıcı başka bir yapay zekânın paketi için: "al ama işe yararsa al"): karnenin kadrosu
+// "sonra yine oynayanlar"dı, yani maçtan sonrasını biliyordu. Artık son 3 maçta oynayanlardan yalnız sonra bu takımda hiç
+// oynamayıp bugün lisansı da bu takımda olmayan çıkar (canlıdaki lisans listesi gibi) → 122 → 120 / 169, log-kayıp aynı
+// (eşli Δ −0,0001 ± 0,0089). Filtresiz kadro (paketteki) gönderilen oyuncuyu tutuyordu: 117 / 169, log-kayıp +0,024 bozdu.
+// Karnede her maç yalnız o maçtan önce oynanmış maçlarla (ertelenen maç sızmasın; şimdilik etkisi yok); yüklenemeyen kutu
+// skoru 5 dakika sonra yeniden denenir; karnede verilen yüzdeye göre isabet; maç öncesi kayıt (veri/tahmin_kayit.mjs →
+// data/<lig>/tahmin-kayit.json, maçtan ≤ 3 saat önce bir kez, değişmez) karnede "Maç öncesi kayıt" satırı. Paketin ek
+// düzeltmeleri (PA-91) alınmadı: aynı veride log-kayıp farkı anlamsız (−0,012 ± 0,016), 1 Aralık sonrası maçlarda kötü.
 import { KAYNAK, esc, sayi, baslik, getir, gunSaat, sureSn } from './ortak.js';
 
 // form ve zaaf 0: bütün incelemede iki ligde de tahmini bozdu (kartlarda bilgi olarak durur)
@@ -81,16 +89,19 @@ const anahtar = ad => String(ad).replace(/İ/g, 'I').replace(/ı/g, 'i').toLower
   .replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------- Veri: biten maçların kutu skorları ----------
-const YUK = {}; // lig -> { kutular: {id: kutu|null}, bekleyen: Set }
+// Alınamayan maç (null) 5 dakika sonra yeniden denenir: bir kez kopan bağlantı modeli sayfa yenilenene kadar eksik bırakmasın
+const YUK = {}; // lig -> { kutular: {id: kutu|null}, bekleyen: Set, tekrar: {id: zaman} }
 function kutulariYukle(lig, ids, ciz) {
-  const d = (YUK[lig] ??= { kutular: {}, bekleyen: new Set() });
-  const eksik = ids.filter(id => !(id in d.kutular) && !d.bekleyen.has(id));
+  const d = (YUK[lig] ??= { kutular: {}, bekleyen: new Set(), tekrar: {} });
+  const simdi = Date.now();
+  const eksik = ids.filter(id => !d.bekleyen.has(id) && (!(id in d.kutular) || (d.kutular[id] === null && simdi >= (d.tekrar[id] ?? 0))));
   if (!eksik.length) return d;
   eksik.forEach(id => d.bekleyen.add(id));
   (async () => {
     for (let i = 0; i < eksik.length; i += 16) {
       await Promise.all(eksik.slice(i, i + 16).map(id => getir(`${KAYNAK}/mac/${id}.json`)
-        .then(k => { d.kutular[id] = k; }).catch(() => { d.kutular[id] = null; }).finally(() => d.bekleyen.delete(id))));
+        .then(k => { d.kutular[id] = k; }).catch(() => { d.kutular[id] = null; d.tekrar[id] = Date.now() + 300000; })
+        .finally(() => d.bekleyen.delete(id))));
       ciz();
     }
   })();
@@ -108,7 +119,7 @@ function yan(s, skor) {
 }
 const hucumSayisi = x => x.fga + 0.44 * x.fta - x.orb + x.tov;
 
-function oyunlariKur(maclar, kutular, ileri, bolge, mevki, seyirci) {
+export function oyunlariKur(maclar, kutular, ileri, bolge, mevki, seyirci) {
   return maclar.filter(m => m.durum === 'bitti' && kutular[m.id]).map(m => {
     const k = kutular[m.id];
     const es = Number(m.evSkor) || Number(k.ev?.skor) || 0, ds = Number(m.depSkor) || Number(k.dep?.skor) || 0;
@@ -170,7 +181,7 @@ function sayiModeli(oy, takimlar, lam = AYAR.puanLam) {
   return { mu, o, d };
 }
 
-function modelKur(oy, takimlar) {
+export function modelKur(oy, takimlar) {
   if (oy.length < 8) return null;
   const lg = ort(oy.map(g => g.pos));
   const ta = Object.fromEntries(takimlar.map(t => [t, oy.filter(g => g.ev === t || g.dep === t)]));
@@ -279,11 +290,14 @@ function kadroKalemi(M, t, oto, son) {
   const otoF = olu(a.deger - x.sezon, AYAR.kadroOlu), elle = b.deger - a.deger;
   return { otoEtki: otoF, elle, toplam: otoF + elle, ham: a.deger - x.sezon, a, b };
 }
-// Biten maç (geriye dönük deneme): son 3 maçta oynayanlardan sezonun kalanında bu takımda yine oynayanlar (lisans yerine)
-function pencereKadro(oy, g, t) {
+// Biten maç (geriye dönük deneme): maçtan önceki son 3 takım maçında oynayanlar; içlerinden bu maçtan sonra bu takımda hiç
+// oynamayan ve bugün de bu takımda lisansı olmayan (gönderilen / başka takıma geçen) çıkar — canlıda lisans listesinin yaptığı.
+// Sakatlıkla bir daha oynamayan ama hâlâ lisanslı oyuncu kadroda kalır (canlıda da öyle; yönetici ✗ ile çıkarır).
+// kadroda verilmezse son 3 maçta oynayan herkes.
+function pencereKadro(oy, g, t, kadroda = null) {
   const tum = oy.filter(x => x.ev === t || x.dep === t), i = tum.findIndex(x => x.id === g.id);
   const sn = x => (x.ev === t ? x.snE : x.snD), sonra = new Set(tum.slice(i).flatMap(x => [...sn(x).keys()]));
-  return new Set(tum.slice(Math.max(0, i - 3), i).flatMap(x => [...sn(x).keys()]).filter(id => sonra.has(id)));
+  return new Set(tum.slice(Math.max(0, i - 3), i).flatMap(x => [...sn(x).keys()]).filter(id => sonra.has(id) || !kadroda || kadroda(id, t)));
 }
 // Oynanacak maç: son 3 maçta oynayıp hâlâ lisanslı ve bu takımda olanlar + ligde başka takımda oynayıp bu takıma geçenler
 function varsayilanKadro(M, t, ctx) {
@@ -306,11 +320,11 @@ export function kadroIsaretle(veri) {
   for (const a of anahtarlar.slice(0, Math.max(0, anahtarlar.length - 40))) delete v[a];
   try { localStorage.setItem(ELLE, JSON.stringify(v)); } catch { /* gizli pencere */ }
 }
-function kadroHazirla(M, oy, m, ctx) {
+export function kadroHazirla(M, oy, m, ctx) {
   const bitti = m.durum === 'bitti', e = bitti ? {} : elleOku()[`${ctx.lig}:${m.id}`] ?? {};
   const cik = new Set(e.cikar ?? []), ekle = new Set(e.ekle ?? []);
   const bir = t => {
-    const oto = bitti ? pencereKadro(oy, m, t) : varsayilanKadro(M, t, ctx);
+    const oto = bitti ? pencereKadro(oy, m, t, ctx.kadroda) : varsayilanKadro(M, t, ctx);
     // Yönetici: işaretlenen oyuncu çıkar; kadroda görünmeyen ama bu takımda oynamış oyuncu eklenebilir
     const son = new Set([...oto, ...[...ekle].filter(id => M.oyun[t]?.sn[id])].filter(id => !cik.has(id)));
     return { oto, son, ...kadroKalemi(M, t, oto, son) };
@@ -318,7 +332,7 @@ function kadroHazirla(M, oy, m, ctx) {
   return { ev: bir(m.ev), dep: bir(m.dep), elle: cik.size + ekle.size > 0 };
 }
 
-function tahminEt(M, ev, dep, lig, kd = null) {
+export function tahminEt(M, ev, dep, lig, kd = null) {
   const tempo = (M.tempo(ev) + M.tempo(dep)) / 2, B = AYAR.olcek;
   const parca = {
     guc: AYAR.guc * (M.r.r[ev] - M.r.r[dep]),
@@ -413,16 +427,20 @@ function sezonSonuKarti(lig, M, oy, ctx) {
     <p class="ipucu">Kalan maçlar modelin ihtimalleriyle 4.000 kez oynatıldı</p></div>`;
 }
 
-// Geriye dönük deneme: her hafta yalnız önceki haftaların maçlarıyla
-function karne(lig, oy, takimlar) {
+// Geriye dönük deneme: her maç yalnız önceki haftaların, o maçtan önce oynanmış maçlarıyla (ertelenen maç sızmasın);
+// kadro pencereKadro (lisans kadroda'dan)
+function karne(lig, oy, takimlar, kadroda = null) {
   return onbellek(`karne|${lig}|${oy.length}|${oy.at(-1)?.id}`, () => {
     const sonuc = [];
     for (const w of [...new Set(oy.map(g => g.hafta))].sort((a, b) => a - b)) {
       if (w < AYAR.ilkHafta) continue;
-      const M = modelKur(oy.filter(g => g.hafta < w), takimlar);
-      if (!M) continue;
+      const modeller = new Map(); // aynı haftada önceki maç kümesi büyüklüğüyle belirli (hafta < w ve maçtan önce)
       for (const g of oy.filter(x => x.hafta === w)) {
-        const kd = ['ev', 'dep'].map(y => { const ids = pencereKadro(oy, g, g[y]); return kadroKalemi(M, g[y], ids, ids); });
+        const once = oy.filter(x => x.hafta < w && x.zaman < g.zaman);
+        if (!modeller.has(once.length)) modeller.set(once.length, modelKur(once, takimlar));
+        const M = modeller.get(once.length);
+        if (!M) continue;
+        const kd = ['ev', 'dep'].map(y => { const ids = pencereKadro(oy, g, g[y], kadroda); return kadroKalemi(M, g[y], ids, ids); });
         sonuc.push({ g, t: tahminEt(M, g.ev, g.dep, lig, { ev: kd[0], dep: kd[1] }) });
       }
     }
@@ -624,10 +642,10 @@ export function gorunum(lig, macId, ctx0) {
   if (gelen < bitenler.length) {
     return `<h1>Maç tahmini</h1>${ligSecimi(lig, ctx.ligler)}<div class="kart"><p class="bos">Maç verileri yükleniyor… ${gelen}/${bitenler.length}</p></div>`;
   }
-  const takimIds = T.takimlar.map(t => t.id);
-  const oy = onbellek(`oy|${lig}|${bitenler.length}|${Object.keys(ctx.ileri).length}|${Object.keys(ctx.bolge ?? {}).length}|${Object.keys(ctx.mevki ?? {}).length}|${Object.keys(ctx.seyirci ?? {}).length}`,
+  const takimIds = T.takimlar.map(t => t.id), alinan = bitenler.filter(id => d.kutular[id]).length; // yeniden denenip gelen maç modele girsin
+  const oy = onbellek(`oy|${lig}|${bitenler.length}|${alinan}|${Object.keys(ctx.ileri).length}|${Object.keys(ctx.bolge ?? {}).length}|${Object.keys(ctx.mevki ?? {}).length}|${Object.keys(ctx.seyirci ?? {}).length}`,
     () => oyunlariKur(T.maclar, d.kutular, ctx.ileri, ctx.bolge, ctx.mevki, ctx.seyirci));
-  const K = karne(lig, oy, takimIds);
+  const K = karne(lig, oy, takimIds, ctx.kadroda);
   if (macId) {
     const m = T.maclar.find(x => Number(x.id) === macId);
     if (!m) return `<a class="geri" href="#/tahmin/${lig}">‹ Maç tahminleri</a><p class="bos">Maç bulunamadı.</p>`;
@@ -673,10 +691,22 @@ function listeSayfasi(lig, M, K, oy, ctx) {
     return `<tr class="tikla" onclick="location.hash='#/tahmin/${lig}/${g.id}'"><td>${ad(g.ev)} – ${ad(g.dep)}</td>
       <td class="sayi">${yuzde(Math.max(t.ihtimal, 1 - t.ihtimal))}</td><td class="sayi">${g.E.p}–${g.D.p}</td><td class="sayi">${tuttu ? '<span class="yesil-yazi">✓</span>' : '<span class="kirmizi-yazi">✗</span>'}</td></tr>`;
   };
+  // Verilen yüzdeye göre isabet: %80 deyip %80 tutuyor mu (yüzdeler gerçekçi mi)
+  const bant = [[0.5, 0.55, '%50–54'], [0.55, 0.65, '%55–64'], [0.65, 0.8, '%65–79'], [0.8, 1.01, '%80+']].map(([a, b, ad]) => {
+    const s = K.sonuc.filter(({ t }) => Math.max(t.ihtimal, 1 - t.ihtimal) >= a && Math.max(t.ihtimal, 1 - t.ihtimal) < b);
+    return s.length ? `<tr><td>${ad}</td><td class="sayi">${s.length}</td><td class="sayi">${yuzde(s.filter(({ g, t }) => (t.fark > 0) === (g.mar > 0)).length / s.length)}</td></tr>` : '';
+  }).join('');
+  // Maç öncesi kayıt (veri/tahmin_kayit.mjs; maçtan ~3 saat önce yazılır, değişmez): modelin gerçek isabeti
+  const kayitli = Object.values(ctx.kayit ?? {}).map(a => [a, T.maclar.find(m => String(m.id) === String(a.id))])
+    .filter(([a, m]) => m?.durum === 'bitti' && m.ev === a.ev && m.dep === a.dep && Number(m.evSkor) !== Number(m.depSkor));
+  const kTuttu = kayitli.filter(([a, m]) => (a.fav === m.ev) === (Number(m.evSkor) > Number(m.depSkor))).length;
   const karneKart = K.n ? `<div class="kart"><h3>Model karnesi</h3>
-    <div class="tm-ozet"><span>Bu sezon <b>${yuzde(K.dogru / K.n)}</b> isabet (${K.dogru}/${K.n})</span><span>Hep ev sahibi: ${yuzde(K.ev / K.n)}</span></div>
+    <div class="tm-ozet"><span>Bu sezon <b>${yuzde(K.dogru / K.n)}</b> isabet (${K.dogru}/${K.n})</span><span>Hep ev sahibi: ${yuzde(K.ev / K.n)}</span>${kayitli.length
+      ? `<span title="Maçtan önce kaydedilip değişmeyen tahminler">Maç öncesi kayıt: <b>${kTuttu}/${kayitli.length}</b></span>` : ''}</div>
     <div class="tablo-kap"><table class="tm sar"><thead><tr><th>${sonHafta}. hafta</th><th class="sayi">Favori</th><th class="sayi">Skor</th><th></th></tr></thead>
-    <tbody>${K.sonuc.filter(x => x.g.hafta === sonHafta).map(karneSatir).join('')}</tbody></table></div></div>` : '';
+    <tbody>${K.sonuc.filter(x => x.g.hafta === sonHafta).map(karneSatir).join('')}</tbody></table></div>
+    <details class="tm-bant"><summary class="kucuk soluk">Verilen yüzdeye göre isabet</summary><div class="tablo-kap"><table class="tm"><thead><tr><th>Favori yüzdesi</th><th class="sayi">Maç</th><th class="sayi">Tuttu</th></tr></thead>
+    <tbody>${bant}</tbody></table></div></details></div>` : '';
   // Güç sıralaması
   // Güç: tarafsız sahada ortalama takıma karşı beklenen fark (güç + verim + 4. çeyrek + beklenen kadro)
   const gucDeger = t => { const oto = varsayilanKadro(M, t, ctx), k = kadroKalemi(M, t, oto, oto);

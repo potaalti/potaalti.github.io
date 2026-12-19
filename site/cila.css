@@ -752,6 +752,7 @@ tr.rakip td { background: color-mix(in srgb, var(--turuncu) 13%, transparent) !i
 .tm-ihtimal .dep { background: var(--turuncu); justify-content: flex-end; }
 .tm-ozet { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; font-size: .88rem; color: var(--soluk); }
 .tm-ozet b { color: var(--yazi); }
+.tm-bant { margin-top: 8px; } .tm-bant summary { cursor: pointer; text-align: center; }
 .tm-parca { display: grid; grid-template-columns: 1fr minmax(110px, 160px) 1fr; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--cizgi); font-size: .85rem; }
 .tm-parca .ad { text-align: center; color: var(--soluk); line-height: 1.2; }
 .tm-parca .iz { display: flex; align-items: center; gap: 6px; height: 14px; }

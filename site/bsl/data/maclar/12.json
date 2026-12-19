@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": "2",
+   "evSkor": "4",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "13",
@@ -30,7 +30,7 @@
    "fiba": "2967545",
    "canliDurum": {
     "periyot": 1,
-    "saat": "06:20",
+    "saat": "05:54",
     "uzatma": false
    }
   },

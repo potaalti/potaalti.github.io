@@ -787,6 +787,12 @@ table.tm th, table.tm td { padding: 6px 7px; font-size: .84rem; white-space: now
 .ipucu { color: var(--soluk); font-size: .76rem; margin: 6px 0 0; }
 .tm-bag { display: block; font-weight: 700; color: var(--yazi); } .tm-bag small { font-weight: 500; margin-left: 6px; }
 table.tm.sar td:first-child, table.tm.sar th:first-child { white-space: normal; }
+/* Sezon sonu tahmini: telefonda bölge sütunları sığsın (takım adı kırılabilir) */
+table.tm.sezon td:nth-child(2) { white-space: normal; }
+@media (max-width: 759px) {
+  table.tm.sezon th, table.tm.sezon td { padding: 5px 4px; }
+  table.tm.sezon th { font-size: .66rem; letter-spacing: 0; }
+}
 .tm-alt { display: block; font-size: .72rem; font-weight: 600; color: var(--soluk); }
 .tm-alt-baslik { font-size: .78rem; font-weight: 700; color: var(--soluk); margin: 12px 0 2px; }
 .tm-favori { text-align: center; margin: 2px 0 8px; font-size: 1.02rem; }

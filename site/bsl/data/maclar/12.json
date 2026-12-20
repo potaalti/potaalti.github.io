@@ -60,13 +60,13 @@
   {
    "id": 346365,
    "tarih": "2026-12-20T13:00:00",
-   "durum": "oynanmadi",
+   "durum": "bitti",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": null,
+   "evSkor": "100",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": null,
+   "depSkor": "79",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967667"

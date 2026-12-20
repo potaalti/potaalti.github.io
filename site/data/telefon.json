@@ -1,9 +1,10 @@
 {
- "zaman": "2026-12-20T21:01:38",
+ "zaman": "2026-12-20T21:19:59",
  "tblDongu": true,
- "tblKayitYasi": 48,
- "tblSonCommit": "2026-12-20 21:00:47 +0300 Veriler güncellendi (telefon)",
+ "tblKayitYasi": 1,
+ "tblSonCommit": "2026-12-20 21:19:58 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
+  "  Hafta 12: 8/8 maç bitti, 188 oyuncu",
   "  Hafta 13: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 14: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 15: 8/8 maç bitti, 191 oyuncu",
@@ -12,7 +13,7 @@
   "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
-  "=== 2026-12-20 21:00 ===",
+  "=== 2026-12-20 21:19 ===",
   "Güncel TBL haftası: 16",
   "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
@@ -27,7 +28,6 @@
   "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
   "  FIBA canlı veri alınamadı (2967670): <urlopen error [Errno 104] Connection reset by peer>",
   "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
-  "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi."
+  "Oyuncu rehberi: 280 oyuncu. Tamamlandı."
  ]
 }

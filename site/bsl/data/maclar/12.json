@@ -88,21 +88,16 @@
   {
    "id": 346362,
    "tarih": "2026-12-20T18:00:00",
-   "durum": "canli",
+   "durum": "oynanmadi",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "54",
+   "evSkor": null,
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "62",
+   "depSkor": null,
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
-   "fiba": "2967669",
-   "canliDurum": {
-    "periyot": 3,
-    "saat": "01:38",
-    "uzatma": false
-   }
+   "fiba": "2967669"
   },
   {
    "id": 346368,

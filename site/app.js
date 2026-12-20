@@ -2873,7 +2873,7 @@ function gorunumDurum() {
   satirlar.push(isSatiri('Avrupa verileri', 'Avrupa: 18:00–02:00 arası 3 dakikada bir, diğer saatlerde saatte bir', 75, 150));
   satirlar.push(isSatiri('Robot yönetici', 'TBL Fantezi talep süreleri ve kuralar (15 dakikada bir)', 40, 90));
   satirlar.push(isSatiri('Fantezi yedeği', 'TBL Fantezi verilerinin şifreli yedeği (saat başı)', 90, 180));
-  satirlar.push(isSatiri('Maç öncesi tahmin kaydı', 'Günün maçlarının tahminini kaydeder (her gün 10:10)', 1560, 3000));
+  satirlar.push(isSatiri('Maç öncesi tahmin kaydı', 'Günün maçlarının tahminini kaydeder (her gece 02:10)', 1560, 3000));
   // Avrupa: kim gönderiyor (GitHub, telefon, bilgisayar). Veri değişmediyse gönderi olmaz: eski olması tek başına sorun değil
   const kayitlar = Array.isArray(d.avKayit) ? d.avKayit : [];
   for (const [ad, adi] of [['github-actions', 'GitHub'], ['pota-alti-telefon', 'telefon'], ['pota-alti-pc', 'bilgisayar']]) {

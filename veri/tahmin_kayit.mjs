@@ -2,8 +2,8 @@
 // geriye dönük bir deneme: model bu maçlarla ayarlandı, kadro da tahminle kuruluyor. Modelin gerçek isabetini ancak maçtan
 // önce verilip sonradan değişmeyen tahmin gösterir. Başlamasına SAAT saatten az kalan her maçın tahmini (sitedeki modelle,
 // yönetici ✗ işareti olmadan; sayfanın listesindeki yüzdeyle aynı) bir kez site/data/<lig>/tahmin-kayit.json'a yazılır, bir
-// daha değişmez. Sayfada karnenin "Maç öncesi kayıt" satırı bundan. GitHub'da .github/workflows/tahmin-kayit.yml her gün
-// 10:10'da bir kez --saat 14 ile çalıştırır (o günün maçları; kullanıcı: "günde 1 defa yeter").
+// daha değişmez. Sayfada karnenin "Maç öncesi kayıt" satırı bundan. GitHub'da .github/workflows/tahmin-kayit.yml her gece
+// 02:10'da bir kez --saat 24 ile çalıştırır (o günün maçları; kullanıcı: "günde 1 defa yeter", "Gece 02:10'a al").
 //
 //   node veri/tahmin_kayit.mjs [--tbl <tbl_fantezi_lig site/data klasörü>] [--saat 3] [--kuru] [--say]
 //   --tbl  biten maçların kutu skorları ve TBL oyuncu rehberi (varsayılan: ../tbl-fantezi/site/data)
@@ -36,17 +36,16 @@ for (const lig of ['bsl', 'tbl']) {
   if (SAY) { say += yeni.length; continue; }
   if (!yeni.length) { console.log(`${lig.toUpperCase()}: kaydedilecek maç yok`); continue; }
 
-  // Sayfadaki (app.js gorunumTahmin) veriyle aynı. Kutu skoru olmayan biten maç sayfada da modele girmez. Ama maç yeni bittiyse
-  // (başlangıçtan 6 saat geçmediyse) veri yolda olabilir: maça 50 dakikadan çok varsa bu sefer kaydetme, sonraki çalışmaya
-  // bırak. Çok maç eksikse veri alınamamıştır (sayfa öyle göstermez): kaydetme.
+  // Sayfadaki (app.js gorunumTahmin) veriyle aynı. Kutu skoru olmayan biten maç sayfada da modele girmez. Günde bir çalışma
+  // olduğu için beklenmez (yeni biten maçın verisi yoksa onsuz kaydedilir, sayfa da öyle gösterir). Çok maç eksikse veri
+  // alınamamıştır (sayfa öyle göstermez): kaydetme.
   const biten = T.maclar.filter(m => m.durum === 'bitti'), kutular = {}, yok = [];
   for (const m of biten) {
     const k = oku(`${TBL}mac/${m.id}.json`, null);
     if (k) kutular[m.id] = k; else yok.push(m);
   }
-  const yeniBiten = yok.filter(m => simdi - trZaman(m.tarih) <= 6 * 3600e3), acil = yeni.some(m => trZaman(m.tarih) - simdi < 50 * 60e3);
-  if (yok.length > Math.max(3, 0.05 * biten.length) || (yeniBiten.length && !acil)) {
-    console.error(`${lig}: ${yok.length} biten maçın kutu skoru yok (${yok.slice(0, 8).map(m => m.id).join(', ')}${yok.length > 8 ? '…' : ''}); kayıt sonraki çalışmaya`);
+  if (yok.length > Math.max(3, 0.05 * biten.length)) {
+    console.error(`${lig}: ${yok.length} biten maçın kutu skoru yok (${yok.slice(0, 8).map(m => m.id).join(', ')}${yok.length > 8 ? '…' : ''}); kaydedilmedi`);
     eksik = true; continue;
   }
   if (yok.length) console.log(`${lig}: ${yok.length} biten maçın kutu skoru yok, modele girmiyor (sayfada da girmez): ${yok.map(m => m.id).join(', ')}`);

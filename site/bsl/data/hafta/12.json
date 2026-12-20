@@ -108,7 +108,7 @@
    "evSkor": "88",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "94",
+   "depSkor": "95",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2967670",
@@ -5038,10 +5038,10 @@
    "ad": "Jaylen Nowell",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 8,
+   "vp": 10,
    "saniye": 1130,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 14,
    "rib": 3,
    "ast": 2,
    "tc": 2,
@@ -5056,8 +5056,8 @@
     14
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "163489": {

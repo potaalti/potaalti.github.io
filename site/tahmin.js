@@ -675,14 +675,23 @@ function listeSayfasi(lig, M, K, oy, ctx) {
   if (!M) return `<h1>Maç tahmini</h1>${ligSecimi(lig, ctx.ligler)}<div class="kart"><p class="bos">Henüz yeterli maç yok.</p></div>`;
   const kalan = T.maclar.filter(m => m.durum !== 'bitti');
   const haftalar = [...new Set(kalan.map(m => m.hafta))].sort((a, b) => a - b).slice(0, 2);
-  const satir = m => {
-    const kd = kadroHazirla(M, oy, m, ctx), t = tahminEt(M, m.ev, m.dep, lig, kd), fav = favori(t, m), p = Math.max(t.ihtimal, 1 - t.ihtimal);
-    const ad = id => (id === fav ? `<span class="${favRenk(t, m)}">${esc(ctx.kisa(id))}</span>` : esc(ctx.kisa(id)));
-    return `<a class="f-satir" href="#/tahmin/${lig}/${m.id}"><div class="ad"><strong>${ad(m.ev)} – ${ad(m.dep)}</strong>
-      <small>${esc(gunSaat(m.tarih))}${m.durum === 'canli' ? ' · <span class="canli-yazi">canlı</span>' : ''}${gerekce(t) ? ` · ${gerekce(t)}` : ''}</small></div>
-      <div class="f-sayi tm-liste-sag">${miniCubuk(t.ihtimal)}<span class="tm-fav"><b class="${favRenk(t, m)}">${yuzde(p)}</b><small>${p < 0.55 ? 'başa baş' : `${t.skor[0]}–${t.skor[1]}`}</small></span></div></a>`;
+  // Haftanın canlı ve biten maçları da listede: tahmin o maçtan önceki maçlarla (maç sayfasıyla aynı), yanında skor / sonuç
+  const macModeli = m => {
+    if (m.durum === 'oynanmadi') return M;
+    const z = Date.parse(m.tarih), e = oy.filter(g => g.zaman < z && g.id !== m.id);
+    return onbellek(`m|${lig}|${e.length}|${e.at(-1)?.id}`, () => modelKur(e, M.takimlar)) ?? M;
   };
-  const yaklasan = haftalar.map(h => `<div class="kart"><h3>${h}. hafta</h3>${kalan.filter(m => m.hafta === h).sort((a, b) => a.tarih.localeCompare(b.tarih)).map(satir).join('')}</div>`).join('')
+  const satir = m => {
+    const Mm = macModeli(m), kd = kadroHazirla(Mm, oy, m, ctx), t = tahminEt(Mm, m.ev, m.dep, lig, kd), fav = favori(t, m), p = Math.max(t.ihtimal, 1 - t.ihtimal);
+    const ad = id => (id === fav ? `<span class="${favRenk(t, m)}">${esc(ctx.kisa(id))}</span>` : esc(ctx.kisa(id)));
+    const e = Number(m.evSkor) || 0, d = Number(m.depSkor) || 0, bitti = m.durum === 'bitti', canli = m.durum === 'canli';
+    const sag = bitti ? `${e}–${d} ${(t.fark > 0) === (e > d) ? '<span class="yesil-yazi">✓</span>' : '<span class="kirmizi-yazi">✗</span>'}`
+      : canli ? `<span class="canli-yazi">${e}–${d}</span>` : p < 0.55 ? 'başa baş' : `${t.skor[0]}–${t.skor[1]}`;
+    return `<a class="f-satir" href="#/tahmin/${lig}/${m.id}"><div class="ad"><strong>${ad(m.ev)} – ${ad(m.dep)}</strong>
+      <small>${esc(gunSaat(m.tarih))}${canli ? ' · <span class="canli-yazi">canlı</span>' : bitti ? ' · bitti' : ''}${gerekce(t) ? ` · ${gerekce(t)}` : ''}</small></div>
+      <div class="f-sayi tm-liste-sag">${miniCubuk(t.ihtimal)}<span class="tm-fav"><b class="${favRenk(t, m)}">${yuzde(p)}</b><small>${sag}</small></span></div></a>`;
+  };
+  const yaklasan = haftalar.map(h => `<div class="kart"><h3>${h}. hafta</h3>${T.maclar.filter(m => m.hafta === h).sort((a, b) => a.tarih.localeCompare(b.tarih)).map(satir).join('')}</div>`).join('')
     || '<div class="kart"><p class="bos">Oynanacak maç yok.</p></div>';
   // Model karnesi: son biten haftanın tahminleri
   const sonHafta = K.sonuc.at(-1)?.g.hafta;
@@ -740,6 +749,9 @@ function macSayfasi(lig, m, M, K, oy, ctx) {
     const e = Number(m.evSkor), d = Number(m.depSkor), tuttu = (t.fark > 0) === (e > d);
     return `<span>Sonuç <b>${e}–${d}</b> ${tuttu ? '<span class="yesil-yazi">✓ tuttu</span>' : '<span class="kirmizi-yazi">✗ tutmadı</span>'}</span>`;
   })() : '';
+  // Maç öncesi kayıt (veri/tahmin_kayit.mjs): maçtan önce yazılır, sonra değişmez
+  const ky = ctx.kayit?.[String(m.id)], kayitYazi = ky && ky.ev === ev && ky.dep === dep
+    ? `<span title="Maçtan önce kaydedildi, sonra değişmez">Maç öncesi kayıt <b>${esc(ctx.kisa(ky.fav))} ${yuzde(Math.max(ky.p, 1 - ky.p))}</b></span>` : '';
   // Dinlenme (BSL'de Avrupa maçları dahil)
   const z = Date.parse(m.tarih);
   const avrupa = id => ctx.avrupa.flatMap(k => (k.maclar ?? []).filter(x => x.tarih && Date.parse(x.tarih) < z && ['ev', 'dep'].some(y => {
@@ -776,7 +788,7 @@ function macSayfasi(lig, m, M, K, oy, ctx) {
     <div class="kart"><div class="tm-ust"><a href="#/takim/${lig}/${ev}">${esc(ctx.ad(ev))}</a><a href="#/takim/${lig}/${dep}" style="text-align:right">${esc(ctx.ad(dep))}</a></div>
       <div class="tm-ihtimal"><span class="ev" style="width:${Math.round(t.ihtimal * 100)}%">${yuzde(t.ihtimal)}</span><span class="dep" style="width:${100 - Math.round(t.ihtimal * 100)}%">${yuzde(1 - t.ihtimal)}</span></div>
       <p class="tm-favori">${favYazi}</p>
-      <div class="tm-ozet"><span>Tahmini skor <b>${t.skor[0]}–${t.skor[1]}</b></span><span>Tempo <b>~${Math.round(t.tempo)}</b> hücum</span>${sonuc}</div>
+      <div class="tm-ozet"><span>Tahmini skor <b>${t.skor[0]}–${t.skor[1]}</b></span><span>Tempo <b>~${Math.round(t.tempo)}</b> hücum</span>${sonuc}${kayitYazi}</div>
       <div class="tm-ozet" style="margin-top:4px"><span>Tarafsız sahada <b>${tsAd} ${yuzde(Math.max(ts, 1 - ts))}</b></span>
         <span>10+ farkla: ${adE} <b>${yuzde(t.yollar[0])}</b> · ${adD} <b>${yuzde(t.yollar[3])}</b></span></div>
       <div class="tm-ozet" style="margin-top:4px"><span>Dinlenme: ${adE} <b>${dinlenme(ev)}</b> · ${adD} <b>${dinlenme(dep)}</b></span></div>

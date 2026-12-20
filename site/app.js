@@ -370,15 +370,15 @@ function gorunumMac(lig, id) {
       <a class="${kazananSinifi(m, 'dep')}" href="#/takim/${lig}/${takimAnahtari(m.dep)}">${esc(baslik(m.dep))}</a></div>
       <p class="soluk kucuk" style="margin:10px 0 0;text-align:center"><span class="lig-etiket">${LIGLER[lig].kisa}</span> ${hafta}. hafta · ${bilgi}</p></div>`;
   const yayin = macYayini(lig, m);
-  if (!kutu && m.durum === 'oynanmadi') return `${ust}${yayin}${yoneticiMi() ? `<a class="kart tm-bag" href="#/tahmin/${lig}/${m.id}">🔮 Maç tahmini <small class="soluk">kazanma ihtimali, tempo, eşleşmeler</small></a>` : ''}${macOnu(lig, m)}`;
-  if (!kutu) return `${ust}${yayin}<p class="bos">${kutu === null ? 'Kutu skor henüz gelmedi.' : 'Yükleniyor…'}</p>`;
+  if (!kutu && m.durum === 'oynanmadi') return `${ust}${yayin}${tahminBagi(lig, m)}${macOnu(lig, m)}`;
+  if (!kutu) return `${ust}${yayin}${tahminBagi(lig, m)}<p class="bos">${kutu === null ? 'Kutu skor henüz gelmedi.' : 'Yükleniyor…'}</p>`;
   // Maç bitince (TBF kesinleştirmeden önceki "Maç sonu · kesinleşiyor" dahil) sahada işareti kalkar
   const canli = m.durum === 'canli' && !canliYazisi(m).startsWith('Maç sonu');
   // Takım satırı canlıda kutu skorun içinden, biten maçta TBF'nin takım istatistiğinden; grafik canlıda kutudan, biten maçta
   // ayrı dosyadan (FARK_ILK_HAFTA'dan itibaren). Gövde Fantezi Lig arayüzüyle ortak (mac-ek.js).
   if (!kutu.fark && ME.farkVarMi(lig, kutu.hafta ?? hafta)) yukle(S.farklar, id, `data/${lig}/fark/${id}.json`);
   const benim = takimim(lig);
-  return `${ust}${ME.macGovdesi(kutu, {
+  return `${ust}${tahminBagi(lig, m)}${ME.macGovdesi(kutu, {
     yayin: macYayinVerisi(lig, m),
     canli, canliSkor: m.durum === 'canli' ? { ev: m.evSkor, dep: m.depSkor, periyot: m.canliDurum?.periyot } : null,
     sirala: S.ui.kutuSirala, donem: S.ui.kutuDonem, takimIst: takimIstatistigi(lig, kutu.id), tempoOrt: ME.ligTempoOrtalamasi(ligVerisi(lig, 'takimlar')?.takimlar), takimlar: ligVerisi(lig, 'takimlar')?.takimlar,
@@ -387,6 +387,18 @@ function gorunumMac(lig, id) {
     oyuncuAdi: o => (String(o.id).startsWith('fiba-') ? esc(o.ad) : `<a href="#/oyuncu/${lig}/${o.id}" class="oyuncu-link">${esc(o.ad)}</a>`),
     benimMi: pid => !!benim?.oyuncular.has(pid),
   })}`;
+}
+
+// Yönetici: maç sayfasından tahmine bağlantı. Canlı ve biten maçta da (maç öncesi kayıt varsa favori ve yüzdesiyle)
+function tahminBagi(lig, m) {
+  if (!yoneticiMi()) return '';
+  if (m.durum === 'oynanmadi') return `<a class="kart tm-bag" href="#/tahmin/${lig}/${m.id}">🔮 Maç tahmini <small class="soluk">kazanma ihtimali, tempo, eşleşmeler</small></a>`;
+  yukle(S.tahminKayit, lig, `data/${lig}/tahmin-kayit.json`, { bosDeger: {} });
+  ligVerisi(lig, 'tablo'); // takım adları (takimKisa)
+  const k = S.tahminKayit[lig]?.[String(m.id)], e = Number(m.evSkor), d = Number(m.depSkor);
+  const ozet = k ? `${esc(takimKisa(lig, k.fav))} %${Math.round(100 * Math.max(k.p, 1 - k.p))}${m.durum === 'bitti' && e !== d
+    ? ((k.fav === k.ev) === (e > d) ? ' <span class="yesil-yazi">✓</span>' : ' <span class="kirmizi-yazi">✗</span>') : ''}` : 'kazanma ihtimali, tempo, eşleşmeler';
+  return `<a class="kart tm-bag" href="#/tahmin/${lig}/${m.id}">🔮 Maç öncesi tahmin <small class="soluk">${ozet}</small></a>`;
 }
 
 // ---------- Lig: puan tablosu, liderler, takımlar, oyuncular ----------

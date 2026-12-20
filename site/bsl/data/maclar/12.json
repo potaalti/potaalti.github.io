@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "46",
+   "evSkor": "48",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
    "depSkor": "53",
@@ -114,7 +114,7 @@
    "fiba": "2967670",
    "canliDurum": {
     "periyot": 3,
-    "saat": "06:26",
+    "saat": "05:57",
     "uzatma": false
    }
   }

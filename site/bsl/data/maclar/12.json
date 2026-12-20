@@ -91,16 +91,16 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "51",
+   "evSkor": "54",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "58",
+   "depSkor": "60",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
    "fiba": "2967669",
    "canliDurum": {
     "periyot": 3,
-    "saat": "03:05",
+    "saat": "02:20",
     "uzatma": false
    }
   },

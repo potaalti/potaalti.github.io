@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "92",
+   "evSkor": "94",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": "71",
+   "depSkor": "72",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967667",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:58",
+    "saat": "02:11",
     "uzatma": false
    }
   },
@@ -2621,7 +2621,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 4,
-   "saniye": 1231,
+   "saniye": 1278,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -2672,10 +2672,10 @@
    "ad": "Tre'shawn Thurman",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 16,
-   "saniye": 1364,
+   "vp": 18,
+   "saniye": 1411,
    "mac": 1,
-   "sayi": 15,
+   "sayi": 17,
    "rib": 4,
    "ast": 0,
    "tc": 1,
@@ -2686,8 +2686,8 @@
     4
    ],
    "sah": [
-    6,
-    10
+    7,
+    11
    ],
    "sa": [
     2,
@@ -2699,7 +2699,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 6,
-   "saniye": 678,
+   "saniye": 725,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -2776,12 +2776,12 @@
    "ad": "Sadık Kabaca",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 16,
-   "saniye": 921,
+   "vp": 17,
+   "saniye": 968,
    "mac": 1,
    "sayi": 12,
    "rib": 3,
-   "ast": 3,
+   "ast": 4,
    "tc": 0,
    "blk": 1,
    "tk": 2,
@@ -2829,7 +2829,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 15,
-   "saniye": 1110,
+   "saniye": 1157,
    "mac": 1,
    "sayi": 15,
    "rib": 0,
@@ -2959,7 +2959,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 13,
-   "saniye": 1874,
+   "saniye": 1921,
    "mac": 1,
    "sayi": 13,
    "rib": 10,
@@ -2984,8 +2984,8 @@
    "ad": "Rasheed Sulaimon",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 16,
-   "saniye": 1733,
+   "vp": 15,
+   "saniye": 1780,
    "mac": 1,
    "sayi": 17,
    "rib": 2,
@@ -2999,7 +2999,7 @@
    ],
    "sah": [
     6,
-    13
+    14
    ],
    "sa": [
     2,
@@ -3063,7 +3063,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 1,
-   "saniye": 618,
+   "saniye": 665,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3140,11 +3140,11 @@
    "ad": "Nate Watson",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 6,
-   "saniye": 733,
+   "vp": 7,
+   "saniye": 780,
    "mac": 1,
-   "sayi": 4,
-   "rib": 1,
+   "sayi": 5,
+   "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 1,
@@ -3158,8 +3158,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "367110": {
@@ -3219,7 +3219,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 6,
-   "saniye": 700,
+   "saniye": 747,
    "mac": 1,
    "sayi": 6,
    "rib": 1,

@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "10",
+   "evSkor": "11",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "8",
@@ -100,7 +100,7 @@
    "fiba": "2967669",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:51",
+    "saat": "05:35",
     "uzatma": false
    }
   },
@@ -3869,7 +3869,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 2,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -3895,7 +3895,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": -1,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3920,10 +3920,10 @@
    "ad": "Cameron Payne",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": -2,
-   "saniye": 251,
+   "vp": -1,
+   "saniye": 264,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -3935,11 +3935,11 @@
    ],
    "sah": [
     0,
-    2
+    1
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "157002": {
@@ -3947,7 +3947,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 9,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -3973,7 +3973,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 6,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -4181,7 +4181,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 3,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -4207,7 +4207,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": -1,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4232,8 +4232,8 @@
    "ad": "Tyler Cavanaugh",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 251,
+   "vp": -1,
+   "saniye": 264,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -4243,11 +4243,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    2
+    3
    ],
    "sa": [
     0,
@@ -4259,7 +4259,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 3,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4285,7 +4285,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 3,
-   "saniye": 251,
+   "saniye": 264,
    "mac": 1,
    "sayi": 2,
    "rib": 0,

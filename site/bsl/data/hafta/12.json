@@ -108,7 +108,7 @@
    "evSkor": "66",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "68",
+   "depSkor": "69",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2967670",
@@ -5064,10 +5064,10 @@
    "ad": "Furkan Korkmaz",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 16,
+   "vp": 17,
    "saniye": 1170,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 12,
    "rib": 3,
    "ast": 5,
    "tc": 1,
@@ -5082,8 +5082,8 @@
     7
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "790867": {

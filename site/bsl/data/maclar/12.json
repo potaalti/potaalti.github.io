@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "8",
+   "evSkor": "9",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "15",
+   "depSkor": "17",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2967670",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:33",
+    "saat": "05:20",
     "uzatma": false
    }
   }

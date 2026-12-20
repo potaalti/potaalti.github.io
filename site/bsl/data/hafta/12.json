@@ -114,7 +114,7 @@
    "fiba": "2967670",
    "canliDurum": {
     "periyot": 1,
-    "saat": "04:05",
+    "saat": "03:33",
     "uzatma": false
    }
   }
@@ -4493,7 +4493,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 363,
+   "saniye": 387,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -4545,7 +4545,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 1,
-   "saniye": 363,
+   "saniye": 387,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4570,14 +4570,14 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": -1,
-   "saniye": 363,
+   "vp": 0,
+   "saniye": 387,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
    "ast": 0,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
@@ -4675,7 +4675,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 0,
-   "saniye": 26,
+   "saniye": 50,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4701,7 +4701,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 0,
-   "saniye": 26,
+   "saniye": 50,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4805,10 +4805,10 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 6,
-   "saniye": 363,
+   "saniye": 387,
    "mac": 1,
    "sayi": 2,
-   "rib": 3,
+   "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -4819,7 +4819,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     2,
@@ -4831,7 +4831,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 5,
-   "saniye": 363,
+   "saniye": 387,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -4857,7 +4857,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 10,
-   "saniye": 363,
+   "saniye": 387,
    "mac": 1,
    "sayi": 10,
    "rib": 0,
@@ -4882,8 +4882,8 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 4,
-   "saniye": 363,
+   "vp": 3,
+   "saniye": 387,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4893,11 +4893,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     2,
@@ -4909,7 +4909,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 7,
-   "saniye": 363,
+   "saniye": 387,
    "mac": 1,
    "sayi": 4,
    "rib": 1,

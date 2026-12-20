@@ -88,7 +88,7 @@
   {
    "id": 346362,
    "tarih": "2026-12-20T18:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "ANADOLU EFES",
    "evId": 265990,
    "evSkor": "87",
@@ -97,12 +97,7 @@
    "depSkor": "83",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
-   "fiba": "2967669",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2967669"
   },
   {
    "id": 346368,

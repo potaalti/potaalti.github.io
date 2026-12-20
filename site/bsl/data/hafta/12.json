@@ -102,7 +102,7 @@
   {
    "id": 346368,
    "tarih": "2026-12-20T20:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
    "evSkor": "92",
@@ -111,12 +111,7 @@
    "depSkor": "98",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2967670",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2967670"
   }
  ],
  "oyuncular": {
@@ -4619,7 +4614,7 @@
    ]
   },
   "470574": {
-   "ad": "Keye Van Der Vuurst",
+   "ad": "Keye Van der Vuurst",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 3,
@@ -4645,7 +4640,7 @@
    ]
   },
   "359434": {
-   "ad": "Errick Mccollum",
+   "ad": "Errick McCollum",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 5,
@@ -4671,7 +4666,7 @@
    ]
   },
   "667498": {
-   "ad": "James Webb Iii",
+   "ad": "James Webb III",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 19,
@@ -4827,7 +4822,7 @@
    ]
   },
   "697020": {
-   "ad": "David Dejulius",
+   "ad": "David DeJulius",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 16,
@@ -4857,7 +4852,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 20,
-   "saniye": 1763,
+   "saniye": 1764,
    "mac": 1,
    "sayi": 21,
    "rib": 5,

@@ -102,7 +102,7 @@
   {
    "id": 346368,
    "tarih": "2026-12-20T20:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
    "evSkor": "92",
@@ -111,12 +111,7 @@
    "depSkor": "98",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2967670",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2967670"
   }
  ]
 }

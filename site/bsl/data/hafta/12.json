@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "86",
+   "evSkor": "87",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "83",
@@ -4154,10 +4154,10 @@
    "ad": "Matthew Strazel",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 7,
+   "vp": 8,
    "saniye": 1032,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 4,
    "ast": 3,
    "tc": 0,
@@ -4172,8 +4172,8 @@
     2
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "734506": {

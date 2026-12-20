@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "48",
+   "evSkor": "49",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
    "depSkor": "39",
@@ -2724,10 +2724,10 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 7,
+   "vp": 8,
    "saniye": 882,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 6,
    "rib": 2,
    "ast": 4,
    "tc": 0,
@@ -2742,8 +2742,8 @@
     3
    ],
    "sa": [
-    0,
-    1
+    1,
+    2
    ]
   },
   "452216": {

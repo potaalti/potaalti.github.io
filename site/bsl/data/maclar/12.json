@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "76",
+   "evSkor": "78",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": "54",
+   "depSkor": "57",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967667",
    "canliDurum": {
     "periyot": 3,
-    "saat": "01:30",
+    "saat": "00:35",
     "uzatma": false
    }
   },

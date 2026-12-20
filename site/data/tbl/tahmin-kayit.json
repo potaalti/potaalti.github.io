@@ -1,1 +1,36 @@
-{}
+{
+ "346033": {
+  "id": 346033,
+  "hafta": 16,
+  "tarih": "2026-12-20T18:00:00",
+  "ev": "darussafaka",
+  "dep": "goztepe-isonem",
+  "fav": "darussafaka",
+  "p": 0.5009,
+  "fark": 0.02,
+  "skor": [
+   81,
+   81
+  ],
+  "kayit": "2026-12-20T13:15:44.034Z",
+  "kod": "77bc2b4e",
+  "mac": 125
+ },
+ "346038": {
+  "id": 346038,
+  "hafta": 16,
+  "tarih": "2026-12-20T16:30:00",
+  "ev": "balikesir-buyuksehir-belediye-spor",
+  "dep": "ilab-basketbol",
+  "fav": "balikesir-buyuksehir-belediye-spor",
+  "p": 0.5706,
+  "fark": 1.26,
+  "skor": [
+   84,
+   82
+  ],
+  "kayit": "2026-12-20T13:15:44.034Z",
+  "kod": "77bc2b4e",
+  "mac": 125
+ }
+}

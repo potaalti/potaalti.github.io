@@ -1,1 +1,36 @@
-{}
+{
+ "346362": {
+  "id": 346362,
+  "hafta": 12,
+  "tarih": "2026-12-20T18:00:00",
+  "ev": "anadolu-efes",
+  "dep": "bahcesehir-koleji",
+  "fav": "bahcesehir-koleji",
+  "p": 0.2314,
+  "fark": -5.47,
+  "skor": [
+   82,
+   87
+  ],
+  "kayit": "2026-12-20T13:15:44.034Z",
+  "kod": "77bc2b4e",
+  "mac": 93
+ },
+ "346368": {
+  "id": 346368,
+  "hafta": 12,
+  "tarih": "2026-12-20T20:30:00",
+  "ev": "esenler-erokspor",
+  "dep": "besiktas-fuzul",
+  "fav": "besiktas-fuzul",
+  "p": 0.4355,
+  "fark": -1.2,
+  "skor": [
+   83,
+   84
+  ],
+  "kayit": "2026-12-20T13:15:44.034Z",
+  "kod": "77bc2b4e",
+  "mac": 93
+ }
+}

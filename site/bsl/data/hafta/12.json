@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "29",
+   "evSkor": "31",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "19",
@@ -3868,10 +3868,10 @@
    "ad": "Jordan Loyd",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 5,
+   "vp": 7,
    "saniye": 659,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 2,
    "ast": 0,
    "tc": 2,
@@ -3882,8 +3882,8 @@
     1
    ],
    "sah": [
-    2,
-    4
+    3,
+    5
    ],
    "sa": [
     0,

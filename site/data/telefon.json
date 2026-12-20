@@ -1,13 +1,20 @@
 {
- "zaman": "2026-12-20T11:01:14",
+ "zaman": "2026-12-20T12:11:09",
  "tblDongu": true,
- "tblKayitYasi": 2373,
- "tblSonCommit": "2026-12-19 23:01:03 +0300 Veriler güncellendi (pc)",
+ "tblKayitYasi": 586,
+ "tblSonCommit": "2026-12-20 12:01:20 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
-  "=== 20:25 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ===",
-  "=== 2026-12-19 20:25 ===",
-  "=== 20:25 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ===",
-  "=== 2026-12-19 20:25 ===",
+  "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
+  "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
+  "GitHub'a gönderildi.",
+  "=== 20:27 maç saati bitti, normal düzene dönüldü ===",
+  "=== 20:27 maç saati bitti, normal düzene dönüldü ===",
+  "=== 2026-12-19 20:39 ===",
+  "Bilgisayar çekiyor; telefon bu turu atladı.",
+  "=== 2026-12-19 23:10 ===",
+  "Bilgisayar çekiyor; telefon bu turu atladı.",
+  "=== 10:21 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ===",
+  "=== 2026-12-20 12:00 ===",
   "Güncel TBL haftası: 16",
   "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
@@ -21,13 +28,6 @@
   "  Hafta 16: 5/8 maç bitti, 120 oyuncu",
   "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi.",
-  "=== 20:27 maç saati bitti, normal düzene dönüldü ===",
-  "=== 20:27 maç saati bitti, normal düzene dönüldü ===",
-  "=== 2026-12-19 20:39 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 2026-12-19 23:10 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 10:21 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
+  "GitHub'a gönderildi."
  ]
 }

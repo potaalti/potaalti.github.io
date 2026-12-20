@@ -167,7 +167,7 @@
   "foto": "https://tbf.org.tr/res/83901d08-556e-470e-9bce-37f70a75d4ac_8web.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.7,
+  "ribOrt": 3.5,
   "astOrt": 2.9
  },
  {
@@ -413,7 +413,7 @@
   "foto": "https://tbf.org.tr/res/c4c9ba1b-02ee-4479-b73d-1adbbb1ad500_turktelekom_0003_30.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.5,
+  "ribOrt": 4.2,
   "astOrt": 0.8
  },
  {
@@ -546,8 +546,8 @@
   "foto": "https://tbf.org.tr/res/bbc7d201-8660-439c-b1e5-1336c2edbc74_turktelekom_0007_18.webp",
   "boy": 191,
   "mevkiTahmini": "arka",
-  "ribOrt": 4.4,
-  "astOrt": 5.5
+  "ribOrt": 4.2,
+  "astOrt": 5.4
  },
  {
   "id": "120437",
@@ -793,7 +793,7 @@
   "foto": "https://tbf.org.tr/res/caefe816-95e5-41d0-80f8-1e23d8d8fe30_fb31shavon.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.1,
+  "ribOrt": 5.0,
   "astOrt": 0.9
  },
  {
@@ -1078,8 +1078,8 @@
   "foto": "https://tbf.org.tr/res/3639b8e1-8ef7-455a-bc0e-489b6aac10c3_11web.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.6,
-  "astOrt": 3.1
+  "ribOrt": 2.8,
+  "astOrt": 3.2
  },
  {
   "id": "510723",
@@ -1210,8 +1210,8 @@
   "foto": "https://tbf.org.tr/res/a970069b-41a8-48ec-8e96-a364b411b6c0_2web.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.0,
-  "astOrt": 3.8
+  "ribOrt": 2.1,
+  "astOrt": 4.1
  },
  {
   "id": "790524",
@@ -1723,8 +1723,8 @@
   "foto": "https://tbf.org.tr/res/2db2a74d-b4bc-4a1a-b4a1-6c732380edde_6794.png",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.2,
-  "astOrt": 1.8
+  "ribOrt": 4.0,
+  "astOrt": 1.5
  },
  {
   "id": "512379",
@@ -1969,7 +1969,7 @@
   "foto": "https://tbf.org.tr/res/bae36510-59d1-4ecf-bccd-f1adc07a8405_1web.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.2,
+  "ribOrt": 3.8,
   "astOrt": 1.0
  },
  {
@@ -2007,8 +2007,8 @@
   "foto": "https://tbf.org.tr/res/52ee205d-f08b-4732-82ab-8b31c72a5a66_21web.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.9,
-  "astOrt": 1.0
+  "ribOrt": 2.8,
+  "astOrt": 1.2
  },
  {
   "id": "254789",
@@ -2387,8 +2387,8 @@
   "foto": "https://tbf.org.tr/res/58729bed-75c2-44a5-8db1-fb0d3653dca1_turktelekom_0005_22.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.6,
-  "astOrt": 1.8
+  "ribOrt": 4.1,
+  "astOrt": 2.0
  },
  {
   "id": "776656",
@@ -2482,7 +2482,7 @@
   "foto": "https://tbf.org.tr/res/a092e28b-eb56-4c24-98ee-1c4ddf332668_17web.webp",
   "boy": 197,
   "mevkiTahmini": "on",
-  "ribOrt": 2.5,
+  "ribOrt": 2.3,
   "astOrt": 0.9
  },
  {
@@ -2878,8 +2878,8 @@
   "foto": "https://tbf.org.tr/res/a4158d97-4908-4ba1-9947-cb6881a53b83_turktelekom_0012_6.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.6,
-  "astOrt": 2.0
+  "ribOrt": 1.9,
+  "astOrt": 2.4
  },
  {
   "id": "502518",
@@ -3049,8 +3049,8 @@
   "foto": "https://tbf.org.tr/res/55d452c6-111a-4042-a843-ba0cfc66468c_turktelekom_0001_57.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.6,
-  "astOrt": 1.2
+  "ribOrt": 1.5,
+  "astOrt": 1.1
  },
  {
   "id": "778244",
@@ -3143,8 +3143,8 @@
   "foto": "https://tbf.org.tr/res/cd559676-6d60-4143-8b68-8c0e7f93565a_14web.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 1.7,
-  "astOrt": 0.7
+  "ribOrt": 1.8,
+  "astOrt": 0.5
  },
  {
   "id": "54128",
@@ -3276,8 +3276,8 @@
   "foto": "https://tbf.org.tr/res/71d0c265-d7e4-4b07-9b88-c2f6be2e168a_turktelekom_0013_3.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.0,
-  "astOrt": 0.2
+  "ribOrt": 3.1,
+  "astOrt": 0.1
  },
  {
   "id": "779130",
@@ -4394,8 +4394,8 @@
   "foto": "https://tbf.org.tr/res/e8cdb7df-61ec-428a-aaf1-f5abfe85965c_6106.jpeg",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.7,
-  "astOrt": 0.7
+  "ribOrt": 4.1,
+  "astOrt": 0.8
  },
  {
   "id": "159631",
@@ -5093,6 +5093,24 @@
   "sureOrt": "00:00:00",
   "foto": "https://tbf.org.tr/res/c1306d8a-0109-4aa1-a17d-ffef475f8f53_CAN.jpg",
   "boy": null,
+  "mevkiTahmini": null,
+  "ribOrt": 0,
+  "astOrt": 0
+ },
+ {
+  "id": "487707",
+  "ad": "Ömer Yusuf Şık",
+  "takim": "FENERBAHÇE TARFİN",
+  "takimId": 266025,
+  "takimKod": "",
+  "ulke": "",
+  "turk": false,
+  "aktif": false,
+  "mac": 0,
+  "vpOrt": 0,
+  "sayiOrt": 0,
+  "sureOrt": "00:00",
+  "foto": null,
   "mevkiTahmini": null,
   "ribOrt": 0,
   "astOrt": 0

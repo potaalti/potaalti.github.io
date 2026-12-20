@@ -74,13 +74,13 @@
   {
    "id": 346364,
    "tarih": "2026-12-20T15:30:00",
-   "durum": "oynanmadi",
+   "durum": "bitti",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": null,
+   "evSkor": "72",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": null,
+   "depSkor": "70",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2967668"

@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "83",
+   "evSkor": "84",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "80",
@@ -3946,10 +3946,10 @@
    "ad": "Erkan Yılmaz",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 15,
+   "vp": 16,
    "saniye": 2203,
    "mac": 1,
-   "sayi": 14,
+   "sayi": 15,
    "rib": 6,
    "ast": 1,
    "tc": 0,
@@ -3964,8 +3964,8 @@
     9
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "735850": {

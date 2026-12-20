@@ -100,7 +100,7 @@
    "fiba": "2967669",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:21",
+    "saat": "04:19",
     "uzatma": false
    }
   },
@@ -3869,7 +3869,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 2,
-   "saniye": 279,
+   "saniye": 341,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -3894,13 +3894,13 @@
    "ad": "Dario Saric",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 1,
-   "saniye": 279,
+   "vp": 2,
+   "saniye": 341,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
    "ast": 1,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -3920,8 +3920,8 @@
    "ad": "Cameron Payne",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": -1,
-   "saniye": 279,
+   "vp": -2,
+   "saniye": 341,
    "mac": 1,
    "sayi": 1,
    "rib": 0,
@@ -3931,11 +3931,11 @@
    "tk": 1,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     1,
@@ -3946,8 +3946,8 @@
    "ad": "Erkan Yılmaz",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 9,
-   "saniye": 279,
+   "vp": 8,
+   "saniye": 341,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -3957,11 +3957,11 @@
    "tk": 0,
    "uc": [
     2,
-    2
+    3
    ],
    "sah": [
     3,
-    3
+    4
    ],
    "sa": [
     0,
@@ -3972,11 +3972,11 @@
    "ad": "Kai Jones",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 6,
-   "saniye": 279,
+   "vp": 7,
+   "saniye": 341,
    "mac": 1,
    "sayi": 2,
-   "rib": 3,
+   "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -4181,7 +4181,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 3,
-   "saniye": 279,
+   "saniye": 341,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -4207,7 +4207,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": -1,
-   "saniye": 279,
+   "saniye": 341,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -4233,7 +4233,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": -1,
-   "saniye": 279,
+   "saniye": 341,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -4258,11 +4258,11 @@
    "ad": "Trevion Williams",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 3,
-   "saniye": 279,
+   "vp": 4,
+   "saniye": 341,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -4284,15 +4284,15 @@
    "ad": "Kenan Sipahi",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 3,
-   "saniye": 279,
+   "vp": 2,
+   "saniye": 341,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 1,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0

@@ -102,21 +102,16 @@
   {
    "id": 346368,
    "tarih": "2026-12-20T20:30:00",
-   "durum": "canli",
+   "durum": "oynanmadi",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "18",
+   "evSkor": null,
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "22",
+   "depSkor": null,
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2967670",
-   "canliDurum": {
-    "periyot": 1,
-    "saat": "01:23",
-    "uzatma": false
-   }
+   "fiba": "2967670"
   }
  ]
 }

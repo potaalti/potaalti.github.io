@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "90",
+   "evSkor": "92",
    "dep": "GLİNT ÇAYIROVA BELEDİYESİ",
    "depId": 265994,
-   "depSkor": "63",
+   "depSkor": "69",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2967667",
    "canliDurum": {
     "periyot": 4,
-    "saat": "06:07",
+    "saat": "03:40",
     "uzatma": false
    }
   },
@@ -2646,8 +2646,8 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 23,
-   "saniye": 1299,
+   "vp": 22,
+   "saniye": 1445,
    "mac": 1,
    "sayi": 11,
    "rib": 10,
@@ -2661,7 +2661,7 @@
    ],
    "sah": [
     4,
-    4
+    5
    ],
    "sa": [
     3,
@@ -2672,10 +2672,10 @@
    "ad": "Tre'shawn Thurman",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 14,
-   "saniye": 1176,
+   "vp": 16,
+   "saniye": 1322,
    "mac": 1,
-   "sayi": 13,
+   "sayi": 15,
    "rib": 4,
    "ast": 0,
    "tc": 1,
@@ -2686,8 +2686,8 @@
     4
    ],
    "sah": [
-    5,
-    9
+    6,
+    10
    ],
    "sa": [
     2,
@@ -2724,22 +2724,22 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 15,
-   "saniye": 1455,
+   "vp": 14,
+   "saniye": 1601,
    "mac": 1,
    "sayi": 11,
    "rib": 2,
-   "ast": 6,
+   "ast": 7,
    "tc": 0,
    "blk": 0,
-   "tk": 2,
+   "tk": 3,
    "uc": [
     2,
-    3
+    4
    ],
    "sah": [
     3,
-    4
+    5
    ],
    "sa": [
     3,
@@ -2880,11 +2880,11 @@
    "ad": "Chasson Randle",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 9,
-   "saniye": 889,
+   "vp": 10,
+   "saniye": 1035,
    "mac": 1,
    "sayi": 8,
-   "rib": 2,
+   "rib": 3,
    "ast": 3,
    "tc": 0,
    "blk": 0,
@@ -2906,11 +2906,11 @@
    "ad": "Leon Apaydın",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 7,
-   "saniye": 627,
+   "vp": 8,
+   "saniye": 773,
    "mac": 1,
    "sayi": 6,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 1,
    "blk": 0,
@@ -2932,22 +2932,22 @@
    "ad": "Jordon Crawford",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 1,
-   "saniye": 1458,
+   "vp": 2,
+   "saniye": 1604,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 9,
    "rib": 2,
-   "ast": 5,
+   "ast": 6,
    "tc": 0,
    "blk": 0,
    "tk": 5,
    "uc": [
     1,
-    4
+    6
    ],
    "sah": [
-    2,
-    9
+    3,
+    12
    ],
    "sa": [
     2,
@@ -2958,11 +2958,11 @@
    "ad": "Fabian White Jr.",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 9,
-   "saniye": 1686,
+   "vp": 13,
+   "saniye": 1832,
    "mac": 1,
-   "sayi": 11,
-   "rib": 8,
+   "sayi": 13,
+   "rib": 10,
    "ast": 3,
    "tc": 0,
    "blk": 0,
@@ -2972,8 +2972,8 @@
     3
    ],
    "sah": [
-    4,
-    13
+    5,
+    14
    ],
    "sa": [
     2,
@@ -2985,21 +2985,21 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 14,
-   "saniye": 1545,
+   "saniye": 1691,
    "mac": 1,
    "sayi": 15,
-   "rib": 1,
+   "rib": 2,
    "ast": 3,
    "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
     3,
-    8
+    9
    ],
    "sah": [
     5,
-    11
+    12
    ],
    "sa": [
     2,
@@ -3036,10 +3036,10 @@
    "ad": "Canberk Kuş",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 11,
-   "saniye": 1227,
+   "vp": 13,
+   "saniye": 1373,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 7,
    "rib": 3,
    "ast": 1,
    "tc": 3,
@@ -3054,8 +3054,8 @@
     4
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "107520": {
@@ -3141,7 +3141,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 6,
-   "saniye": 545,
+   "saniye": 691,
    "mac": 1,
    "sayi": 4,
    "rib": 1,

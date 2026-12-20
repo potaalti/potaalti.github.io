@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "ANADOLU EFES",
    "evId": 265990,
-   "evSkor": "39",
+   "evSkor": "41",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "41",
@@ -100,7 +100,7 @@
    "fiba": "2967669",
    "canliDurum": {
     "periyot": 2,
-    "saat": "01:24",
+    "saat": "01:03",
     "uzatma": false
    }
   },

@@ -108,13 +108,13 @@
    "evSkor": "9",
    "dep": "BEŞİKTAŞ FUZUL",
    "depId": 265992,
-   "depSkor": "17",
+   "depSkor": "19",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2967670",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:20",
+    "saat": "04:30",
     "uzatma": false
    }
   }
@@ -4493,7 +4493,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 280,
+   "saniye": 330,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -4519,7 +4519,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 280,
+   "saniye": 330,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4544,8 +4544,8 @@
    "ad": "Dallas Moore",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 3,
-   "saniye": 280,
+   "vp": 2,
+   "saniye": 330,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4555,11 +4555,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -4570,8 +4570,8 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 0,
-   "saniye": 280,
+   "vp": -1,
+   "saniye": 330,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4581,11 +4581,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -4597,7 +4597,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 3,
-   "saniye": 280,
+   "saniye": 330,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -4804,11 +4804,11 @@
    "ad": "Daquan Jeffries",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 2,
-   "saniye": 280,
+   "vp": 3,
+   "saniye": 330,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -4831,7 +4831,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 4,
-   "saniye": 280,
+   "saniye": 330,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -4856,10 +4856,10 @@
    "ad": "Conor Morgan",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 8,
-   "saniye": 280,
+   "vp": 10,
+   "saniye": 330,
    "mac": 1,
-   "sayi": 8,
+   "sayi": 10,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -4870,8 +4870,8 @@
     3
    ],
    "sah": [
-    3,
-    4
+    4,
+    5
    ],
    "sa": [
     0,
@@ -4883,7 +4883,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 4,
-   "saniye": 280,
+   "saniye": 330,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4908,12 +4908,12 @@
    "ad": "Eugene Omoruyi",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 6,
-   "saniye": 280,
+   "vp": 7,
+   "saniye": 330,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,

@@ -604,3 +604,16 @@ dialog.kura-uyari::backdrop { background: rgba(0,0,0,.5); }
 dialog.kura-uyari h3 { margin: 0 0 10px; }
 dialog.kura-uyari p { margin: 0 0 10px; line-height: 1.45; }
 dialog.kura-uyari .satir { justify-content: flex-end; margin-top: 14px; }
+
+/* Kutu skor: oyuncunun fantezi takımı / boşta */
+.fz-sahip { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: .66rem; font-weight: 600; line-height: 1.5;
+  background: var(--zemin); color: var(--soluk); max-width: 96px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+.fz-sahip.bos { background: var(--yesil-acik); color: var(--yesil); }
+.fz-nokta, .fz-acik { display: none; }
+@media (max-width: 759px) {
+  .fz-sahip { display: none; }
+  .fz-acik { display: inline; }
+  .fz-nokta { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--yesil); margin-right: 3px; vertical-align: 1px; }
+}
+/* Takımım özeti: tıklanabilir kutu (Kupa) */
+.ozet-link { color: inherit; text-decoration: none; display: contents; }

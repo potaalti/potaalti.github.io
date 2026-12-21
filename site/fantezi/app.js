@@ -14,6 +14,7 @@ import { puanGorseli } from './puan-gorsel.js';
 import { kupaHaftaGorseli, kupaTabloGorseli, kupaMacGorseli } from './kupa-gorsel.js';
 // TBL verisi (eski TBL sitesi): Pages ya da depo, hangisi yeniyse (../ortak.js kaynakSec); TBL_VERI canlı bağ, her an güncel
 import { KAYNAK as TBL_VERI, kaynakSec } from '../ortak.js';
+import { takimRenkleri } from '../lider-gorsel.js';
 
 // Aynı motor iki lig için çalışır. BSL: draftla kurulur, As 3 Ön + 2 Arka ve Türk kuralı.
 // TBL: kadrolar eski TBL Fantezi Ligi'nden içe aktarılır (draft yok), kadroda en fazla 2 yabancı, fantezi hafta numaraları.
@@ -2137,6 +2138,47 @@ const macHucreleri = x => {
     + [x.sah, x.uc, x.sa].map(a => `<td class="sayi soluk">${ia(a)}</td>`).join('');
 };
 
+// Sitenin oyuncu sayfasındaki vitrin (kullanıcı 2026-12-21: fantezide de aynı arayüz): takım renklerinde zemin (logodan),
+// forma numarası, ad/soyad, takım, maç · ilk 5 · dakika, doğum; sağda fotoğraf. Görseller sitenin oyuncu dosyasından (gorsel).
+const takimRengiVitrin = (takim, logo) => {
+  S.takimRenk ??= {};
+  if (!(takim in S.takimRenk)) {
+    S.takimRenk[takim] = null;
+    takimRenkleri(takim, logo).then(r => { S.takimRenk[takim] = r; ciz(); }).catch(() => {});
+  }
+  return S.takimRenk[takim];
+};
+function dogumYazisi(d) {
+  const [y, a, g] = String(d ?? '').split('-').map(Number);
+  if (!y || !a || !g) return '';
+  const b = new Date(), ay = b.getMonth() + 1;
+  const yas = b.getFullYear() - y - (ay < a || (ay === a && b.getDate() < g) ? 1 : 0);
+  const bugun = ay === a && b.getDate() === g;
+  return `<small class="ov-dogum">${bugun ? '🎂 Bugün doğum günü · ' : ''}${new Date(y, a - 1, g).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' })} · ${yas} yaş</small>`;
+}
+function oyuncuVitrini(o, oz, g) {
+  const kok = `../data/${LIG.kod}/`;
+  const takimK = oz?.takim ?? takimKimligi(o.takim);
+  const logo = g?.logo ? kok + g.logo : `${kok}logo-k/${takimK}.webp`;
+  const renk = takimRengiVitrin(takimK, logo);
+  const k = String(oz?.ad ?? o.ad).trim().split(/\s+/);
+  const ek = /^(jr\.?|sr\.?|ii|iii|iv)$/i.test(k.at(-1) ?? '') && k.length > 2 ? 2 : 1;
+  const [ad, soyad] = [k.slice(0, -ek).join(' '), k.slice(-ek).join(' ')];
+  const no = String(oz?.no ?? formaNo(o.id) ?? '').trim();
+  const fotoUrl = g?.foto ? kok + g.foto : o.foto || null;
+  const foto = fotoUrl ? `<div class="ov-foto ${g?.foto ? (g.dekupe ? 'dekupe' : 'vesikalik') : 'vesikalik'}"><img src="${esc(fotoUrl)}" alt="${esc(o.ad)}" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></div>` : '';
+  const mac = oz?.mac ?? o.mac ?? 0;
+  return `<div class="kart oyuncu-vitrin${foto ? '' : ' fotosuz'}"${renk ? ` style="--t1:${renk[0]};--t2:${renk[1]}"` : ''}>
+    ${no ? `<span class="ov-arka-no" aria-hidden="true">${esc(no)}</span>` : ''}
+    <div class="ov-yazi">
+      <div class="ov-ust"><span class="ov-lig">${LIG.kod.toUpperCase()}</span>${no ? `<span class="ov-no">#${esc(no)}</span>` : ''}</div>
+      <h1>${ad ? `<span>${esc(ad)}</span>` : ''}${esc(soyad)}</h1>
+      <a class="ov-takim" href="../#/takim/${LIG.kod}/${esc(takimK)}"><img src="${esc(logo)}" alt="" decoding="async" onerror="this.remove()">${esc(baslik(o.takim))}</a>
+      <small>${mac} maç${oz ? ` · ${oz.ilk5} kez ilk 5` : ''}${mac && oz ? ` · ${sayi(oz.dk)} dk` : ''}</small>
+      ${dogumYazisi(oz?.dogum)}
+    </div>${foto}</div>`;
+}
+
 function gorunumOyuncu(pid) {
   const o = S.rehber.get(pid) ?? S.havuzMap.get(pid);
   if (!o) return '<div class="kart"><p class="bos">Oyuncu bulunamadı.</p></div>';
@@ -2170,15 +2212,8 @@ function gorunumOyuncu(pid) {
   const macMac = S.oyuncuMaclari[pid];
   // Sezon ortalamaları: kupa kategorileri dahil (kullanıcı 2026-12-04); atış yüzdeleri sezon toplamından
   const oz = macMac?.ozet;
-  const yuzde = x => (x?.[1] ? `%${sayi((100 * x[0]) / x[1])}` : '–');
-  const isabet = x => (x?.[1] ? `${x[0]}/${x[1]}` : '');
-  const si = oz?.iki && oz?.uc ? [oz.iki[0] + oz.uc[0], oz.iki[1] + oz.uc[1]] : null;
-  // Rehberdeki ortalama yalnız şimdiki takımındaki maçlar (TBL'de ribaund/asist de yok); sitenin özeti bütün sezonu sayar
-  const sure = dk => { const sn = Math.round(dk * 60); return `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}`; };
-  const istatistik = [...(oz?.mac ? [['Maç', oz.mac], ['Süre', sure(oz.dk ?? 0)], ['VP', sayi(oz.vp)], ['Sayı', sayi(oz.sayi)], ['Ribaund', sayi(oz.rib)], ['Asist', sayi(oz.ast)]]
-    : [['Maç', o.mac], ['Süre', o.sureOrt ?? '-'], ['VP', sayi(o.vpOrt)], ['Sayı', sayi(o.sayiOrt)], ...(o.ribOrt != null ? [['Ribaund', sayi(o.ribOrt)], ['Asist', sayi(o.astOrt)]] : [])]),
-    ...(oz ? [['Top çalma', sayi(oz.tc)], ['Blok', sayi(oz.blk)], ['Top kaybı', sayi(oz.tk)], ['Faul', sayi(oz.faul)], ['+/-', sayi(oz.pmOrt)]] : [])];
-  const atis = oz ? [['Saha içi', si], ['İkilik', oz.iki], ['Üçlük', oz.uc], ['Serbest atış', oz.sa]] : [];
+  // Sitenin oyuncu dosyası yoksa (hiç maçı yok ya da gelmedi): rehberdeki ortalamalar
+  const istatistik = [['Maç', o.mac ?? 0], ['Süre', o.sureOrt ?? '-'], ['VP', sayi(o.vpOrt)], ['Sayı', sayi(o.sayiOrt)], ...(o.ribOrt != null ? [['Ribaund', sayi(o.ribOrt)], ['Asist', sayi(o.astOrt)]] : [])];
   const kutuk = macMac?.length ? [...macMac].sort((a, b) => b.hafta - a.hafta || String(b.tarih).localeCompare(String(a.tarih))).map(x => {
     const oynadi = sureSn(x.sure) > 0;
     const sonuc = x.durum === 'canli' ? '<span class="canli-yazi">canlı</span>' : x.skor != null
@@ -2201,20 +2236,31 @@ function gorunumOyuncu(pid) {
     .sort((a, b) => String(a.tarih).localeCompare(String(b.tarih))).slice(0, 3);
   const ilgili = Object.values(S.hareketler).filter(h => [h.alinan, h.birakilan, h.asaGecen, h.yedegeGecen, h.verilen].flat().includes(pid))
     .sort((a, b) => (b.zaman?.toMillis?.() ?? 0) - (a.zaman?.toMillis?.() ?? 0));
-  // Fotoğraf: sitenin küçük (dekupe) fotoğrafı, yoksa TBF'nin vesikalığı
-  const foto = `../data/${LIG.kod}/foto-k/${esc(pid)}.webp`;
-  return `<div class="kart oyuncu-baslik">
-      <img src="${foto}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="${o.foto ? `this.onerror=function(){this.remove()};this.src='${esc(o.foto)}'` : 'this.remove()'}">
-      <div><h2 style="margin:0">${esc(o.ad)} ${mevkiRozeti(mevki(pid))}${trRozeti(o)}</h2>
-        <div class="soluk">${takimLinki(o.takim)}${o.ulke ? ` · ${esc(o.ulke)}` : ''}</div>
-        <div class="fantezi-durum"><span class="fd-etiket">⭐ Fantezi</span><span class="fd-deger">${durum}</span>${alDugmeleri(pid)}</div>
-        ${secim ? `<div class="kucuk soluk" style="margin-top:4px">Draft: ${secim.no + 1}. seçim (${esc(takimAdi(secim.takim))})${secim.otomatik ? ' · otomatik' : ''}</div>` : ''}
-        ${yonetici() && !sahip && kalan && S.bekleme[pid] ? `<button class="btn kucuk" data-is="bekleme-kaldir" data-id="${esc(pid)}" style="margin-top:6px">Beklemeyi kaldır</button>` : ''}
-        ${yonetici() && asama() === 'sezon' && !sahip && !td && o.aktif !== false ? `<button class="btn kucuk" data-is="bekleme-baslat" data-id="${esc(pid)}" style="margin-top:6px">⏳ ${beklemeSaati()} saat talep süresi başlat</button>` : ''}
-      </div></div>
+  const izgara = liste => `<div class="istatistik oyuncu-ist">${liste
+    .map(([ad, v, alt]) => `<div><b>${typeof v === 'number' ? sayi(v) : v}</b><span>${ad}</span>${alt ? `<small>${alt}</small>` : ''}</div>`).join('')}</div>`;
+  const yzd = x => (x?.[1] ? `%${Math.round((100 * x[0]) / x[1])}` : '–');
+  const mbAtis = (x, n) => { const f = v => (n ? v / n : 0).toLocaleString('tr-TR', { maximumFractionDigits: 1 }); return x?.[1] ? `${f(x[0])}/${f(x[1])}` : ''; };
+  const isr = v => (v == null ? '–' : `${v > 0 ? '+' : ''}${sayi(v)}`);
+  const ab = x => (x ? `${x[0]}/${x[1]}` : '');
+  const oyn = (macMac ?? []).filter(x => sureSn(x.sure) > 0);
+  const top = k2 => oyn.reduce((t, x) => t + (Number(x[k2]) || 0), 0);
+  const topA = k2 => oyn.reduce((t, x) => [t[0] + (x[k2]?.[0] ?? 0), t[1] + (x[k2]?.[1] ?? 0)], [0, 0]);
+  const macBasi = oz?.mac ? izgara([['Dakika', oz.dk], ['Sayı', oz.sayi], ['Ribaund', oz.rib], ['Asist', oz.ast], ['VP', oz.vp], ['+/-', isr(oz.pm)],
+      ['2S %', yzd(oz.iki), mbAtis(oz.iki, oz.mac)], ['3S %', yzd(oz.uc), mbAtis(oz.uc, oz.mac)], ['SA %', yzd(oz.sa), mbAtis(oz.sa, oz.mac)],
+      ['Hücum rib.', oz.hr ?? '–'], ['Savunma rib.', oz.sr ?? '–'], ['Top çalma', oz.tc ?? '–'], ['Blok', oz.blk ?? '–'], ['Top kaybı', oz.tk ?? '–'], ['Faul', oz.faul ?? '–']])
+    : `<div class="istatistik">${istatistik.map(([ad, d]) => `<div><b>${d}</b><span>${ad}</span></div>`).join('')}</div>`;
+  const toplam = oz?.mac && oyn.length ? izgara([['Sayı', top('sayi')], ['Ribaund', top('rib')], ['Asist', top('ast')], ['Top çalma', top('tc')], ['Blok', top('blk')], ['Top kaybı', top('tk')],
+    ['2 sayı', ab(topA('iki'))], ['3 sayı', ab(topA('uc'))], ['Serbest', ab(topA('sa'))]]) : '';
+  return `${oyuncuVitrini(o, oz, macMac?.gorsel)}
+    <div class="kart fantezi-kart">
+      <div class="fantezi-durum"><span class="fd-etiket">⭐ Fantezi</span><span class="fd-deger">${durum}</span>${mevkiRozeti(mevki(pid))}${trRozeti(o)}${alDugmeleri(pid)}</div>
+      ${secim ? `<div class="kucuk soluk" style="margin-top:6px">Draft: ${secim.no + 1}. seçim (${esc(takimAdi(secim.takim))})${secim.otomatik ? ' · otomatik' : ''}</div>` : ''}
+      ${yonetici() && !sahip && kalan && S.bekleme[pid] ? `<button class="btn kucuk" data-is="bekleme-kaldir" data-id="${esc(pid)}" style="margin-top:6px">Beklemeyi kaldır</button>` : ''}
+      ${yonetici() && asama() === 'sezon' && !sahip && !td && o.aktif !== false ? `<button class="btn kucuk" data-is="bekleme-baslat" data-id="${esc(pid)}" style="margin-top:6px">⏳ ${beklemeSaati()} saat talep süresi başlat</button>` : ''}
+    </div>
     ${talepKarti}
-    <div class="kart"><h3>Sezon ortalamaları</h3><div class="istatistik">${istatistik.map(([ad, d]) => `<div><b>${d}</b><span>${ad}</span></div>`).join('')}</div>
-      ${atis.length ? `<h4 class="istatistik-ara">Atış</h4><div class="istatistik">${atis.map(([ad, x]) => `<div><b>${yuzde(x)}</b><span>${ad}</span><small>${isabet(x)}</small></div>`).join('')}</div>` : ''}</div>
+    <div class="kart"><h3>Maç başı</h3>${macBasi}</div>
+    ${toplam ? `<div class="kart"><h3>Toplam</h3>${toplam}</div>` : ''}
     <div class="kart"><h3>Hafta hafta</h3>${kutuk.length ? `<div class="tablo-kap"><table class="mac-mac genis">
       <thead><tr><th>Hf</th><th>Rakip</th><th class="sayi">Dk</th><th class="sayi">VP</th><th class="sayi">Sy</th><th class="sayi">Rb</th><th class="sayi">As</th><th class="sayi" title="Top çalma">TÇ</th><th class="sayi" title="Blok">Bl</th><th class="sayi" title="Top kaybı">TK</th><th class="sayi" title="Saha içi isabet/deneme">Sİ</th><th class="sayi" title="Üçlük isabet/deneme">3S</th><th class="sayi" title="Serbest atış isabet/deneme">SA</th></tr></thead>
       <tbody>${kutuk.join('')}</tbody></table></div>`
@@ -4506,6 +4552,7 @@ const VERI = LIG.kod !== 'tbl' ? {
     const tam = new Map((ana?.maclar ?? []).map(m => [String(m.mac), m]));
     const maclar = kaynak?.maclar ? kaynak.maclar.map(m => ({ ...tam.get(String(m.mac)), ...m })) : (ana.maclar ?? []);
     maclar.ozet = ana?.ozet ?? null;
+    maclar.gorsel = ana?.gorsel ?? null;
     return maclar;
   },
   hareketler: () => jsonGetir('data/bsl_hareketleri.json'),
@@ -4527,6 +4574,7 @@ const VERI = LIG.kod !== 'tbl' ? {
     const tam = new Map((ana?.maclar ?? []).map(m => [String(m.mac), m]));
     const maclar = liste ? liste.map(m => ({ ...tam.get(String(m.mac)), ...m })) : (ana.maclar ?? []);
     maclar.ozet = ana?.ozet ?? null;
+    maclar.gorsel = ana?.gorsel ?? null;
     return maclar;
   },
   hareketler: () => jsonGetir('data/hareketler.json'),

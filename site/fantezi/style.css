@@ -617,3 +617,10 @@ dialog.kura-uyari .satir { justify-content: flex-end; margin-top: 14px; }
 }
 /* Takımım özeti: tıklanabilir kutu (Kupa) */
 .ozet-link { color: inherit; text-decoration: none; display: contents; }
+
+/* Oyuncu sayfası: sitenin vitrini (cila.css) + altında fantezi durumu (kullanıcı 2026-12-21) */
+.fantezi-kart { padding: 8px; }
+.fantezi-kart .fantezi-durum { margin: 0; flex-wrap: wrap; }
+.oyuncu-ist small { color: var(--yazi); font-weight: 600; font-size: .74rem; margin-top: 2px; }
+.cekmece .oyuncu-vitrin h1 { font-size: 1.7rem; }
+.cekmece .ov-foto.dekupe { height: 205px; margin: -16px -8px -14px 0; }

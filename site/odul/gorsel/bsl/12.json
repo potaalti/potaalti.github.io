@@ -1,0 +1,104 @@
+{
+ "hafta": 12,
+ "guncelleme": "2026-12-21T10:19:52.552Z",
+ "notlar": [],
+ "gorseller": [
+  {
+   "dosya": "01-12-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "12. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-oscar-cluff.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Oscar Cluff",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "vp": 30
+  },
+  {
+   "dosya": "03-kazanan-yerli-mvp-furkan-korkmaz.jpg",
+   "tur": "yerli",
+   "baslik": "Kazanan Yerli MVP",
+   "oyuncu": "Furkan Korkmaz",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "vp": 20
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-peyton-aldridge.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Peyton Aldridge",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "vp": 26
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-canberk-kus.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Canberk Kuş",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "vp": 13
+  },
+  {
+   "dosya": "06-altin-5.jpg",
+   "tur": "besli",
+   "baslik": "Altın 5",
+   "oyuncular": [
+    "Brae Ivey",
+    "Cam Payne",
+    "Victor Bailey",
+    "Kai Jones",
+    "Oscar Cluff"
+   ]
+  },
+  {
+   "dosya": "07-gumus-5.jpg",
+   "tur": "besli",
+   "baslik": "Gümüş 5",
+   "oyuncular": [
+    "Boo Buie",
+    "Furkan Korkmaz",
+    "John Meeks",
+    "Conor Morgan",
+    "Terrell Carter"
+   ]
+  },
+  {
+   "dosya": "08-bronz-5.jpg",
+   "tur": "besli",
+   "baslik": "Bronz 5",
+   "oyuncular": [
+    "Max Abmas",
+    "Melih Mahmutoğlu",
+    "Johnny Davis",
+    "Erkan Yılmaz",
+    "Marcus Bingham"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5",
+   "oyuncular": [
+    "Marcus Keene",
+    "Talen Horton-Tucker",
+    "Tibet Görener",
+    "Tre'shawn Thurman",
+    "Sadık Emir Kabaca"
+   ]
+  },
+  {
+   "dosya": "10-kaybedenler-kulubu.jpg",
+   "tur": "besli",
+   "baslik": "Kaybedenler Kulübü",
+   "oyuncular": [
+    "Peyton Aldridge",
+    "Leyton Hammonds",
+    "Brandon Taylor",
+    "James Webb III",
+    "Briante Weber"
+   ]
+  }
+ ]
+}

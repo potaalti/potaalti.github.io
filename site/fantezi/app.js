@@ -197,7 +197,7 @@ const draftDizilisi = idler => C.dizilisOner(idler.map(havuzBilgi), kural());
 // Gerçek (TBL/BSL) takım adı: ana uygulamadaki takım sayfasına bağlantı (takım kimlikleri aynı: takimKimligi)
 const takimLinki = (ad, gorunen = ad, ham = false) => (!ad ? ''
   : `<a href="../#/takim/${LIG.kod}/${takimKimligi(ad)}" class="takim-link">${esc(ham ? gorunen : baslik(gorunen))}</a>`);
-const bslTakimHucre = o => `<span class="uzun-ad">${takimLinki(o.takim, o.takim, true)}</span><span class="kisa-ad" title="${esc(o.takim)}">${takimLinki(o.takim, o.takimKod || o.takim, true)}</span>`;
+const bslTakimHucre = o => `<span class="uzun-ad">${takimLinki(o.takim)}</span><span class="kisa-ad" title="${esc(o.takim)}">${takimLinki(o.takim, o.takimKod || o.takim, true)}</span>`;
 // Oyuncuların Ön/Arka mevkisi herkese gösterilir; yönetici Mevkiler sayfasından gizleyebilir (ayar.mevkilerHazir)
 const mevkilerHazir = () => LIG.mevki && S.ayar?.mevkilerHazir !== false;
 const mevkiRozeti = m => !mevkilerHazir() ? '' : `<span class="rozet mv mv-${m}" title="${m === 'on' ? 'Ön saha (uzun/forvet)' : 'Arka saha (oyun kurucu/şutör)'}">${C.MEVKI_ADI[m]}</span>`;
@@ -354,18 +354,32 @@ const trRozeti = o => (o?.turk && LIG.kural !== 'tbl' ? ' <span class="rozet tr"
 const oyuncuLinki = (pid, ad) => (S.rehber.has(String(pid))
   ? `<a href="#/oyuncu/${esc(pid)}" class="oyuncu-link" data-is="oyuncu-panel" data-id="${esc(pid)}">${esc(ad)}</a>` : esc(ad));
 
-// Bilgisayarda oyuncuya tıklanınca sağdan açılan panel (her sayfada); boştaysa ve hakkın varsa "Al"
+// Oyuncu sayfasındaki fantezi satırının düğmesi (kullanıcı 2026-12-21: "boştaysa boşta yazsın, al/talep ol tuşu olsun");
+// kural Boştakiler'deki gibi: transfer açık ve hak varsa (ya da zorunlu değişiklik / eksik kadro) Al, talep süresindeyse Talep et
+function alDugmeleri(pid) {
+  const tid = benimTakimim();
+  const k = tid && S.kadrolar[tid];
+  const o = S.rehber.get(pid);
+  if (!k || !o || o.aktif === false || sahipler().has(pid)) return '';
+  const alimAcik = transferAcik();
+  const hak = alimAcik || topluTalepAcik() ? S.ayar.faHakki - k.fa : 0;
+  const td = talepDurumu(pid);
+  if (td) {
+    if (td.evre !== 'talep' || !td.acik) return '';
+    if (td.talepler[tid]) return `<button class="btn kucuk" data-is="talep-git" data-id="${esc(pid)}">Bırakacağımı değiştir</button><button class="btn kucuk tehlike" data-is="talep-geri" data-id="${esc(pid)}">Geri çek</button>`;
+    return hak > 0 ? `<button class="btn ana" data-is="talep-git" data-id="${esc(pid)}">Talep et</button>` : '';
+  }
+  const alabilir = alimAcik && (hak > 0 || zorunluBekleyen(tid).length > 0 || kadroFarki(tid) < 0);
+  return alabilir ? `<button class="btn ana" data-is="fa-al" data-id="${esc(pid)}">Al</button>` : '';
+}
+
+// Bilgisayarda oyuncuya tıklanınca sağdan açılan panel (her sayfada); Al / Talep et oyuncu sayfasının fantezi satırında
 function oyuncuCekmecesi() {
   const o = genis() && S.ui.panel && S.rehber.get(S.ui.panel);
   if (!o) return '';
-  const tid = benimTakimim();
-  const k = tid && S.kadrolar[tid];
-  const alabilir = k && transferAcik() && !sahipler().has(o.id) && !talepDurumu(o.id)
-    && (S.ayar.faHakki - k.fa > 0 || zorunluBekleyen(tid).length > 0);
   return `<div class="cekmece-arka" data-is="panel-kapat"></div>
     <aside class="cekmece" aria-label="${esc(o.ad)}">
       <div class="cekmece-ust"><a href="#/oyuncu/${o.id}" class="kucuk">Oyuncu sayfası ›</a>
-        ${alabilir ? `<button class="btn ana" data-is="fa-al" data-id="${o.id}">Al</button>` : ''}
         <button class="btn" data-is="panel-kapat" aria-label="Kapat">✕</button></div>
       ${gorunumOyuncu(o.id)}</aside>`;
 }
@@ -2117,13 +2131,14 @@ function gorunumOyuncu(pid) {
   const k = sahip && S.kadrolar[sahip];
   const kalan = beklemeKalani(pid);
   const td = talepDurumu(pid);
+  const benimT = benimTakimim();
+  const rol = sahip && `<span class="rozet ${k.as.includes(pid) ? 'as' : 'yedek'}">${k.as.includes(pid) ? 'As' : 'Yedek'}</span>`;
   const durum = sahip
-    ? `<a href="#/takim/${sahip}"><b>${esc(takimAdi(sahip))}</b></a> <span class="rozet ${k.as.includes(pid) ? 'as' : 'yedek'}">${k.as.includes(pid) ? 'As' : 'Yedek'}</span>`
+    ? (sahip === benimT ? `<b>Senin takımında</b> ${rol}` : `<a href="#/takim/${sahip}"><b>${esc(takimAdi(sahip))}</b></a> ${rol}`)
     : o.haric ? '<span class="rozet uyari">Fantezi ligden çıkarıldı</span>' : o.veda ? '<span class="rozet uyari">Kulübü veda etti</span>'
     : o.aktif === false ? '<span class="rozet uyari">TBF\'de lisansı görünmüyor</span>'
       : td?.evre === 'kura' ? '<span class="rozet uyari">🎲 Talep süresi bitti, kura bekleniyor</span>'
-        : kalan ? `<span class="rozet uyari">⏳ Talep süresinde · ${sureYazisi(kalan)} kaldı</span>` : '<span class="rozet">Boşta</span>';
-  const benimT = benimTakimim();
+        : kalan ? `<span class="rozet uyari">⏳ Talep süresinde · ${sureYazisi(kalan)} kaldı</span>` : '<b>Boşta</b>';
   const hakVar = benimT && S.kadrolar[benimT] && S.kadrolar[benimT].fa < S.ayar.faHakki;
   const talepKarti = !sahip && td ? `<div class="kart ${td.talepler[benimT] ? 'sira-sende' : ''}"><h3>Talepler <span class="soluk">(${td.talipler.length})</span></h3>
       <p class="kucuk soluk" style="margin-top:0">${td.evre === 'talep'
@@ -2132,9 +2147,7 @@ function gorunumOyuncu(pid) {
       ${td.talipler.length ? `<ul class="oyuncu-liste">${td.talipler.map(t => `<li><span><a href="#/takim/${t}"><b>${esc(takimAdi(t))}</b></a></span>${t === benimT ? `<span class="soluk kucuk">bırakacağın: ${esc(oyuncu(td.talepler[t]).ad)}</span>` : ''}</li>`).join('')}</ul>`
         : '<p class="soluk" style="margin:0">Henüz talip olan yok.</p>'}
       <div class="satir" style="margin-top:8px">
-        ${td.evre === 'talep' && td.acik && benimT ? (td.talepler[benimT]
-          ? `<button class="btn" data-is="talep-git" data-id="${esc(pid)}">Bırakacağımı değiştir</button><button class="btn tehlike" data-is="talep-geri" data-id="${esc(pid)}">Talebi geri çek</button>`
-          : hakVar ? `<button class="btn ana" data-is="talep-git" data-id="${esc(pid)}">Talep et</button>` : `<span class="soluk kucuk">${HakAdi()}n kalmadığı için talep edemezsin.</span>`) : ''}
+        ${td.evre === 'talep' && td.acik && benimT && !td.talepler[benimT] && !hakVar ? `<span class="soluk kucuk">${HakAdi()}n kalmadığı için talep edemezsin.</span>` : ''}
         ${td.evre === 'kura' && yonetici() ? `<button class="btn ana" data-is="talep-kura" data-id="${esc(pid)}">🎲 Kurayı şimdi çek</button>` : ''}
       </div></div>` : '';
   const secim = Object.values(S.secimler).find(s => s.oyuncu === pid);
@@ -2146,7 +2159,10 @@ function gorunumOyuncu(pid) {
   const yuzde = x => (x?.[1] ? `%${sayi((100 * x[0]) / x[1])}` : '–');
   const isabet = x => (x?.[1] ? `${x[0]}/${x[1]}` : '');
   const si = oz?.iki && oz?.uc ? [oz.iki[0] + oz.uc[0], oz.iki[1] + oz.uc[1]] : null;
-  const istatistik = [['Maç', o.mac], ['Süre', o.sureOrt ?? '-'], ['VP', sayi(o.vpOrt)], ['Sayı', sayi(o.sayiOrt)], ['Ribaund', sayi(o.ribOrt)], ['Asist', sayi(o.astOrt)],
+  // Rehberdeki ortalama yalnız şimdiki takımındaki maçlar (TBL'de ribaund/asist de yok); sitenin özeti bütün sezonu sayar
+  const sure = dk => { const sn = Math.round(dk * 60); return `${Math.floor(sn / 60)}:${String(sn % 60).padStart(2, '0')}`; };
+  const istatistik = [...(oz?.mac ? [['Maç', oz.mac], ['Süre', sure(oz.dk ?? 0)], ['VP', sayi(oz.vp)], ['Sayı', sayi(oz.sayi)], ['Ribaund', sayi(oz.rib)], ['Asist', sayi(oz.ast)]]
+    : [['Maç', o.mac], ['Süre', o.sureOrt ?? '-'], ['VP', sayi(o.vpOrt)], ['Sayı', sayi(o.sayiOrt)], ...(o.ribOrt != null ? [['Ribaund', sayi(o.ribOrt)], ['Asist', sayi(o.astOrt)]] : [])]),
     ...(oz ? [['Top çalma', sayi(oz.tc)], ['Blok', sayi(oz.blk)], ['Top kaybı', sayi(oz.tk)], ['Faul', sayi(oz.faul)], ['+/-', sayi(oz.pmOrt)]] : [])];
   const atis = oz ? [['Saha içi', si], ['İkilik', oz.iki], ['Üçlük', oz.uc], ['Serbest atış', oz.sa]] : [];
   const kutuk = macMac?.length ? [...macMac].sort((a, b) => b.hafta - a.hafta || String(b.tarih).localeCompare(String(a.tarih))).map(x => {
@@ -2171,11 +2187,13 @@ function gorunumOyuncu(pid) {
     .sort((a, b) => String(a.tarih).localeCompare(String(b.tarih))).slice(0, 3);
   const ilgili = Object.values(S.hareketler).filter(h => [h.alinan, h.birakilan, h.asaGecen, h.yedegeGecen, h.verilen].flat().includes(pid))
     .sort((a, b) => (b.zaman?.toMillis?.() ?? 0) - (a.zaman?.toMillis?.() ?? 0));
+  // Fotoğraf: sitenin küçük (dekupe) fotoğrafı, yoksa TBF'nin vesikalığı
+  const foto = `../data/${LIG.kod}/foto-k/${esc(pid)}.webp`;
   return `<div class="kart oyuncu-baslik">
-      ${o.foto ? `<img src="${esc(o.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+      <img src="${foto}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="${o.foto ? `this.onerror=function(){this.remove()};this.src='${esc(o.foto)}'` : 'this.remove()'}">
       <div><h2 style="margin:0">${esc(o.ad)} ${mevkiRozeti(mevki(pid))}${trRozeti(o)}</h2>
         <div class="soluk">${takimLinki(o.takim)}${o.ulke ? ` · ${esc(o.ulke)}` : ''}</div>
-        <div style="margin-top:6px">${durum}</div>
+        <div class="fantezi-durum"><span class="fd-etiket">⭐ Fantezi</span><span class="fd-deger">${durum}</span>${alDugmeleri(pid)}</div>
         ${secim ? `<div class="kucuk soluk" style="margin-top:4px">Draft: ${secim.no + 1}. seçim (${esc(takimAdi(secim.takim))})${secim.otomatik ? ' · otomatik' : ''}</div>` : ''}
         ${yonetici() && !sahip && kalan && S.bekleme[pid] ? `<button class="btn kucuk" data-is="bekleme-kaldir" data-id="${esc(pid)}" style="margin-top:6px">Beklemeyi kaldır</button>` : ''}
         ${yonetici() && asama() === 'sezon' && !sahip && !td && o.aktif !== false ? `<button class="btn kucuk" data-is="bekleme-baslat" data-id="${esc(pid)}" style="margin-top:6px">⏳ ${beklemeSaati()} saat talep süresi başlat</button>` : ''}
@@ -4473,7 +4491,16 @@ const VERI = LIG.kod !== 'tbl' ? {
     .map(([id, o]) => ({ id, ...o, takimId: takimKimligi(o.takim), turk: TURK_ULKELER.has(o.ulke) })),
   hafta: async n => tblHaftaCevir(await jsonGetir(`${TBL_VERI}/hafta/${n}.json`)),
   maclar: async n => (await jsonGetir(`${TBL_VERI}/maclar/tbl-${n}.json`)).maclar.map(macCevir),
-  oyuncuMaclari: async pid => { const d = await jsonGetir(`${TBL_VERI}/oyuncu/${pid}.json`); return Array.isArray(d) ? d : d.maclar ?? []; },
+  // Maçlar TBL kaynağından; atış, faul, +/- ve sezon özeti (bütün takımları) sitenin kendi oyuncu dosyasından (BSL'deki gibi)
+  oyuncuMaclari: async pid => {
+    const [kaynak, ana] = await Promise.all([jsonGetir(`${TBL_VERI}/oyuncu/${pid}.json`).catch(() => null), jsonGetir(`../data/tbl/oyuncu/${pid}.json`).catch(() => null)]);
+    if (!kaynak && !ana) throw new Error('oyuncu dosyası yok');
+    const liste = kaynak && (Array.isArray(kaynak) ? kaynak : kaynak.maclar ?? []);
+    const tam = new Map((ana?.maclar ?? []).map(m => [String(m.mac), m]));
+    const maclar = liste ? liste.map(m => ({ ...tam.get(String(m.mac)), ...m })) : (ana.maclar ?? []);
+    maclar.ozet = ana?.ozet ?? null;
+    return maclar;
+  },
   hareketler: () => jsonGetir('data/hareketler.json'),
   mevkiler: async () => ({}),
 };

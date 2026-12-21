@@ -1,9 +1,9 @@
 // Ağ öncelikli önbellek: bağlantı yokken ya da zayıfken son görülen sayfa dosyaları ve veriler açılır.
 // Sadece sitenin kendi dosyaları önbelleğe alınır (Firebase ve diğer adresler doğrudan ağa gider).
-const ONBELLEK = 'pota-alti-v95';
+const ONBELLEK = 'pota-alti-v96';
 const BEKLEME = 3000;  // zayıf bağlantıda ağ bu kadar gecikirse önbellekteki kopya açılır (ağ arkada önbelleği yeniler)
 const GORSEL_SINIRI = 400;  // önbellekteki fotoğraf/logo sayısı sınırı (eskiler silinir)
-const KABUK = ['./', 'index.html', 'style.css', 'cila.css', 'mobil.css', 'app.js', 'ortak.js', 'yayin.js', 'indir.js', 'tema.js', 'manifest.webmanifest', 'icon-64.png', 'icon-192.png', 'data/meta.json'];
+const KABUK = ['./', 'index.html', 'style.css', 'cila.css', 'mobil.css', 'masaustu.css', 'app.js', 'ortak.js', 'yayin.js', 'indir.js', 'tema.js', 'manifest.webmanifest', 'icon-64.png', 'icon-192.png', 'data/meta.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(ONBELLEK).then(c => c.addAll(KABUK)).then(() => self.skipWaiting()));

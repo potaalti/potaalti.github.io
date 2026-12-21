@@ -1,0 +1,52 @@
+/* Bilgisayar düzeni (2026-12-21): skorbord maç satırı, logolu tablolar, büyük maç başlığı, tam genişlik kadro,
+   takımlar ızgarası (ızgara telefonda da). Renkler aynı; yalnız düzen. */
+.takim-izgara { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.takim-kutu { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; padding: 18px 10px 14px; text-align: center;
+  color: inherit; transition: transform .12s, background .12s; }
+.takim-kutu:hover { transform: translateY(-2px); background: var(--vurgu-acik); }
+.takim-kutu .tl { width: 56px; height: 56px; margin-bottom: 4px; }
+.takim-kutu strong { font-size: .92rem; line-height: 1.25; }
+.takim-kutu span { font-size: .78rem; }
+@media (max-width: 759px) {
+  .takim-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .takim-kutu .tl { width: 46px; height: 46px; }
+}
+.m2-t.turk, .sb-t.turk { font-weight: 800; }
+/* Koyu temada logoların koyu yazıları kaybolmasın: ince açık kontur (zemini silinmiş logolar, veri/foto_kucult.mjs) */
+html[data-tema="koyu"] img.tl { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .5)); }
+
+/* Takım sayfası: kadro tam genişlik üstte, altında maçlar | sıradaki maçlar (dar ekranda sıra: maçlar, sıradaki, kadro) */
+@media (min-width: 901px) {
+  .takim-duzen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; align-items: start;
+    grid-template-areas: "kadro kadro" "maclar sirada"; }
+  .takim-duzen:not(:has(.td-sirada)) { grid-template-areas: "kadro kadro" "maclar maclar"; }
+  .td-kadro { grid-area: kadro; }
+  .td-maclar { grid-area: maclar; }
+  .td-sirada { grid-area: sirada; }
+}
+
+@media (min-width: 760px) {
+  /* Maç satırı: skorbord; adlar skora yakın, logolar skorun yanında; kazanan koyu, kaybeden soluk */
+  .mac.sb { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 14px; }
+  .sb-t { display: flex; align-items: center; justify-content: flex-end; gap: 10px; min-width: 0; text-align: right; }
+  .sb-t.dep { justify-content: flex-start; text-align: left; }
+  .sb-t .ad { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sb-t .tl { width: 26px; height: 26px; flex: 0 0 26px; }
+  .sb-t.kaybeden { color: var(--soluk); }
+  .mac.sb .skor { min-width: 92px; }
+  .mac.sb .skor strong { font-size: 1.02rem; }
+
+  /* Puan tablosu logolu; ana sayfadaki kısa tabloda ad tek satır, A/Y yalnız tam tabloda */
+  .puan-tablosu td.takim-ad .tl { width: 22px; height: 22px; vertical-align: -6px; margin-right: 9px; }
+  .ana-ligler .puan-tablosu td.takim-ad { white-space: nowrap; max-width: 190px; overflow: hidden; text-overflow: ellipsis; }
+  .ana-ligler .puan-tablosu .dar-gizle { display: none; }
+
+  /* Maç sayfası başlığı: büyük logolar, adlar altta */
+  .mac-baslik .mac-takimlar > a { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .mac-baslik .mac-takimlar .tl { width: 64px; height: 64px; margin: 0; }
+  .mac-baslik .mac-skor strong { font-size: 2.5rem; }
+
+  /* Takım başlığında büyük logo; takımın maç listesinde rakip logolu */
+  .sayfa-baslik h1 .tl { width: 46px; height: 46px; vertical-align: -12px; margin-right: 12px; }
+  td.rakip .tl { width: 20px; height: 20px; vertical-align: -5px; margin-right: 8px; }
+}

@@ -14,6 +14,91 @@ const TUR = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', 
 // avrupa: temsilcilerimizin oyuncularının kupa fotoğrafları (site/data/avrupa/foto/<kupa>-<id>, veri/avrupa.py indirir)
 const ligler = process.argv.slice(2).length ? process.argv.slice(2) : ['tbl', 'bsl', 'avrupa'];
 
+// Küçük logoların üretim biçimi; değişince bütün logo-k yeniden üretilir (logo-k/surum.txt)
+// 2: beyaz zemin kenardan silinir (koyu temada beyaz kare kalmasın), logonun kendi beyazları korunur (2026-12-21)
+const LOGO_SURUM = '2';
+
+// Logonun beyaz zeminini kenardan siler; logonun kendi beyazlarını (çember/oval/kalkan içi) korur.
+// Kenarın çoğu opak beyaz değilse (zaten saydam) dokunmaz. Harf/çizgi aralıklarından içeri sızmasın diye ön plan önce
+// r piksel büyütülür (kapatma), zemin buna göre doldurulur, sonra beyaz üstünden r adım geri genişletilir; kenar şeridinde
+// beyaz karışımı (açık piksellerde) saydamlığa çevrilir; açık hale kalmaz, koyu ince yazılar incelmez.
+function zeminSil(g, W, H) {
+  const im = g.getImageData(0, 0, W, H), v = im.data, N = W * H;
+  const beyaz = new Uint8Array(N), on = new Uint8Array(N);
+  for (let p = 0; p < N; p++) {
+    const r = v[4 * p], gg = v[4 * p + 1], b = v[4 * p + 2], a = v[4 * p + 3];
+    const mn = Math.min(r, gg, b), mx = Math.max(r, gg, b);
+    if (a < 20) continue;
+    if (mn >= 226 && mx - mn <= 28) beyaz[p] = 1; else on[p] = 1;
+  }
+  let kb = 0, kn = 0;
+  const kenar = p => { kn++; if (beyaz[p]) kb++; };
+  for (let x = 0; x < W; x++) { kenar(x); kenar((H - 1) * W + x); }
+  for (let y = 0; y < H; y++) { kenar(y * W); kenar(y * W + W - 1); }
+  if (kb / kn < 0.6) return false;
+  // Ön plana uzaklık (chamfer 3-4)
+  const R = Math.max(3, Math.round(Math.max(W, H) * 0.02)), BUYUK = 1e9, d = new Float64Array(N);
+  for (let p = 0; p < N; p++) d[p] = on[p] ? 0 : BUYUK;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const p = y * W + x; let m = d[p];
+    if (x > 0) m = Math.min(m, d[p - 1] + 3);
+    if (y > 0) { m = Math.min(m, d[p - W] + 3); if (x > 0) m = Math.min(m, d[p - W - 1] + 4); if (x < W - 1) m = Math.min(m, d[p - W + 1] + 4); }
+    d[p] = m;
+  }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+    const p = y * W + x; let m = d[p];
+    if (x < W - 1) m = Math.min(m, d[p + 1] + 3);
+    if (y < H - 1) { m = Math.min(m, d[p + W] + 3); if (x < W - 1) m = Math.min(m, d[p + W + 1] + 4); if (x > 0) m = Math.min(m, d[p + W - 1] + 4); }
+    d[p] = m;
+  }
+  const gecer = p => !on[p];  // beyaz ya da saydam
+  const zemin = new Uint8Array(N), kuyruk = new Int32Array(N);
+  let bas = 0, son = 0;
+  const ekle = p => { if (!zemin[p] && gecer(p) && d[p] > 3 * R) { zemin[p] = 1; kuyruk[son++] = p; } };
+  for (let x = 0; x < W; x++) { ekle(x); ekle((H - 1) * W + x); }
+  for (let y = 0; y < H; y++) { ekle(y * W); ekle(y * W + W - 1); }
+  const komsu = (p, f) => { const x = p % W; if (x > 0) f(p - 1); if (x < W - 1) f(p + 1); if (p >= W) f(p - W); if (p < N - W) f(p + W); };
+  while (bas < son) komsu(kuyruk[bas++], ekle);
+  // Kapatma payını geri al: zeminden beyaz/saydam üstünden en çok R adım
+  const adim = new Int32Array(N).fill(-1);
+  bas = 0; const ilk = son;
+  for (let i = 0; i < ilk; i++) adim[kuyruk[i]] = 0;
+  while (bas < son) {
+    const p = kuyruk[bas++];
+    if (adim[p] >= R) continue;
+    komsu(p, q => { if (!zemin[q] && gecer(q)) { zemin[q] = 1; adim[q] = adim[p] + 1; kuyruk[son++] = q; } });
+  }
+  // Kapatmanın korduğu ama dış zemine beyaz üstünden bağlı küçük parçalar (harf arası lekeler) da zemin; büyük parça
+  // (Orman'ın ince çizgili ovalinin içi gibi) ve hiç bağlı olmayan iç beyazlar (Gaziantep'in çemberi) kalır
+  const parca = new Int32Array(N).fill(-1), liste = [];
+  for (let p0 = 0; p0 < N; p0++) {
+    if (zemin[p0] || !gecer(p0) || parca[p0] >= 0) continue;
+    const id = liste.length, uyeler = [p0]; let degiyor = false;
+    parca[p0] = id;
+    for (let j = 0; j < uyeler.length; j++) komsu(uyeler[j], q => {
+      if (zemin[q]) degiyor = true;
+      else if (gecer(q) && parca[q] < 0) { parca[q] = id; uyeler.push(q); }
+    });
+    if (degiyor && uyeler.length < 0.02 * N) for (const q of uyeler) zemin[q] = 1;
+    liste.push(id);
+  }
+  // Zemin saydam; zemine 2 piksel yakın ön plan şeridinde beyaz karışımı saydamlığa
+  const yakin = new Uint8Array(N);
+  for (let p = 0; p < N; p++) if (zemin[p]) komsu(p, q => { if (!zemin[q]) yakin[q] = 1; });
+  for (let p = 0; p < N; p++) if (yakin[p] === 1) komsu(p, q => { if (!zemin[q] && !yakin[q]) yakin[q] = 2; });
+  for (let p = 0; p < N; p++) {
+    const i = 4 * p;
+    if (zemin[p]) { v[i + 3] = 0; continue; }
+    if (!yakin[p] || Math.min(v[i], v[i + 1], v[i + 2]) < 140) continue;  // koyu ince yazı/çizgi olduğu gibi kalır
+    const al = Math.max(255 - v[i], 255 - v[i + 1], 255 - v[i + 2]) / 255;
+    if (al >= 1 || al <= 0) { if (al <= 0) v[i + 3] = 0; continue; }
+    for (let k = 0; k < 3; k++) v[i + k] = Math.max(0, Math.min(255, Math.round((v[i + k] - 255 * (1 - al)) / al)));
+    v[i + 3] = Math.round(v[i + 3] * al);
+  }
+  g.putImageData(im, 0, 0);
+  return true;
+}
+
 const elle = JSON.parse(fs.readFileSync(path.join(KOK, 'odul/foto/liste.json'), 'utf8'));
 const tarayici = await puppeteer.launch({ executablePath: CHROME, headless: true });
 const sayfa = await tarayici.newPage();
@@ -91,29 +176,36 @@ for (const lig of ligler) {
   console.log(`${lig}: ${yeni} yeni küçük fotoğraf, toplam ${Object.keys(liste).length}`);
 
   // Takım logoları: logo/<takım>.* -> logo-k/<takım>.webp, uzun kenar 128 px (oyuncu sayfasında 28 px gösterilir; TBF'nin
-  // asılları 500 KB'a kadar çıkıyor). Saydamlık korunur.
+  // asılları 500 KB'a kadar çıkıyor). Saydamlık korunur; beyaz zemin silinir (zeminSil).
   if (lig === 'avrupa') continue;
   const logoKlasor = path.join(KOK, 'data', lig, 'logo');
   const logoHedef = path.join(KOK, 'data', lig, 'logo-k');
   fs.mkdirSync(logoHedef, { recursive: true });
   const logolar = fs.readdirSync(logoKlasor).filter(f => TUR[path.extname(f).toLowerCase()]);
   let yeniLogo = 0;
+  const surumYolu = path.join(logoHedef, 'surum.txt');
+  const hepsi = (fs.existsSync(surumYolu) ? fs.readFileSync(surumYolu, 'utf8').trim() : '') !== LOGO_SURUM;
   for (const f of logolar) {
     const kaynak = path.join(logoKlasor, f);
     const hedef = path.join(logoHedef, `${path.basename(f, path.extname(f))}.webp`);
-    if (fs.existsSync(hedef) && fs.statSync(hedef).mtimeMs >= fs.statSync(kaynak).mtimeMs) continue;
-    const veri = await sayfa.evaluate(async src => {
+    if (!hepsi && fs.existsSync(hedef) && fs.statSync(hedef).mtimeMs >= fs.statSync(kaynak).mtimeMs) continue;
+    const veri = await sayfa.evaluate(async (src, zeminKodu) => {
+      const zeminSil = new Function(`${zeminKodu}; return zeminSil;`)();
       const im = new Image(); im.src = src; await im.decode();
-      const o = Math.min(1, 128 / Math.max(im.naturalWidth, im.naturalHeight));
-      const k = document.createElement('canvas'); k.width = Math.round(im.naturalWidth * o); k.height = Math.round(im.naturalHeight * o);
-      const g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(im, 0, 0, k.width, k.height);
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const g0 = c.getContext('2d', { willReadFrequently: true }); g0.drawImage(im, 0, 0);
+      zeminSil(g0, c.width, c.height);
+      const o = Math.min(1, 128 / Math.max(c.width, c.height));
+      const k = document.createElement('canvas'); k.width = Math.round(c.width * o); k.height = Math.round(c.height * o);
+      const g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, k.width, k.height);
       return k.toDataURL('image/webp', 0.9);
-    }, `data:${TUR[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(kaynak).toString('base64')}`);
+    }, `data:${TUR[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(kaynak).toString('base64')}`, zeminSil.toString());
     fs.writeFileSync(hedef, Buffer.from(veri.split(',')[1], 'base64'));
     yeniLogo++;
   }
   const kalan = new Set(logolar.map(f => path.basename(f, path.extname(f))));
-  for (const f of fs.readdirSync(logoHedef)) if (!kalan.has(path.basename(f, '.webp'))) fs.rmSync(path.join(logoHedef, f));
+  for (const f of fs.readdirSync(logoHedef)) if (f.endsWith('.webp') && !kalan.has(path.basename(f, '.webp'))) fs.rmSync(path.join(logoHedef, f));
+  fs.writeFileSync(surumYolu, `${LOGO_SURUM}\n`);
   console.log(`${lig}: ${yeniLogo} yeni küçük logo, toplam ${logolar.length}`);
 }
 await tarayici.close();

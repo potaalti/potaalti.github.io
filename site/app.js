@@ -14,7 +14,8 @@ import * as ME from './mac-ek.js';
 import * as AG from './avrupa-gorsel.js';
 import * as RG from './rekor-gorsel.js';
 import * as LG from './lider-gorsel.js';
-import * as PR from './program.js';
+import * as GP from './gece-program.js';
+import * as GT from './gece-tablo.js';
 import * as TM from './tahmin.js';
 
 const YEREL = ['localhost', '127.0.0.1'].includes(location.hostname);
@@ -1162,7 +1163,7 @@ async function odulDosyasi(h, i) {
   const blob = await (await fetch(galeriAdresi(h, x))).blob();
   return new File([blob], `pota-alti-${h}-hafta-${x.dosya}`, { type: blob.type || 'image/jpeg' });
 }
-// Haftanın programı ve sonuçları görselleri (program.js; şablonlar kullanıcının örneklerinden): Maçlar sayfasında yalnızca
+// Haftanın programı ve sonuçları görselleri (gece-program.js, "Gece" tasarımı; eski şablonlu hali program.js): Maçlar sayfasında yalnızca
 // yöneticiye indir / paylaş. Her basışta o anki maç listesinden (saat değişikliği, yeni biten maç dahil) yeniden hazırlanır.
 // Sonuçlar, haftada biten maç varsa çıkar (bitmemiş maçlarda saat yazar).
 function programDugmeleri(lig, n, maclar) {
@@ -1174,12 +1175,11 @@ function programDugmeleri(lig, n, maclar) {
     ${maclar.some(m => m.durum === 'bitti') ? satir(n, 'sonuc', `${n}. hafta sonuçları`) : ''}</div>`;
 }
 async function programDosyasi(lig, h, tur = 'program') {
-  const [liste, gorsel, tablo] = await Promise.all([getir(`${KAYNAK}/maclar/${lig}-${h}.json`), getir(`data/${lig}/gorsel.json`), getir(`data/${lig}/tablo.json`)]);
+  const [liste, tablo] = await Promise.all([getir(`${KAYNAK}/maclar/${lig}-${h}.json`), getir(`data/${lig}/tablo.json`)]);
   const maclar = liste.maclar ?? [];
-  const logo = ad => (gorsel.logo?.[ad] ? `data/${lig}/logo/${dosyaAnahtari(ad)}${uzanti(gorsel.logo[ad])}` : null);
   const oynayan = new Set(maclar.flatMap(m => [m.ev, m.dep]));
   const bay = lig === 'tbl' ? tablo.map(t => t.ad).filter(a => !oynayan.has(a)) : [];
-  const blob = await PR.programGorseli({ lig, hafta: h, maclar, bay, logo, tur });
+  const blob = await GP.gece({ lig, hafta: h, maclar, bay, tur });
   return new File([blob], `pota-alti-${lig}-${h}-hafta-${tur === 'sonuc' ? 'sonuclari' : 'programi'}.png`, { type: 'image/png' });
 }
 async function programPaylas(k, indir) {
@@ -1328,12 +1328,11 @@ function icDegerler(tablo, maclar) {
   }
   return tablo.map(t => ({ ...t, ...(sonuc.get(t.id) ?? { icPuan: 0, icAveraj: 0 }) }));
 }
-// Puan durumu görseli (program.js tabloGorseli; şablon kullanıcının örneklerinden): Puan Tablosu sekmesinde yöneticiye Paylaş / İndir
+// Puan durumu görseli (gece-tablo.js, "Gece" tasarımı; eski şablonlu hali program.js tabloGorseli): Puan Tablosu sekmesinde yöneticiye Paylaş / İndir
 async function tabloPaylas(lig, indir) {
-  const [tablo, gorsel, takimlar] = await Promise.all([getir(`data/${lig}/tablo.json`), getir(`data/${lig}/gorsel.json`), getir(`data/${lig}/takimlar.json`)]);
+  const [tablo, takimlar] = await Promise.all([getir(`data/${lig}/tablo.json`), getir(`data/${lig}/takimlar.json`)]);
   const satirlar = icDegerler(canliTablo(lig, tablo), takimlar.maclar);
-  const logo = ad => (gorsel.logo?.[ad] ? `data/${lig}/logo/${dosyaAnahtari(ad)}${uzanti(gorsel.logo[ad])}` : null);
-  const blob = await PR.tabloGorseli({ lig, tablo: satirlar, logo });
+  const blob = await GT.gece({ lig, tablo: satirlar });
   const dosya = new File([blob], `pota-alti-${lig}-puan-durumu.png`, { type: 'image/png' });
   if (!indir && navigator.canShare?.({ files: [dosya] })) {
     try { await navigator.share({ files: [dosya] }); return; } catch (e) { if (e?.name === 'AbortError') return; }

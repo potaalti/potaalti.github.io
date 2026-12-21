@@ -1,0 +1,96 @@
+{
+ "hafta": 16,
+ "guncelleme": "2026-12-21T10:17:19.472Z",
+ "notlar": [
+  "Doğan Şenli (Konya Büyükşehir Belediyesi Spor): formalı fotoğrafı yok, TBF'de vesikalık var",
+  "Eray Aydoğan (Keçiören Belediyesi Bağlum): formalı fotoğrafı yok, TBF'de vesikalık var",
+  "Mevlüt Melih Doğan (MKE Ankaragücü): formalı fotoğrafı yok, TBF'de vesikalık var"
+ ],
+ "gorseller": [
+  {
+   "dosya": "01-16-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "16. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-jamari-traylor.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Jamari Traylor",
+   "takim": "KEÇİÖREN BELEDİYESİ BAĞLUM",
+   "vp": 32
+  },
+  {
+   "dosya": "03-yerli-mvp-can-ugur-ogut.jpg",
+   "tur": "yerli",
+   "baslik": "Yerli MVP",
+   "oyuncu": "Can Uğur Öğüt",
+   "takim": "BÜYÜKÇEKMECE BASKETBOL",
+   "vp": 24
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-jeremiah-tilmon.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Jeremiah Tilmon",
+   "takim": "iLab BASKETBOL",
+   "vp": 34
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-dogan-senli.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Doğan Şenli",
+   "takim": "KONYA BÜYÜKŞEHİR BELEDİYESİ SPOR",
+   "vp": 30
+  },
+  {
+   "dosya": "06-yerli-5.jpg",
+   "tur": "besli",
+   "baslik": "Yerli 5",
+   "oyuncular": [
+    "Can Uğur Öğüt",
+    "Eray Aydoğan",
+    "Zahid İsaoğlu",
+    "Oğulcan Baykan",
+    "Mert Ali Sert"
+   ]
+  },
+  {
+   "dosya": "07-yabanci-5.jpg",
+   "tur": "besli",
+   "baslik": "Yabancı 5",
+   "oyuncular": [
+    "Diante Watkins",
+    "Jacob Pullen",
+    "TreVion Crews",
+    "Jarmar Gulley",
+    "Jamari Traylor"
+   ]
+  },
+  {
+   "dosya": "08-mansiyon-5-i-i.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – I",
+   "oyuncular": [
+    "Brandon Jefferson",
+    "Tavian Dunn-Martin",
+    "Tobin Carberry",
+    "Gökhan Akkoyun",
+    "Melih Doğan"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5-i-ii.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – II",
+   "oyuncular": [
+    "Josh Sharkey",
+    "Tyler Harris",
+    "Göktürk Ural",
+    "Koray Çekici",
+    "Jaquan Scott"
+   ]
+  }
+ ]
+}

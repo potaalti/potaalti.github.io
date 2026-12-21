@@ -21,6 +21,34 @@ const LOGO_SURUM = '3';
 // Armanın altında uzun sponsor yazısı olan logolar: küçük logoda yalnız üst kısım (arma) kalır, 22 px'te 1905 gibi ayrıntılar seçilsin
 // (kullanıcı 2026-12-21: Galatasaray'ın ortası boş görünüyor). Değer: tutulacak yükseklik oranı.
 const UST_KIRP = { 'galatasaray-mct-technic': 0.6 };
+// Ortası beyaz kalmasın (kullanıcı 2026-12-21, koyu temada beyaz leke): logonun içindeki beyaz da saydam olur, renksiz koyu yazı
+// (1905) verilen renge boyanır ki koyu zeminde kaybolmasın. Değer: [r, g, b] ya da null (yazıya dokunma).
+const IC_BOSALT = { 'galatasaray-mct-technic': [246, 182, 30] };
+
+function icBosalt(g, W, H, renk) {
+  const im = g.getImageData(0, 0, W, H), v = im.data, N = W * H, delik = new Uint8Array(N);
+  for (let p = 0; p < N; p++) {
+    const r = v[4 * p], gg = v[4 * p + 1], b = v[4 * p + 2], mn = Math.min(r, gg, b), mx = Math.max(r, gg, b);
+    if (v[4 * p + 3] > 20 && mn >= 215 && mx - mn <= 30) { delik[p] = 1; v[4 * p + 3] = 0; }
+  }
+  // Deliğe 2 px yakın açık pikseller beyazla karışım: beyazı saydamlığa çevir (kenarda açık hale kalmasın)
+  const yakin = p => { const x = p % W, y = (p / W) | 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < W && Y < H && delik[Y * W + X]) return true; } return false; };
+  for (let p = 0; p < N; p++) {
+    if (delik[p] || v[4 * p + 3] < 20) continue;
+    const c = [v[4 * p], v[4 * p + 1], v[4 * p + 2]];
+    if (Math.min(...c) < 120 || !yakin(p)) continue;
+    const a = Math.max(...c.map(k => (255 - k) / 255));
+    if (a <= 0.02) { v[4 * p + 3] = 0; continue; }
+    for (let i = 0; i < 3; i++) v[4 * p + i] = Math.round(255 - (255 - c[i]) / a);
+    v[4 * p + 3] = Math.round(v[4 * p + 3] * a);
+  }
+  if (renk) for (let p = 0; p < N; p++) {
+    if (v[4 * p + 3] < 10) continue;
+    const mn = Math.min(v[4 * p], v[4 * p + 1], v[4 * p + 2]), mx = Math.max(v[4 * p], v[4 * p + 1], v[4 * p + 2]);
+    if (mx - mn <= 45) { v[4 * p] = renk[0]; v[4 * p + 1] = renk[1]; v[4 * p + 2] = renk[2]; }
+  }
+  g.putImageData(im, 0, 0);
+}
 
 // Logonun beyaz zeminini kenardan siler; logonun kendi beyazlarını (çember/oval/kalkan içi) korur.
 // Kenarın çoğu opak beyaz değilse (zaten saydam) dokunmaz. Harf/çizgi aralıklarından içeri sızmasın diye ön plan önce
@@ -192,12 +220,13 @@ for (const lig of ligler) {
     const kaynak = path.join(logoKlasor, f);
     const hedef = path.join(logoHedef, `${path.basename(f, path.extname(f))}.webp`);
     if (!hepsi && fs.existsSync(hedef) && fs.statSync(hedef).mtimeMs >= fs.statSync(kaynak).mtimeMs) continue;
-    const veri = await sayfa.evaluate(async (src, zeminKodu, ust) => {
+    const veri = await sayfa.evaluate(async (src, zeminKodu, ust, icKodu, icRenk) => {
       const zeminSil = new Function(`${zeminKodu}; return zeminSil;`)();
       const im = new Image(); im.src = src; await im.decode();
       const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = Math.round(im.naturalHeight * ust);
       const g0 = c.getContext('2d', { willReadFrequently: true }); g0.drawImage(im, 0, 0);
       zeminSil(g0, c.width, c.height);
+      if (icKodu) new Function(`${icKodu}; return icBosalt;`)()(g0, c.width, c.height, icRenk);
       // Boş (saydam) kenarları kırp, %3 pay bırak
       const v = g0.getImageData(0, 0, c.width, c.height).data;
       let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
@@ -212,7 +241,8 @@ for (const lig of ligler) {
       const k = document.createElement('canvas'); k.width = Math.round(w * o); k.height = Math.round(h * o);
       const g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, x0, y0, w, h, 0, 0, k.width, k.height);
       return k.toDataURL('image/webp', 0.9);
-    }, `data:${TUR[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(kaynak).toString('base64')}`, zeminSil.toString(), UST_KIRP[path.basename(f, path.extname(f))] ?? 1);
+    }, `data:${TUR[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(kaynak).toString('base64')}`, zeminSil.toString(), UST_KIRP[path.basename(f, path.extname(f))] ?? 1,
+      IC_BOSALT[path.basename(f, path.extname(f))] !== undefined ? icBosalt.toString() : null, IC_BOSALT[path.basename(f, path.extname(f))] ?? null);
     fs.writeFileSync(hedef, Buffer.from(veri.split(',')[1], 'base64'));
     yeniLogo++;
   }

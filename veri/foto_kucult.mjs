@@ -16,7 +16,11 @@ const ligler = process.argv.slice(2).length ? process.argv.slice(2) : ['tbl', 'b
 
 // Küçük logoların üretim biçimi; değişince bütün logo-k yeniden üretilir (logo-k/surum.txt)
 // 2: beyaz zemin kenardan silinir (koyu temada beyaz kare kalmasın), logonun kendi beyazları korunur (2026-12-21)
-const LOGO_SURUM = '2';
+// 3: boş kenarlar kırpılır (logolar satırdaki yeri eşit doldurur), UST_KIRP logolarında yalnız arma; Avrupa logolarının da küçüğü (avrupa/logo-k)
+const LOGO_SURUM = '3';
+// Armanın altında uzun sponsor yazısı olan logolar: küçük logoda yalnız üst kısım (arma) kalır, 22 px'te 1905 gibi ayrıntılar seçilsin
+// (kullanıcı 2026-12-21: Galatasaray'ın ortası boş görünüyor). Değer: tutulacak yükseklik oranı.
+const UST_KIRP = { 'galatasaray-mct-technic': 0.6 };
 
 // Logonun beyaz zeminini kenardan siler; logonun kendi beyazlarını (çember/oval/kalkan içi) korur.
 // Kenarın çoğu opak beyaz değilse (zaten saydam) dokunmaz. Harf/çizgi aralıklarından içeri sızmasın diye ön plan önce
@@ -177,7 +181,6 @@ for (const lig of ligler) {
 
   // Takım logoları: logo/<takım>.* -> logo-k/<takım>.webp, uzun kenar 128 px (oyuncu sayfasında 28 px gösterilir; TBF'nin
   // asılları 500 KB'a kadar çıkıyor). Saydamlık korunur; beyaz zemin silinir (zeminSil).
-  if (lig === 'avrupa') continue;
   const logoKlasor = path.join(KOK, 'data', lig, 'logo');
   const logoHedef = path.join(KOK, 'data', lig, 'logo-k');
   fs.mkdirSync(logoHedef, { recursive: true });
@@ -189,17 +192,27 @@ for (const lig of ligler) {
     const kaynak = path.join(logoKlasor, f);
     const hedef = path.join(logoHedef, `${path.basename(f, path.extname(f))}.webp`);
     if (!hepsi && fs.existsSync(hedef) && fs.statSync(hedef).mtimeMs >= fs.statSync(kaynak).mtimeMs) continue;
-    const veri = await sayfa.evaluate(async (src, zeminKodu) => {
+    const veri = await sayfa.evaluate(async (src, zeminKodu, ust) => {
       const zeminSil = new Function(`${zeminKodu}; return zeminSil;`)();
       const im = new Image(); im.src = src; await im.decode();
-      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = Math.round(im.naturalHeight * ust);
       const g0 = c.getContext('2d', { willReadFrequently: true }); g0.drawImage(im, 0, 0);
       zeminSil(g0, c.width, c.height);
-      const o = Math.min(1, 128 / Math.max(c.width, c.height));
-      const k = document.createElement('canvas'); k.width = Math.round(c.width * o); k.height = Math.round(c.height * o);
-      const g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, 0, 0, k.width, k.height);
+      // Boş (saydam) kenarları kırp, %3 pay bırak
+      const v = g0.getImageData(0, 0, c.width, c.height).data;
+      let x0 = c.width, y0 = c.height, x1 = -1, y1 = -1;
+      for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (v[4 * (y * c.width + x) + 3] > 12) {
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+      if (x1 < 0) { x0 = 0; y0 = 0; x1 = c.width - 1; y1 = c.height - 1; }
+      const pay = Math.round(0.03 * Math.max(x1 - x0 + 1, y1 - y0 + 1));
+      x0 = Math.max(0, x0 - pay); y0 = Math.max(0, y0 - pay); x1 = Math.min(c.width - 1, x1 + pay); y1 = Math.min(c.height - 1, y1 + pay);
+      const w = x1 - x0 + 1, h = y1 - y0 + 1;
+      const o = Math.min(1, 128 / Math.max(w, h));
+      const k = document.createElement('canvas'); k.width = Math.round(w * o); k.height = Math.round(h * o);
+      const g = k.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(c, x0, y0, w, h, 0, 0, k.width, k.height);
       return k.toDataURL('image/webp', 0.9);
-    }, `data:${TUR[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(kaynak).toString('base64')}`, zeminSil.toString());
+    }, `data:${TUR[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(kaynak).toString('base64')}`, zeminSil.toString(), UST_KIRP[path.basename(f, path.extname(f))] ?? 1);
     fs.writeFileSync(hedef, Buffer.from(veri.split(',')[1], 'base64'));
     yeniLogo++;
   }

@@ -13,6 +13,10 @@
 }
 .m2-t.turk, .sb-t.turk { font-weight: 800; }
 /* Koyu temada logoların koyu yazıları kaybolmasın: ince açık kontur (zemini silinmiş logolar, veri/foto_kucult.mjs) */
+/* Avrupa puan durumu: logolu takım adı */
+.av-puan { width: 100%; }
+.av-puan td.takim-ad { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 0; width: 100%; }
+.av-puan td.takim-ad .tl { width: 20px; height: 20px; vertical-align: -5px; margin-right: 8px; }
 html[data-tema="koyu"] img.tl { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .5)); }
 
 /* Takım sayfası: kadro tam genişlik üstte, altında maçlar | sıradaki maçlar (dar ekranda sıra: maçlar, sıradaki, kadro) */

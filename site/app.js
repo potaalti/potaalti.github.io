@@ -58,10 +58,13 @@ const MOBIL = matchMedia('(max-width: 759px)');
 const tLogo = (lig, t) => `<img class="tl" src="data/${lig}/logo-k/${takimAnahtari(t)}.webp" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`;
 const mAd = ad => (MOBIL.matches ? kisaAd(baslik(ad)) : baslik(ad));
 // Avrupa maçlarında logo: temsilcimizde BSL'nin küçük logosu (yoksa kupanınki), rakipte kupanınki
+// Avrupa logosu: Türk takımı BSL'deki logosuyla, ötekiler kupanın logosunun küçüğüyle (avrupa/logo-k, veri/foto_kucult.mjs); yoksa asıl
 const avLogo = (d, id) => {
   const t = d?.takimlar?.[id], kupa = t?.logo ? `data/avrupa/${t.logo}` : '';
-  const src = t?.turk ? `data/bsl/logo-k/${takimAnahtari(t.ad)}.webp` : kupa;
-  return src ? `<img class="tl" src="${src}" alt="" loading="lazy" decoding="async" onerror="${kupa && t?.turk ? `this.onerror=null;this.src='${kupa}'` : "this.style.visibility='hidden'"}">` : '<span class="tl"></span>';
+  const kucuk = kupa && kupa.replace('/logo/', '/logo-k/').replace(/\.\w+$/, '.webp');
+  const src = t?.turk ? `data/bsl/logo-k/${takimAnahtari(t.ad)}.webp` : kucuk;
+  const gizle = "this.style.visibility='hidden'";
+  return src ? `<img class="tl" src="${src}" alt="" loading="lazy" decoding="async" onerror="${kupa ? `this.onerror=function(){${gizle}};this.src='${kupa}'` : gizle}">` : '<span class="tl"></span>';
 };
 const takimLinki = (lig, ad) => `<a href="#/takim/${lig}/${takimAnahtari(ad)}">${esc(baslik(ad))}</a>`;
 
@@ -2252,11 +2255,11 @@ function avPuanTablosu(kod, d, g) {
   const satir = s => {
     const turk = avTurkMu(d, s.takim);
     return `<tr class="tikla ${turk ? 'ben' : ''}" onclick="location.hash='#/avrupa/${kod}/takim/${s.takim}'">
-      <td class="sira"><span class="madalya">${s.sira}</span></td><td class="takim-ad">${turk ? `<b>${esc(avTakimAdi(d, s.takim))}</b>` : esc(avTakimAdi(d, s.takim))}</td>
+      <td class="sira"><span class="madalya">${s.sira}</span></td><td class="takim-ad">${avLogo(d, s.takim)}${turk ? `<b>${esc(avTakimAdi(d, s.takim))}</b>` : esc(avTakimAdi(d, s.takim))}</td>
       <td class="sayi">${s.o}</td><td class="sayi"><b>${s.g}</b></td><td class="sayi">${s.m}</td>
       <td class="sayi dar-gizle">${s.atilan}</td><td class="sayi dar-gizle">${s.yenilen}</td><td class="sayi">${isaretli(s.averaj)}</td></tr>`;
   };
-  return `<div class="kart"><h3>${esc(g.ad)}</h3><div class="tablo-kap"><table>
+  return `<div class="kart"><h3>${esc(g.ad)}</h3><div class="tablo-kap"><table class="av-puan">
     <thead><tr><th>#</th><th>Takım</th><th class="sayi">O</th><th class="sayi">G</th><th class="sayi">M</th><th class="sayi dar-gizle">A</th><th class="sayi dar-gizle">Y</th><th class="sayi">Av.</th></tr></thead>
     <tbody>${g.satirlar.map(satir).join('')}</tbody></table></div></div>`;
 }

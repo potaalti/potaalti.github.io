@@ -1,0 +1,57 @@
+/* Telefon düzeni (2026-12-21): logolu iki satırlı maç satırı, tek satırlı tablolar, okunur kutu skor, 4 sütunlu istatistik */
+.tl { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; }
+.mac-baslik .mac-takimlar .tl { width: 30px; height: 30px; margin: 0 8px; }
+.sayfa-baslik h1 .tl { width: 34px; height: 34px; margin-right: 10px; vertical-align: -7px; }
+@media (max-width: 759px) {
+  /* 1. Maç satırı: iki satır (logo, kısa ad, skor), sağda durum; kazanan koyu, kaybeden soluk */
+  .mac.m2 { display: flex; align-items: stretch; gap: 0; padding: 11px 12px; }
+  .m2-takimlar { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .m2-t { display: flex; align-items: center; gap: 10px; min-width: 0; font-weight: 600; color: var(--yazi); }
+  .m2-t .ad { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .m2-t .sk { font-variant-numeric: tabular-nums; font-size: 1.05rem; font-weight: 700; min-width: 2.4em; text-align: right; }
+  .m2-t.kazanan { font-weight: 800; }
+  .m2-t.kazanan .sk { font-weight: 800; }
+  .m2-t.kazanan .sk::after { content: '◂'; color: var(--vurgu); font-size: .72em; margin-left: 3px; margin-right: -12px; }
+  .m2-t.kaybeden { color: var(--soluk); font-weight: 500; }
+  .m2-d { flex: 0 0 54px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; text-align: center;
+    margin-left: 14px; padding-left: 8px; border-left: 1px solid var(--cizgi); font-size: .72rem; color: var(--soluk); line-height: 1.25; }
+  .m2-d b { color: var(--yazi); font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .m2-d .lig-etiket { margin: 0 0 2px; }
+  .tl { width: 22px; height: 22px; object-fit: contain; flex: 0 0 22px; }
+
+  /* 2. Puan tablosu: logo + kısa ad, tek satır; son 5 küçük noktalar */
+  .puan-tablosu td.takim-ad { white-space: nowrap; max-width: 148px; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .puan-tablosu td.takim-ad .tl { width: 19px; height: 19px; vertical-align: -5px; margin-right: 7px; }
+  .puan-tablosu th, .puan-tablosu td { padding-left: 4px; padding-right: 4px; }
+  .puan-tablosu tr.tikla td { padding-top: 9px; padding-bottom: 9px; }
+  .puan-tablosu .form { gap: 3px; }
+  .puan-tablosu .form i { width: 8px; height: 8px; border-radius: 50%; font-size: 0; }
+
+  /* 3. Maç başlığı: logolar büyük, adlar altta kısa */
+  .mac-baslik .mac-takimlar > a { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: .9rem; line-height: 1.2; }
+  .mac-baslik .mac-takimlar .tl { width: 48px; height: 48px; flex-basis: auto; margin: 0; }
+  .mac-baslik .mac-skor strong { font-size: 1.75rem; }
+
+  /* 4. Kutu skor: okunur yazı, ad sütunu sabit, yana kaydırılır */
+  .kart:has(table.kutu) { padding-left: 8px; padding-right: 8px; }
+  table.kutu { font-size: .76rem; }
+  table.kutu th, table.kutu td { padding: 7px 5px !important; }
+  table.kutu thead th, table.kutu thead td { font-size: .64rem !important; }
+  table.kutu tbody th { max-width: 112px; font-size: .76rem; box-shadow: 3px 0 5px -3px rgba(6, 80, 91, .25); }
+
+  /* 5. İstatistik kutucukları: 4 sütun, sıkı (daha az kaydırma) */
+  .istatistik, .oyuncu-ist { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 6px; }
+  .istatistik div { padding: 8px 2px; border-radius: 9px; }
+  .istatistik b { font-size: 1.02rem; }
+  .istatistik span { font-size: .64rem; line-height: 1.15; display: block; }
+  .istatistik small { font-size: .62rem; }
+
+  /* 6. Takım başlığı logolu; maç listelerinde rakip tek satır */
+  .sayfa-baslik h1 .tl { width: 34px; height: 34px; vertical-align: -8px; margin-right: 9px; }
+  td.rakip { white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; }
+  td.rakip .tl { width: 18px; height: 18px; vertical-align: -4px; margin-right: 6px; }
+
+  /* 7. Sekme şeritleri: yana kaydırılabildiği belli olsun */
+  .secenekler { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 22px; }
+}

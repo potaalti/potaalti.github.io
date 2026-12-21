@@ -53,6 +53,10 @@ const takimAdi = (lig, id) => baslik(S.tablo[lig]?.find(t => t.id === id)?.ad ??
 const kisaAd = ad => String(ad ?? '').replace(/Büyükşehir Belediye(si)?( Spor)?/u, 'BŞB').replace(/Belediyesi/u, 'Bld.')
   .replace(/ (Basketbol|Basket)$/u, '').trim().replace(/^Cedi Osman$/u, 'CO Basket');
 const takimKisa = (lig, id) => kisaAd(takimAdi(lig, id));
+// Telefonda (mobil.css) kısa ad + küçük logo; maç satırı iki satırlı
+const MOBIL = matchMedia('(max-width: 759px)');
+const tLogo = (lig, t) => `<img class="tl" src="data/${lig}/logo-k/${takimAnahtari(t)}.webp" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">`;
+const mAd = ad => (MOBIL.matches ? kisaAd(baslik(ad)) : baslik(ad));
 const takimLinki = (lig, ad) => `<a href="#/takim/${lig}/${takimAnahtari(ad)}">${esc(baslik(ad))}</a>`;
 
 
@@ -212,6 +216,14 @@ const skorYazisi = (m, ayrac = ' - ') => `${m.evSkor ?? 0}${hucumIsareti(m, 'ev'
 
 function macSatiri(lig, m, etiket = false) {
   const et = etiket ? `<span class="lig-etiket">${LIGLER[lig].kisa}</span> ` : '';
+  if (MOBIL.matches) {
+    const sk = t => (m.durum === 'oynanmadi' ? '' : `<b class="sk">${(t === 'ev' ? m.evSkor : m.depSkor) ?? 0}${hucumIsareti(m, t)}</b>`);
+    const kay = t => (m.durum === 'bitti' && !kazananSinifi(m, t) ? 'kaybeden' : '');
+    const satir = t => `<span class="m2-t ${kazananSinifi(m, t)} ${kay(t)}">${tLogo(lig, m[t])}<span class="ad">${esc(kisaAd(baslik(m[t])))}</span>${sk(t)}</span>`;
+    const durum = m.durum === 'oynanmadi' ? `<b>${saatYazisi(m.tarih)}</b>${m.yayin ? `<small>${esc(m.yayin)}</small>` : ''}`
+      : m.durum === 'canli' ? `<span class="canli-yazi">${canliYazisi(m)}</span>` : '<small>MS</small>';
+    return `<a class="mac m2" href="#/mac/${lig}/${m.id}"><span class="m2-takimlar">${satir('ev')}${satir('dep')}</span><span class="m2-d">${et}${durum}</span></a>`;
+  }
   const orta = m.durum === 'oynanmadi'
     ? `<strong>${saatYazisi(m.tarih)}</strong>${m.yayin || et ? `<small>${et}${esc(m.yayin ?? '')}</small>` : ''}`
     : `<strong>${skorYazisi(m)}</strong><small>${et}${m.durum === 'canli' ? `<span class="canli-yazi">${canliYazisi(m)}</span>` : 'MS'}</small>`;
@@ -365,9 +377,9 @@ function gorunumMac(lig, id) {
   const bilgi = [gunSaat(m.tarih), m.salon, m.yayin].filter(Boolean).map(esc).join(' · ');
   const ust = `<a class="geri" href="#/maclar/${lig}/${hafta}">‹ ${LIGLER[lig].kisa} ${hafta}. hafta maçları</a>
     <div class="kart mac-baslik"><div class="mac-takimlar">
-      <a class="${kazananSinifi(m, 'ev')}" href="#/takim/${lig}/${takimAnahtari(m.ev)}">${esc(baslik(m.ev))}</a>
+      <a class="${kazananSinifi(m, 'ev')}" href="#/takim/${lig}/${takimAnahtari(m.ev)}">${tLogo(lig, m.ev)}<span>${esc(mAd(m.ev))}</span></a>
       <div class="mac-skor"><strong>${m.durum === 'oynanmadi' ? '–' : skorYazisi(m)}</strong><small>${durum}</small></div>
-      <a class="${kazananSinifi(m, 'dep')}" href="#/takim/${lig}/${takimAnahtari(m.dep)}">${esc(baslik(m.dep))}</a></div>
+      <a class="${kazananSinifi(m, 'dep')}" href="#/takim/${lig}/${takimAnahtari(m.dep)}">${tLogo(lig, m.dep)}<span>${esc(mAd(m.dep))}</span></a></div>
       <p class="soluk kucuk" style="margin:10px 0 0;text-align:center"><span class="lig-etiket">${LIGLER[lig].kisa}</span> ${hafta}. hafta · ${bilgi}</p></div>`;
   const yayin = macYayini(lig, m);
   if (!kutu && m.durum === 'oynanmadi') return `${ust}${yayin}${tahminBagi(lig, m)}${macOnu(lig, m)}`;
@@ -1370,7 +1382,7 @@ function tabloKarti(lig, ilk = null) {
     : `<th class="sayi sirala ${ek} ${ps?.k === k ? 'aktif' : ''}" data-is="pt-sirala" data-id="${k}">${ad}${ps?.k === k ? (ps.yon > 0 ? ' ▼' : ' ▲') : ''}</th>`;
   const n = t0.length;
   const satirlar = (ilk ? t.slice(0, ilk) : t).map((s, i, liste) => `<tr class="tikla${!yer && !ps && i < liste.length - 1 && bolgeSiniri(lig, s.sira, n) ? ' bolge-sinir' : ''}${!yer && dusuyor(lig, s.sira, n) ? ' bolge-dus-satir' : ''}" onclick="location.hash='#/takim/${lig}/${s.id}'">
-      <td class="sira"><span class="madalya ${!yer && bolgeSinifi(lig, s.sira, n) ? `bolge-${bolgeSinifi(lig, s.sira, n)}` : ''}">${s.sira}</span></td><td class="takim-ad">${esc(baslik(s.ad))}${s.canli ? ' <span class="canli-yazi kucuk">canlı</span>' : ''}</td>
+      <td class="sira"><span class="madalya ${!yer && bolgeSinifi(lig, s.sira, n) ? `bolge-${bolgeSinifi(lig, s.sira, n)}` : ''}">${s.sira}</span></td><td class="takim-ad">${MOBIL.matches ? tLogo(lig, s.id) : ''}${esc(mAd(s.ad))}${s.canli ? ' <span class="canli-yazi kucuk">canlı</span>' : ''}</td>
       <td class="sayi">${s.o}</td><td class="sayi"><b>${s.g}</b></td><td class="sayi">${s.m}</td>${lig === 'tbl' ? `<td class="sayi">${yuzdeYazisi(s)}</td>` : ''}
       <td class="sayi dar-gizle">${s.atilan}</td><td class="sayi dar-gizle">${s.yenilen}</td><td class="sayi">${isaretli(s.averaj)}</td>
       ${ilk ? '' : `<td><span class="form">${s.son5.map(x => `<i class="${x}">${x}</i>`).join('')}</span></td>`}</tr>`).join('');
@@ -1842,11 +1854,11 @@ function gorunumTakim(lig, id) {
     const sonuc = m.durum === 'canli' ? '<span class="canli-yazi">canlı</span>' : m.durum === 'bitti'
       ? `<span class="${biz > onlar ? 'yesil-yazi' : 'kirmizi-yazi'}">${biz > onlar ? 'G' : 'M'}</span> ${biz}-${onlar}` : macTarihi(m.tarih);
     return `<tr class="tikla" onclick="location.hash='#/mac/${lig}/${m.id}'"><td class="sira">${m.hafta}.</td>
-      <td>${ev ? '' : '@ '}${esc(takimAdi(lig, rakip))}</td><td class="sayi">${sonuc}</td></tr>`;
+      <td class="rakip">${MOBIL.matches ? tLogo(lig, rakip) : ''}${ev ? '' : '@ '}${esc(MOBIL.matches ? takimKisa(lig, rakip) : takimAdi(lig, rakip))}</td><td class="sayi">${sonuc}</td></tr>`;
   };
   const o = tk.ort;
   return `<a class="geri" href="#/lig/${lig}/tablo">‹ ${LIGLER[lig].kisa} puan tablosu</a>
-    <div class="kart sayfa-baslik"><div class="baslik-satir"><h1>${esc(baslik(tk.ad))}</h1>${(() => { const f = favori(); const ben = f?.lig === lig && f.id === id;
+    <div class="kart sayfa-baslik"><div class="baslik-satir"><h1>${tLogo(lig, id)}${esc(baslik(tk.ad))}</h1>${(() => { const f = favori(); const ben = f?.lig === lig && f.id === id;
       return `<button class="secenek ${ben ? 'aktif' : ''}" data-is="favori" data-id="${lig}/${id}" title="Ana sayfada en üstte görünür">${ben ? '★ Takımım' : '☆ Takımım yap'}</button>`; })()}</div>
       <p class="soluk" style="margin:0 0 12px"><span class="lig-etiket">${LIGLER[lig].kisa}</span> ${sira ? `${sira.sira}. sıra · ${sira.g} galibiyet, ${sira.m} mağlubiyet · averaj ${isaretli(sira.averaj)}` : ''}</p>
       <div class="istatistik">${[['Sayı', o.sayi], ['Ribaund', o.rib], ['Asist', o.ast], ['Top çalma', o.tc], ['Blok', o.blk], ['Top kaybı', o.tk], ['2S %', yuzde(tk.atis.iki)], ['3S %', yuzde(tk.atis.uc)], ['SA %', yuzde(tk.atis.sa)]]
@@ -2014,7 +2026,7 @@ function gorunumOyuncu(lig, id) {
       : `<span class="${x.skor > x.rakipSkor ? 'yesil-yazi' : 'kirmizi-yazi'}">${x.skor > x.rakipSkor ? 'G' : 'M'}</span> ${x.skor}-${x.rakipSkor}`;
     const h = v => `<td class="sayi">${oynadi ? v : ''}</td>`;
     return `<tr class="tikla" onclick="location.hash='#/mac/${lig}/${x.mac}'"><td class="sira">${x.hafta}.</td>
-      <td>${x.evde ? '' : '@ '}${esc(takimAdi(lig, x.rakip))}<div class="soluk kucuk">${sonuc}</div></td>
+      <td class="rakip">${MOBIL.matches ? tLogo(lig, x.rakip) : ''}${x.evde ? '' : '@ '}${esc(MOBIL.matches ? takimKisa(lig, x.rakip) : takimAdi(lig, x.rakip))}<div class="soluk kucuk">${sonuc}</div></td>
       <td class="sayi">${oynadi ? x.sure.split(':')[0] : '—'}</td>${h(x.sayi)}${h(ab(x.iki))}${h(ab(x.uc))}${h(ab(x.sa))}${h(x.hr)}${h(x.sr)}${h(x.rib)}
       ${h(x.ast)}${h(x.tc)}${h(x.blk)}${h(x.tk)}${h(x.faul)}${h(isaretli(x.pm))}<td class="sayi"><b>${oynadi ? x.vp : ''}</b></td></tr>`;
   }).join('');

@@ -16,6 +16,7 @@ import * as RG from './rekor-gorsel.js';
 import * as LG from './lider-gorsel.js';
 import * as GP from './gece-program.js';
 import * as GT from './gece-tablo.js';
+import * as GD from './gece-deger.js';
 import * as TM from './tahmin.js';
 
 const YEREL = ['localhost', '127.0.0.1'].includes(location.hostname);
@@ -689,15 +690,12 @@ function degerliKarti(lig, donem, ters = false) {
     ${satirlar || '<p class="bos">Henüz veri yok.</p>'}
     <p class="soluk kucuk" style="margin-bottom:0">Sahadayken takımın farkı − kenardayken farkı.</p>`;
 }
-// En değerli / değersiz +/- görseli (kullanıcı 2026-12-16): +/- liderleriyle aynı şablon; yalnız indirilir
+// En değerli / değersiz +/- görseli (kullanıcı 2026-12-16; 2026-12-21'den beri gece-deger.js, "Gece" tasarımı): yalnız indirilir
 async function degerliGorseliIndir(anahtar) {
   const [lig, donem, tur] = anahtar.split('-');
   const ters = tur === 'degersiz', d = donem === 'sezon' ? 'sezon' : Number(donem);
-  const turkMu = turkBulucu(S.rehber[lig]);
-  const satirlar = (degerliListesi(lig, d, ters) ?? []).map(k => ({
-    ...AE.gorselSatiri({ ...k, takim: takimAdi(lig, k.takim), ulke: turkMu(k.id) ? 'TÜRKİYE' : '', pm: 0 }), deger: isaretliSayi(k.deger) }));
-  const blob = await AE.artieksiGorseli({ lig, baslik: `${d === 'sezon' ? 'SEZONUN' : `${d}. HAFTANIN`} EN ${ters ? 'DEĞERSİZ' : 'DEĞERLİ'} +/-`,
-    altBaslik: AE.gorselBasligi(lig, d).altBaslik, satirlar });
+  const satirlar = (degerliListesi(lig, d, ters) ?? []).map(k => ({ ...k, takimAd: takimKisa(lig, k.takim) }));
+  const blob = await GD.gece({ lig, donem: d, satirlar, ters });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `pota-alti-${ters ? 'degersiz' : 'degerli'}-arti-eksi-${lig}-${donem}.png`;

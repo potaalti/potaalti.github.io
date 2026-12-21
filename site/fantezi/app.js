@@ -191,7 +191,8 @@ function takasGelenleri(tid) {
   const t = S.teklifler[S.kadrolar[tid]?.sonTeklif];
   return !t ? [] : t.veren === tid ? t.alinan : t.verilen;
 }
-const fazlaAdayi = tid => C.fazlaBirakilacak(S.kadrolar[tid], takasGelenleri(tid), p => oyuncu(p).vpOrt ?? 0, dizilisSorunu);
+// VP ortalaması oyuncunun bütün sezonundan (kullanıcı 2026-12-21: "sezonun tamamına baksın"; rehberdeki yalnız şimdiki takımı sayıyordu)
+const fazlaAdayi = tid => C.fazlaBirakilacak(S.kadrolar[tid], takasGelenleri(tid), p => sezonu(oyuncu(p)).vp, dizilisSorunu);
 const draftDizilisi = idler => C.dizilisOner(idler.map(havuzBilgi), kural());
 // BSL takım adı: telefonda kısaltması (BSK, ERK...), geniş ekranda tam adı
 // Gerçek (TBL/BSL) takım adı: ana uygulamadaki takım sayfasına bağlantı (takım kimlikleri aynı: takimKimligi)
@@ -2494,8 +2495,7 @@ function beklenti(o, f = fikstur(o)) {
   return f.reduce((t, x) => t + (x.bay || x.yuk ? 0 : seviye * (x.ort && v.lig ? Math.min(1.15, Math.max(0.85, x.ort / v.lig)) : 1)), 0);
 }
 
-// Boştakiler'de ortalama ve maç: sitenin sezon verisi; yoksa rehber (yalnız şimdiki takımındaki maçlar, transfer olanda eksik).
-// Otomatik kurallar (fazla oyuncu bırakma) rehberin değerini kullanmaya devam eder.
+// Boştakiler'de ve fazla oyuncu bırakmada ortalama ve maç: sitenin sezon verisi; yoksa rehber (yalnız şimdiki takımındaki maçlar).
 const sezonu = o => { const x = S.sezon.get(String(o.id)); return x?.mac ? { mac: x.mac, vp: x.vp, sayi: x.sayi } : { mac: o.mac ?? 0, vp: o.vpOrt ?? 0, sayi: o.sayiOrt ?? 0 }; };
 function gorunumSerbest() {
   if (!['kadro', 'sezon'].includes(asama())) return '<div class="kart"><p class="bos">Boştaki oyuncular draft bitince burada görünür.</p></div>';
@@ -2790,7 +2790,7 @@ function gorunumKurallar() {
     <h3>Sezon</h3><ul>
       ${LIG.takas ? `<li>Takaslar sınırsız; iki taraf da kabul etmeli ve yönetici onaylamalı (oyuncular yönetici onaylayınca yer değiştirir). ${esitsizTakas()
         ? `Her taraf 1–3 oyuncu verir, sayılar farklı olabilir; gelen oyuncu gidenin yerine (önce As) geçer, fazla gelen Yedeğe eklenir.</li>
-      <li>Takasla <b>eksik</b> kalan takım boştakilerden kimseyi bırakmadan oyuncu ekler (hak kullanmaz, talep süresindeki oyuncu alınamaz). <b>Fazla</b> oyuncusu olan takım, takasın geçerli olduğu haftanın ilk maçına kadar kadrosunu ${kadroBoyu()} oyuncuya indirmeli; indirmezse takastan önce de kadrosunda olan yedeklerinden VP ortalaması en düşük olan otomatik bırakılır ve o hafta kadrosunda sayılmaz.`
+      <li>Takasla <b>eksik</b> kalan takım boştakilerden kimseyi bırakmadan oyuncu ekler (hak kullanmaz, talep süresindeki oyuncu alınamaz). <b>Fazla</b> oyuncusu olan takım, takasın geçerli olduğu haftanın ilk maçına kadar kadrosunu ${kadroBoyu()} oyuncuya indirmeli; indirmezse takastan önce de kadrosunda olan yedeklerinden VP ortalaması (sezonun tamamı) en düşük olan otomatik bırakılır ve o hafta kadrosunda sayılmaz.`
         : 'İki taraftan aynı sayıda (1–3) oyuncu verilir; gelen oyuncu gidenin yerine (As/Yedek) geçer.'}</li>` : ''}
       ${ortakHak() && faSinirsiz() ? '<li><b>Transfer sınırı yok:</b> serbest oyuncu (hiçbir takımda olmayan oyuncu; alırken bir oyuncunu bırakırsın) ve As–Yedek değişikliği istediğin kadar yapılabilir, ceza puanı yoktur.</li>'
         : ortakHak() ? `<li>Her takımın sezon boyunca <b>${a.faHakki} transfer hakkı</b> var. As–Yedek değişikliği için ayrı bir hak yoktur: serbest oyuncu almak (hiçbir takımda olmayan oyuncu; alırken bir oyuncunu bırakırsın) da As–Yedek değişikliği de bu ${a.faHakki} transfer hakkından 1'er düşer.</li>`
@@ -4631,7 +4631,7 @@ document.addEventListener('touchend', e => {
 // Takasla fazla oyuncusu kalan takım süre (takasın geçtiği haftanın ilk maçı) dolunca: yönetici ekranı en düşük VP'li yedeği bırakır
 let fazlaCalisiyor = false;
 async function fazlaKadrolariBirak() {
-  if (!esitsizTakas() || !yonetici() || fazlaCalisiyor || asama() !== 'sezon' || !S.index) return;
+  if (!esitsizTakas() || !yonetici() || fazlaCalisiyor || asama() !== 'sezon' || !S.index || !S.sezonYuklendi) return;
   fazlaCalisiyor = true;
   try {
     for (const tid of Object.keys(S.kadrolar)) {
@@ -4847,7 +4847,8 @@ async function basla() {
     // Kulübün veda ettiği ama TBF'de lisansı henüz düşmeyen oyuncular ayrılmış sayılır (zorunlu/otomatik değişiklik çalışsın)
     const veda = new Set(LIG.vedaEdenler ?? []);
     // Sitenin sezon verisi (oyuncunun bütün takımlarındaki maçlar): Boştakiler'deki ortalama ve maç sayısı için
-    jsonGetir(`../data/${LIG.kod}/oyuncular.json`).then(l => { S.sezon = new Map(l.map(x => [String(x.id), x])); ciz(); }).catch(() => {});
+    jsonGetir(`../data/${LIG.kod}/oyuncular.json`).then(l => { S.sezon = new Map(l.map(x => [String(x.id), x])); ciz(); }).catch(() => {})
+      .finally(() => { S.sezonYuklendi = true; });
     S.rehber = new Map(rehber.map(o => [o.id, haric.has(o.id) ? { ...o, aktif: false, haric: true } : veda.has(o.id) ? { ...o, aktif: false, veda: true } : o]));
     // Bu ve sıradaki haftanın maçları: başlamış ama bizim verimizde bitmemiş maç varsa TBL'nin canlı verisi okunur
     Promise.all([index.guncelHafta, index.guncelHafta + 1].map(n => VERI.maclar(n)

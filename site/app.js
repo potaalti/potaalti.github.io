@@ -7,7 +7,6 @@ import {
 } from './ortak.js';
 import * as Yayin from './yayin.js';
 import * as Oynatici from './oynatici.js';
-import * as AE from './fantezi/artieksi.js';
 import * as SY from './seyirci.js';
 import * as OD from './odul.js';
 import * as ME from './mac-ek.js';
@@ -705,8 +704,10 @@ async function degerliGorseliIndir(anahtar) {
 }
 async function artieksiGorseliniPaylas(anahtar, indir) {
   const [lig, donem] = anahtar.split('-');
-  const satirlar = artieksiListesi(S.artieksi[lig], donem === 'sezon' ? 'sezon' : Number(donem)).map(AE.gorselSatiri);
-  const blob = await AE.artieksiGorseli({ ...AE.gorselBasligi(lig, donem), satirlar });
+  // Gece tasarımı (gece-deger.js, kullanıcı 2026-12-22); takım adı TBF'nin büyük harfli adından logo anahtarına ve kısa ada çevrilir
+  const d = donem === 'sezon' ? 'sezon' : Number(donem);
+  const satirlar = artieksiListesi(S.artieksi[lig], d).map(k => ({ ...k, takim: dosyaAnahtari(k.takim), takimAd: kisaAd(baslik(k.takim)) }));
+  const blob = await GD.artiEksi({ lig, donem: d, satirlar });
   const dosya = new File([blob], `pota-alti-arti-eksi-${anahtar}.png`, { type: 'image/png' });
   if (!indir && navigator.canShare?.({ files: [dosya] })) {
     try { await navigator.share({ files: [dosya] }); return; } catch (e) { if (e?.name === 'AbortError') return; }

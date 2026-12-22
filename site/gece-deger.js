@@ -91,10 +91,11 @@ async function ligKart(g, lig, x, y, h) {
   return w;
 }
 
-// satirlar: [{ sira, id, ad, takim (logo anahtarı), takimAd, mac, deger, sahada, kenarda }]; donem: 'sezon' ya da hafta no; ters: en değersiz
-export async function gece({ lig, donem, satirlar, ters = false }) {
+// Ortak liste çizimi. ust: üst satır (lig renginde), baslik: büyük başlık; sutunlar: [[etiket, o => sayı]] (iki sütun);
+// kutu: [etiket, o => sayı] (sağdaki renkli kutu); ters: kırmızı (en değersiz); not: alt satır yazısı
+async function cizListe({ lig, ust: ustYazi, baslik, satirlar, sutunlar, kutu: [kutuEtiket, kutuDeger], ters = false, not, macYaz }) {
   await yazilar();
-  const L = LIG[lig], W = 1080, H = 1350, sezon = donem === 'sezon';
+  const L = LIG[lig], W = 1080, H = 1350;
   const { c, g } = tuval(W, H);
   const z = g.createLinearGradient(0, 0, W, H); z.addColorStop(0, L.ana); z.addColorStop(0.55, L.koyu); z.addColorStop(1, '#03050c');
   g.fillStyle = z; g.fillRect(0, 0, W, H);
@@ -103,21 +104,20 @@ export async function gece({ lig, donem, satirlar, ters = false }) {
   g.save(); g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 3;
   for (const [x, y, r] of [[W + 40, H + 40, 520], [W + 40, H + 40, 260], [-120, 120, 300]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.stroke(); }
   g.restore();
-  // Başlık: üstte dönem (lig renginde), altında büyük "EN DEĞERLİ +/-"
   await ligKart(g, lig, W - 44, 52, 92);
-  yaz(g, sezon ? 'SEZONUN' : `${donem}. HAFTANIN`, 54, 66, { boy: 48, font: anton, renk: L.acik, aralik: 1 });
-  yaz(g, `EN ${ters ? 'DEĞERSİZ' : 'DEĞERLİ'} +/-`, 52, 160, { boy: 92, font: anton, renk: '#fff', aralik: 1, enGenis: 720 });
-  // Sütun başlıkları
-  const X = { sira: 82, yuz: 148, ad: 200, sahada: 716, kenarda: 826, deger: 958 };
+  yaz(g, ustYazi, 54, 66, { boy: 48, font: anton, renk: L.acik, aralik: 1 });
+  yaz(g, baslik, 52, 160, { boy: 92, font: anton, renk: '#fff', aralik: 1, enGenis: 720 });
+  const X = { sira: 82, yuz: 148, ad: 200, s1: 716, s2: 826, deger: 958 };
   const ust = 222, alt = 1248, n = Math.max(satirlar.length, 1);
   const bas = ust + 12, h = Math.min(104, (alt - ust - 30) / n);
-  const etiket = (t, x) => yaz(g, t, x, bas, { boy: 16, font: inter(700), renk: 'rgba(255,255,255,.5)', hiza: 'center', aralik: 1.5 });
-  etiket('SAHADA', X.sahada); etiket('KENARDA', X.kenarda); etiket(sezon ? 'MAÇ BAŞI' : 'DEĞER', X.deger);
+  const etiket = (t, x) => yaz(g, t, x, bas, { boy: 16, font: inter(700), renk: 'rgba(255,255,255,.5)', hiza: 'center', aralik: 1.5, enGenis: 120 });
+  const sx = sutunlar.length === 1 ? [X.s2] : [X.s1, X.s2];
+  sutunlar.forEach(([e], j) => etiket(e, sx[j])); etiket(kutuEtiket, X.deger);
   const renkSayi = v => (v > 0 ? '#5ee0a8' : v < 0 ? '#ff8a8a' : '#fff');
   for (let i = 0; i < satirlar.length; i++) {
     const o = satirlar[i], y = ust + 30 + i * h, yc = y + h / 2;
     kutu(g, 44, y + 4, W - 88, h - 8, 16);
-    if (i === 0) {
+    if (o.sira === 1) {
       const lz = g.createLinearGradient(44, 0, W - 44, 0);
       const r = ters ? '239,68,68' : '245,184,0';
       lz.addColorStop(0, `rgba(${r},.3)`); lz.addColorStop(1, `rgba(${r},.06)`); g.fillStyle = lz;
@@ -125,20 +125,37 @@ export async function gece({ lig, donem, satirlar, ters = false }) {
     g.fill();
     yaz(g, String(o.sira), X.sira, yc + 1, { boy: 34, font: barlow(800), renk: '#fff', hiza: 'center' });
     await yuzCiz(g, lig, o, X.yuz, yc, Math.min(38, h * 0.38));
-    yaz(g, o.ad, X.ad, yc - 13, { boy: 27, font: inter(800), renk: '#fff', enGenis: X.sahada - 60 - X.ad });
-    yaz(g, `${o.takimAd}${sezon ? ` · ${o.mac} maç` : ''}`, X.ad, yc + 19, { boy: 19, font: inter(600), renk: 'rgba(255,255,255,.62)', enGenis: X.sahada - 60 - X.ad });
-    yaz(g, isaretli(o.sahada), X.sahada, yc + 1, { boy: 30, font: barlow(700), renk: renkSayi(o.sahada), hiza: 'center', enGenis: 96 });
-    yaz(g, isaretli(o.kenarda), X.kenarda, yc + 1, { boy: 30, font: barlow(700), renk: renkSayi(o.kenarda), hiza: 'center', enGenis: 96 });
-    // Değer: lig renginde kutu (en değersizde kırmızı)
+    const adW = sx[0] - 60 - X.ad;
+    yaz(g, o.ad, X.ad, yc - 13, { boy: 27, font: inter(800), renk: '#fff', enGenis: adW });
+    yaz(g, `${o.takimAd}${macYaz ? ` · ${o.mac} maç` : ''}`, X.ad, yc + 19, { boy: 19, font: inter(600), renk: 'rgba(255,255,255,.62)', enGenis: adW });
+    sutunlar.forEach(([, f], j) => { const v = f(o); yaz(g, isaretli(v), sx[j], yc + 1, { boy: 30, font: barlow(700), renk: renkSayi(v), hiza: 'center', enGenis: 96 }); });
     const kw = 128;
     kutu(g, X.deger - kw / 2, yc - h * 0.3, kw, h * 0.6, 12);
     const lz = g.createLinearGradient(X.deger - kw / 2, 0, X.deger + kw / 2, 0);
     if (ters) { lz.addColorStop(0, '#9f1d1d'); lz.addColorStop(1, '#ef4444'); } else { lz.addColorStop(0, L.ikinci2); lz.addColorStop(1, L.ikinci); }
     g.fillStyle = lz; g.fill();
-    yaz(g, isaretli(o.deger), X.deger, yc + 1, { boy: 40, font: barlow(800), renk: '#fff', hiza: 'center', enGenis: kw - 14 });
+    yaz(g, isaretli(kutuDeger(o)), X.deger, yc + 1, { boy: 40, font: barlow(800), renk: '#fff', hiza: 'center', enGenis: kw - 14 });
   }
-  yaz(g, 'Sahadayken takımın farkı − kenardayken farkı', 48, 1296, { boy: 19, font: inter(600), renk: 'rgba(255,255,255,.62)' });
+  if (not) yaz(g, not, 48, 1296, { boy: 19, font: inter(600), renk: 'rgba(255,255,255,.62)', enGenis: 640 });
   await markaCiz(g, W - 48 - 24, 1296, 24);
   yaz(g, '@PotaAltıTV', W - 48 - 60, 1297, { boy: 21, font: inter(700), renk: '#fff', hiza: 'right' });
   return new Promise(ok => c.toBlob(ok, 'image/png'));
+}
+const donemYazisi = donem => (donem === 'sezon' ? 'SEZONUN' : `${donem}. HAFTANIN`);
+
+// En değerli / değersiz +/-. satirlar: [{ sira, id, ad, takim (logo anahtarı), takimAd, mac, deger, sahada, kenarda }];
+// donem: 'sezon' ya da hafta no; ters: en değersiz
+export function gece({ lig, donem, satirlar, ters = false }) {
+  const sezon = donem === 'sezon';
+  return cizListe({ lig, ust: donemYazisi(donem), baslik: `EN ${ters ? 'DEĞERSİZ' : 'DEĞERLİ'} +/-`, satirlar, ters, macYaz: sezon,
+    sutunlar: [['SAHADA', o => o.sahada], ['KENARDA', o => o.kenarda]], kutu: [sezon ? 'MAÇ BAŞI' : 'DEĞER', o => o.deger],
+  });
+}
+// +/- liderleri (kullanıcı 2026-12-22; eskiden fantezi/artieksi.js şablonu; alt açıklama yok, kullanıcı 2026-12-21). satirlar: [{ sira, id, ad, takim, takimAd, mac, pm, fark }]
+// Sezonda maç başı +/- ve maç farkı da; haftada yalnız maç farkı
+export function artiEksi({ lig, donem, satirlar }) {
+  const sezon = donem === 'sezon';
+  return cizListe({ lig, ust: donemYazisi(donem), baslik: '+/- LİDERLERİ', satirlar, macYaz: sezon,
+    sutunlar: sezon ? [['MAÇ BAŞI', o => (o.mac ? o.pm / o.mac : 0)], ['MAÇ FARKI', o => o.fark]] : [['MAÇ FARKI', o => o.fark]],
+    kutu: ['+/-', o => o.pm] });
 }

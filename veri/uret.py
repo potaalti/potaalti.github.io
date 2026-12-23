@@ -5,7 +5,8 @@ herkese açık bölümü için özet dosyaları üretir:
 
   site/data/meta.json                ligler, güncel haftalar, güncelleme zamanı
   site/data/<lig>/tablo.json         takım puan tablosu (G/M, sayı averajı, son 5 maç)
-  site/data/<lig>/oyuncu-ileri.json  oyuncuların FIBA istatistikleri (boyalı alan, basket faul, smaç…; maç başına bir kez FIBA'dan)
+  site/data/<lig>/oyuncu-ileri.json  oyuncuların FIBA istatistikleri (boyalı alan, basket faul, clutch, asist ikilileri…; maç başına bir kez)
+  site/data/<lig>/dizilis.json       takımların sahadaki 5'lileri: süre, atılan, yenilen (takım sayfasında en verimli 2'li–5'liler)
   site/data/<lig>/liderler.json      istatistik liderleri (maç başı ortalamalar, toplam +/-; --gunluk ile, günde 2 kez)
   site/data/<lig>/oyuncular.json     bütün oyuncuların sezon ortalamaları
   site/data/<lig>/takimlar.json      takımların maç başı istatistikleri, kadroları ve maçları
@@ -280,13 +281,19 @@ def sut_bolge_uret(lig, maclar, en_fazla=60):
         yaz(yol, kayit)
 
 
-# Oyuncuların FIBA istatistikleri (Liderler; kullanıcı 2026-12-23: "en çok basket faul yapan, en çok boyalı alandan sayı bulan").
-# Maç başına bir kez: data/<lig>/oyuncu-ileri-mac.json {maç: {ev|dep: {formaNo: [OYUNCU_ILERI sırasıyla]}}} (null: FIBA verisi yok);
-# sezon toplamı data/<lig>/oyuncu-ileri.json {alanlar, oyuncular: {id: [maç, ...]}} (TBF kimliği kutu skordaki forma numarasıyla).
+# Oyuncuların FIBA istatistikleri (Liderler; kullanıcı 2026-12-23: "en çok basket faul yapan, en çok boyalı alandan sayı bulan",
+# sonra "hepsini ekle": clutch, hücum faulü aldırma, asistsiz basket, asist ikilileri, teknik, 4. çeyrek; takım sayfasında en verimli
+# 2'li–5'liler). Maç başına bir kez: data/<lig>/oyuncu-ileri-mac.json {maç: özet} (null: FIBA verisi yok; s: özet sürümü, eskiyse
+# yeniden çekilir). Sezon: oyuncu-ileri.json (oyuncular, şut bölgeleri, asist ikilileri, takımlar) ve dizilis.json (takımların 5'lileri).
+# TBF kimliği kutu skordaki forma numarasıyla eşlenir.
 # ba boyalı alan, hh hızlı hücum, is ikinci şans, tks top kaybından sayı, and1 basket faul (isabetli şut + şut faulü + tek serbest
-# atış; aynı saniyede), and1v basket faul veren (o faulü yapan savunmacı), smac smaç, fy faul yaptırma, bly blok yeme.
-OYUNCU_ILERI = ["ba", "hh", "is", "tks", "and1", "and1v", "smac", "fy", "bly"]
+# atış; aynı saniyede), and1v basket faul veren (o faulü yapan savunmacı), smac smaç, fy faul yaptırma, bly blok yeme,
+# cs clutch sayı (4. çeyrek ya da uzatmada son 5 dakika, fark 5 ve altıyken), csi/csd clutch isabetli/denenen şut (2+3),
+# ch hücum faulü aldırma, asl/asz asistli/asistsiz isabetli şut, tf teknik faul, c4 4. çeyrek sayısı
+OYUNCU_ILERI = ["ba", "hh", "is", "tks", "and1", "and1v", "smac", "fy", "bly", "cs", "csi", "csd", "ch", "asl", "asz", "tf", "c4"]
+OYUNCU_ILERI_SURUM = 2
 SMAC = {"dunk", "alleyoopdunk", "tipindunk", "putbackdunk"}
+TAKIM_TEKNIK = {"technical", "coachTechnical", "benchTechnical"}
 
 
 def forma_no(x):
@@ -294,12 +301,30 @@ def forma_no(x):
     return str(int(x)) if x.isdigit() else x
 
 
+def fiba_saniye(e, normal=600, uzatma=300):
+    """Olayın maç başından saniyesi (FIBA clock: periyotta kalan süre "MM:SS:cc")."""
+    try:
+        per = int(e.get("period") or 1)
+        dk, sn = (int(float(x)) for x in str(e.get("clock") or "0:0").split(":")[:2])
+    except ValueError:
+        return None
+    kalan = dk * 60 + sn
+    if e.get("periodType") == "OVERTIME":
+        n = per - 4 if per > 4 else per
+        return 4 * normal + n * uzatma - kalan, kalan
+    return (per - 1) * normal + normal - kalan, kalan
+
+
 def oyuncu_ileri_ozeti(d):
-    """FIBA data.json → {"ev": {formaNo: [...]}, "dep": {...}} (tm 1 ev sahibi); maç bitmemişse ya da akış eksikse None."""
+    """FIBA data.json → {"s", "ev": {formaNo: [...]}, "dep", "asist": {ev|dep: {asistçi: {atan: n}}}, "takim": {ev|dep: {...}},
+    "dizilis": {ev|dep: [[5 forma], saniye, atılan, yenilen]}} (tm 1 ev sahibi); maç bitmemişse ya da akış eksikse None."""
     tm, akis = d.get("tm") or {}, list(reversed(d.get("pbp") or []))  # akış eskiden yeniye
     if "1" not in tm or "2" not in tm or not any(e.get("actionType") == "game" and e.get("subType") == "end" for e in akis):
         return None
-    yan, no, sonuc = {1: "ev", 2: "dep"}, {}, {"ev": {}, "dep": {}}
+    normal, uzatma = int(d.get("periodLengthREGULAR") or 10) * 60, int(d.get("periodLengthOVERTIME") or 5) * 60
+    yan, no, sonuc = {1: "ev", 2: "dep"}, {}, {"s": OYUNCU_ILERI_SURUM, "ev": {}, "dep": {}}
+    asist = {"ev": {}, "dep": {}}
+    takim = {y: {"c4": 0, "tf": 0, "ch": 0, "geri": 0} for y in ("ev", "dep")}
     sira = {k: i for i, k in enumerate(OYUNCU_ILERI)}
 
     def ekle(tno, pno, alan, n=1):
@@ -307,47 +332,127 @@ def oyuncu_ileri_ozeti(d):
         if f:
             sonuc[yan[tno]].setdefault(f, [0] * len(OYUNCU_ILERI))[sira[alan]] += n
 
+    sahada = {1: set(), 2: set()}
     for t in (1, 2):
         for k, p in (tm[str(t)].get("pl") or {}).items():
-            f = forma_no(p.get("shirtNumber"))
+            f, pno = forma_no(p.get("shirtNumber")), int(p.get("pno") or k)
             if not f:
                 continue
-            no[(t, int(p.get("pno") or k))] = f
+            no[(t, pno)] = f
+            if p.get("starter"):
+                sahada[t].add(pno)
             if str(p.get("sMinutes") or "0:00").strip("0:") == "":
                 continue  # süre almadı
             for alan, fiba in (("ba", "sPointsInThePaint"), ("hh", "sPointsFastBreak"), ("is", "sPointsSecondChance"),
                                ("fy", "sFoulsOn"), ("bly", "sBlocksReceived")):
-                ekle(t, int(p.get("pno") or k), alan, int(p.get(fiba) or 0))
+                ekle(t, pno, alan, int(p.get(fiba) or 0))
+    asistli = {}  # şutun actionNumber'ı -> (tno, asist yapan pno)
+    olay = {str(e.get("actionNumber")): e for e in akis}
+    for e in akis:
+        if e.get("actionType") == "assist" and e.get("previousAction"):
+            try:
+                a = (int(e.get("tno") or 0), int(e.get("pno") or 0))
+                asistli[int(e["previousAction"])] = a
+                atan = olay.get(str(e["previousAction"]))  # asist ikilisi: serbest atışa giden asistler de (FIBA asist sayısıyla aynı)
+                b = atan and (int(atan.get("tno") or 0), int(atan.get("pno") or 0))
+                if b and b[0] == a[0] and no.get(a) and no.get(b):
+                    ad = asist[yan[a[0]]].setdefault(no[a], {})
+                    ad[no[b]] = ad.get(no[b], 0) + 1
+            except (ValueError, KeyError):
+                pass
+    dizilis = {1: {}, 2: {}}
+    skor, son_t = {1: 0, 2: 0}, 0
     for i, e in enumerate(akis):
         tip, q = e.get("actionType"), set(e.get("qualifier") or [])
+        zaman = fiba_saniye(e, normal, uzatma)
+        if zaman is not None:
+            t_, kalan = zaman
+            if t_ > son_t:
+                for t in (1, 2):
+                    if len(sahada[t]) == 5:
+                        x = dizilis[t].setdefault(frozenset(sahada[t]), [0, 0, 0])
+                        x[0] += t_ - son_t
+                son_t = t_
+        else:
+            kalan = 999
         try:
             tno, pno = int(e.get("tno") or 0), int(e.get("pno") or 0)
         except ValueError:
             continue
         if tno not in yan:
             continue
-        if e.get("success") and tip in ("2pt", "3pt", "freethrow"):
-            if "fromturnover" in q:
-                ekle(tno, pno, "tks", {"2pt": 2, "3pt": 3}.get(tip, 1))
-            if tip == "2pt" and e.get("subType") in SMAC:
-                ekle(tno, pno, "smac")
-        if tip == "foul" and e.get("subType") == "personal" and {"shooting", "1freethrow"} <= q:
-            sut = [x for x in akis[max(0, i - 8):i + 8] if x.get("period") == e.get("period") and x.get("clock") == e.get("clock")
-                   and x.get("actionType") in ("2pt", "3pt") and x.get("success") and x.get("tno") not in (e.get("tno"), None)]
-            if sut:
-                try:
-                    ekle(int(sut[0]["tno"]), int(sut[0]["pno"]), "and1")
-                except (KeyError, ValueError):
-                    pass
-                ekle(tno, pno, "and1v")
+        if tip == "substitution":
+            (sahada[tno].add if e.get("subType") == "in" else sahada[tno].discard)(pno)
+            continue
+        if tip in ("2pt", "3pt", "freethrow"):
+            puan = {"2pt": 2, "3pt": 3}.get(tip, 1)
+            try:
+                ger = (e.get("periodType") == "OVERTIME" or int(e.get("period") or 0) >= 4) and kalan <= 300 and abs(skor[1] - skor[2]) <= 5  # şuttan önceki fark
+            except ValueError:
+                ger = False
+            if tip != "freethrow" and ger:
+                ekle(tno, pno, "csd")
+            if e.get("success"):
+                skor[tno] += puan
+                rakip = 2 if tno == 1 else 1
+                for t, sut_atan in ((tno, True), (rakip, False)):
+                    if len(sahada[t]) == 5:
+                        x = dizilis[t].setdefault(frozenset(sahada[t]), [0, 0, 0])
+                        x[1 if sut_atan else 2] += puan
+                takim[yan[rakip]]["geri"] = max(takim[yan[rakip]]["geri"], skor[tno] - skor[rakip])
+                if ger:
+                    ekle(tno, pno, "cs", puan)
+                    if tip != "freethrow":
+                        ekle(tno, pno, "csi")
+                if e.get("periodType") != "OVERTIME" and str(e.get("period")) == "4":
+                    ekle(tno, pno, "c4", puan)
+                    takim[yan[tno]]["c4"] += puan
+                if "fromturnover" in q:
+                    ekle(tno, pno, "tks", puan)
+                if tip == "2pt" and e.get("subType") in SMAC:
+                    ekle(tno, pno, "smac")
+                if tip != "freethrow":
+                    a = asistli.get(int(e.get("actionNumber") or -1))
+                    if a and a[0] == tno:
+                        ekle(tno, pno, "asl")
+                    else:
+                        ekle(tno, pno, "asz")
+        if tip == "foul":
+            st = e.get("subType")
+            if st in TAKIM_TEKNIK:
+                takim[yan[tno]]["tf"] += 1
+                if st == "technical" and pno:
+                    ekle(tno, pno, "tf")
+            if st == "personal" and {"shooting", "1freethrow"} <= q:
+                sut = [x for x in akis[max(0, i - 8):i + 8] if x.get("period") == e.get("period") and x.get("clock") == e.get("clock")
+                       and x.get("actionType") in ("2pt", "3pt") and x.get("success") and x.get("tno") not in (e.get("tno"), None)]
+                if sut:
+                    try:
+                        ekle(int(sut[0]["tno"]), int(sut[0]["pno"]), "and1")
+                    except (KeyError, ValueError):
+                        pass
+                    ekle(tno, pno, "and1v")
+            if st == "offensive":  # faulü aldıran: aynı saniyede rakibin "foulon" kaydı
+                for x in akis[max(0, i - 3):i + 4]:
+                    if x.get("actionType") == "foulon" and x.get("clock") == e.get("clock") and x.get("tno") not in (e.get("tno"), None):
+                        try:
+                            ekle(int(x["tno"]), int(x["pno"]), "ch")
+                            takim[yan[int(x["tno"])]]["ch"] += 1
+                        except (KeyError, ValueError):
+                            pass
+                        break
+    sonuc["asist"], sonuc["takim"] = asist, takim
+    sonuc["dizilis"] = {yan[t]: [[sorted(no[(t, p)] for p in k), *v] for k, v in dz.items() if all((t, p) in no for p in k)]
+                        for t, dz in dizilis.items()}
     return sonuc
 
 
 def oyuncu_ileri_uret(lig, maclar, forma, en_fazla=260):
-    """Biten maçların oyuncu FIBA istatistikleri (maç başına bir kez) ve oyuncuların sezon toplamı."""
+    """Biten maçların oyuncu FIBA istatistikleri (maç başına bir kez) ve sezon toplamları."""
     yol = CIKTI / lig / "oyuncu-ileri-mac.json"
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
-    eksik = [m for m in maclar if m["durum"] == "bitti" and str(m["id"]) not in kayit][:en_fazla]
+    eksik = [m for m in maclar if m["durum"] == "bitti" and (str(m["id"]) not in kayit or (
+        kayit[str(m["id"])] and kayit[str(m["id"])].get("s") != OYUNCU_ILERI_SURUM))][:en_fazla]
     fiba_no = {}
     for h in sorted({m["hafta"] for m in eksik}):
         try:
@@ -375,10 +480,19 @@ def oyuncu_ileri_uret(lig, maclar, forma, en_fazla=260):
             kayit[k], degisti = ozet, True
     if degisti or not yol.exists():
         yaz(yol, kayit)
-    toplam, eslesmeyen = {}, 0
+    oyuncu_ileri_topla(lig, maclar, forma, kayit)
+
+
+def oyuncu_ileri_topla(lig, maclar, forma, kayit):
+    """oyuncu-ileri-mac.json'dan sezon toplamları: oyuncu-ileri.json ve dizilis.json."""
+    takim_id = {str(m["id"]): {"ev": anahtar(m["ev"]), "dep": anahtar(m["dep"])} for m in maclar}
+    toplam, bolge, ikili, takim, dizilis, eslesmeyen = {}, {}, {}, {}, {}, 0
     for mac, ozet in kayit.items():
-        for taraf, oy in (ozet or {}).items():
-            for f, v in oy.items():
+        if not ozet or mac not in takim_id:
+            continue
+        for taraf in ("ev", "dep"):
+            tid = takim_id[mac][taraf]
+            for f, v in (ozet.get(taraf) or {}).items():
                 pid = forma.get((mac, taraf, f))
                 if not pid:
                     eslesmeyen += 1
@@ -387,9 +501,51 @@ def oyuncu_ileri_uret(lig, maclar, forma, en_fazla=260):
                 t[0] += 1
                 for i, x in enumerate(v):
                     t[i + 1] += x
+            for a, atanlar in ((ozet.get("asist") or {}).get(taraf) or {}).items():
+                for b, n in atanlar.items():
+                    pa, pb = forma.get((mac, taraf, a)), forma.get((mac, taraf, b))
+                    if pa and pb:
+                        ikili[(pa, pb, tid)] = ikili.get((pa, pb, tid), 0) + n
+            tk = (ozet.get("takim") or {}).get(taraf)
+            rk = (ozet.get("takim") or {}).get("dep" if taraf == "ev" else "ev")
+            if tk and rk:
+                x = takim.setdefault(tid, {"mac": 0, "c4": 0, "c4y": 0, "tf": 0, "ch": 0, "geri10": 0})
+                x["mac"] += 1
+                x["c4"] += tk["c4"]
+                x["c4y"] += rk["c4"]
+                x["tf"] += tk["tf"]
+                x["ch"] += tk["ch"]
+                m = next((m for m in maclar if str(m["id"]) == mac), None)
+                if m and tk["geri"] >= 10:
+                    a, b = sayi(m.get("evSkor")), sayi(m.get("depSkor"))
+                    if (a > b) == (taraf == "ev"):
+                        x["geri10"] += 1  # 10+ sayı geriden gelip kazandı
+            for besli, sn, atilan, yenilen in (ozet.get("dizilis") or {}).get(taraf) or []:
+                pids = [forma.get((mac, taraf, f)) for f in besli]
+                if not all(pids):
+                    continue
+                x = dizilis.setdefault(tid, {}).setdefault(",".join(sorted(pids)), [0, 0, 0, 0])
+                x[0] += sn
+                x[1] += atilan
+                x[2] += yenilen
+                x[3] += 1
+    # Şut bölgeleri (sut-bolge.json, aynı forma eşlemesi): {id: {k|o|kc|u: [isabet, deneme]}}
+    sb_yol = CIKTI / lig / "sut-bolge.json"
+    for mac, ozet in (json.loads(sb_yol.read_text(encoding="utf-8")) if sb_yol.exists() else {}).items():
+        for taraf, oy in (ozet or {}).items():
+            for f, bolgeler in oy.items():
+                pid = forma.get((mac, taraf, forma_no(f)))
+                if pid:
+                    for b, (i, dd) in bolgeler.items():
+                        x = bolge.setdefault(pid, {}).setdefault(b, [0, 0])
+                        x[0] += i
+                        x[1] += dd
     if eslesmeyen:
         print(f"{lig}: oyuncu FIBA istatistiklerinde forma numarası eşleşmeyen {eslesmeyen} satır")
-    yaz(CIKTI / lig / "oyuncu-ileri.json", {"alanlar": ["mac", *OYUNCU_ILERI], "oyuncular": toplam})
+    yaz(CIKTI / lig / "oyuncu-ileri.json", {
+        "alanlar": ["mac", *OYUNCU_ILERI], "oyuncular": toplam, "bolge": bolge, "takimlar": takim,
+        "ikili": sorted(([a, b, t, n] for (a, b, t), n in ikili.items() if n >= 3), key=lambda x: -x[3])})
+    yaz(CIKTI / lig / "dizilis.json", {"takimlar": {t: [[k.split(","), *v] for k, v in d.items()] for t, d in dizilis.items()}})
 
 
 def fiba_fark(d):
@@ -733,6 +889,9 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
         yedekten = [x for x in biten if not x["ilk5"]]
         takim_sayi = sum(int(x["skor"]) for x in biten if x.get("skor") not in (None, ""))
         oyuncu_ozet.append({**p["ozet"], "top": {**{a: top[a] for a in ["sn", *ALANLAR]}, "etki": etki,
+                                                 # 20+ sayılık maç ve double-double sayısı (Liderler > Diğer; kullanıcı 2026-12-23)
+                                                 "y20": sum(1 for x in biten if x["sayi"] >= 20),
+                                                 "dd": sum(1 for x in biten if sum(x[a] >= 10 for a in ("sayi", "rib", "ast", "tc", "blk")) >= 2),
                                                  "yedek": [len(yedekten), sum(x["sayi"] for x in yedekten)], "takimSayi": takim_sayi}})
         yaz(CIKTI / lig / "oyuncu" / f"{p['id']}.json", {"ozet": p["ozet"], "gorsel": gorsel(p), "maclar": sorted(p["maclar"], key=lambda x: x["tarih"])})
 

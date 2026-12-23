@@ -1013,7 +1013,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
         oyuncu_ileri_uret(lig, maclar_hepsi, forma)
     except Exception as e:  # noqa: BLE001 - liderlerin ek verisi; hata öteki çıktıları durdurmasın
         print(f"{lig}: oyuncu FIBA istatistikleri üretilemedi:", e)
-    rekor_uret(lig, oyuncular, takimlar, maclar_hepsi, turkler)
+    rekor_uret(lig, oyuncular, takimlar, maclar_hepsi, turkler, forma)
     fark_akisi_uret(lig, maclar_hepsi)
     if gunluk or not (CIKTI / lig / "seyirci.json").exists():
         seyirci_uret(lig, maclar_hepsi)
@@ -1068,11 +1068,25 @@ def normal_sure_skorlari(lig, maclar):
     return kayit
 
 
-def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
+def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset(), forma=None):
     """Sezon rekorları (site/data/<lig>/rekorlar.json): oyuncuların tek maç rekorları (biten maçlar), double-double ve
     triple-double sayıları (listeler ilk 10) (sayı, ribaund, asist, top çalma, blok'tan en az ikisi/üçü 10+), takımların en yüksek skoru,
     en farklı galibiyeti ve en uzun galibiyet serisi."""
     satirlar = [(p, x) for p in oyuncular.values() for x in p["maclar"] if x["durum"] == "bitti" and x["sn"] > 0]
+    # Oyuncuların ve takımların maçtaki FIBA istatistikleri (oyuncu-ileri-mac.json; kullanıcı 2026-12-23: Liderler'deki yeni
+    # istatistiklerin tek maç rekorları). fiba_oy: (maç, oyuncu) -> {alan: değer}; fiba_tk: (maç, ev|dep) -> {c4, tf, ch, geri}
+    fiba_oy, fiba_tk = {}, {}
+    fy_yol = CIKTI / lig / "oyuncu-ileri-mac.json"
+    for mac, ozet in (json.loads(fy_yol.read_text(encoding="utf-8")) if fy_yol.exists() else {}).items():
+        if not ozet or ozet.get("s") != OYUNCU_ILERI_SURUM:
+            continue
+        for taraf in ("ev", "dep"):
+            for f, v in (ozet.get(taraf) or {}).items():
+                pid = (forma or {}).get((mac, taraf, f))
+                if pid:
+                    fiba_oy[(mac, str(pid))] = dict(zip(OYUNCU_ILERI, v))
+            if (ozet.get("takim") or {}).get(taraf):
+                fiba_tk[(mac, taraf)] = ozet["takim"][taraf]
     def oyuncu_rekorlari(satirlar, kac):
         """(kategoriler, double-double yapanlar) — verilen oyuncu maçlarından."""
         # Bütün tekli istatistikler (kullanıcı 2026-11-27). Süre: sıralama saniyeyle, değer "38:12"
@@ -1146,6 +1160,14 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
             oyuncu.append({"id": anah, "ad": ad, "liste": [{"oyuncu": p["id"], "ad": p["ad"], "takim": x["takim"], "rakip": x["rakip"],
                                                            "mac": x["mac"], "hafta": x["hafta"], "evde": x["evde"], "deger": yil, "ay": ay,
                                                            "sayi": x["sayi"]} for p, x, yil, ay in liste[:kac]]})
+        # FIBA'dan tek maç rekorları (Liderler'deki yeni istatistikler); 0 olanlar listeye girmez
+        for anah, ad in (("ba", "Boyalı alandan sayı"), ("and1", "Basket faul"), ("smac", "Smaç"), ("hh", "Hızlı hücum sayısı"),
+                         ("fy", "Faul yaptırma"), ("ch", "Hücum faulü aldırma"), ("cs", "Clutch sayı"), ("c4", "4. çeyrek sayısı")):
+            f = lambda px, a=anah: (fiba_oy.get((str(px[1]["mac"]), str(px[0]["id"]))) or {}).get(a) or 0  # noqa: E731
+            sirali = sorted([px for px in satirlar if f(px)], key=lambda px: (-f(px), px[1]["tarih"]))[:kac]
+            oyuncu.append({"id": anah, "ad": ad, "liste": [{"oyuncu": p["id"], "ad": p["ad"], "takim": x["takim"], "rakip": x["rakip"],
+                                                           "mac": x["mac"], "hafta": x["hafta"], "evde": x["evde"], "deger": f((p, x))}
+                                                          for p, x in sirali]})
         cift = {}
         for p, x in satirlar:
             on = sum(1 for a in ("sayi", "rib", "ast", "tc", "blk") if x[a] >= 10)
@@ -1217,6 +1239,7 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
         return {"id": anah, "ad": ad, "liste": [{k: t[k] for k in ("takim", "rakip", "mac", "hafta", "skor", "rakipSkor")}
                                                 | {"deger": f(t), **({"deneme": deneme(t)} if deneme else {})} for t in sirali]}
     ileri = lambda k: (lambda t: (t["ileri"] or {}).get(k) if t["ileri"] else None)
+    fiba = lambda k: (lambda t: (fiba_tk.get((str(t["mac"]), "ev" if t["evde"] else "dep")) or {}).get(k))  # noqa: E731
     tek_mac_kategori = [
         tek_mac("rib", "Bir maçta en çok ribaund", lambda t: t["rib"]),
         tek_mac("hr", "Bir maçta en çok hücum ribaundu", lambda t: t["hr"]),
@@ -1236,6 +1259,12 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
         tek_mac("tks", "Bir maçta en çok top kaybından sayı", ileri("tks")),
         tek_mac("benc", "Bir maçta en çok yedeklerden sayı", ileri("benc")),
         tek_mac("iseri", "Bir maçta en büyük sayı serisi", ileri("seri")),
+        # FIBA oyun akışından (oyuncu-ileri-mac.json; kullanıcı 2026-12-23)
+        tek_mac("c4", "Bir maçta 4. çeyrekte en çok sayı", fiba("c4")),
+        # Geri dönüş: kazandığı maçta rakibin en büyük önü (ileri-istatistik.json; Maçlar'daki "En büyük geri dönüş" ile aynı)
+        tek_mac("donus", "En büyük geri dönüş", lambda t: ((tmac.get((t["rakip"], t["mac"])) or {}).get("ileri") or {}).get("fark") or None
+                if (sayi(t["skor"]) or 0) > (sayi(t["rakipSkor"]) or 0) else None),
+        tek_mac("tf", "Bir maçta en çok teknik faul", lambda t: fiba("tf")(t) or None),
     ]
     # Maç rekorları (kullanıcı 2026-12-11: "en çok sayı olan, en az sayı, en çok üçlük..."; çekişmeli, uzatma, ribaund, asist, top
     # çalma, blok, verimlilik kartları "gerek yok" diye çıktı; üstünlük değişikliği Temel'de): iki takımın toplamı. Uzatma, oyuncu
@@ -1254,7 +1283,9 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
                      "e": e, "d": d_, "uzatma": max(0, round((sure - 2400) / 300)), "seyirci": sy.get(str(m["id"])),
                      "degisim": ie.get("degisim"), "esitlik": ie.get("esitlik"),
                      # Kazananın düştüğü en büyük fark = kaybedenin en büyük önü (berabere biten maç yok)
-                     "donus": kaybeden.get("fark") if i_ else None})
+                     "donus": kaybeden.get("fark") if i_ else None,
+                     "c4": (fiba_tk[(str(m["id"]), "ev")]["c4"] + fiba_tk[(str(m["id"]), "dep")]["c4"])
+                     if (str(m["id"]), "ev") in fiba_tk and (str(m["id"]), "dep") in fiba_tk else None})
     # Uzatmasız: uzatmalı maçlarda skor kartları 40. dakika skoruyla; istatistik kartlarına uzatmalı maçlar girmez (uzatmadakini ayıramayız)
     normal = normal_sure_skorlari(lig, [m["x"] | {"id": m["x"]["mac"]} for m in macs if m["uzatma"]])
     secili = [macs]  # mac_kategorileri hangi maç listesiyle çağrıldıysa
@@ -1290,6 +1321,7 @@ def rekor_uret(lig, oyuncular, takimlar, maclar, turkler=frozenset()):
         mac_rekor("seyirci", "En kalabalık maç", lambda m: m["seyirci"]),
         mac_rekor("esitlik", "En çok eşitlik", lambda m: m["esitlik"]),
         mac_rekor("donus", "En büyük geri dönüş", lambda m: m["donus"]),
+        mac_rekor("c4", "En çok sayılı 4. çeyrek", lambda m: m["c4"]),
         ]
     mac = mac_kategorileri(macs)
     SKOR_KART = {"skor", "azskor", "fark", "kaybeden", "kazanan"}

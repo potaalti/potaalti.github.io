@@ -1834,8 +1834,6 @@ function takimLiderDegeri(x, kod, mod, izin = false) {
 // Oyuncu liderleri ve rekor kartları ilk 5; kartın "Tümü" düğmesi 10'a açar (kullanıcı 2026-11-27)
 const kartKac = anahtar => (S.ui.kartAcik?.[anahtar] ? 10 : 5);
 const kartAcDugme = anahtar => `<button class="tl-ac${S.ui.kartAcik?.[anahtar] ? ' aktif' : ''}" data-is="kart-ac" data-id="${anahtar}">${S.ui.kartAcik?.[anahtar] ? 'İlk 5' : 'Tümü'}</button>`;
-// Temel | Gelişmiş seçimi (takım liderleri ve takım rekorları)
-const grupDugmeleri = (is, secili) => `<span class="ld-dugmeler">${[['t', 'Temel'], ['g', 'Gelişmiş']].map(([k, ad]) => `<button class="ld-sec${secili === k ? ' aktif' : ''}" data-is="${is}" data-id="${k}">${ad}</button>`).join('')}</span>`;
 function takimLiderleriKarti(lig) {
   const veri = takimLiderVerisi(lig);
   if (!veri) return '<p class="bos">Yükleniyor…</p>';
@@ -2805,7 +2803,7 @@ function gorunumAvrupa(kod, tur, id) {
 // ---------- Sezon rekorları (data/<lig>/rekorlar.json, veri/uret.py) ----------
 // Seri kartları (kullanıcı 2026-12-14: mağlubiyet, evde ve deplasmanda galibiyet serisi eklendi)
 const SERI_REKOR = new Set(['seri', 'mseri', 'evseri', 'depseri']);
-const rekorDegeri = (id, v) => (id === 'fark' ? `+${v}` : id === 'mseri' ? `${v} M` : SERI_REKOR.has(id) ? `${v} G` : id === 'seyirci' ? binlik(v) : id === 'iseri' ? `${v}-0` : v);
+const rekorDegeri = (id, v) => (id === 'donus' ? `${v} geriden` : id === 'fark' ? `+${v}` : id === 'mseri' ? `${v} M` : SERI_REKOR.has(id) ? `${v} G` : id === 'seyirci' ? binlik(v) : id === 'iseri' ? `${v}-0` : v);
 // Oyuncu tek maç rekoru: +/- işaretli, süre "38:12" (veride yazı olarak)
 const oyuncuRekorDegeri = (id, v) => (['pm', 'etki'].includes(id) ? isaretli(v) : id === 'fg' ? `%${v}` : ['genc', 'yasli'].includes(id) ? `${v} yaş` : id === 'cseri' ? `${v} maç` : v);
 // Oyuncu rekor kartında değerin altındaki küçük satır
@@ -2813,10 +2811,33 @@ const oyuncuRekorAlt = (id, x) => (ATIS_REKOR.includes(id) && x.deneme != null ?
   : id === 'etki' ? `+/- ${isaretli(x.pm)} · maç ${isaretli(x.fark)}` : id === 'sra' ? x.sra.join('-')
   : ['genc', 'yasli'].includes(id) ? `${x.ay} ay · ${x.sayi} sayı` : '');
 const ATIS_REKOR = ['iki', 'uc', 'sa', 'fg', 'ucd'];
-// Takım rekorlarında gelişmiş olanlar (FIBA LiveStats ileri istatistikleri)
-const GELISMIS_REKOR = new Set(['ba', 'hh', 'is', 'tks', 'benc', 'iseri']);
-// Maç rekorları (iki takımın toplamı; kullanıcı 2026-12-11). Eşitlik ve geri dönüş Gelişmiş'te
-const GELISMIS_MAC_REKOR = new Set(['esitlik', 'donus']);
+// Rekorlar gruplara bölündü (kullanıcı 2026-12-23, Liderler'deki gibi). FIBA'dan gelen rekorlar yalnız giriş yapan üyelere
+// (önceden Takımlar/Maçlar'daki "Gelişmiş"); oyuncuların FIBA rekorları: boyalı alan, basket faul, smaç, hızlı hücum, faul
+// yaptırma, hücum faulü aldırma, clutch ve 4. çeyrek sayısı
+const REKOR_GRUP = {
+  oyuncu: [['one', 'Öne çıkanlar', ['sayi', 'rib', 'ast', 'vp', 'sra', 'etki']],
+    ['hucum', 'Hücum', ['sayi', 'iki', 'uc', 'sa', 'ucd', 'fg', 'yedek', 'ba', 'and1', 'smac', 'hh', 'fy']],
+    ['ribpas', 'Ribaund ve pas', ['rib', 'hr', 'sr', 'ast', 'tk']],
+    ['savunma', 'Savunma', ['tc', 'blk', 'faul', 'ch']],
+    ['kritik', 'Kritik anlar', ['cs', 'c4']],
+    ['diger', 'Diğer', ['pm', 'dk', 'dd', 'cseri', 'genc', 'yasli']]],
+  takim: [['one', 'Öne çıkanlar', ['skor', 'fark', 'seri', 'yenilen']],
+    ['hucum', 'Hücum', ['skor', 'ucluk', 'iki', 'sa', 'ba', 'hh', 'is', 'tks', 'benc']],
+    ['ribpas', 'Ribaund ve pas', ['rib', 'hr', 'sr', 'ast', 'tk', 'tkaz']],
+    ['savunma', 'Savunma', ['yenilen', 'tc', 'blk', 'faul']],
+    ['kritik', 'Kritik anlar', ['donus', 'c4', 'iseri']],
+    ['seri', 'Seriler', ['seri', 'mseri', 'evseri', 'depseri']],
+    ['diger', 'Diğer', ['vp', 'dusuk', 'seyirci', 'tf']]],
+  mac: [['skor', 'Skor', ['skor', 'azskor', 'fark', 'kaybeden', 'kazanan']],
+    ['atis', 'Atış', ['ucluk', 'azucluk', 'ucd', 'sa']],
+    ['kritik', 'Kritik anlar', ['degisim', 'esitlik', 'donus', 'c4']],
+    ['diger', 'Diğer', ['tk', 'tkaz', 'faul', 'seyirci']]],
+};
+const UYE_REKOR = {
+  oyuncu: new Set(['ba', 'and1', 'smac', 'hh', 'fy', 'ch', 'cs', 'c4']),
+  takim: new Set(['ba', 'hh', 'is', 'tks', 'benc', 'iseri', 'donus', 'c4', 'tf']),
+  mac: new Set(['esitlik', 'donus', 'c4']),
+};
 const macRekorDegeri = (id, v) => (id === 'seyirci' ? binlik(v) : id === 'yakin' && v === 0 ? 'berabere' : id === 'fark' || id === 'yakin' ? `${v} fark` : id === 'uzatma' ? `${v} uz.` : v);
 // Yerli rekorlar (rekorlaryerli.json, devşirmeler çıkarılmış): kategori listesi; null: yükleniyor / yok
 function yerliRekorlar(d, grup, id) {
@@ -2885,22 +2906,26 @@ function rekorKarti(lig) {
   // Yöneticiye her kategori için ayrı görsel (ilk 10, takım logolu)
   const dugme = (grup, id) => (!yoneticiMi() ? '' : `<button class="secenek kart-indir" data-is="rk-indir" data-id="${lig}|${grup}|${id}|${YERLI_GRUP.has(grup) && yerliMi(id) ? 1 : 0}" title="Görseli indir">⬇</button>`);
   const kart = (ad, grup, id, ic) => ic == null ? '' : `<div class="kart" style="margin:0"><div class="baslik-satir"><h3>${esc(ad)}${YERLI_GRUP.has(grup) && yerliMi(id) ? ' <small class="soluk">· Yerli</small>' : ''}</h3><span class="kart-dugmeler">${YERLI_GRUP.has(grup) ? yerliDugme(id) : ''}<span class="sag">${dugme(grup, id)}${rkHafta ? '' : kartAcDugme(`${lig}|rk|${grup}|${id}`)}</span></span></div>${ic}</div>`;
-  const rkGrup = girisli && S.ui.rekorTakimGrup === 'g' ? 'g' : 't';
+  const gruplar = REKOR_GRUP[tur];
+  const rkGrup = gruplar.find(([k]) => k === S.ui.rekorGrup?.[tur]) ?? gruplar[0];
+  const gruptaMi = (id, sira = rkGrup[2]) => sira.includes(id) && (girisli || !UYE_REKOR[tur].has(id));
+  // Kartlar grubun sırasıyla; üyelere özel olanlar girişsiz gizli, yerine giriş düğmesi
+  const grupKartlari = (kategoriler, ciz) => rkGrup[2].filter(id => gruptaMi(id)).map(id => (id === 'dd' && tur === 'oyuncu' ? ciz({ id: 'dd' }) : kategoriler.find(k => k.id === id) ? ciz(kategoriler.find(k => k.id === id)) : '')).join('');
+  const gizli = !girisli && rkGrup[2].some(id => UYE_REKOR[tur].has(id));
   const secim = `<div class="ld-tur"><span class="ld-dugmeler">${[['oyuncu', 'Oyuncular'], ['takim', 'Takımlar'], ...(d.mac ? [['mac', 'Maçlar']] : [])].map(([k, ad]) => `<button class="ld-sec${tur === k ? ' aktif' : ''}" data-is="rk-tur" data-id="${k}">${ad}</button>`).join('')}</span></div>`;
   const haftaSec = girisli && haftalar.length ? `<div class="rk-hafta"><select data-ui="rekorHafta" aria-label="Hafta" class="${rkHafta ? 'secili' : ''}">
       <option value="">Bütün sezon</option>${haftalar.map(h => `<option value="${h}" ${h === rkHafta ? 'selected' : ''}>${h}. hafta</option>`).join('')}</select></div>` : '';
   // Hafta seçiliyken hiç kart kalmayan ızgara yerine kısa not
   const izgara = ic => (ic.trim() ? `<div class="izgara esit">${ic}</div>` : `<p class="bos">${rkHafta}. haftadan bu bölümde ilk 10'a giren yok.</p>`);
-  return `${secim}${haftaSec}<p class="soluk kucuk ld-aciklama">${rkHafta ? `${rkHafta}. haftanın maçlarından ilk 10'a girenler, sezon sıralarıyla.` : 'Bu sezonun biten maçlarından. Maça dokununca kutu skor açılır.'}</p>
-    ${tur === 'oyuncu' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Tek maçta en çok</h2>${girisli ? `<input type="search" id="rk-ara" data-ui="rekorAra" placeholder="Oyuncu ya da takım ara" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama')}</div>
-    ${izgara(`${d.oyuncu.map(k => kart(k.ad, 'oyuncu', k.id, oyuncuListesi(k))).join('')}
-      ${kart(yerliMi('dd') ? 'Double-double' : `Double-double · sezonda ${d.ddToplam}`, 'dd', 'dd', dd)}`)}`
-    : tur === 'mac' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Maç rekorları <small class="soluk">· iki takımın toplamı</small></h2>${d.macUz ? `<span class="ld-dugmeler">${[[0, 'Uzatma dahil'], [1, 'Uzatmasız']].map(([v, ad]) => `<button class="ld-sec${!!v === uzsiz ? ' aktif' : ''}" data-is="rk-uzatma" data-id="${v}">${ad}</button>`).join('')}</span>` : ''}${girisli ? `${grupDugmeleri('rk-takim-grup', rkGrup)}
-    <input type="search" id="rk-mac-ara" data-ui="rekorMacAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
-    ${izgara(d[uzsiz ? 'macUz' : 'mac'].filter(k => GELISMIS_MAC_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, macGrup, k.id, macListesi(k))).join(''))}`
-    : `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Takım rekorları</h2>${girisli ? `${grupDugmeleri('rk-takim-grup', rkGrup)}
-    <input type="search" id="rk-takim-ara" data-ui="rekorTakimAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi('Arama ve Gelişmiş')}</div>
-    ${izgara(d.takim.filter(k => GELISMIS_REKOR.has(k.id) === (rkGrup === 'g')).map(k => kart(k.ad, 'takim', k.id, takimListesi(k))).join(''))}`}`;
+  return `${secim}${grupSecimi('rk-grup', rkGrup[0], gruplar)}${haftaSec}<p class="soluk kucuk ld-aciklama">${rkHafta ? `${rkHafta}. haftanın maçlarından ilk 10'a girenler, sezon sıralarıyla.` : 'Bu sezonun biten maçlarından. Maça dokununca kutu skor açılır.'}</p>
+    ${tur === 'oyuncu' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Tek maçta en çok</h2>${girisli ? `<input type="search" id="rk-ara" data-ui="rekorAra" placeholder="Oyuncu ya da takım ara" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi(gizli ? 'Arama ve bütün rekorlar' : 'Arama')}</div>
+    ${izgara(grupKartlari(d.oyuncu, k => (k.id === 'dd' ? kart(yerliMi('dd') ? 'Double-double' : `Double-double · sezonda ${d.ddToplam}`, 'dd', 'dd', dd) : kart(k.ad, 'oyuncu', k.id, oyuncuListesi(k)))))}`
+    : tur === 'mac' ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Maç rekorları <small class="soluk">· iki takımın toplamı</small></h2>${d.macUz ? `<span class="ld-dugmeler">${[[0, 'Uzatma dahil'], [1, 'Uzatmasız']].map(([v, ad]) => `<button class="ld-sec${!!v === uzsiz ? ' aktif' : ''}" data-is="rk-uzatma" data-id="${v}">${ad}</button>`).join('')}</span>` : ''}${girisli ? `
+    <input type="search" id="rk-mac-ara" data-ui="rekorMacAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi(gizli ? 'Arama ve bütün rekorlar' : 'Arama')}</div>
+    ${izgara(grupKartlari(d[uzsiz ? 'macUz' : 'mac'], k => kart(k.ad, macGrup, k.id, macListesi(k))))}`
+    : `<div class="baslik-satir tl-ust" style="margin-bottom:8px"><h2 class="bolum-baslik">Takım rekorları</h2>${girisli ? `
+    <input type="search" id="rk-takim-ara" data-ui="rekorTakimAra" placeholder="Takım ara, ikinci takım" value="${esc(aranan)}" class="tl-ara">` : girisDugmesi(gizli ? 'Arama ve bütün rekorlar' : 'Arama')}</div>
+    ${izgara(grupKartlari(d.takim, k => kart(k.ad, 'takim', k.id, takimListesi(k))))}`}`;
 }
 
 async function rekorGorselPaylas(anahtar, indir) {
@@ -3392,7 +3417,7 @@ document.addEventListener('click', e => {
   if (el.dataset.is === 'ld-oyuncu-grup') { S.ui.oyuncuLiderGrup = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'ae-tur') { S.ui.aeTur = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'ld-takim-grup') { S.ui.takimLiderGrup = el.dataset.id; ciz(); return; }
-  if (el.dataset.is === 'rk-takim-grup') { S.ui.rekorTakimGrup = el.dataset.id; ciz(); return; }
+  if (el.dataset.is === 'rk-grup') { (S.ui.rekorGrup ??= {})[S.ui.rekorTur === 'takim' || S.ui.rekorTur === 'mac' ? S.ui.rekorTur : 'oyuncu'] = el.dataset.id; ciz(); return; }
   if (el.dataset.is === 'kart-ac') { S.ui.kartAcik ??= {}; S.ui.kartAcik[el.dataset.id] = !S.ui.kartAcik[el.dataset.id]; ciz(); return; }
   if (el.dataset.is === 'ld-takim-izin') { S.ui.takimLiderIzin ??= {}; S.ui.takimLiderIzin[el.dataset.id] = !S.ui.takimLiderIzin[el.dataset.id]; ciz(); return; }
   if (el.dataset.is === 'ld-takim-ac') { S.ui.takimLiderAcik ??= {}; S.ui.takimLiderAcik[el.dataset.id] = !S.ui.takimLiderAcik[el.dataset.id]; ciz(); return; }

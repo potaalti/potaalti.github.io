@@ -822,3 +822,9 @@ tr.tm-yok td:first-child a { opacity: .55; text-decoration: line-through; }
 .tm-zaaf .kim small { color: var(--soluk); }
 .tm-sifirla { background: none; border: 0; padding: 0; color: var(--vurgu); font: inherit; font-weight: 700; cursor: pointer; }
 .ileri-takimlar.sar span { white-space: normal; }
+
+/* Liderlerin grupları (kullanıcı 2026-12-23): telefonda yana kayar, geniş ekranda ortalı */
+.ld-gruplar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 0 12px; padding: 2px 0; }
+.ld-gruplar::-webkit-scrollbar { display: none; }
+.ld-gruplar .ld-sec { flex: 0 0 auto; font-size: .85rem; padding: 6px 13px; }
+@media (min-width: 700px) { .ld-gruplar { flex-wrap: wrap; justify-content: center; } }

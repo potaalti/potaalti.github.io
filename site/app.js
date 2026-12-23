@@ -1412,6 +1412,30 @@ function turkBulucu(rehberHam) {
   return id => { const r = rehber.get(String(id)); return typeof r?.turk === 'boolean' ? r.turk : ['TÜRKİYE', 'KKTC'].includes(r?.ulke); };
 }
 // Lisansı düşen oyuncular (rehberde aktif: false) liderlerde yok; rehberde hiç olmayan bilinmez, gösterilir
+// Bu ligde lisansı olan (rehberde aktif) oyuncu; rehberde hiç olmayan da lisanssız sayılır (kullanıcı 2026-12-23: "Mike Smith gibi")
+function lisansBulucu(rehberHam) {
+  const rehber = new Map((Array.isArray(rehberHam) ? rehberHam : Object.entries(rehberHam ?? {}).map(([id, v]) => ({ id, ...v }))).map(r => [String(r.id), r]));
+  return id => rehber.get(String(id))?.aktif === true;
+}
+// Bireysel listelere girme şartı (kullanıcı 2026-12-23: "bütün listelere girmek için şart: bütün dakikaların belirli yüzdesi ve bütün
+// maçların belirli yüzdesinde forma giymek"): takımının maçlarının en az %50'sinde oynamış, takımının maç × 40 dakikasının en az %15'i
+// kadar süre almış ve ligde lisanslı. Takım değiştirenin iki takımdaki maçı ve süresi birlikte sayılır; takım maçı güncel takımının.
+const UYGUN_MAC = 0.5, UYGUN_DK = 0.15;
+function bireyselUygunBulucu(lig) {
+  const oy = ligVerisi(lig, 'oyuncular'), tablo = ligVerisi(lig, 'tablo');
+  yukle(S.rehber, lig, rehberAdresi(lig));
+  if (!oy || !tablo || !S.rehber[lig]) return null;
+  const lisans = lisansBulucu(S.rehber[lig]);
+  const enCok = Math.max(1, ...tablo.map(t => (t.g ?? 0) + (t.m ?? 0)));
+  const takimMac = new Map(tablo.map(t => [t.id, (t.g ?? 0) + (t.m ?? 0) || enCok]));
+  const uygun = new Set();
+  for (const o of oy) {
+    const T = takimMac.get(o.takim) ?? enCok, dk = o.top?.sn != null ? o.top.sn / 60 : (o.dk ?? 0) * (o.mac ?? 0);
+    if (lisans(o.id) && o.mac >= Math.ceil(UYGUN_MAC * T) && dk >= UYGUN_DK * T * 40) uygun.add(String(o.id));
+  }
+  return id => uygun.has(String(id));
+}
+const UYGUN_YAZI = `Takımının maçlarının en az yarısında oynayan, dakikalarının en az %${UYGUN_DK * 100}'ini alan lisanslı oyuncular`;
 function aktifBulucu(rehberHam) {
   const rehber = new Map((Array.isArray(rehberHam) ? rehberHam : Object.entries(rehberHam ?? {}).map(([id, v]) => ({ id, ...v }))).map(r => [String(r.id), r]));
   return id => rehber.get(String(id))?.aktif !== false;
@@ -1547,7 +1571,7 @@ function ikiliKarti(lig, kac, yerli) {
   const d = S.oyuncuIleri[lig], oyuncular = ligVerisi(lig, 'oyuncular'), rh = S.rehber[lig];
   if (!d || !oyuncular || !rh) return '<p class="bos">Yükleniyor…</p>';
   if (!d.ikili?.length) return '<p class="bos">Henüz veri yok</p>';
-  const ad = new Map(oyuncular.map(o => [String(o.id), o.ad])), turkMu = turkBulucu(rh), aktif = aktifBulucu(rh);
+  const ad = new Map(oyuncular.map(o => [String(o.id), o.ad])), turkMu = turkBulucu(rh), aktif = lisansBulucu(rh);
   const uygun = id => aktif(id) && (!yerli || (turkMu(id) && !devsirmeMi(id, ad.get(id))));
   const liste = d.ikili.filter(([a, b]) => ad.has(a) && ad.has(b) && uygun(a) && uygun(b)).slice(0, kac);
   return `<ol class="lider-listesi">${liste.map(([a, b, t, n], i) => `<li><span class="no">${i + 1}</span>
@@ -1624,7 +1648,7 @@ const liderGrubu = (v, gruplar = LIDER_GRUPLARI) => (gruplar.some(([k]) => k ===
 // birlikte süre.
 // Listeye girmek için takımın maçı başına birlikte en az şu kadar dakika (kullanıcı 2026-12-23: "maç başı belirli dakika, sen belirle")
 const DIZILIS_DK = { 2: 10, 3: 7, 4: 5, 5: 3 };
-const dizilisNotu = k => `Birlikte sahadayken 40 dakikada net sayı farkı · maç başı en az ${DIZILIS_DK[k]} dk birlikte · altta toplam dakika ve +/-`;
+const dizilisNotu = (k, mac) => `Birlikte sahadayken 40 dakikada net sayı farkı · en az maç × ${DIZILIS_DK[k]} dk birlikte (${mac ? `${mac} maçta ${mac * DIZILIS_DK[k]}` : `ör. 15 maçta ${15 * DIZILIS_DK[k]}`} dk) · altta toplam dakika ve +/-`;
 const DIZILIS_ADI = { 2: "2'liler", 3: "3'lüler", 4: "4'lüler", 5: "5'liler" };
 function altKumeler(dizi, k, bas = 0, secili = [], cikti = []) {
   if (secili.length === k) { cikti.push(secili.slice()); return cikti; }
@@ -1634,20 +1658,26 @@ function altKumeler(dizi, k, bas = 0, secili = [], cikti = []) {
 function verimliDizilisler(lig, takimlar, k) {
   const d = S.dizilis[lig]?.takimlar;
   yukle(S.rehber, lig, rehberAdresi(lig));
-  if (!d || !S.rehber[lig]) return null;
-  // Ayrılan (lisanssız) oyuncu olan diziliş listeye girmez (kullanıcı 2026-12-23: Mersin dağıldı; Liderler'deki gibi)
-  const aktif = aktifBulucu(S.rehber[lig]);
+  yukle(S.oyuncuIleri, lig, `data/${lig}/oyuncu-ileri.json`, { bosDeger: {} });
+  if (!d || !S.rehber[lig] || !S.oyuncuIleri[lig]) return null;
+  // Eşik: maç sayısı × DIZILIS_DK (kullanıcı 2026-12-23: "2'liler en az 10 dk, 15 maç oldu 150 dk, altında kalan giremesin; yeni
+  // Mersin girebilsin"). Maç sayısı: takımın maçı, sonradan gelen oyuncuda kendi FIBA maç sayısı (ikilinin en az oynayanı); en az 5 maçlık
+  // süre (az oynayan yedeklerin 3 dakikalık 5'lileri girmesin)
+  const oyMac = id => S.oyuncuIleri[lig].oyuncular?.[id]?.[0];
+  // Ligde lisansı olmayan oyuncu olan diziliş listeye girmez (kullanıcı 2026-12-23: Mersin dağıldı). Takım değiştirenin eski takımındaki
+  // dizilişleri sayılır (kullanıcı: "Alp, Pinkins Mersin'deydi şimdi Antep'te, iki takımdaki verileri de sayılsın")
+  const aktif = lisansBulucu(S.rehber[lig]);
   const sonuc = [];
   for (const t of takimlar) {
     const besliler = d[t] ?? [];
-    const toplam = besliler.reduce((a, x) => a + x[1], 0), macSayisi = Math.max(1, Math.round(toplam / 2400)); // uzatmalar küçük pay
+    const toplam = besliler.reduce((a, x) => a + x[1], 0), takimMac = Math.max(1, Math.round(toplam / 2400)); // uzatmalar küçük pay
     const birikim = new Map();
     for (const [oy, sn, at, ye] of besliler) for (const alt of altKumeler([...oy].sort(), k)) {
       const anah = alt.join(',');
       const x = birikim.get(anah) ?? birikim.set(anah, { oy: alt, sn: 0, at: 0, ye: 0, takim: t }).get(anah);
       x.sn += sn; x.at += at; x.ye += ye;
     }
-    for (const x of birikim.values()) if (x.sn >= DIZILIS_DK[k] * 60 * macSayisi && x.oy.every(aktif)) sonuc.push({ ...x, net40: ((x.at - x.ye) * 2400) / x.sn });
+    for (const x of birikim.values()) if (x.oy.every(aktif) && x.sn >= DIZILIS_DK[k] * 60 * Math.max(5, Math.min(takimMac, ...x.oy.map(id => oyMac(id) ?? takimMac)))) sonuc.push({ ...x, net40: ((x.at - x.ye) * 2400) / x.sn });
   }
   return sonuc.sort((a, b) => b.net40 - a.net40 || b.sn - a.sn);
 }
@@ -1693,7 +1723,11 @@ function degerliListesi(lig, donem, ters = false) {
   }
   return liste.sort((a, b) => (ters ? a.deger - b.deger : b.deger - a.deger) || a.ad.localeCompare(b.ad, 'tr')).slice(0, 10).map((x, i) => ({ ...x, sira: i + 1 }));
 }
-function liderListesi(lig, k, kac, eslesme = () => 0) {
+function liderListesi(lig, k0, kac, eslesme = () => 0) {
+  const uygun = bireyselUygunBulucu(lig);
+  if (!uygun) return '<p class="bos">Yükleniyor…</p>';
+  const k = { ...k0, liste: k0.liste.filter(x => uygun(x.id)), az: (k0.az ?? []).filter(x => uygun(x.id)) };
+  if (!k.liste.length && k0.liste.length && !k.az.length) return '<p class="bos">Şartı tutan oyuncu yok</p>';
   const deger = x => (k.tur === 'fiba' ? `${k.id === 'pm' ? (x.tam ? isaretli(x.deger) : `${x.deger > 0 ? '+' : ''}${sayi(x.deger)}`) : x.tam ? x.deger : sayi(x.deger)}<small class="mb-deger">${x.alt}</small>` : k.tur === 'gelismis' ? `${gelismisYazisi(k.id, x.deger)}${x.alt ? `<small class="mb-deger">${x.alt}</small>` : ''}` : k.tur === 'atis' ? `${x.atis[0]}<small class="soluk" style="font-weight:400"> / ${x.atis[1]}</small>` : k.tur === 'toplam' ? isaretli(x.deger) : sayi(x.deger));
   if (!k.liste.length) return `<p class="bos">${k.bos ? 'Henüz veri yok' : k.az?.length ? 'Yeterli maçı olan yok' : 'Yükleniyor…'}</p>`;
   const satir = (x, i) => `<li class="${KIYAS_SINIF[eslesme(x, i)]}"><span class="no">${i === Infinity ? '–' : i + 1}</span>
@@ -1953,7 +1987,7 @@ function oyuncuLiderleriKarti(lig) {
   const kilitli = !girisli && OYUNCU_GRUP[grup].some(uyeKarti);
   const ust = girisli ? `<input type="search" id="ld-ara" data-ui="liderAra" placeholder="Oyuncu ya da takım ara" value="${esc(S.ui.liderAra ?? '')}" class="tl-ara">` : kilitli ? girisDugmesi('Bütün istatistikler') : '';
   return `${grupSecimi('ld-oyuncu-grup', grup)}${ust ? `<div class="baslik-satir tl-ust" style="margin-bottom:8px">${ust}</div>` : ''}
-    <p class="soluk kucuk ld-aciklama">En az ${l.esik} maç oynayanlar${grup === 'isabet' ? ` · maç başı ${OYUNCU_GELISMIS_DK} dk ve yeterli deneme` : ''}.</p>
+    <p class="soluk kucuk ld-aciklama">${UYGUN_YAZI}${grup === 'isabet' ? ` · maç başı ${OYUNCU_GELISMIS_DK} dk ve yeterli deneme` : ''}.</p>
     ${kartlar ? `<div class="izgara esit">${kartlar}</div>` : ''}`;
 }
 
@@ -2184,7 +2218,7 @@ function takimDizilisKarti(lig, id) {
   yukle(S.dizilis, lig, `data/${lig}/dizilis.json`, { bosDeger: { takimlar: {} } });
   const k = [2, 3, 4, 5].includes(Number(S.ui.dizilisK)) ? Number(S.ui.dizilisK) : 5, anahtar = `${lig}|tdz|${id}`;
   return `<div class="kart"><div class="baslik-satir"><h3>En verimli dizilişler</h3><span class="kart-dugmeler"><span class="ld-dugmeler">${[2, 3, 4, 5].map(n => `<button class="ld-sec${n === k ? ' aktif' : ''}" data-is="dz-k" data-id="${n}">${DIZILIS_ADI[n]}</button>`).join('')}</span><span class="sag">${kartAcDugme(anahtar)}</span></span></div>
-    ${kartNotu(dizilisNotu(k), lig)}${dizilisListesiHtml(lig, verimliDizilisler(lig, [id], k), kartKac(anahtar), k, false)}</div>`;
+    ${kartNotu(dizilisNotu(k, S.oyuncuIleri[lig]?.takimlar?.[id]?.mac), lig)}${dizilisListesiHtml(lig, verimliDizilisler(lig, [id], k), kartKac(anahtar), k, false)}</div>`;
 }
 
 // ---------- Oyuncu sayfası ----------
@@ -2913,7 +2947,13 @@ function yerliRekorlar(d, grup, id) {
 }
 const YERLI_GRUP = new Set(['oyuncu', 'dd']); // Genel | Yerli düğmesi olan rekor kartları
 function rekorKarti(lig) {
-  const d = ligVerisi(lig, 'rekorlar');
+  const d0 = ligVerisi(lig, 'rekorlar');
+  yukle(S.rehber, lig, rehberAdresi(lig));
+  if (d0 && !S.rehber[lig]) return '<p class="bos">Yükleniyor…</p>';
+  // Bireysel rekorlara ligde lisansı olmayan oyuncu girmez (kullanıcı 2026-12-23)
+  const lisans = S.rehber[lig] ? lisansBulucu(S.rehber[lig]) : () => true;
+  const suz = liste => liste?.filter(x => x.oyuncu == null || lisans(x.oyuncu));
+  const d = d0 && { ...d0, oyuncu: d0.oyuncu.map(k => ({ ...k, liste: suz(k.liste) })), dd: suz(d0.dd) };
   yukle(S.oyuncuIleri, lig, `data/${lig}/oyuncu-ileri.json`, { bosDeger: {} });
   ligVerisi(lig, 'tablo');
   if (!d) return '<p class="bos">Yükleniyor…</p>';
@@ -2926,7 +2966,8 @@ function rekorKarti(lig) {
   const bul = kiyasArama(aranan);
   const eslesme = x => bul(tur === 'mac' ? [x.ev, x.dep].flatMap(t => [takimAdi(lig, t), takimKisa(lig, t)])
     : [...(tur === 'oyuncu' ? [x.ad] : []), takimAdi(lig, x.takim), takimKisa(lig, x.takim)]);
-  const elli = araniyor ? ligVerisi(lig, 'rekorlar50') : null;
+  const elli0 = araniyor ? ligVerisi(lig, 'rekorlar50') : null;
+  const elli = elli0 && { ...elli0, oyuncu: elli0.oyuncu.map(k => ({ ...k, liste: suz(k.liste) })), dd: suz(elli0.dd) };
   // Hafta seçimi (kullanıcı 2026-12-14): o haftanın maçlarından ilk 10'a girenler gerçek sıralarıyla; girmeyen kart gizlenir
   const haftalar = [...new Set([...d.oyuncu, ...d.takim, ...(d.mac ?? [])].flatMap(k => k.liste.map(x => x.hafta)).filter(Boolean))].sort((a, b) => b - a);
   const rkHafta = girisli && haftalar.includes(Number(S.ui.rekorHafta)) ? Number(S.ui.rekorHafta) : null;
@@ -2946,7 +2987,7 @@ function rekorKarti(lig) {
   const yerliVeri = tur === 'oyuncu' && Object.entries(S.ui.rekorYerli ?? {}).some(([k, v]) => v && k.startsWith(`${lig}|`)) ? ligVerisi(lig, 'rekorlaryerli') : null;
   const yerliDugme = id => `<span class="ld-dugmeler">${[[0, 'Genel'], [1, 'Yerli']].map(([v, ad]) => `<button class="ld-sec${!!v === yerliMi(id) ? ' aktif' : ''}" data-is="rk-yerli" data-id="${lig}|${id}|${v}">${ad}</button>`).join('')}</span>`;
   // Yerli seçiliyse kartın listesi; seçili değilse null
-  const yerliListe = (grup, id) => (!yerliMi(id) ? null : yerliVeri === undefined ? 'bekle' : yerliRekorlar(yerliVeri, grup, id) ?? []);
+  const yerliListe = (grup, id) => (!yerliMi(id) ? null : yerliVeri === undefined ? 'bekle' : suz(yerliRekorlar(yerliVeri, grup, id)) ?? []);
   const bas = (x, i) => `<li class="${araniyor ? KIYAS_SINIF[eslesme(x)] : ''}"><span class="no">${i + 1}</span>`;
   const macBilgi = x => `${x.hafta}. hafta · ${x.evde ? '' : '@ '}${esc(takimKisa(lig, x.rakip))}`;
   const oyuncuListesi = k => satirlar(elli?.oyuncu.find(y => y.id === k.id)?.liste, k.liste, kartKac(`${lig}|rk|oyuncu|${k.id}`), (x, i) => `${bas(x, i)}

@@ -732,7 +732,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
         # sayı]; takimSayi: oynadığı maçlarda takımının sayısı (Gelişmiş: en skorer yedek, takımın sayı payı; kullanıcı 2026-12-14)
         yedekten = [x for x in biten if not x["ilk5"]]
         takim_sayi = sum(int(x["skor"]) for x in biten if x.get("skor") not in (None, ""))
-        oyuncu_ozet.append({**p["ozet"], "top": {**{a: top[a] for a in ("sn", "rib", "ast", "tk")}, "etki": etki,
+        oyuncu_ozet.append({**p["ozet"], "top": {**{a: top[a] for a in ["sn", *ALANLAR]}, "etki": etki,
                                                  "yedek": [len(yedekten), sum(x["sayi"] for x in yedekten)], "takimSayi": takim_sayi}})
         yaz(CIKTI / lig / "oyuncu" / f"{p['id']}.json", {"ozet": p["ozet"], "gorsel": gorsel(p), "maclar": sorted(p["maclar"], key=lambda x: x["tarih"])})
 

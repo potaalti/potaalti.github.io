@@ -1648,7 +1648,7 @@ const liderGrubu = (v, gruplar = LIDER_GRUPLARI) => (gruplar.some(([k]) => k ===
 // birlikte süre.
 // Listeye girmek için takımın maçı başına birlikte en az şu kadar dakika (kullanıcı 2026-12-23: "maç başı belirli dakika, sen belirle")
 const DIZILIS_DK = { 2: 10, 3: 7, 4: 5, 5: 3 };
-const dizilisNotu = (k, mac) => `Birlikte sahadayken 40 dakikada net sayı farkı · en az maç × ${DIZILIS_DK[k]} dk birlikte (${mac ? `${mac} maçta ${mac * DIZILIS_DK[k]}` : `ör. 15 maçta ${15 * DIZILIS_DK[k]}`} dk) · altta toplam dakika ve +/-`;
+const dizilisNotu = (k, mac) => `Birlikte sahadayken 40 dakikada net sayı farkı · en az maç × ${DIZILIS_DK[k]} dk birlikte (${mac ? `${mac} maçta ${mac * DIZILIS_DK[k]}` : `ör. 15 maçta ${15 * DIZILIS_DK[k]}`} dk) · altta toplam ve maç başı dakika, +/-`;
 const DIZILIS_ADI = { 2: "2'liler", 3: "3'lüler", 4: "4'lüler", 5: "5'liler" };
 function altKumeler(dizi, k, bas = 0, secili = [], cikti = []) {
   if (secili.length === k) { cikti.push(secili.slice()); return cikti; }
@@ -1677,7 +1677,11 @@ function verimliDizilisler(lig, takimlar, k) {
       const x = birikim.get(anah) ?? birikim.set(anah, { oy: alt, sn: 0, at: 0, ye: 0, takim: t }).get(anah);
       x.sn += sn; x.at += at; x.ye += ye;
     }
-    for (const x of birikim.values()) if (x.oy.every(aktif) && x.sn >= DIZILIS_DK[k] * 60 * Math.max(5, Math.min(takimMac, ...x.oy.map(id => oyMac(id) ?? takimMac)))) sonuc.push({ ...x, net40: ((x.at - x.ye) * 2400) / x.sn });
+    for (const x of birikim.values()) {
+      // Maç başı dakika (kullanıcı 2026-12-23): toplam süre ÷ maç (takımın maçı; sonradan gelende kendi maç sayısı)
+      const mac = Math.min(takimMac, ...x.oy.map(id => oyMac(id) ?? takimMac));
+      if (x.oy.every(aktif) && x.sn >= DIZILIS_DK[k] * 60 * Math.max(5, mac)) sonuc.push({ ...x, mac, net40: ((x.at - x.ye) * 2400) / x.sn });
+    }
   }
   return sonuc.sort((a, b) => b.net40 - a.net40 || b.sn - a.sn);
 }
@@ -1689,7 +1693,7 @@ function dizilisListesiHtml(lig, liste, kac, k, takimGoster) {
   const ad = new Map(oyuncular.map(o => [String(o.id), o.ad]));
   const isim = id => esc(k === 2 ? ad.get(id) ?? id : soyadi(ad.get(id) ?? id));
   return `<ol class="lider-listesi">${liste.slice(0, kac).map((x, i) => `<li><span class="no">${i + 1}</span>
-    <span class="ad"><b>${x.oy.map(id => `<a href="#/oyuncu/${lig}/${id}" class="oyuncu-link">${isim(id)}</a>`).join(' · ')}</b><small>${takimGoster ? `<a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a> · ` : ''}${Math.round(x.sn / 60)} dk · ${isaretli(x.at - x.ye)}</small></span>
+    <span class="ad"><b>${x.oy.map(id => `<a href="#/oyuncu/${lig}/${id}" class="oyuncu-link">${isim(id)}</a>`).join(' · ')}</b><small>${takimGoster ? `<a href="#/takim/${lig}/${x.takim}">${esc(takimKisa(lig, x.takim))}</a> · ` : ''}${Math.round(x.sn / 60)} dk (maç başı ${sayi(x.sn / 60 / x.mac)}) · ${isaretli(x.at - x.ye)}</small></span>
     <span class="deger">${x.net40 > 0 ? '+' : ''}${sayi(x.net40)}<small class="mb-deger">/ 40 dk</small></span></li>`).join('')}</ol>`;
 }
 function dizilisKarti(lig, takimlar, k, takimGoster, anahtar) {

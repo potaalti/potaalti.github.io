@@ -1418,9 +1418,9 @@ function lisansBulucu(rehberHam) {
   return id => rehber.get(String(id))?.aktif === true;
 }
 // Bireysel listelere girme şartı (kullanıcı 2026-12-23: "bütün listelere girmek için şart: bütün dakikaların belirli yüzdesi ve bütün
-// maçların belirli yüzdesinde forma giymek"): takımının maçlarının en az %50'sinde oynamış, takımının maç × 40 dakikasının en az %15'i
+// maçların belirli yüzdesinde forma giymek"): takımının maçlarının en az %40'ında oynamış, takımının maç × 40 dakikasının en az %40'ı
 // kadar süre almış ve ligde lisanslı. Takım değiştirenin iki takımdaki maçı ve süresi birlikte sayılır; takım maçı güncel takımının.
-const UYGUN_MAC = 0.5, UYGUN_DK = 0.15;
+const UYGUN_MAC = 0.4, UYGUN_DK = 0.4; // kullanıcı 2026-12-23: maçların %40'ı, dakikaların %40'ı (yüzdelerde absürt değer çıkmasın)
 function bireyselUygunBulucu(lig) {
   const oy = ligVerisi(lig, 'oyuncular'), tablo = ligVerisi(lig, 'tablo');
   yukle(S.rehber, lig, rehberAdresi(lig));
@@ -1435,7 +1435,7 @@ function bireyselUygunBulucu(lig) {
   }
   return id => uygun.has(String(id));
 }
-const UYGUN_YAZI = `Takımının maçlarının en az yarısında oynayan, dakikalarının en az %${UYGUN_DK * 100}'ini alan lisanslı oyuncular`;
+const UYGUN_YAZI = 'Takımının maçlarının en az %40\'ında oynayan, dakikalarının en az %40\'ını alan lisanslı oyuncular';
 function aktifBulucu(rehberHam) {
   const rehber = new Map((Array.isArray(rehberHam) ? rehberHam : Object.entries(rehberHam ?? {}).map(([id, v]) => ({ id, ...v }))).map(r => [String(r.id), r]));
   return id => rehber.get(String(id))?.aktif !== false;

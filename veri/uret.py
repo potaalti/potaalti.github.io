@@ -318,8 +318,23 @@ def fiba_saniye(e, normal=600, uzatma=300):
 def oyuncu_ileri_ozeti(d):
     """FIBA data.json → {"s", "ev": {formaNo: [...]}, "dep", "asist": {ev|dep: {asistçi: {atan: n}}}, "takim": {ev|dep: {...}},
     "dizilis": {ev|dep: [[5 forma], saniye, atılan, yenilen]}} (tm 1 ev sahibi); maç bitmemişse ya da akış eksikse None."""
-    tm, akis = d.get("tm") or {}, list(reversed(d.get("pbp") or []))  # akış eskiden yeniye
-    if "1" not in tm or "2" not in tm or not any(e.get("actionType") == "game" and e.get("subType") == "end" for e in akis):
+    # Akış eskiden yeniye: FIBA'nın sırası ters çevrilip zamana göre (dönem, geçen süre) kararlı sıralanır (2026-12-23: bazı
+    # maçlarda akışın parçaları karışık sırada geliyor; düzgün maçlarda sıra değişmez)
+    def sira(e):
+        per = int(e.get("period") or 0) + (4 if e.get("periodType") == "OVERTIME" and int(e.get("period") or 0) <= 4 else 0)
+        try:
+            dk, sn, cs = (int(x) for x in str(e.get("clock") or "0:0:0").split(":"))
+        except ValueError:
+            dk = sn = cs = 0
+        return per, -(dk * 6000 + sn * 100 + cs)
+    tm, akis = d.get("tm") or {}, sorted(reversed(d.get("pbp") or []), key=sira)
+    if "1" not in tm or "2" not in tm or not akis:
+        return None
+    # Maç sonu kaydı olmayan maçlar (FIBA akışı "game end"siz kalmış): 4. çeyrek (ya da uzatma) sonu var ve son skor maçın skoruysa
+    bitti = any(e.get("actionType") == "game" and e.get("subType") == "end" for e in akis) or (
+        any(e.get("actionType") == "period" and e.get("subType") == "end" and int(e.get("period") or 0) >= 4 for e in akis)
+        and (str(akis[-1].get("s1")), str(akis[-1].get("s2"))) == (str(tm["1"].get("score")), str(tm["2"].get("score"))))
+    if not bitti:
         return None
     normal, uzatma = int(d.get("periodLengthREGULAR") or 10) * 60, int(d.get("periodLengthOVERTIME") or 5) * 60
     yan, no, sonuc = {1: "ev", 2: "dep"}, {}, {"s": OYUNCU_ILERI_SURUM, "ev": {}, "dep": {}}
@@ -555,10 +570,13 @@ def oyuncu_ileri_topla(lig, maclar, forma, kayit):
                         x[1] += dd
     if eslesmeyen:
         print(f"{lig}: oyuncu FIBA istatistiklerinde forma numarası eşleşmeyen {eslesmeyen} satır")
+    # kapsam: [FIBA verisi işlenen maç, biten maç] — sitede kartın notunda "N maçın verisi yok" (kullanıcı 2026-12-23)
+    biten = [str(m["id"]) for m in maclar if m["durum"] == "bitti"]
+    kapsam = [sum(1 for k in biten if kayit.get(k)), len(biten)]
     yaz(CIKTI / lig / "oyuncu-ileri.json", {
-        "alanlar": ["mac", *OYUNCU_ILERI], "oyuncular": toplam, "bolge": bolge, "takimlar": takim,
+        "alanlar": ["mac", *OYUNCU_ILERI], "kapsam": kapsam, "oyuncular": toplam, "bolge": bolge, "takimlar": takim,
         "ikili": sorted(([a, b, t, n] for (a, b, t), n in ikili.items() if n >= 3), key=lambda x: -x[3])})
-    yaz(CIKTI / lig / "dizilis.json", {"takimlar": {t: [[k.split(","), *v] for k, v in d.items()] for t, d in dizilis.items()}})
+    yaz(CIKTI / lig / "dizilis.json", {"kapsam": kapsam, "takimlar": {t: [[k.split(","), *v] for k, v in d.items()] for t, d in dizilis.items()}})
 
 
 def fiba_fark(d):

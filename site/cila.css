@@ -831,3 +831,5 @@ tr.tm-yok td:first-child a { opacity: .55; text-decoration: line-through; }
 
 /* Kartın başlığı altında "bu sayı ne" satırı (kullanıcı 2026-12-23) */
 .kart-not { margin: -2px 0 8px; font-size: .78rem; line-height: 1.35; color: var(--soluk, #8a97a6); }
+/* Asist ikilileri: atan ikinci satırda, ok başında */
+.ikili-atan { display: block; }

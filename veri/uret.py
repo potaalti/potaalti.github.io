@@ -453,32 +453,45 @@ def oyuncu_ileri_uret(lig, maclar, forma, en_fazla=260):
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     eksik = [m for m in maclar if m["durum"] == "bitti" and (str(m["id"]) not in kayit or (
         kayit[str(m["id"])] and kayit[str(m["id"])].get("s") != OYUNCU_ILERI_SURUM))][:en_fazla]
-    fiba_no = {}
-    for h in sorted({m["hafta"] for m in eksik}):
+    # FIBA maç numaraları fiba-no.json'da saklanır (2026-12-23: TBF API'si bu bilgisayara ve telefona 403 verdi; numarası bilinen
+    # maçlar TBF'siz çekilsin). Yalnız numarası bilinmeyen maçların haftası TBF'ye sorulur.
+    no_yol = CIKTI / lig / "fiba-no.json"
+    fiba_no = json.loads(no_yol.read_text(encoding="utf-8")) if no_yol.exists() else {}
+    no_degisti = False
+    for h in sorted({m["hafta"] for m in eksik if str(m["id"]) not in fiba_no}):
         try:
             for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
-                fiba_no[str(x["matchId"])] = x.get("genuisId")
+                if x.get("genuisId"):
+                    fiba_no[str(x["matchId"])], no_degisti = x["genuisId"], True
         except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada
             print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
-    degisti = False
+    if no_degisti:
+        yaz(no_yol, fiba_no)
+    degisti, hata = False, 0
     for m in eksik:
         k = str(m["id"])
-        if k not in fiba_no:
+        if not fiba_no.get(k):
             continue
-        if not fiba_no[k]:
-            kayit[k], degisti = None, True
+        ozet = None
+        for deneme in range(3):  # FIBA arada zaman aşımı veriyor (2026-12-23): maç başına 3 deneme
+            try:
+                req = urllib.request.Request(FIBA_URL.format(fiba_no[k]), headers={"User-Agent": TARAYICI})
+                with urllib.request.urlopen(req, timeout=30) as yanit:
+                    ozet = oyuncu_ileri_ozeti(json.load(yanit))
+                break
+            except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
+                if deneme == 2:
+                    print(f"{lig}: oyuncu FIBA istatistikleri alınamadı ({k}):", e)
+                time.sleep(2)
+        time.sleep(0.3)
+        if ozet is None:
+            hata += 1
+            if hata >= 5:
+                break  # FIBA'ya ulaşılamıyor: kalanı sonraki çalışmada
             continue
-        try:
-            req = urllib.request.Request(FIBA_URL.format(fiba_no[k]), headers={"User-Agent": TARAYICI})
-            with urllib.request.urlopen(req, timeout=30) as yanit:
-                ozet = oyuncu_ileri_ozeti(json.load(yanit))
-            time.sleep(0.3)
-        except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
-            print(f"{lig}: oyuncu FIBA istatistikleri alınamadı ({k}):", e)
-            break
         if ozet and (ozet["ev"] or ozet["dep"]):
             kayit[k], degisti = ozet, True
-    if degisti or not yol.exists():
+    if degisti:
         yaz(yol, kayit)
     oyuncu_ileri_topla(lig, maclar, forma, kayit)
 

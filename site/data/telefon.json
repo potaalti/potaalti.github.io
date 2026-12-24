@@ -1,11 +1,9 @@
 {
- "zaman": "2026-12-24T22:07:16",
+ "zaman": "2026-12-24T23:08:10",
  "tblDongu": false,
- "tblKayitYasi": 35862,
- "tblSonCommit": "2026-12-24 12:09:31 +0300 Veriler güncellendi (telefon)",
+ "tblKayitYasi": 36,
+ "tblSonCommit": "2026-12-24 23:07:13 +0300 Veriler güncellendi (pc)",
  "tblKayit": [
-  "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
-  "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
   "=== 2026-12-22 12:06 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
@@ -28,6 +26,8 @@
   "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
   "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi."
+  "GitHub'a gönderildi.",
+  "=== 2026-12-24 23:07 ===",
+  "Bilgisayar çekiyor; telefon bu turu atladı."
  ]
 }

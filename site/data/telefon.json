@@ -1,13 +1,16 @@
 {
- "zaman": "2026-12-25T18:07:20",
+ "zaman": "2026-12-25T19:01:04",
  "tblDongu": true,
- "tblKayitYasi": 455,
- "tblSonCommit": "2026-12-25 12:11:13 +0300 Veriler güncellendi (pc)",
+ "tblKayitYasi": 32,
+ "tblSonCommit": "2026-12-25 19:00:27 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 2026-12-23 23:23 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 2026-12-24 12:09 ===",
+  "  Hafta 12: 8/8 maç bitti, 188 oyuncu",
+  "  Hafta 13: 8/8 maç bitti, 191 oyuncu",
+  "  Hafta 14: 8/8 maç bitti, 191 oyuncu",
+  "  Hafta 15: 8/8 maç bitti, 191 oyuncu",
+  "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
+  "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
+  "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
   "TBF'ye ulaşılamıyor (HTTP Error 403: Forbidden): bu çalışmada listeler yedekten, canlı maçlar FIBA'dan",
   "Güncel TBL haftası: 16",
   "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
@@ -20,14 +23,11 @@
   "  Hafta 14: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 15: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
-  "BSL: güncel hafta 12, 30 haftanın maçları yazıldı",
+  "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi.",
-  "=== 2026-12-24 23:07 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 2026-12-25 12:12 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 17:59 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ===",
-  "=== 17:59 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
+  "fatal: Unable to create '/data/data/com.termux/files/home/tbl-fantezi/.git/index.lock': File exists.",
+  "",
+  "Another git process seems to be running in this repository, or the lock file may be stale",
+  "GitHub'a gönderildi."
  ]
 }

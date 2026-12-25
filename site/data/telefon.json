@@ -1,11 +1,9 @@
 {
- "zaman": "2026-12-25T14:08:48",
- "tblDongu": false,
- "tblKayitYasi": 6997,
+ "zaman": "2026-12-25T18:00:15",
+ "tblDongu": true,
+ "tblKayitYasi": 30,
  "tblSonCommit": "2026-12-25 12:11:13 +0300 Veriler güncellendi (pc)",
  "tblKayit": [
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 2026-12-23 12:10 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
   "=== 2026-12-23 23:23 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
@@ -28,6 +26,8 @@
   "=== 2026-12-24 23:07 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
   "=== 2026-12-25 12:12 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı."
+  "Bilgisayar çekiyor; telefon bu turu atladı.",
+  "=== 17:59 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ===",
+  "=== 17:59 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
  ]
 }

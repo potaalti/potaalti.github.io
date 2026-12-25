@@ -72,8 +72,8 @@
   "foto": "https://tbf.org.tr/res/5ffb1128-028b-4854-ac30-a318a639f186_50.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 9.5,
-  "astOrt": 3.1
+  "ribOrt": 9.6,
+  "astOrt": 3.2
  },
  {
   "id": "736366",
@@ -376,7 +376,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 4.0,
-  "astOrt": 2.2
+  "astOrt": 2.5
  },
  {
   "id": "500074",

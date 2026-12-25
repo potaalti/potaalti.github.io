@@ -10,13 +10,13 @@
    "evSkor": "78",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "50",
+   "depSkor": "51",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969451",
    "canliDurum": {
     "periyot": 3,
-    "saat": "03:57",
+    "saat": "03:56",
     "uzatma": false
    }
   },
@@ -332,11 +332,11 @@
    "ad": "Furkan Haltalı",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 8,
+   "vp": 9,
    "saniye": 460,
    "mac": 1,
    "sayi": 5,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 1,
    "blk": 1,
@@ -517,7 +517,7 @@
    "vp": 14,
    "saniye": 1282,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 1,
    "ast": 2,
    "tc": 3,
@@ -532,8 +532,8 @@
     9
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "590409": {

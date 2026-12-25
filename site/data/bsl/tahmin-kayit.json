@@ -32,5 +32,22 @@
   "kayit": "2026-12-20T13:15:44.034Z",
   "kod": "77bc2b4e",
   "mac": 93
+ },
+ "346370": {
+  "id": 346370,
+  "hafta": 13,
+  "tarih": "2026-12-25T19:00:00",
+  "ev": "bahcesehir-koleji",
+  "dep": "trabzonspor",
+  "fav": "bahcesehir-koleji",
+  "p": 0.9642,
+  "fark": 14.87,
+  "skor": [
+   93,
+   78
+  ],
+  "kayit": "2026-12-25T03:02:05.226Z",
+  "kod": "1204813f",
+  "mac": 96
  }
 }

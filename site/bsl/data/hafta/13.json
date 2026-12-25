@@ -10,13 +10,13 @@
    "evSkor": "95",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "62",
+   "depSkor": "64",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969451",
    "canliDurum": {
     "periyot": 4,
-    "saat": "05:45",
+    "saat": "05:14",
     "uzatma": false
    }
   },
@@ -255,7 +255,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 20,
-   "saniye": 1094,
+   "saniye": 1132,
    "mac": 1,
    "sayi": 20,
    "rib": 1,
@@ -307,7 +307,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 20,
-   "saniye": 1025,
+   "saniye": 1063,
    "mac": 1,
    "sayi": 8,
    "rib": 7,
@@ -359,7 +359,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 0,
-   "saniye": 52,
+   "saniye": 90,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -384,8 +384,8 @@
    "ad": "David Dileo",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 6,
-   "saniye": 1025,
+   "vp": 5,
+   "saniye": 1063,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -395,11 +395,11 @@
    "tk": 0,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     2,
@@ -411,7 +411,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 8,
-   "saniye": 540,
+   "saniye": 578,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -463,7 +463,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 0,
-   "saniye": 1274,
+   "saniye": 1312,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -488,11 +488,11 @@
    "ad": "Tolga Geçim",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 4,
-   "saniye": 1607,
+   "vp": 5,
+   "saniye": 1645,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 5,
    "tc": 1,
    "blk": 0,
@@ -566,10 +566,10 @@
    "ad": "Marcus Keene",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": -2,
-   "saniye": 1500,
+   "vp": 0,
+   "saniye": 1538,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 8,
    "rib": 1,
    "ast": 4,
    "tc": 0,
@@ -580,8 +580,8 @@
     7
    ],
    "sah": [
-    2,
-    11
+    3,
+    12
    ],
    "sa": [
     0,
@@ -619,7 +619,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 5,
-   "saniye": 402,
+   "saniye": 440,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -645,7 +645,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 7,
-   "saniye": 642,
+   "saniye": 680,
    "mac": 1,
    "sayi": 4,
    "rib": 3,

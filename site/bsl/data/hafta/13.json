@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "60",
+   "evSkor": "61",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "37",
@@ -16,7 +16,7 @@
    "fiba": "2969451",
    "canliDurum": {
     "periyot": 2,
-    "saat": "01:08",
+    "saat": "00:59",
     "uzatma": false
    }
   },
@@ -179,7 +179,7 @@
    "vp": 10,
    "saniye": 517,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 2,
    "ast": 1,
    "tc": 0,
@@ -194,8 +194,8 @@
     3
    ],
    "sa": [
-    1,
-    1
+    2,
+    3
    ]
   },
   "734505": {
@@ -514,11 +514,11 @@
    "ad": "Tyler Cook",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 9,
+   "vp": 10,
    "saniye": 859,
    "mac": 1,
    "sayi": 10,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 2,
    "blk": 0,

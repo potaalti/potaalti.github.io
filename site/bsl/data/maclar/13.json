@@ -4,16 +4,21 @@
   {
    "id": 346370,
    "tarih": "2026-12-25T19:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": null,
+   "evSkor": "3",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969451"
+   "fiba": "2969451",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:06",
+    "uzatma": false
+   }
   },
   {
    "id": 346377,

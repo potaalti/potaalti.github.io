@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "76",
+   "evSkor": "78",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "50",
@@ -16,7 +16,7 @@
    "fiba": "2969451",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:36",
+    "saat": "04:07",
     "uzatma": false
    }
   },
@@ -124,8 +124,8 @@
    "ad": "Malachi Flynn",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": -2,
-   "saniye": 1013,
+   "vp": -3,
+   "saniye": 1042,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -135,11 +135,11 @@
    "tk": 3,
    "uc": [
     0,
-    3
+    4
    ],
    "sah": [
     0,
-    4
+    5
    ],
    "sa": [
     0,
@@ -150,12 +150,12 @@
    "ad": "Isiaha Mike",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 6,
-   "saniye": 901,
+   "vp": 8,
+   "saniye": 930,
    "mac": 1,
    "sayi": 6,
-   "rib": 0,
-   "ast": 1,
+   "rib": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -176,11 +176,11 @@
    "ad": "Tyler Cavanaugh",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 17,
-   "saniye": 901,
+   "vp": 19,
+   "saniye": 930,
    "mac": 1,
-   "sayi": 13,
-   "rib": 2,
+   "sayi": 15,
+   "rib": 3,
    "ast": 2,
    "tc": 1,
    "blk": 0,
@@ -190,8 +190,8 @@
     1
    ],
    "sah": [
-    5,
-    5
+    6,
+    7
    ],
    "sa": [
     2,
@@ -203,7 +203,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 7,
-   "saniye": 635,
+   "saniye": 664,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -229,7 +229,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 13,
-   "saniye": 820,
+   "saniye": 849,
    "mac": 1,
    "sayi": 12,
    "rib": 1,
@@ -437,21 +437,21 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 13,
-   "saniye": 1207,
+   "saniye": 1236,
    "mac": 1,
    "sayi": 15,
-   "rib": 2,
+   "rib": 3,
    "ast": 2,
    "tc": 1,
    "blk": 0,
    "tk": 2,
    "uc": [
     1,
-    3
+    4
    ],
    "sah": [
     5,
-    9
+    10
    ],
    "sa": [
     4,
@@ -489,7 +489,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 4,
-   "saniye": 1313,
+   "saniye": 1342,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -515,7 +515,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 14,
-   "saniye": 1243,
+   "saniye": 1272,
    "mac": 1,
    "sayi": 12,
    "rib": 1,
@@ -541,7 +541,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": 19,
-   "saniye": 1240,
+   "saniye": 1269,
    "mac": 1,
    "sayi": 17,
    "rib": 3,
@@ -567,7 +567,7 @@
    "takim": "TRABZONSPOR",
    "takimId": 266029,
    "vp": -2,
-   "saniye": 1021,
+   "saniye": 1050,
    "mac": 1,
    "sayi": 6,
    "rib": 1,

@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "26",
+   "evSkor": "29",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "20",
@@ -16,7 +16,7 @@
    "fiba": "2969451",
    "canliDurum": {
     "periyot": 2,
-    "saat": "10:00",
+    "saat": "09:40",
     "uzatma": false
    }
   },

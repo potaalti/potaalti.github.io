@@ -53,7 +53,7 @@
   "foto": "https://tbf.org.tr/res/204506a6-4405-4c63-9d1c-b3ae7c0d14d8_22.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 9.2,
+  "ribOrt": 9.1,
   "astOrt": 1.3
  },
  {
@@ -72,8 +72,8 @@
   "foto": "https://tbf.org.tr/res/5ffb1128-028b-4854-ac30-a318a639f186_50.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 10.2,
-  "astOrt": 3.2
+  "ribOrt": 9.7,
+  "astOrt": 3.3
  },
  {
   "id": "736366",
@@ -375,8 +375,8 @@
   "foto": "https://tbf.org.tr/res/04f1aea7-430e-430b-b387-0169e5ae1f40_tylercook.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 5.0,
-  "astOrt": 2.7
+  "ribOrt": 4.0,
+  "astOrt": 2.5
  },
  {
   "id": "500074",
@@ -433,7 +433,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 2.2,
-  "astOrt": 5.0
+  "astOrt": 4.8
  },
  {
   "id": "606624",
@@ -622,8 +622,8 @@
   "foto": "https://tbf.org.tr/res/43d48548-e32d-4d21-8deb-cc28877bfdea_22.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.4,
-  "astOrt": 3.5
+  "ribOrt": 2.2,
+  "astOrt": 3.2
  },
  {
   "id": "778728",
@@ -964,7 +964,7 @@
   "foto": "https://tbf.org.tr/res/db21ba3a-c7a0-4ab5-b627-fb3cf03fa747_34.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.1,
+  "ribOrt": 3.9,
   "astOrt": 1.7
  },
  {
@@ -1229,8 +1229,8 @@
   "foto": "https://tbf.org.tr/res/3c80347a-4d7b-45e3-92a4-dd1eba4c1577_7.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.8,
-  "astOrt": 2.5
+  "ribOrt": 4.1,
+  "astOrt": 2.9
  },
  {
   "id": "777704",
@@ -1552,8 +1552,8 @@
   "foto": "https://tbf.org.tr/res/55abc303-1723-443d-bb2e-87c95015e6b7_55.webp",
   "boy": 198,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.1,
-  "astOrt": 3.8
+  "ribOrt": 2.0,
+  "astOrt": 3.7
  },
  {
   "id": "779274",
@@ -1648,7 +1648,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 2.2,
-  "astOrt": 1.6
+  "astOrt": 1.5
  },
  {
   "id": "473256",
@@ -1666,8 +1666,8 @@
   "foto": "https://tbf.org.tr/res/9bfbe604-de46-4547-8b66-5323f707ce97_33.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.5,
-  "astOrt": 0.4
+  "ribOrt": 4.2,
+  "astOrt": 0.3
  },
  {
   "id": "778421",
@@ -1894,8 +1894,8 @@
   "foto": "https://tbf.org.tr/res/635d6495-a379-4cc6-a9ea-8de967ec04d6_7.webp",
   "boy": 194,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.9,
-  "astOrt": 1.9
+  "ribOrt": 2.8,
+  "astOrt": 2.2
  },
  {
   "id": "785063",
@@ -1950,7 +1950,7 @@
   "foto": "https://tbf.org.tr/res/cf96960e-eacc-4140-996f-d8cafed33513_45.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.4,
+  "ribOrt": 3.6,
   "astOrt": 1.1
  },
  {
@@ -2387,8 +2387,8 @@
   "foto": "https://tbf.org.tr/res/9915e54f-281b-447c-8f1a-fe1a6ee72017_24.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.7,
-  "astOrt": 0.9
+  "ribOrt": 2.6,
+  "astOrt": 1.0
  },
  {
   "id": "776935",
@@ -2406,8 +2406,8 @@
   "foto": "https://tbf.org.tr/res/2d7ae16f-55bf-496c-b17c-d74a7f9acfaf_4.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.3,
-  "astOrt": 2.6
+  "ribOrt": 1.2,
+  "astOrt": 3.0
  },
  {
   "id": "27541",
@@ -2651,7 +2651,7 @@
   "foto": "https://tbf.org.tr/res/0ac590d6-8099-4836-884e-2e2422b63087_14.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.0,
+  "ribOrt": 4.1,
   "astOrt": 0.6
  },
  {
@@ -2745,9 +2745,9 @@
   "sureOrt": "14:37",
   "foto": "https://tbf.org.tr/res/c0026029-230f-47b1-b70a-83dee6a47f28_51.webp",
   "boy": null,
-  "mevkiTahmini": "on",
-  "ribOrt": 2.0,
-  "astOrt": 0.5
+  "mevkiTahmini": "arka",
+  "ribOrt": 1.7,
+  "astOrt": 1.0
  },
  {
   "id": "704476",
@@ -2936,7 +2936,7 @@
   "boy": null,
   "mevkiTahmini": "on",
   "ribOrt": 2.8,
-  "astOrt": 0.2
+  "astOrt": 0.4
  },
  {
   "id": "502518",
@@ -3031,7 +3031,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 0.6,
-  "astOrt": 0.4
+  "astOrt": 0.5
  },
  {
   "id": "389934",
@@ -3124,7 +3124,7 @@
   "foto": "https://tbf.org.tr/res/1718d8e9-4c33-414b-b621-ab38fd95dca0_17.webp",
   "boy": 190,
   "mevkiTahmini": "on",
-  "ribOrt": 2.0,
+  "ribOrt": 1.0,
   "astOrt": 0.0
  },
  {
@@ -3201,7 +3201,7 @@
   "boy": 191,
   "mevkiTahmini": "arka",
   "ribOrt": 1.0,
-  "astOrt": 1.7
+  "astOrt": 1.6
  },
  {
   "id": "151935",
@@ -3503,7 +3503,7 @@
   "foto": "https://tbf.org.tr/res/597452fb-1c63-439d-9cc3-262ac595d878_19.webp",
   "boy": 207,
   "mevkiTahmini": "on",
-  "ribOrt": 1.2,
+  "ribOrt": 1.5,
   "astOrt": 0.0
  },
  {
@@ -3920,8 +3920,8 @@
   "foto": "https://tbf.org.tr/res/4c383817-caae-4e47-8574-6c7e667e64bb_8.webp",
   "boy": 206,
   "mevkiTahmini": "arka",
-  "ribOrt": 0.9,
-  "astOrt": 1.6
+  "ribOrt": 1.0,
+  "astOrt": 2.0
  },
  {
   "id": "508583",
@@ -4054,7 +4054,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 4.0,
-  "astOrt": 3.5
+  "astOrt": 3.7
  },
  {
   "id": "127089",
@@ -5207,7 +5207,7 @@
   "foto": "https://tbf.org.tr/res/842b8f4a-9e9d-4414-86a3-2424d9c85e2a_troyav.webp",
   "boy": 206,
   "mevkiTahmini": "on",
-  "ribOrt": 2.0,
+  "ribOrt": 3.0,
   "astOrt": 1.0
  }
 ]

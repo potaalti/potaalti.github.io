@@ -10,10 +10,15 @@
    "evSkor": "99",
    "dep": "TRABZONSPOR",
    "depId": 266029,
-   "depSkor": "73",
+   "depSkor": "75",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969451"
+   "fiba": "2969451",
+   "canliDurum": {
+    "periyot": 4,
+    "saat": "02:00",
+    "uzatma": false
+   }
   },
   {
    "id": 346377,

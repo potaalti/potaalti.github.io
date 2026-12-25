@@ -7,7 +7,7 @@
    "durum": "canli",
    "ev": "BAHÇEŞEHİR KOLEJİ",
    "evId": 265991,
-   "evSkor": "94",
+   "evSkor": "95",
    "dep": "TRABZONSPOR",
    "depId": 266029,
    "depSkor": "60",
@@ -16,7 +16,7 @@
    "fiba": "2969451",
    "canliDurum": {
     "periyot": 4,
-    "saat": "06:37",
+    "saat": "06:36",
     "uzatma": false
    }
   },
@@ -309,7 +309,7 @@
    "vp": 21,
    "saniye": 973,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 7,
    "ast": 7,
    "tc": 2,
@@ -324,8 +324,8 @@
     4
    ],
    "sa": [
-    1,
-    1
+    2,
+    3
    ]
   },
   "283725": {
@@ -618,11 +618,11 @@
    "ad": "Ege Arar",
    "takim": "TRABZONSPOR",
    "takimId": 266029,
-   "vp": 4,
+   "vp": 5,
    "saniye": 350,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,

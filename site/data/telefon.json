@@ -1,11 +1,9 @@
 {
- "zaman": "2026-12-25T11:08:23",
+ "zaman": "2026-12-25T12:12:52",
  "tblDongu": false,
- "tblKayitYasi": 43250,
- "tblSonCommit": "2026-12-24 23:07:13 +0300 Veriler güncellendi (pc)",
+ "tblKayitYasi": 41,
+ "tblSonCommit": "2026-12-25 12:11:13 +0300 Veriler güncellendi (pc)",
  "tblKayit": [
-  "GitHub'a gönderildi.",
-  "=== 2026-12-22 12:06 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
   "=== 2026-12-23 12:10 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
@@ -28,6 +26,8 @@
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
   "=== 2026-12-24 23:07 ===",
+  "Bilgisayar çekiyor; telefon bu turu atladı.",
+  "=== 2026-12-25 12:12 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı."
  ]
 }

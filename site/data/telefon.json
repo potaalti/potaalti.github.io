@@ -1,9 +1,11 @@
 {
- "zaman": "2026-12-25T19:01:04",
+ "zaman": "2026-12-25T20:01:25",
  "tblDongu": true,
- "tblKayitYasi": 32,
- "tblSonCommit": "2026-12-25 19:00:27 +0300 Veriler güncellendi (telefon)",
+ "tblKayitYasi": 16,
+ "tblSonCommit": "2026-12-25 20:00:56 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
+  "  Hafta 10: 8/8 maç bitti, 189 oyuncu",
+  "  Hafta 11: 8/8 maç bitti, 189 oyuncu",
   "  Hafta 12: 8/8 maç bitti, 188 oyuncu",
   "  Hafta 13: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 14: 8/8 maç bitti, 191 oyuncu",
@@ -11,6 +13,7 @@
   "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
+  "GitHub'a gönderildi.",
   "TBF'ye ulaşılamıyor (HTTP Error 403: Forbidden): bu çalışmada listeler yedekten, canlı maçlar FIBA'dan",
   "Güncel TBL haftası: 16",
   "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
@@ -25,9 +28,6 @@
   "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "fatal: Unable to create '/data/data/com.termux/files/home/tbl-fantezi/.git/index.lock': File exists.",
-  "",
-  "Another git process seems to be running in this repository, or the lock file may be stale",
   "GitHub'a gönderildi."
  ]
 }

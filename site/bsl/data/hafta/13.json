@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "48",
+   "evSkor": "51",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "53",
@@ -44,7 +44,7 @@
    "fiba": "2969453",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:12",
+    "saat": "03:06",
     "uzatma": false
    }
   },
@@ -1372,11 +1372,11 @@
    "ad": "Şehmus Hazer",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 4,
-   "saniye": 486,
+   "vp": 7,
+   "saniye": 1185,
    "mac": 1,
-   "sayi": 2,
-   "rib": 2,
+   "sayi": 4,
+   "rib": 3,
    "ast": 2,
    "tc": 0,
    "blk": 0,
@@ -1386,8 +1386,8 @@
     0
    ],
    "sah": [
-    1,
-    2
+    2,
+    3
    ],
    "sa": [
     0,
@@ -1398,14 +1398,14 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 7,
-   "saniye": 1317,
+   "vp": 8,
+   "saniye": 1382,
    "mac": 1,
    "sayi": 9,
    "rib": 2,
    "ast": 2,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 1,
    "uc": [
     1,
@@ -1425,7 +1425,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 5,
-   "saniye": 478,
+   "saniye": 678,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -1451,7 +1451,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 8,
-   "saniye": 311,
+   "saniye": 880,
    "mac": 1,
    "sayi": 6,
    "rib": 4,
@@ -1529,7 +1529,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 3,
-   "saniye": 570,
+   "saniye": 635,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -1581,7 +1581,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 11,
-   "saniye": 1073,
+   "saniye": 938,
    "mac": 1,
    "sayi": 12,
    "rib": 1,
@@ -1633,7 +1633,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 0,
-   "saniye": 1065,
+   "saniye": 431,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -1659,9 +1659,9 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 6,
-   "saniye": 1240,
+   "saniye": 855,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 8,
    "rib": 2,
    "ast": 3,
    "tc": 0,
@@ -1676,8 +1676,8 @@
     7
    ],
    "sa": [
-    2,
-    2
+    3,
+    4
    ]
   },
   "384165": {
@@ -1737,7 +1737,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 14,
-   "saniye": 1082,
+   "saniye": 1122,
    "mac": 1,
    "sayi": 16,
    "rib": 4,
@@ -1762,8 +1762,8 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 8,
-   "saniye": 1440,
+   "vp": 6,
+   "saniye": 1505,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -1781,7 +1781,7 @@
    ],
    "sa": [
     4,
-    4
+    6
    ]
   },
   "778727": {
@@ -1789,7 +1789,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 27,
-   "saniye": 1156,
+   "saniye": 1158,
    "mac": 1,
    "sayi": 15,
    "rib": 8,
@@ -1841,7 +1841,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": -3,
-   "saniye": 340,
+   "saniye": 380,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1866,8 +1866,8 @@
    "ad": "Tony Taylor",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": -1,
-   "saniye": 964,
+   "vp": -2,
+   "saniye": 1029,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1881,7 +1881,7 @@
    ],
    "sah": [
     0,
-    3
+    4
    ],
    "sa": [
     0,
@@ -1893,7 +1893,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 3,
-   "saniye": 353,
+   "saniye": 416,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -1945,21 +1945,21 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 6,
-   "saniye": 583,
+   "saniye": 608,
    "mac": 1,
    "sayi": 5,
-   "rib": 0,
+   "rib": 1,
    "ast": 1,
    "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     2,
-    2
+    3
    ],
    "sa": [
     0,

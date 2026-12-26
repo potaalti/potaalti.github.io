@@ -46,21 +46,16 @@
   {
    "id": 346375,
    "tarih": "2026-12-26T18:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "97",
+   "evSkor": "101",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
    "depSkor": "87",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
-   "fiba": "2969454",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:24",
-    "uzatma": false
-   }
+   "fiba": "2969454"
   },
   {
    "id": 346372,

@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": "64",
+   "evSkor": "65",
    "dep": "ANADOLU EFES",
    "depId": 265990,
    "depSkor": "54",
@@ -2620,10 +2620,10 @@
    "ad": "Rasheed Sulaimon",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 23,
+   "vp": 24,
    "saniye": 1409,
    "mac": 1,
-   "sayi": 23,
+   "sayi": 24,
    "rib": 4,
    "ast": 3,
    "tc": 0,
@@ -2638,8 +2638,8 @@
     14
    ],
    "sa": [
-    1,
-    2
+    2,
+    3
    ]
   },
   "500074": {
@@ -2985,7 +2985,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 7,
-   "saniye": 898,
+   "saniye": 897,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
@@ -3037,7 +3037,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 7,
-   "saniye": 595,
+   "saniye": 596,
    "mac": 1,
    "sayi": 4,
    "rib": 3,

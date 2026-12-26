@@ -52,13 +52,13 @@
    "evSkor": "55",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "52",
+   "depSkor": "54",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
    "fiba": "2969454",
    "canliDurum": {
     "periyot": 3,
-    "saat": "07:03",
+    "saat": "07:04",
     "uzatma": false
    }
   },
@@ -2049,7 +2049,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 9,
-   "saniye": 882,
+   "saniye": 881,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -2179,7 +2179,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 1,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2282,10 +2282,10 @@
    "ad": "Johnny Davis",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 2,
+   "vp": 4,
    "saniye": 1018,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 9,
    "rib": 2,
    "ast": 1,
    "tc": 0,
@@ -2296,8 +2296,8 @@
     1
    ],
    "sah": [
-    3,
-    7
+    4,
+    8
    ],
    "sa": [
     1,

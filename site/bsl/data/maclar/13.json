@@ -32,13 +32,13 @@
   {
    "id": 346371,
    "tarih": "2026-12-26T15:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "56",
+   "evSkor": "87",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "58",
+   "depSkor": "75",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969453"
@@ -46,16 +46,21 @@
   {
    "id": 346375,
    "tarih": "2026-12-26T18:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": null,
+   "evSkor": "32",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": null,
+   "depSkor": "28",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
-   "fiba": "2969454"
+   "fiba": "2969454",
+   "canliDurum": {
+    "periyot": 2,
+    "saat": "09:31",
+    "uzatma": false
+   }
   },
   {
    "id": 346372,

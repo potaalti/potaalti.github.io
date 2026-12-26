@@ -60,21 +60,16 @@
   {
    "id": 346372,
    "tarih": "2026-12-26T20:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
    "evSkor": "87",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "91",
+   "depSkor": "93",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2969455",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2969455"
   },
   {
    "id": 346373,
@@ -2595,7 +2590,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 17,
-   "saniye": 1739,
+   "saniye": 1740,
    "mac": 1,
    "sayi": 13,
    "rib": 7,
@@ -2933,7 +2928,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 16,
-   "saniye": 1300,
+   "saniye": 1301,
    "mac": 1,
    "sayi": 12,
    "rib": 5,
@@ -3140,10 +3135,10 @@
    "ad": "Matthew Strazel",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 7,
+   "vp": 9,
    "saniye": 1278,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 9,
    "rib": 2,
    "ast": 3,
    "tc": 1,
@@ -3158,8 +3153,8 @@
     5
    ],
    "sa": [
-    3,
-    3
+    5,
+    5
    ]
   },
   "157002": {

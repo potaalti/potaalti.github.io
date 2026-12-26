@@ -60,21 +60,16 @@
   {
    "id": 346372,
    "tarih": "2026-12-26T20:30:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
    "evSkor": "87",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "91",
+   "depSkor": "93",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2969455",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2969455"
   },
   {
    "id": 346373,

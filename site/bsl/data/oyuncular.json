@@ -318,7 +318,7 @@
   "foto": "https://tbf.org.tr/res/13564b4f-96dd-41ba-8872-3b4f99dfed11_5.webp",
   "boy": 207,
   "mevkiTahmini": "on",
-  "ribOrt": 5.6,
+  "ribOrt": 5.7,
   "astOrt": 2.4
  },
  {
@@ -356,7 +356,7 @@
   "foto": "https://tbf.org.tr/res/0887a2dc-b409-4b9f-ad34-4df53c57e338_payne.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.0,
+  "ribOrt": 2.1,
   "astOrt": 6.1
  },
  {
@@ -1686,7 +1686,7 @@
   "boy": null,
   "mevkiTahmini": "arka",
   "ribOrt": 2.6,
-  "astOrt": 3.3
+  "astOrt": 3.4
  },
  {
   "id": "778403",
@@ -2330,7 +2330,7 @@
   "foto": "https://tbf.org.tr/res/0a1cb3e2-e15d-46c5-b964-fbf25067bc02_cayrova_0003_12.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.5,
+  "ribOrt": 2.6,
   "astOrt": 0.6
  },
  {

@@ -66,7 +66,7 @@
    "evSkor": "37",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "31",
+   "depSkor": "33",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2969455",
@@ -2932,10 +2932,10 @@
    "ad": "Pj Dozier",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 9,
+   "vp": 11,
    "saniye": 809,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 8,
    "rib": 1,
    "ast": 3,
    "tc": 0,
@@ -2950,8 +2950,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "782949": {

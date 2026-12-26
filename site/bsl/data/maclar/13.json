@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "2",
+   "evSkor": "4",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "0",
@@ -44,7 +44,7 @@
    "fiba": "2969453",
    "canliDurum": {
     "periyot": 1,
-    "saat": "09:16",
+    "saat": "08:32",
     "uzatma": false
    }
   },

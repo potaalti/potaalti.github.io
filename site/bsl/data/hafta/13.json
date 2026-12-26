@@ -72,7 +72,7 @@
    "fiba": "2969455",
    "canliDurum": {
     "periyot": 4,
-    "saat": "00:29",
+    "saat": "00:00",
     "uzatma": false
    }
   },
@@ -2568,11 +2568,11 @@
    "ad": "Jordon Crawford",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 9,
-   "saniye": 1379,
+   "vp": 10,
+   "saniye": 1408,
    "mac": 1,
    "sayi": 11,
-   "rib": 4,
+   "rib": 5,
    "ast": 5,
    "tc": 0,
    "blk": 0,
@@ -2595,7 +2595,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 17,
-   "saniye": 1710,
+   "saniye": 1739,
    "mac": 1,
    "sayi": 13,
    "rib": 7,
@@ -2620,8 +2620,8 @@
    "ad": "Rasheed Sulaimon",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 24,
-   "saniye": 2186,
+   "vp": 23,
+   "saniye": 2215,
    "mac": 1,
    "sayi": 28,
    "rib": 7,
@@ -2631,11 +2631,11 @@
    "tk": 1,
    "uc": [
     7,
-    12
+    13
    ],
    "sah": [
     9,
-    21
+    22
    ],
    "sa": [
     3,
@@ -2647,7 +2647,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 11,
-   "saniye": 1569,
+   "saniye": 1598,
    "mac": 1,
    "sayi": 6,
    "rib": 4,
@@ -2673,7 +2673,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 14,
-   "saniye": 1471,
+   "saniye": 1500,
    "mac": 1,
    "sayi": 12,
    "rib": 3,
@@ -2906,8 +2906,8 @@
    "ad": "Dario Saric",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 15,
-   "saniye": 1679,
+   "vp": 14,
+   "saniye": 1708,
    "mac": 1,
    "sayi": 11,
    "rib": 8,
@@ -2921,7 +2921,7 @@
    ],
    "sah": [
     3,
-    10
+    11
    ],
    "sa": [
     3,
@@ -2959,7 +2959,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 20,
-   "saniye": 1743,
+   "saniye": 1772,
    "mac": 1,
    "sayi": 19,
    "rib": 1,
@@ -3036,11 +3036,11 @@
    "ad": "Georgios Papagiannis",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 18,
-   "saniye": 1402,
+   "vp": 19,
+   "saniye": 1431,
    "mac": 1,
    "sayi": 9,
-   "rib": 7,
+   "rib": 8,
    "ast": 1,
    "tc": 0,
    "blk": 2,
@@ -3141,7 +3141,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 6,
-   "saniye": 1249,
+   "saniye": 1278,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -3167,7 +3167,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 20,
-   "saniye": 1636,
+   "saniye": 1665,
    "mac": 1,
    "sayi": 15,
    "rib": 3,

@@ -44,7 +44,7 @@
    "fiba": "2969453",
    "canliDurum": {
     "periyot": 1,
-    "saat": "04:14",
+    "saat": "03:36",
     "uzatma": false
    }
   },
@@ -1373,7 +1373,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 0,
-   "saniye": 346,
+   "saniye": 384,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1399,7 +1399,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": -1,
-   "saniye": 346,
+   "saniye": 384,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1476,11 +1476,11 @@
    "ad": "Dyshawn Pierre",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 2,
-   "saniye": 346,
+   "vp": 3,
+   "saniye": 384,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 1,
    "tc": 0,
    "blk": 1,
@@ -1581,7 +1581,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 0,
-   "saniye": 43,
+   "saniye": 81,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1658,8 +1658,8 @@
    "ad": "Kj Simpson",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 0,
-   "saniye": 43,
+   "vp": -1,
+   "saniye": 81,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1673,7 +1673,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -1737,7 +1737,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 3,
-   "saniye": 346,
+   "saniye": 384,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -1762,8 +1762,8 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 2,
-   "saniye": 346,
+   "vp": 1,
+   "saniye": 384,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1777,7 +1777,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -1867,7 +1867,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 105,
+   "saniye": 143,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1892,11 +1892,11 @@
    "ad": "Kris Bankston",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 0,
-   "saniye": 43,
+   "vp": 1,
+   "saniye": 81,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1907,7 +1907,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -1945,7 +1945,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 1,
-   "saniye": 105,
+   "saniye": 143,
    "mac": 1,
    "sayi": 2,
    "rib": 0,

@@ -32,16 +32,21 @@
   {
    "id": 346371,
    "tarih": "2026-12-26T15:30:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969453"
+   "fiba": "2969453",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:58",
+    "uzatma": false
+   }
   },
   {
    "id": 346375,

@@ -565,8 +565,8 @@
   "foto": "https://tbf.org.tr/res/cd2600fd-0882-4293-909a-2c42a50739ff_galatasaray_0014_10.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.5,
-  "astOrt": 2.5
+  "ribOrt": 5.1,
+  "astOrt": 2.3
  },
  {
   "id": "609095",
@@ -679,8 +679,8 @@
   "foto": "https://tbf.org.tr/res/3f90ba5d-4797-4175-9de4-39bbd26bf8b6_turktelekom_0004_28.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 6.5,
-  "astOrt": 0.7
+  "ribOrt": 6.0,
+  "astOrt": 0.6
  },
  {
   "id": "411169",
@@ -717,8 +717,8 @@
   "foto": "https://tbf.org.tr/res/bbc7d201-8660-439c-b1e5-1336c2edbc74_turktelekom_0007_18.webp",
   "boy": 191,
   "mevkiTahmini": "arka",
-  "ribOrt": 4.2,
-  "astOrt": 5.4
+  "ribOrt": 3.8,
+  "astOrt": 5.0
  },
  {
   "id": "120437",
@@ -1059,8 +1059,8 @@
   "foto": "https://tbf.org.tr/res/ddca2f66-04a7-4575-9348-7baaed59ad4d_galatasaray_0004_2.webp",
   "boy": 190,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.0,
-  "astOrt": 2.9
+  "ribOrt": 2.8,
+  "astOrt": 2.7
  },
  {
   "id": "777705",
@@ -1153,8 +1153,8 @@
   "foto": "https://tbf.org.tr/res/96e9e881-9839-4a3d-9721-f82cc13a82d7_turktelekom_0008_10.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.0,
-  "astOrt": 0.7
+  "ribOrt": 2.8,
+  "astOrt": 0.6
  },
  {
   "id": "779010",
@@ -1571,7 +1571,7 @@
   "foto": "https://tbf.org.tr/res/fd0a3198-3ddc-4e99-830e-565f367bcdf3_galatasaray_0013_11.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.5,
+  "ribOrt": 5.1,
   "astOrt": 0.2
  },
  {
@@ -1590,8 +1590,8 @@
   "foto": "https://tbf.org.tr/res/55be2cbf-d3d5-4f2a-b271-df89d0a13efc_galatasaray_0010_18.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.2,
-  "astOrt": 2.2
+  "ribOrt": 1.0,
+  "astOrt": 1.9
  },
  {
   "id": "689440",
@@ -2026,8 +2026,8 @@
   "foto": "https://tbf.org.tr/res/b15f1d32-163e-42d2-9a53-b2da49602c90_galatasaray_0008_21.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.5,
-  "astOrt": 1.0
+  "ribOrt": 3.2,
+  "astOrt": 0.9
  },
  {
   "id": "254789",
@@ -2878,8 +2878,8 @@
   "foto": "https://tbf.org.tr/res/a4158d97-4908-4ba1-9947-cb6881a53b83_turktelekom_0012_6.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.9,
-  "astOrt": 2.4
+  "ribOrt": 1.8,
+  "astOrt": 2.2
  },
  {
   "id": "667625",
@@ -3276,7 +3276,7 @@
   "foto": "https://tbf.org.tr/res/71d0c265-d7e4-4b07-9b88-c2f6be2e168a_turktelekom_0013_3.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.1,
+  "ribOrt": 2.8,
   "astOrt": 0.1
  },
  {

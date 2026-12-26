@@ -774,8 +774,8 @@
   "foto": "https://tbf.org.tr/res/4a533d8c-65f5-4a5c-821d-d1cf852142c2_galatasaray_0015_9.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.4,
-  "astOrt": 1.4
+  "ribOrt": 3.5,
+  "astOrt": 1.5
  },
  {
   "id": "735850",
@@ -1457,8 +1457,8 @@
   "foto": "https://tbf.org.tr/res/e8cdb7df-61ec-428a-aaf1-f5abfe85965c_6106.jpeg",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.1,
-  "astOrt": 0.8
+  "ribOrt": 3.8,
+  "astOrt": 0.7
  },
  {
   "id": "157002",
@@ -2064,8 +2064,8 @@
   "foto": "https://tbf.org.tr/res/6bed5bb7-a457-47a5-b35e-335eadec19da_galatasaray_0003_3.webp",
   "boy": 205,
   "mevkiTahmini": "on",
-  "ribOrt": 3.4,
-  "astOrt": 1.0
+  "ribOrt": 3.1,
+  "astOrt": 0.9
  },
  {
   "id": "777636",
@@ -2727,8 +2727,8 @@
   "foto": "https://tbf.org.tr/res/db600b49-e8aa-41b1-87d9-198c8eb6fce6_galatasaray_0001_5.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.6,
-  "astOrt": 1.5
+  "ribOrt": 1.5,
+  "astOrt": 1.4
  },
  {
   "id": "776655",

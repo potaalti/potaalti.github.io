@@ -26,16 +26,16 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "14",
+   "evSkor": "15",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
-   "depSkor": "30",
+   "depSkor": "32",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969452",
    "canliDurum": {
     "periyot": 2,
-    "saat": "07:38",
+    "saat": "07:35",
     "uzatma": false
    }
   },

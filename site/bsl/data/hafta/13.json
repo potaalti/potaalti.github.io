@@ -52,7 +52,7 @@
    "evSkor": "38",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "30",
+   "depSkor": "32",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
    "fiba": "2969454",
@@ -2256,10 +2256,10 @@
    "ad": "Boo Buie",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 9,
+   "vp": 11,
    "saniye": 644,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 9,
    "rib": 0,
    "ast": 3,
    "tc": 0,
@@ -2274,8 +2274,8 @@
     3
    ],
    "sa": [
-    2,
-    2
+    4,
+    4
    ]
   },
   "778161": {

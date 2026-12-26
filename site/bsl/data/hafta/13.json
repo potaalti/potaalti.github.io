@@ -26,16 +26,16 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "63",
+   "evSkor": "66",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
-   "depSkor": "89",
+   "depSkor": "94",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969452",
    "canliDurum": {
     "periyot": 4,
-    "saat": "03:02",
+    "saat": "02:07",
     "uzatma": false
    }
   },
@@ -779,10 +779,10 @@
    "ad": "Victor Bailey Jr.",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 2,
-   "saniye": 1465,
+   "vp": 3,
+   "saniye": 1505,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 6,
    "rib": 0,
    "ast": 2,
    "tc": 1,
@@ -797,8 +797,8 @@
     7
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "736366": {
@@ -883,12 +883,12 @@
    "ad": "Jhonathan Dunn",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": -3,
-   "saniye": 421,
+   "vp": -2,
+   "saniye": 461,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -909,12 +909,12 @@
    "ad": "Mustafa Yılmaz",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
-   "saniye": 69,
+   "vp": 1,
+   "saniye": 109,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -935,10 +935,10 @@
    "ad": "Marko Pecarski",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 7,
-   "saniye": 482,
+   "vp": 9,
+   "saniye": 522,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 7,
    "rib": 2,
    "ast": 0,
    "tc": 0,
@@ -949,8 +949,8 @@
     1
    ],
    "sah": [
-    2,
-    3
+    3,
+    4
    ],
    "sa": [
     1,
@@ -988,7 +988,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 9,
-   "saniye": 1577,
+   "saniye": 1617,
    "mac": 1,
    "sayi": 12,
    "rib": 3,
@@ -1091,22 +1091,22 @@
    "ad": "Trent Forrest",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 18,
-   "saniye": 1311,
+   "vp": 21,
+   "saniye": 1351,
    "mac": 1,
-   "sayi": 9,
+   "sayi": 12,
    "rib": 6,
    "ast": 7,
    "tc": 0,
    "blk": 0,
    "tk": 1,
    "uc": [
-    1,
-    2
+    2,
+    3
    ],
    "sah": [
-    4,
-    7
+    5,
+    8
    ],
    "sa": [
     0,
@@ -1118,7 +1118,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 14,
-   "saniye": 1595,
+   "saniye": 1635,
    "mac": 1,
    "sayi": 14,
    "rib": 2,
@@ -1222,7 +1222,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 4,
-   "saniye": 1111,
+   "saniye": 1151,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -1247,10 +1247,10 @@
    "ad": "Yiğit Yancı",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 2,
-   "saniye": 929,
+   "vp": 4,
+   "saniye": 969,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 2,
    "ast": 0,
    "tc": 1,
@@ -1261,8 +1261,8 @@
     0
    ],
    "sah": [
-    1,
-    1
+    2,
+    2
    ],
    "sa": [
     0,
@@ -1299,12 +1299,12 @@
    "ad": "Ignas Sargiunas",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 23,
-   "saniye": 1028,
+   "vp": 25,
+   "saniye": 1068,
    "mac": 1,
    "sayi": 17,
    "rib": 4,
-   "ast": 4,
+   "ast": 6,
    "tc": 0,
    "blk": 0,
    "tk": 1,

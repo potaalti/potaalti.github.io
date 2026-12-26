@@ -29,13 +29,13 @@
    "evSkor": "0",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
-   "depSkor": "4",
+   "depSkor": "7",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969452",
    "canliDurum": {
     "periyot": 1,
-    "saat": "08:24",
+    "saat": "07:42",
     "uzatma": false
    }
   },
@@ -753,22 +753,22 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
-   "saniye": 106,
+   "vp": 3,
+   "saniye": 159,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 3,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -779,8 +779,8 @@
    "ad": "Victor Bailey Jr.",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": -1,
-   "saniye": 106,
+   "vp": -2,
+   "saniye": 159,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -790,11 +790,11 @@
    "tk": 1,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -806,7 +806,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -2,
-   "saniye": 106,
+   "saniye": 159,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -831,11 +831,11 @@
    "ad": "Egemen Güven",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
-   "saniye": 106,
+   "vp": 1,
+   "saniye": 159,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -846,7 +846,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -858,7 +858,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -1,
-   "saniye": 106,
+   "saniye": 159,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1065,22 +1065,22 @@
    "ad": "Marcus Bingham Jr.",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 3,
-   "saniye": 106,
+   "vp": 6,
+   "saniye": 159,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
-   ],
-   "sah": [
     1,
     1
+   ],
+   "sah": [
+    2,
+    2
    ],
    "sa": [
     0,
@@ -1091,12 +1091,12 @@
    "ad": "Trent Forrest",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 4,
-   "saniye": 106,
+   "vp": 7,
+   "saniye": 159,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
-   "ast": 1,
+   "rib": 3,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -1118,7 +1118,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 106,
+   "saniye": 159,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1144,7 +1144,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": -1,
-   "saniye": 106,
+   "saniye": 159,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1169,11 +1169,11 @@
    "ad": "Shavon Shields",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 0,
-   "saniye": 106,
+   "vp": -1,
+   "saniye": 159,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -1184,7 +1184,7 @@
    ],
    "sah": [
     0,
-    0
+    2
    ],
    "sa": [
     0,

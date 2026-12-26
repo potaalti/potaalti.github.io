@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": "26",
+   "evSkor": "30",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "21",
+   "depSkor": "24",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2969455",
    "canliDurum": {
     "periyot": 2,
-    "saat": "06:59",
+    "saat": "05:55",
     "uzatma": false
    }
   },
@@ -2594,10 +2594,10 @@
    "ad": "Fabian White Jr.",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 4,
-   "saniye": 601,
+   "vp": 6,
+   "saniye": 664,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 3,
    "ast": 1,
    "tc": 1,
@@ -2608,8 +2608,8 @@
     2
    ],
    "sah": [
-    2,
-    6
+    3,
+    7
    ],
    "sa": [
     0,
@@ -2621,7 +2621,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 8,
-   "saniye": 698,
+   "saniye": 761,
    "mac": 1,
    "sayi": 8,
    "rib": 3,
@@ -2699,7 +2699,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 0,
-   "saniye": 1,
+   "saniye": 64,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2776,13 +2776,13 @@
    "ad": "Nate Watson",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 0,
-   "saniye": 266,
+   "vp": 4,
+   "saniye": 329,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
-   "ast": 0,
-   "tc": 0,
+   "ast": 1,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -2790,8 +2790,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -2855,7 +2855,7 @@
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
    "vp": 1,
-   "saniye": 188,
+   "saniye": 251,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2933,7 +2933,7 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 6,
-   "saniye": 601,
+   "saniye": 664,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -2959,21 +2959,21 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 4,
-   "saniye": 289,
+   "saniye": 352,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 1,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     2,
@@ -3011,14 +3011,14 @@
    "takim": "ANADOLU EFES",
    "takimId": 265990,
    "vp": 1,
-   "saniye": 182,
+   "saniye": 245,
    "mac": 1,
-   "sayi": 1,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0
@@ -3028,18 +3028,18 @@
     0
    ],
    "sa": [
-    1,
-    1
+    2,
+    2
    ]
   },
   "609323": {
    "ad": "Georgios Papagiannis",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 3,
-   "saniye": 266,
+   "vp": 5,
+   "saniye": 329,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 2,
    "ast": 1,
    "tc": 0,
@@ -3050,8 +3050,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -3166,12 +3166,12 @@
    "ad": "Erkan Yılmaz",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 2,
-   "saniye": 182,
+   "vp": 3,
+   "saniye": 245,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,

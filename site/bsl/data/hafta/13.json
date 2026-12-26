@@ -35,16 +35,16 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "28",
+   "evSkor": "30",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "29",
+   "depSkor": "31",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969453",
    "canliDurum": {
     "periyot": 2,
-    "saat": "03:44",
+    "saat": "03:26",
     "uzatma": false
    }
   },
@@ -1373,7 +1373,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 1,
-   "saniye": 622,
+   "saniye": 640,
    "mac": 1,
    "sayi": 0,
    "rib": 2,
@@ -1399,7 +1399,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 6,
-   "saniye": 742,
+   "saniye": 760,
    "mac": 1,
    "sayi": 9,
    "rib": 1,
@@ -1425,7 +1425,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 4,
-   "saniye": 447,
+   "saniye": 465,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -1450,8 +1450,8 @@
    "ad": "Nikola Ivanovic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 6,
-   "saniye": 447,
+   "vp": 5,
+   "saniye": 465,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -1461,11 +1461,11 @@
    "tk": 0,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     2,
-    3
+    4
    ],
    "sa": [
     0,
@@ -1476,11 +1476,11 @@
    "ad": "Dyshawn Pierre",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 3,
-   "saniye": 471,
+   "vp": 6,
+   "saniye": 489,
    "mac": 1,
-   "sayi": 0,
-   "rib": 2,
+   "sayi": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 0,
    "blk": 1,
@@ -1490,8 +1490,8 @@
     0
    ],
    "sah": [
-    0,
-    1
+    1,
+    2
    ],
    "sa": [
     0,
@@ -1737,7 +1737,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 8,
-   "saniye": 743,
+   "saniye": 761,
    "mac": 1,
    "sayi": 11,
    "rib": 4,
@@ -1762,10 +1762,10 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 8,
-   "saniye": 865,
+   "vp": 10,
+   "saniye": 883,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 3,
    "ast": 6,
    "tc": 1,
@@ -1780,20 +1780,20 @@
     4
    ],
    "sa": [
-    2,
-    2
+    4,
+    4
    ]
   },
   "778727": {
    "ad": "Ismael Bako",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 16,
-   "saniye": 681,
+   "vp": 17,
+   "saniye": 699,
    "mac": 1,
    "sayi": 8,
    "rib": 7,
-   "ast": 0,
+   "ast": 1,
    "tc": 1,
    "blk": 0,
    "tk": 0,
@@ -1867,7 +1867,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": -1,
-   "saniye": 606,
+   "saniye": 624,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1945,7 +1945,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 2,
-   "saniye": 334,
+   "saniye": 352,
    "mac": 1,
    "sayi": 2,
    "rib": 0,

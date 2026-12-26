@@ -13,7 +13,12 @@
    "depSkor": "79",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969451"
+   "fiba": "2969451",
+   "canliDurum": {
+    "periyot": 4,
+    "saat": "00:00",
+    "uzatma": false
+   }
   },
   {
    "id": 346377,

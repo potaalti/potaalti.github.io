@@ -210,6 +210,14 @@ def fiba_basladi(d):
     return any(saniye(p.get("sMinutes")) > 0 for t in d.get("tm", {}).values() for p in (t.get("pl") or {}).values())
 
 
+def fiba_bitti(d):
+    """FIBA akışında maç sonu kaydı var ve skor eşit değil (TBF kapalıyken maçı bitti saymak için; kullanıcı 2026-12-26: dünkü maç
+    TBF 403 verdiği için "kesinleşiyor"da kaldı)."""
+    tm = d.get("tm") or {}
+    skor = [str((tm.get(n) or {}).get("score", "")) for n in ("1", "2")]
+    return skor[0] != skor[1] and any(e.get("actionType") == "game" and e.get("subType") == "end" for e in d.get("pbp") or [])
+
+
 def fiba_istatistik(d, mac, kimlik):
     """FIBA verisini TBF mac-istatistik biçimine çevirir. Oyuncular TBF kimliğine ad + takım ile eşlenir.
     Döndürür: (istatistik, ev skoru, deplasman skoru, canlı durum)"""
@@ -410,7 +418,11 @@ def guncelle(akilli):
                     print(f"  FIBA {m['genuisId']} bu maç değil ({mac['ev']} - {mac['dep']}), atlandı")
                 elif d and fiba_basladi(d):
                     stat, ev, dep, durum = fiba_istatistik(d, mac, kimlik)
-                    if mac["durum"] != "bitti":
+                    if mac["durum"] != "bitti" and TBF_KAPALI and fiba_bitti(d):
+                        mac.update(durum="bitti", evSkor=ev, depSkor=dep)
+                        mac.pop("canliDurum", None)
+                        print(f"  {mac['ev']} - {mac['dep']} {ev}-{dep}: TBF kapalı, FIBA'da maç bitti")
+                    elif mac["durum"] != "bitti":
                         mac.update(durum="canli", evSkor=ev, depSkor=dep, canliDurum=durum)
             if stat is None:
                 if mac["durum"] == "oynanmadi":

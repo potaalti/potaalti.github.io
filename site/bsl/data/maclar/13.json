@@ -26,7 +26,7 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "26",
+   "evSkor": "28",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
    "depSkor": "61",
@@ -35,7 +35,7 @@
    "fiba": "2969452",
    "canliDurum": {
     "periyot": 3,
-    "saat": "07:00",
+    "saat": "06:06",
     "uzatma": false
    }
   },

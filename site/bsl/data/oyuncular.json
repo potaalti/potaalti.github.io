@@ -4735,8 +4735,8 @@
   "foto": "https://tbf.org.tr/res/3a288315-3a0a-4214-9b34-49f0d14d7f4a_73dorukalp.webp",
   "boy": null,
   "mevkiTahmini": null,
-  "ribOrt": 0,
-  "astOrt": 0
+  "ribOrt": 0.0,
+  "astOrt": 0.0
  },
  {
   "id": "425130",
@@ -4792,8 +4792,8 @@
   "foto": "https://tbf.org.tr/res/6372d755-a92a-44e7-be39-756960f86bba_3emreadgzel.webp",
   "boy": null,
   "mevkiTahmini": null,
-  "ribOrt": 0,
-  "astOrt": 0
+  "ribOrt": 0.0,
+  "astOrt": 0.0
  },
  {
   "id": "378297",

@@ -1,10 +1,9 @@
 {
- "zaman": "2026-12-26T09:27:15",
- "tblDongu": false,
- "tblKayitYasi": 37572,
+ "zaman": "2026-12-26T10:19:16",
+ "tblDongu": true,
+ "tblKayitYasi": 24,
  "tblSonCommit": "2026-12-25 23:00:03 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
-  "=== 2026-12-25 22:56 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
   "=== 2026-12-25 22:57 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
@@ -28,6 +27,7 @@
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
-  "=== 23:01 maç saati bitti, normal düzene dönüldü ==="
+  "=== 23:01 maç saati bitti, normal düzene dönüldü ===",
+  "=== 10:18 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
  ]
 }

@@ -52,13 +52,13 @@
    "evSkor": "90",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "83",
+   "depSkor": "85",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
    "fiba": "2969454",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:04",
+    "saat": "01:52",
     "uzatma": false
    }
   },
@@ -1970,8 +1970,8 @@
    "ad": "Daquan Jeffries",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 11,
-   "saniye": 1321,
+   "vp": 10,
+   "saniye": 1332,
    "mac": 1,
    "sayi": 3,
    "rib": 4,
@@ -1981,11 +1981,11 @@
    "tk": 1,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     0,
@@ -1997,7 +1997,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 15,
-   "saniye": 1409,
+   "saniye": 1420,
    "mac": 1,
    "sayi": 17,
    "rib": 0,
@@ -2075,7 +2075,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 19,
-   "saniye": 1207,
+   "saniye": 1218,
    "mac": 1,
    "sayi": 13,
    "rib": 6,
@@ -2178,11 +2178,11 @@
    "ad": "Scottie Wilbekin",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": -2,
-   "saniye": 900,
+   "vp": -1,
+   "saniye": 911,
    "mac": 1,
    "sayi": 4,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -2205,7 +2205,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 6,
-   "saniye": 1519,
+   "saniye": 1530,
    "mac": 1,
    "sayi": 11,
    "rib": 1,
@@ -2257,7 +2257,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 22,
-   "saniye": 1984,
+   "saniye": 1995,
    "mac": 1,
    "sayi": 19,
    "rib": 3,
@@ -2283,7 +2283,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 8,
-   "saniye": 1803,
+   "saniye": 1814,
    "mac": 1,
    "sayi": 13,
    "rib": 3,
@@ -2309,7 +2309,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 10,
-   "saniye": 1582,
+   "saniye": 1593,
    "mac": 1,
    "sayi": 9,
    "rib": 4,
@@ -2360,10 +2360,10 @@
    "ad": "Oscar Cluff",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 25,
-   "saniye": 1506,
+   "vp": 27,
+   "saniye": 1517,
    "mac": 1,
-   "sayi": 20,
+   "sayi": 22,
    "rib": 10,
    "ast": 1,
    "tc": 0,
@@ -2378,8 +2378,8 @@
     11
    ],
    "sa": [
-    8,
-    8
+    10,
+    10
    ]
   },
   "254785": {
@@ -2413,7 +2413,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": -2,
-   "saniye": 326,
+   "saniye": 337,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

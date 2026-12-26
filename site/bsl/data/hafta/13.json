@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "51",
+   "evSkor": "53",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
    "depSkor": "53",
@@ -1580,10 +1580,10 @@
    "ad": "Alen Smailagic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 12,
+   "vp": 14,
    "saniye": 962,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 14,
    "rib": 2,
    "ast": 1,
    "tc": 0,
@@ -1598,8 +1598,8 @@
     8
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "363559": {

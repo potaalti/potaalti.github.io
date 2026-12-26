@@ -13,12 +13,7 @@
    "depSkor": "79",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969451",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2969451"
   },
   {
    "id": 346377,
@@ -32,12 +27,7 @@
    "depSkor": "53",
    "salon": "Pamukkale Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969452",
-   "canliDurum": {
-    "periyot": 2,
-    "saat": "00:00",
-    "uzatma": false
-   }
+   "fiba": "2969452"
   },
   {
    "id": 346371,

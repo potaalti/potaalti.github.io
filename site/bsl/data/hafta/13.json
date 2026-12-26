@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "71",
+   "evSkor": "73",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
    "depSkor": "69",
@@ -58,7 +58,7 @@
    "fiba": "2969454",
    "canliDurum": {
     "periyot": 4,
-    "saat": "10:00",
+    "saat": "09:08",
     "uzatma": false
    }
   },
@@ -1971,21 +1971,21 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 6,
-   "saniye": 997,
+   "saniye": 1051,
    "mac": 1,
    "sayi": 3,
    "rib": 3,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 1,
    "tk": 1,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -1997,7 +1997,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 13,
-   "saniye": 933,
+   "saniye": 987,
    "mac": 1,
    "sayi": 14,
    "rib": 0,
@@ -2074,22 +2074,22 @@
    "ad": "Ante Zizic",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 13,
-   "saniye": 971,
+   "vp": 17,
+   "saniye": 1025,
    "mac": 1,
-   "sayi": 8,
-   "rib": 5,
+   "sayi": 10,
+   "rib": 6,
    "ast": 2,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
     0
    ],
    "sah": [
-    4,
-    4
+    5,
+    5
    ],
    "sa": [
     0,
@@ -2179,7 +2179,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 1,
-   "saniye": 424,
+   "saniye": 478,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -2205,7 +2205,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 2,
-   "saniye": 1043,
+   "saniye": 1096,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -2283,7 +2283,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 7,
-   "saniye": 1327,
+   "saniye": 1381,
    "mac": 1,
    "sayi": 12,
    "rib": 2,
@@ -2308,8 +2308,8 @@
    "ad": "Matt Mitchell",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 8,
-   "saniye": 1264,
+   "vp": 7,
+   "saniye": 1318,
    "mac": 1,
    "sayi": 7,
    "rib": 4,
@@ -2323,7 +2323,7 @@
    ],
    "sah": [
     3,
-    5
+    6
    ],
    "sa": [
     0,
@@ -2387,7 +2387,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 2,
-   "saniye": 607,
+   "saniye": 661,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -2491,7 +2491,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 11,
-   "saniye": 1022,
+   "saniye": 1076,
    "mac": 1,
    "sayi": 14,
    "rib": 1,
@@ -2542,11 +2542,11 @@
    "ad": "Filip Barna",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 0,
-   "saniye": 678,
+   "vp": 1,
+   "saniye": 732,
    "mac": 1,
    "sayi": 3,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 2,
    "blk": 0,

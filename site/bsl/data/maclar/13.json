@@ -35,16 +35,16 @@
    "durum": "canli",
    "ev": "GALATASARAY MCT TECHNIC",
    "evId": 266026,
-   "evSkor": "39",
+   "evSkor": "43",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "46",
+   "depSkor": "51",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969453",
    "canliDurum": {
     "periyot": 3,
-    "saat": "06:30",
+    "saat": "05:39",
     "uzatma": false
    }
   },

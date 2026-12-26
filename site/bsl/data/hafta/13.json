@@ -38,13 +38,13 @@
    "evSkor": "53",
    "dep": "TÜRK TELEKOM",
    "depId": 266030,
-   "depSkor": "53",
+   "depSkor": "54",
    "salon": "Sinan Erdem Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969453",
    "canliDurum": {
     "periyot": 3,
-    "saat": "02:00",
+    "saat": "01:59",
     "uzatma": false
    }
   },
@@ -1580,11 +1580,11 @@
    "ad": "Alen Smailagic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 14,
+   "vp": 15,
    "saniye": 1002,
    "mac": 1,
    "sayi": 14,
-   "rib": 3,
+   "rib": 4,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -1765,7 +1765,7 @@
    "vp": 7,
    "saniye": 1569,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 4,
    "ast": 8,
    "tc": 1,
@@ -1780,8 +1780,8 @@
     6
    ],
    "sa": [
-    4,
-    6
+    5,
+    8
    ]
   },
   "778727": {

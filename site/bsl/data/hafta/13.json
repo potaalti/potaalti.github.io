@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "BEŞİKTAŞ FUZUL",
    "evId": 265992,
-   "evSkor": "95",
+   "evSkor": "96",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
    "depSkor": "85",
@@ -58,7 +58,7 @@
    "fiba": "2969454",
    "canliDurum": {
     "periyot": 4,
-    "saat": "01:29",
+    "saat": "00:52",
     "uzatma": false
    }
   },
@@ -1970,11 +1970,11 @@
    "ad": "Daquan Jeffries",
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
-   "vp": 13,
-   "saniye": 1357,
+   "vp": 14,
+   "saniye": 1392,
    "mac": 1,
    "sayi": 5,
-   "rib": 5,
+   "rib": 6,
    "ast": 4,
    "tc": 0,
    "blk": 2,
@@ -1997,10 +1997,10 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 15,
-   "saniye": 1445,
+   "saniye": 1480,
    "mac": 1,
    "sayi": 17,
-   "rib": 0,
+   "rib": 1,
    "ast": 3,
    "tc": 1,
    "blk": 0,
@@ -2011,7 +2011,7 @@
    ],
    "sah": [
     6,
-    11
+    12
    ],
    "sa": [
     1,
@@ -2075,10 +2075,10 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 19,
-   "saniye": 1243,
+   "saniye": 1278,
    "mac": 1,
    "sayi": 13,
-   "rib": 6,
+   "rib": 7,
    "ast": 2,
    "tc": 0,
    "blk": 1,
@@ -2089,7 +2089,7 @@
    ],
    "sah": [
     5,
-    5
+    6
    ],
    "sa": [
     3,
@@ -2179,7 +2179,7 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 2,
-   "saniye": 936,
+   "saniye": 971,
    "mac": 1,
    "sayi": 7,
    "rib": 3,
@@ -2205,9 +2205,9 @@
    "takim": "BEŞİKTAŞ FUZUL",
    "takimId": 265992,
    "vp": 6,
-   "saniye": 1555,
+   "saniye": 1590,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 12,
    "rib": 1,
    "ast": 0,
    "tc": 1,
@@ -2222,8 +2222,8 @@
     10
    ],
    "sa": [
-    1,
-    2
+    2,
+    4
    ]
   },
   "163489": {
@@ -2256,8 +2256,8 @@
    "ad": "Boo Buie",
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
-   "vp": 22,
-   "saniye": 2020,
+   "vp": 21,
+   "saniye": 2056,
    "mac": 1,
    "sayi": 19,
    "rib": 3,
@@ -2271,7 +2271,7 @@
    ],
    "sah": [
     3,
-    10
+    11
    ],
    "sa": [
     12,
@@ -2283,7 +2283,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 8,
-   "saniye": 1839,
+   "saniye": 1874,
    "mac": 1,
    "sayi": 13,
    "rib": 3,
@@ -2309,7 +2309,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 9,
-   "saniye": 1618,
+   "saniye": 1653,
    "mac": 1,
    "sayi": 9,
    "rib": 4,
@@ -2361,7 +2361,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": 27,
-   "saniye": 1542,
+   "saniye": 1577,
    "mac": 1,
    "sayi": 22,
    "rib": 10,
@@ -2413,7 +2413,7 @@
    "takim": "BİOTEKNO KÖRFEZ BASKET",
    "takimId": 268222,
    "vp": -2,
-   "saniye": 362,
+   "saniye": 397,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

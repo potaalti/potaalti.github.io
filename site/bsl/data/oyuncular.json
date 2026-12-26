@@ -129,7 +129,7 @@
   "foto": "https://tbf.org.tr/res/9cf70833-004f-4d58-8d61-1fe2cd02e87a_cayrova_0009_4.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 7.5,
+  "ribOrt": 7.6,
   "astOrt": 1.8
  },
  {
@@ -2444,7 +2444,7 @@
   "foto": "https://tbf.org.tr/res/a37e6cda-8bf0-4875-b437-a8f56898ffcf_6734.jpg",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.8,
+  "ribOrt": 3.5,
   "astOrt": 0.2
  },
  {
@@ -2520,8 +2520,8 @@
   "foto": "https://tbf.org.tr/res/426b1495-076a-4318-b71a-8b3d49ae8290_9.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.2,
-  "astOrt": 0.8
+  "ribOrt": 2.6,
+  "astOrt": 0.6
  },
  {
   "id": "675128",
@@ -3332,7 +3332,7 @@
   "foto": "https://tbf.org.tr/res/68889011-1022-4949-9c49-03c8842b3f8b_cayrova_0007_7.webp",
   "boy": 192,
   "mevkiTahmini": "on",
-  "ribOrt": 0.9,
+  "ribOrt": 0.8,
   "astOrt": 0.2
  },
  {
@@ -3579,8 +3579,8 @@
   "foto": "https://tbf.org.tr/res/5569b586-d942-491c-8f8e-6d2aa2de864a_23.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.1,
-  "astOrt": 0.6
+  "ribOrt": 1.2,
+  "astOrt": 0.7
  },
  {
   "id": "109611",
@@ -3807,8 +3807,8 @@
   "foto": "https://tbf.org.tr/res/fc4fcf3e-1ba6-4150-a6c7-78bf58b45f1d_08d9f363f2904a5fa9661fbb33d10eb5_PhilipScrubb.jpg",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.0,
-  "astOrt": 1.0
+  "ribOrt": 0.5,
+  "astOrt": 0.5
  },
  {
   "id": "397073",

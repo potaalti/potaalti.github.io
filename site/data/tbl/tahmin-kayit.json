@@ -32,5 +32,107 @@
   "kayit": "2026-12-20T13:15:44.034Z",
   "kod": "77bc2b4e",
   "mac": 125
+ },
+ "346040": {
+  "id": 346040,
+  "hafta": 17,
+  "tarih": "2026-12-26T16:30:00",
+  "ev": "goztepe-isonem",
+  "dep": "buyukcekmece-basketbol",
+  "fav": "goztepe-isonem",
+  "p": 0.7297,
+  "fark": 4.29,
+  "skor": [
+   81,
+   77
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 128
+ },
+ "346042": {
+  "id": 346042,
+  "hafta": 17,
+  "tarih": "2026-12-26T14:00:00",
+  "ev": "fenerbahce-gelisim",
+  "dep": "ted-ankara-kolejliler",
+  "fav": "fenerbahce-gelisim",
+  "p": 0.5782,
+  "fark": 1.38,
+  "skor": [
+   78,
+   77
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 128
+ },
+ "346043": {
+  "id": 346043,
+  "hafta": 17,
+  "tarih": "2026-12-26T16:00:00",
+  "ev": "gaziantep-basketbol",
+  "dep": "balikesir-buyuksehir-belediye-spor",
+  "fav": "gaziantep-basketbol",
+  "p": 0.9075,
+  "fark": 9.6,
+  "skor": [
+   82,
+   72
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 128
+ },
+ "346044": {
+  "id": 346044,
+  "hafta": 17,
+  "tarih": "2026-12-26T15:30:00",
+  "ev": "ilab-basketbol",
+  "dep": "kecioren-belediyesi-baglum",
+  "fav": "ilab-basketbol",
+  "p": 0.891,
+  "fark": 8.86,
+  "skor": [
+   92,
+   83
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 128
+ },
+ "346046": {
+  "id": 346046,
+  "hafta": 17,
+  "tarih": "2026-12-26T18:00:00",
+  "ev": "mke-ankaragucu",
+  "dep": "cedi-osman-basketbol",
+  "fav": "mke-ankaragucu",
+  "p": 0.642,
+  "fark": 2.54,
+  "skor": [
+   83,
+   80
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 128
+ },
+ "346047": {
+  "id": 346047,
+  "hafta": 17,
+  "tarih": "2026-12-26T16:00:00",
+  "ev": "ogm-ormanspor",
+  "dep": "mersin-spor",
+  "fav": "ogm-ormanspor",
+  "p": 0.9726,
+  "fark": 16.21,
+  "skor": [
+   90,
+   74
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 128
  }
 }

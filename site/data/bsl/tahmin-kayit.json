@@ -49,5 +49,73 @@
   "kayit": "2026-12-25T03:02:05.226Z",
   "kod": "1204813f",
   "mac": 96
+ },
+ "346371": {
+  "id": 346371,
+  "hafta": 13,
+  "tarih": "2026-12-26T15:30:00",
+  "ev": "galatasaray-mct-technic",
+  "dep": "turk-telekom",
+  "fav": "galatasaray-mct-technic",
+  "p": 0.5769,
+  "fark": 1.41,
+  "skor": [
+   81,
+   79
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 96
+ },
+ "346372": {
+  "id": 346372,
+  "hafta": 13,
+  "tarih": "2026-12-26T20:30:00",
+  "ev": "glint-cayirova-belediyesi",
+  "dep": "anadolu-efes",
+  "fav": "anadolu-efes",
+  "p": 0.4729,
+  "fark": -0.49,
+  "skor": [
+   83,
+   84
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 96
+ },
+ "346375": {
+  "id": 346375,
+  "hafta": 13,
+  "tarih": "2026-12-26T18:00:00",
+  "ev": "besiktas-fuzul",
+  "dep": "biotekno-korfez-basket",
+  "fav": "besiktas-fuzul",
+  "p": 0.6183,
+  "fark": 2.19,
+  "skor": [
+   85,
+   83
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 96
+ },
+ "346377": {
+  "id": 346377,
+  "hafta": 13,
+  "tarih": "2026-12-26T13:00:00",
+  "ev": "yukatel-denizli-basket",
+  "dep": "fenerbahce-tarfin",
+  "fav": "fenerbahce-tarfin",
+  "p": 0.0844,
+  "fark": -10.44,
+  "skor": [
+   80,
+   90
+  ],
+  "kayit": "2026-12-26T02:56:10.143Z",
+  "kod": "1204813f",
+  "mac": 96
  }
 }

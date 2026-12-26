@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": "65",
+   "evSkor": "66",
    "dep": "ANADOLU EFES",
    "depId": 265990,
    "depSkor": "60",
@@ -72,7 +72,7 @@
    "fiba": "2969455",
    "canliDurum": {
     "periyot": 3,
-    "saat": "02:52",
+    "saat": "02:29",
     "uzatma": false
    }
   },
@@ -2594,10 +2594,10 @@
    "ad": "Fabian White Jr.",
    "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
    "takimId": 265994,
-   "vp": 16,
+   "vp": 18,
    "saniye": 1219,
    "mac": 1,
-   "sayi": 11,
+   "sayi": 13,
    "rib": 7,
    "ast": 3,
    "tc": 1,
@@ -2612,8 +2612,8 @@
     10
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "510739": {

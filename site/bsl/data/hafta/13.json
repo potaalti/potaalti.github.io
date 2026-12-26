@@ -66,7 +66,7 @@
    "evSkor": "87",
    "dep": "ANADOLU EFES",
    "depId": 265990,
-   "depSkor": "90",
+   "depSkor": "91",
    "salon": "Çayırova Belediyesi Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2969455",
@@ -3140,10 +3140,10 @@
    "ad": "Matthew Strazel",
    "takim": "ANADOLU EFES",
    "takimId": 265990,
-   "vp": 6,
+   "vp": 7,
    "saniye": 1278,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 2,
    "ast": 3,
    "tc": 1,
@@ -3158,8 +3158,8 @@
     5
    ],
    "sa": [
-    2,
-    2
+    3,
+    3
    ]
   },
   "157002": {

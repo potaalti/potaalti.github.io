@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "GLİNT ÇAYIROVA BELEDİYESİ",
    "evId": 265994,
-   "evSkor": "12",
+   "evSkor": "15",
    "dep": "ANADOLU EFES",
    "depId": 265990,
    "depSkor": "14",
@@ -72,7 +72,7 @@
    "fiba": "2969455",
    "canliDurum": {
     "periyot": 1,
-    "saat": "02:38",
+    "saat": "02:07",
     "uzatma": false
    }
   },

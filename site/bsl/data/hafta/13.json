@@ -26,7 +26,7 @@
    "durum": "canli",
    "ev": "YUKATEL DENİZLİ BASKET",
    "evId": 266028,
-   "evSkor": "67",
+   "evSkor": "71",
    "dep": "FENERBAHÇE TARFİN",
    "depId": 266025,
    "depSkor": "97",
@@ -35,7 +35,7 @@
    "fiba": "2969452",
    "canliDurum": {
     "periyot": 4,
-    "saat": "01:56",
+    "saat": "01:16",
     "uzatma": false
    }
   },
@@ -779,10 +779,10 @@
    "ad": "Victor Bailey Jr.",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 4,
-   "saniye": 1516,
+   "vp": 6,
+   "saniye": 1556,
    "mac": 1,
-   "sayi": 7,
+   "sayi": 9,
    "rib": 0,
    "ast": 2,
    "tc": 1,
@@ -793,8 +793,8 @@
     4
    ],
    "sah": [
-    2,
-    7
+    3,
+    8
    ],
    "sa": [
     2,
@@ -884,7 +884,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -2,
-   "saniye": 472,
+   "saniye": 512,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -910,7 +910,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 1,
-   "saniye": 120,
+   "saniye": 160,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -935,11 +935,11 @@
    "ad": "Marko Pecarski",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 9,
-   "saniye": 533,
+   "vp": 12,
+   "saniye": 573,
    "mac": 1,
-   "sayi": 7,
-   "rib": 2,
+   "sayi": 9,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 1,
@@ -949,8 +949,8 @@
     1
    ],
    "sah": [
-    3,
-    4
+    4,
+    5
    ],
    "sa": [
     1,
@@ -988,7 +988,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 9,
-   "saniye": 1628,
+   "saniye": 1668,
    "mac": 1,
    "sayi": 12,
    "rib": 3,
@@ -1117,8 +1117,8 @@
    "ad": "Onuralp Bitim",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 14,
-   "saniye": 1646,
+   "vp": 13,
+   "saniye": 1686,
    "mac": 1,
    "sayi": 14,
    "rib": 2,
@@ -1128,11 +1128,11 @@
    "tk": 2,
    "uc": [
     2,
-    3
+    4
    ],
    "sah": [
     6,
-    7
+    8
    ],
    "sa": [
     0,
@@ -1248,7 +1248,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 4,
-   "saniye": 980,
+   "saniye": 1020,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
@@ -1300,7 +1300,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 28,
-   "saniye": 1079,
+   "saniye": 1119,
    "mac": 1,
    "sayi": 20,
    "rib": 4,
@@ -1326,7 +1326,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 0,
-   "saniye": 11,
+   "saniye": 51,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1352,7 +1352,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 0,
-   "saniye": 11,
+   "saniye": 51,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

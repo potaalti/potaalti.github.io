@@ -52,7 +52,7 @@
    "evSkor": "66",
    "dep": "BİOTEKNO KÖRFEZ BASKET",
    "depId": 268222,
-   "depSkor": "65",
+   "depSkor": "66",
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
    "fiba": "2969454",
@@ -2259,7 +2259,7 @@
    "vp": 17,
    "saniye": 1511,
    "mac": 1,
-   "sayi": 14,
+   "sayi": 15,
    "rib": 2,
    "ast": 9,
    "tc": 0,
@@ -2274,8 +2274,8 @@
     10
    ],
    "sa": [
-    7,
-    7
+    8,
+    9
    ]
   },
   "778161": {

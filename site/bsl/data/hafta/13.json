@@ -94,13 +94,13 @@
    "evSkor": "26",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
-   "depSkor": "28",
+   "depSkor": "30",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969457",
    "canliDurum": {
     "periyot": 2,
-    "saat": "06:44",
+    "saat": "06:07",
     "uzatma": false
    }
   },
@@ -3817,7 +3817,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 7,
-   "saniye": 458,
+   "saniye": 495,
    "mac": 1,
    "sayi": 3,
    "rib": 3,
@@ -3843,7 +3843,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 2,
-   "saniye": 533,
+   "saniye": 570,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -3895,7 +3895,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 3,
-   "saniye": 389,
+   "saniye": 426,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -3921,7 +3921,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 0,
-   "saniye": 678,
+   "saniye": 715,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -3972,8 +3972,8 @@
    "ad": "Edon Maxhuni",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 5,
-   "saniye": 237,
+   "vp": 4,
+   "saniye": 274,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -3987,7 +3987,7 @@
    ],
    "sah": [
     1,
-    1
+    2
    ],
    "sa": [
     0,
@@ -4128,8 +4128,8 @@
    "ad": "Mike Davis Jr.",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 5,
-   "saniye": 691,
+   "vp": 4,
+   "saniye": 728,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -4139,11 +4139,11 @@
    "tk": 0,
    "uc": [
     1,
-    3
+    4
    ],
    "sah": [
     2,
-    5
+    6
    ],
    "sa": [
     0,
@@ -4207,7 +4207,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 427,
+   "saniye": 464,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -4233,7 +4233,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 1,
-   "saniye": 585,
+   "saniye": 623,
    "mac": 1,
    "sayi": 0,
    "rib": 4,
@@ -4310,11 +4310,11 @@
    "ad": "Amadou Sow",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 7,
-   "saniye": 378,
+   "vp": 10,
+   "saniye": 415,
    "mac": 1,
-   "sayi": 6,
-   "rib": 1,
+   "sayi": 8,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -4324,8 +4324,8 @@
     0
    ],
    "sah": [
-    2,
-    2
+    3,
+    3
    ],
    "sa": [
     2,
@@ -4415,7 +4415,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 228,
+   "saniye": 266,
    "mac": 1,
    "sayi": 2,
    "rib": 0,

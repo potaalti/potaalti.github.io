@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "75",
+   "evSkor": "76",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
    "depSkor": "70",
@@ -3946,10 +3946,10 @@
    "ad": "Alex Perez",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 16,
+   "vp": 17,
    "saniye": 1460,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 5,
    "ast": 4,
    "tc": 0,
@@ -3964,8 +3964,8 @@
     10
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "704476": {
@@ -4079,7 +4079,7 @@
    "vp": 5,
    "saniye": 1060,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 6,
    "rib": 4,
    "ast": 1,
    "tc": 0,
@@ -4094,8 +4094,8 @@
     3
    ],
    "sa": [
-    1,
-    4
+    2,
+    6
    ]
   },
   "307500": {

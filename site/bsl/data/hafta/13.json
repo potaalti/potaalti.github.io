@@ -3894,7 +3894,7 @@
    "ad": "Zach Hankins",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 14,
+   "vp": 12,
    "saniye": 1081,
    "mac": 1,
    "sayi": 7,
@@ -3913,7 +3913,7 @@
    ],
    "sa": [
     1,
-    1
+    3
    ]
   },
   "501076": {
@@ -4180,11 +4180,11 @@
    "ad": "Kevin Yebo",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 11,
+   "vp": 12,
    "saniye": 1445,
    "mac": 1,
    "sayi": 9,
-   "rib": 4,
+   "rib": 5,
    "ast": 0,
    "tc": 0,
    "blk": 0,

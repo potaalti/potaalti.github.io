@@ -86,7 +86,7 @@
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:31",
+    "saat": "04:26",
     "uzatma": false
    }
   },
@@ -3218,8 +3218,8 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 6,
-   "saniye": 1268,
+   "vp": 5,
+   "saniye": 1273,
    "mac": 1,
    "sayi": 13,
    "rib": 1,
@@ -3229,11 +3229,11 @@
    "tk": 3,
    "uc": [
     1,
-    5
+    6
    ],
    "sah": [
     4,
-    11
+    12
    ],
    "sa": [
     4,
@@ -3245,7 +3245,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": -2,
-   "saniye": 891,
+   "saniye": 896,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -3297,7 +3297,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 4,
-   "saniye": 1176,
+   "saniye": 1181,
    "mac": 1,
    "sayi": 4,
    "rib": 4,
@@ -3323,10 +3323,10 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 2,
-   "saniye": 454,
+   "saniye": 459,
    "mac": 1,
    "sayi": 2,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -3341,7 +3341,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   },
   "500121": {
@@ -3375,7 +3375,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 610,
+   "saniye": 615,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3505,7 +3505,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 5,
-   "saniye": 1147,
+   "saniye": 1152,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -3557,7 +3557,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 8,
-   "saniye": 890,
+   "saniye": 895,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -3609,7 +3609,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 6,
-   "saniye": 901,
+   "saniye": 906,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -3635,7 +3635,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 7,
-   "saniye": 1016,
+   "saniye": 1021,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -3661,7 +3661,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": -1,
-   "saniye": 723,
+   "saniye": 728,
    "mac": 1,
    "sayi": 2,
    "rib": 0,

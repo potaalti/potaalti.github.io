@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "57",
+   "evSkor": "60",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
    "depSkor": "50",
@@ -100,7 +100,7 @@
    "fiba": "2969457",
    "canliDurum": {
     "periyot": 3,
-    "saat": "03:00",
+    "saat": "02:52",
     "uzatma": false
    }
   },

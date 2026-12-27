@@ -94,13 +94,13 @@
    "evSkor": "32",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
-   "depSkor": "34",
+   "depSkor": "37",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969457",
    "canliDurum": {
     "periyot": 2,
-    "saat": "03:52",
+    "saat": "03:55",
     "uzatma": false
    }
   },
@@ -3869,7 +3869,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 2,
-   "saniye": 513,
+   "saniye": 539,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -3973,7 +3973,7 @@
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
    "vp": 9,
-   "saniye": 409,
+   "saniye": 383,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -4206,22 +4206,22 @@
    "ad": "Dallas Moore",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 2,
+   "vp": 5,
    "saniye": 599,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 5,
    "rib": 1,
    "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 1,
    "uc": [
-    0,
-    1
-   ],
-   "sah": [
     1,
     2
+   ],
+   "sah": [
+    2,
+    3
    ],
    "sa": [
     0,

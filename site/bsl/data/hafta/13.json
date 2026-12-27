@@ -80,13 +80,13 @@
    "evSkor": "18",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "21",
+   "depSkor": "23",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 2,
-    "saat": "07:26",
+    "saat": "06:48",
     "uzatma": false
    }
   },
@@ -3193,7 +3193,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 2,
-   "saniye": 366,
+   "saniye": 404,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -3219,7 +3219,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 2,
-   "saniye": 493,
+   "saniye": 531,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -3297,7 +3297,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 2,
-   "saniye": 517,
+   "saniye": 555,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -3322,8 +3322,8 @@
    "ad": "Muhaymin Mustafa",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 0,
-   "saniye": 315,
+   "vp": -1,
+   "saniye": 353,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3333,11 +3333,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -3401,7 +3401,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 6,
-   "saniye": 309,
+   "saniye": 347,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -3531,7 +3531,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 295,
+   "saniye": 333,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3557,7 +3557,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 4,
-   "saniye": 347,
+   "saniye": 385,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -3582,10 +3582,10 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 4,
-   "saniye": 449,
+   "vp": 6,
+   "saniye": 487,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 1,
    "ast": 1,
    "tc": 0,
@@ -3596,8 +3596,8 @@
     1
    ],
    "sah": [
-    2,
-    3
+    3,
+    4
    ],
    "sa": [
     0,
@@ -3687,7 +3687,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 9,
-   "saniye": 344,
+   "saniye": 382,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -3712,11 +3712,11 @@
    "ad": "Mantas Rubstavicius",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 261,
+   "vp": 1,
+   "saniye": 299,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,

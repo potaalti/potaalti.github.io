@@ -88,16 +88,21 @@
   {
    "id": 346376,
    "tarih": "2026-12-27T18:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969457"
+   "fiba": "2969457",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:19",
+    "uzatma": false
+   }
   },
   {
    "id": 346374,

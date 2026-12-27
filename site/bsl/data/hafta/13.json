@@ -91,7 +91,7 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "15",
+   "evSkor": "16",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
    "depSkor": "22",
@@ -100,7 +100,7 @@
    "fiba": "2969457",
    "canliDurum": {
     "periyot": 1,
-    "saat": "00:39",
+    "saat": "00:40",
     "uzatma": false
    }
   },
@@ -3920,10 +3920,10 @@
    "ad": "Quentin Peterson",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": -3,
+   "vp": -2,
    "saniye": 451,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -3938,8 +3938,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "441857": {

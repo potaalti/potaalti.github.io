@@ -50,6 +50,23 @@
   "kod": "1204813f",
   "mac": 128
  },
+ "346041": {
+  "id": 346041,
+  "hafta": 17,
+  "tarih": "2026-12-27T18:00:00",
+  "ev": "darussafaka",
+  "dep": "kipas-k-b-b",
+  "fav": "kipas-k-b-b",
+  "p": 0.1652,
+  "fark": -6.9,
+  "skor": [
+   77,
+   84
+  ],
+  "kayit": "2026-12-27T02:30:13.852Z",
+  "kod": "1204813f",
+  "mac": 134
+ },
  "346042": {
   "id": 346042,
   "hafta": 17,
@@ -100,6 +117,23 @@
   "kayit": "2026-12-26T02:56:10.143Z",
   "kod": "1204813f",
   "mac": 128
+ },
+ "346045": {
+  "id": 346045,
+  "hafta": 17,
+  "tarih": "2026-12-27T15:00:00",
+  "ev": "konya-buyuksehir-belediyesi-spor",
+  "dep": "finalspor",
+  "fav": "konya-buyuksehir-belediyesi-spor",
+  "p": 0.8117,
+  "fark": 6.24,
+  "skor": [
+   85,
+   79
+  ],
+  "kayit": "2026-12-27T02:30:13.852Z",
+  "kod": "1204813f",
+  "mac": 134
  },
  "346046": {
   "id": 346046,

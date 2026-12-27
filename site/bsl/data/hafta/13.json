@@ -3842,7 +3842,7 @@
    "ad": "Okben Ulubay",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
-   "vp": 11,
+   "vp": 10,
    "saniye": 1481,
    "mac": 1,
    "sayi": 7,
@@ -3853,11 +3853,11 @@
    "tk": 0,
    "uc": [
     1,
-    4
+    5
    ],
    "sah": [
     3,
-    7
+    8
    ],
    "sa": [
     0,
@@ -4082,9 +4082,9 @@
    "sayi": 5,
    "rib": 4,
    "ast": 1,
-   "tc": 1,
+   "tc": 0,
    "blk": 1,
-   "tk": 3,
+   "tk": 2,
    "uc": [
     0,
     0
@@ -4232,7 +4232,7 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 5,
+   "vp": 6,
    "saniye": 1589,
    "mac": 1,
    "sayi": 3,
@@ -4240,7 +4240,7 @@
    "ast": 3,
    "tc": 0,
    "blk": 0,
-   "tk": 1,
+   "tk": 0,
    "uc": [
     0,
     1
@@ -4314,9 +4314,9 @@
    "saniye": 873,
    "mac": 1,
    "sayi": 16,
-   "rib": 5,
+   "rib": 6,
    "ast": 0,
-   "tc": 2,
+   "tc": 1,
    "blk": 1,
    "tk": 0,
    "uc": [

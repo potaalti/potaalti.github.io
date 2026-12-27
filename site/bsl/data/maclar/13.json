@@ -91,16 +91,16 @@
    "durum": "canli",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
-   "evSkor": "11",
+   "evSkor": "13",
    "dep": "ESENLER EROKSPOR",
    "depId": 266024,
-   "depSkor": "12",
+   "depSkor": "14",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969457",
    "canliDurum": {
     "periyot": 1,
-    "saat": "03:38",
+    "saat": "03:02",
     "uzatma": false
    }
   },

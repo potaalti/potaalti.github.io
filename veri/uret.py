@@ -87,11 +87,27 @@ def ikili_sirala(lig, tablo, biten):
         i = j
     return sonuc
 
-def oku(kaynak, yol, kalici=False):
-    """Kaynaktan JSON okur. kalici: değişmeyecek dosya (biten maçın kutu skoru), cache'ten okunur."""
+def kutu_tam(kutu):
+    """Biten maçın kutu skoru eksiksiz mi; eksikse cache'te tutulmaz, sonraki turda yeniden okunur (2026-12-28):
+    - iki takımda da oyuncuların sayıları toplamı takımın skoru olmalı: TBF bir takımın istatistiklerini geç girebiliyor
+      (12 Aralık iLab - TED: TED'in bütün oyuncuları 0 kalmıştı)
+    - TBF kimliği henüz gelmemiş oyuncu ("fiba-...") olmamalı: kimliği gelince istatistiği oyuncuya yazılsın"""
+    for taraf in ("ev", "dep"):
+        t = kutu.get(taraf) or {}
+        liste = t.get("oyuncular") or []
+        if not liste or sum(sayi(o.get("sayi")) for o in liste) != sayi(t.get("skor")) or any(str(o["id"]).startswith("fiba-") for o in liste):
+            return False
+    return True
+
+
+def oku(kaynak, yol, kalici=False, tam=None):
+    """Kaynaktan JSON okur. kalici: değişmeyecek dosya (biten maçın kutu skoru), cache'ten okunur. tam(veri) False ise (eksik dosya)
+    cache'teki kullanılmaz ve cache'e yazılmaz: tamamlanana kadar her seferinde kaynaktan okunur."""
     cache_yol = CACHE / yol
     if kalici and cache_yol.exists():
-        return json.loads(cache_yol.read_text(encoding="utf-8"))
+        veri = json.loads(cache_yol.read_text(encoding="utf-8"))
+        if tam is None or tam(veri):
+            return veri
     if kaynak.startswith("http"):
         for deneme in range(3):
             try:
@@ -114,7 +130,7 @@ def oku(kaynak, yol, kalici=False):
         if not dosya.exists():
             return None
         veri = json.loads(dosya.read_text(encoding="utf-8"))
-    if kalici:
+    if kalici and (tam is None or tam(veri)):
         cache_yol.parent.mkdir(parents=True, exist_ok=True)
         cache_yol.write_text(json.dumps(veri, ensure_ascii=False), encoding="utf-8")
     return veri
@@ -817,7 +833,7 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             dep["maclar"].append(m["id"])
             if m["durum"] == "oynanmadi":
                 continue
-            kutu = oku(kaynak, f"mac/{m['id']}.json", kalici=m["durum"] == "bitti")
+            kutu = oku(kaynak, f"mac/{m['id']}.json", kalici=m["durum"] == "bitti", tam=kutu_tam)
             if m["durum"] == "bitti":
                 es, ds = sayi(m.get("evSkor")), sayi(m.get("depSkor"))
                 for t, a, y, evde in ((ev, es, ds, True), (dep, ds, es, False)):

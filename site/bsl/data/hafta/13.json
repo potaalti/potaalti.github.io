@@ -86,7 +86,7 @@
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 3,
-    "saat": "00:56",
+    "saat": "00:23",
     "uzatma": false
    }
   },
@@ -3193,7 +3193,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 2,
-   "saniye": 964,
+   "saniye": 1002,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -3245,7 +3245,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 2,
-   "saniye": 1106,
+   "saniye": 1144,
    "mac": 1,
    "sayi": 4,
    "rib": 4,
@@ -3322,11 +3322,11 @@
    "ad": "Muhaymin Mustafa",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 5,
-   "saniye": 669,
+   "vp": 6,
+   "saniye": 707,
    "mac": 1,
    "sayi": 4,
-   "rib": 3,
+   "rib": 4,
    "ast": 0,
    "tc": 1,
    "blk": 0,
@@ -3374,8 +3374,8 @@
    "ad": "Markel Starks",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": -1,
-   "saniye": 825,
+   "vp": -2,
+   "saniye": 863,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3389,7 +3389,7 @@
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -3401,7 +3401,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 9,
-   "saniye": 848,
+   "saniye": 886,
    "mac": 1,
    "sayi": 4,
    "rib": 5,
@@ -3531,7 +3531,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 3,
-   "saniye": 585,
+   "saniye": 623,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -3556,8 +3556,8 @@
    "ad": "Efe Postel",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 8,
-   "saniye": 988,
+   "vp": 7,
+   "saniye": 1026,
    "mac": 1,
    "sayi": 5,
    "rib": 3,
@@ -3567,11 +3567,11 @@
    "tk": 3,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     2,
-    3
+    4
    ],
    "sa": [
     0,
@@ -3609,7 +3609,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 5,
-   "saniye": 1089,
+   "saniye": 1127,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -3687,7 +3687,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 10,
-   "saniye": 571,
+   "saniye": 609,
    "mac": 1,
    "sayi": 7,
    "rib": 3,
@@ -3765,7 +3765,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 3,
-   "saniye": 825,
+   "saniye": 863,
    "mac": 1,
    "sayi": 5,
    "rib": 2,

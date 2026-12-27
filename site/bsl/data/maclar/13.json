@@ -97,7 +97,12 @@
    "depSkor": "39",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969457"
+   "fiba": "2969457",
+   "canliDurum": {
+    "periyot": 3,
+    "saat": "09:43",
+    "uzatma": false
+   }
   },
   {
    "id": 346374,

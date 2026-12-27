@@ -88,7 +88,7 @@
   {
    "id": 346376,
    "tarih": "2026-12-27T18:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "PİZZABULLS BORDO BANDIRMA",
    "evId": 265993,
    "evSkor": "84",
@@ -97,12 +97,7 @@
    "depSkor": "82",
    "salon": "Bandırma 17 Eylül Üniversitesi Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969457",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:21",
-    "uzatma": false
-   }
+   "fiba": "2969457"
   },
   {
    "id": 346374,

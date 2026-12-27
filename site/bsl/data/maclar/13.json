@@ -77,16 +77,16 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "55",
+   "evSkor": "59",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "69",
+   "depSkor": "72",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 4,
-    "saat": "03:14",
+    "saat": "02:12",
     "uzatma": false
    }
   },

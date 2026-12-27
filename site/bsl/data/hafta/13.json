@@ -86,7 +86,7 @@
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 1,
-    "saat": "00:27",
+    "saat": "00:24",
     "uzatma": false
    }
   },
@@ -3634,7 +3634,7 @@
    "ad": "Sadık Kabaca",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 6,
+   "vp": 5,
    "saniye": 280,
    "mac": 1,
    "sayi": 3,
@@ -3653,7 +3653,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   },
   "778402": {

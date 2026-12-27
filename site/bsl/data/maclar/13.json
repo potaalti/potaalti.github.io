@@ -77,7 +77,7 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "36",
+   "evSkor": "38",
    "dep": "TOFAŞ",
    "depId": 265995,
    "depSkor": "46",
@@ -86,7 +86,7 @@
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 3,
-    "saat": "04:05",
+    "saat": "03:50",
     "uzatma": false
    }
   },

@@ -80,7 +80,7 @@
    "evSkor": "45",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "59",
+   "depSkor": "60",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969456",
@@ -3556,10 +3556,10 @@
    "ad": "Efe Postel",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 8,
+   "vp": 9,
    "saniye": 1171,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 3,
    "ast": 4,
    "tc": 1,
@@ -3574,8 +3574,8 @@
     4
    ],
    "sa": [
-    1,
-    2
+    2,
+    3
    ]
   },
   "778399": {

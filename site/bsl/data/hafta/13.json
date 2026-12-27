@@ -77,16 +77,16 @@
    "durum": "canli",
    "ev": "KARŞIYAKA",
    "evId": 266027,
-   "evSkor": "6",
+   "evSkor": "8",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "9",
+   "depSkor": "11",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 1,
-    "saat": "05:05",
+    "saat": "04:13",
     "uzatma": false
    }
   },
@@ -3218,12 +3218,12 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 1,
-   "saniye": 295,
+   "vp": 3,
+   "saniye": 347,
    "mac": 1,
    "sayi": 4,
-   "rib": 0,
-   "ast": 0,
+   "rib": 1,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -3245,7 +3245,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 295,
+   "saniye": 347,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3271,7 +3271,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 4,
-   "saniye": 295,
+   "saniye": 347,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -3375,7 +3375,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 0,
-   "saniye": 83,
+   "saniye": 135,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3478,10 +3478,10 @@
    "ad": "Cyril Langevine",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 0,
-   "saniye": 0,
+   "vp": 2,
+   "saniye": 52,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 2,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -3492,8 +3492,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -3504,8 +3504,8 @@
    "ad": "Yiğitcan Saybir",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 295,
+   "vp": -1,
+   "saniye": 347,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3515,11 +3515,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -3556,12 +3556,12 @@
    "ad": "Efe Postel",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 3,
-   "saniye": 295,
+   "vp": 4,
+   "saniye": 347,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -3608,10 +3608,10 @@
    "ad": "Gabe Brown",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 4,
-   "saniye": 295,
+   "vp": 6,
+   "saniye": 347,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 5,
    "rib": 1,
    "ast": 0,
    "tc": 0,
@@ -3626,8 +3626,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "227173": {
@@ -3635,7 +3635,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 52,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -3765,7 +3765,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 52,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

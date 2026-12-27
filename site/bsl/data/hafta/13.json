@@ -86,7 +86,7 @@
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 3,
-    "saat": "09:30",
+    "saat": "08:45",
     "uzatma": false
    }
   },
@@ -3193,14 +3193,14 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 1,
-   "saniye": 689,
+   "saniye": 742,
    "mac": 1,
    "sayi": 3,
-   "rib": 0,
+   "rib": 1,
    "ast": 1,
    "tc": 0,
    "blk": 0,
-   "tk": 1,
+   "tk": 2,
    "uc": [
     0,
     1
@@ -3218,8 +3218,8 @@
    "ad": "Ishmael El-Amin",
    "takim": "KARŞIYAKA",
    "takimId": 266027,
-   "vp": 3,
-   "saniye": 969,
+   "vp": 2,
+   "saniye": 1022,
    "mac": 1,
    "sayi": 9,
    "rib": 1,
@@ -3229,11 +3229,11 @@
    "tk": 3,
    "uc": [
     1,
-    4
+    5
    ],
    "sah": [
     4,
-    9
+    10
    ],
    "sa": [
     0,
@@ -3245,7 +3245,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": -2,
-   "saniye": 592,
+   "saniye": 645,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3271,7 +3271,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 6,
-   "saniye": 845,
+   "saniye": 898,
    "mac": 1,
    "sayi": 6,
    "rib": 2,
@@ -3297,7 +3297,7 @@
    "takim": "KARŞIYAKA",
    "takimId": 266027,
    "vp": 5,
-   "saniye": 877,
+   "saniye": 930,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -3505,7 +3505,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 2,
-   "saniye": 848,
+   "saniye": 901,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -3531,7 +3531,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 2,
-   "saniye": 425,
+   "saniye": 478,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -3557,21 +3557,21 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 9,
-   "saniye": 670,
+   "saniye": 723,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
    "ast": 2,
-   "tc": 0,
+   "tc": 1,
    "blk": 0,
    "tk": 0,
    "uc": [
     1,
-    1
+    2
    ],
    "sah": [
     2,
-    2
+    3
    ],
    "sa": [
     0,
@@ -3583,7 +3583,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 7,
-   "saniye": 708,
+   "saniye": 761,
    "mac": 1,
    "sayi": 6,
    "rib": 1,
@@ -3661,7 +3661,7 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 555,
+   "saniye": 608,
    "mac": 1,
    "sayi": 2,
    "rib": 0,

@@ -80,13 +80,13 @@
    "evSkor": "45",
    "dep": "TOFAŞ",
    "depId": 265995,
-   "depSkor": "58",
+   "depSkor": "59",
    "salon": "Mustafa Kemal Atatürk Karşıyaka Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969456",
    "canliDurum": {
     "periyot": 4,
-    "saat": "08:16",
+    "saat": "07:53",
     "uzatma": false
    }
   },
@@ -3559,7 +3559,7 @@
    "vp": 8,
    "saniye": 1171,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 6,
    "rib": 3,
    "ast": 4,
    "tc": 1,
@@ -3574,8 +3574,8 @@
     4
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "778399": {

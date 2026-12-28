@@ -972,7 +972,9 @@ def kupa_uret(k):
     for m in diger:
         yol = CIKTI / k["kod"] / "mac" / f"{m['id']}.json"
         kayit = oku(yol)
-        if kayit is None or "takim" not in (kayit.get("ev") or {}):
+        # Boş kalan kutu skor yeniden sorulur; hükmen biten maçın (20-0) kutu skoru hiç olmaz
+        bos_kutu = not (kayit or {}).get("ev", {}).get("oyuncular") and {str(m.get("evSkor")), str(m.get("depSkor"))} != {"20", "0"}
+        if kayit is None or bos_kutu or "takim" not in (kayit.get("ev") or {}):
             try:
                 kayit = kutu(m)
                 kayit.update({"canli": False, "diger": True, "tarih": m["tarih"], "tur": m.get("tur") or m.get("evre")})

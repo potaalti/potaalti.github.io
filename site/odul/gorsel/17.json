@@ -1,0 +1,100 @@
+{
+ "hafta": 17,
+ "guncelleme": "2026-12-28T14:28:47.251Z",
+ "notlar": [],
+ "gorseller": [
+  {
+   "dosya": "01-17-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "17. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-josh-sharkey.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Josh Sharkey",
+   "takim": "DARÜŞŞAFAKA",
+   "vp": 28
+  },
+  {
+   "dosya": "03-mvp-stefan-moody.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Stefan Moody",
+   "takim": "iLab BASKETBOL",
+   "vp": 28
+  },
+  {
+   "dosya": "04-yerli-mvp-koralp-turk.jpg",
+   "tur": "yerli",
+   "baslik": "Yerli MVP",
+   "oyuncu": "Koralp Türk",
+   "takim": "iLab BASKETBOL",
+   "vp": 25
+  },
+  {
+   "dosya": "05-kaybeden-yabanci-mvp-keshun-sherrill.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Keshun Sherrill",
+   "takim": "CEDİ OSMAN BASKETBOL",
+   "vp": 27
+  },
+  {
+   "dosya": "06-kaybeden-yerli-mvp-efe-sert.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Efe Sert",
+   "takim": "KEÇİÖREN BELEDİYESİ BAĞLUM",
+   "vp": 19
+  },
+  {
+   "dosya": "07-yerli-5.jpg",
+   "tur": "besli",
+   "baslik": "Yerli 5",
+   "oyuncular": [
+    "Ömer Yasir Küçük",
+    "Sarp Coşkun",
+    "Kaan Sarıaslan",
+    "Koralp Türk",
+    "Doğan Şenli"
+   ]
+  },
+  {
+   "dosya": "08-yabanci-5.jpg",
+   "tur": "besli",
+   "baslik": "Yabancı 5",
+   "oyuncular": [
+    "Josh Sharkey",
+    "Tyler Harris",
+    "Stefan Moody",
+    "Kruize Pinkins",
+    "Justyn Hamilton"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5-i-i.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – I",
+   "oyuncular": [
+    "Jacob Pullen",
+    "Erik Pratt",
+    "Tobin Carberry",
+    "Fatih Cantitiz",
+    "İsmail Karabilen"
+   ]
+  },
+  {
+   "dosya": "10-mansiyon-5-i-ii.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5'i – II",
+   "oyuncular": [
+    "Robert Smith",
+    "TreVion Crews",
+    "Göktürk Ural",
+    "Rijad Aydın",
+    "DeAndre Pinckney"
+   ]
+  }
+ ]
+}

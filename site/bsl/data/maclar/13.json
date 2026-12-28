@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "27",
+   "evSkor": "29",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "12",
+   "depSkor": "14",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969458",
    "canliDurum": {
     "periyot": 2,
-    "saat": "10:00",
+    "saat": "08:28",
     "uzatma": false
    }
   }

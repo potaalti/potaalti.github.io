@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "57",
+   "evSkor": "59",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "49",
+   "depSkor": "50",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969458",
    "canliDurum": {
     "periyot": 4,
-    "saat": "08:55",
+    "saat": "08:32",
     "uzatma": false
    }
   }
@@ -4467,21 +4467,21 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 14,
-   "saniye": 1530,
+   "saniye": 1553,
    "mac": 1,
    "sayi": 10,
    "rib": 2,
-   "ast": 6,
+   "ast": 7,
    "tc": 4,
    "blk": 0,
    "tk": 1,
    "uc": [
     1,
-    5
+    6
    ],
    "sah": [
     3,
-    9
+    10
    ],
    "sa": [
     3,
@@ -4493,7 +4493,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 12,
-   "saniye": 1222,
+   "saniye": 1218,
    "mac": 1,
    "sayi": 13,
    "rib": 2,
@@ -4544,10 +4544,10 @@
    "ad": "Martynas Sajus",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 8,
-   "saniye": 1145,
+   "vp": 10,
+   "saniye": 1168,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 12,
    "rib": 2,
    "ast": 1,
    "tc": 0,
@@ -4562,8 +4562,8 @@
     5
    ],
    "sa": [
-    4,
-    6
+    6,
+    8
    ]
   },
   "736260": {
@@ -4571,7 +4571,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 6,
-   "saniye": 774,
+   "saniye": 793,
    "mac": 1,
    "sayi": 5,
    "rib": 3,
@@ -4648,11 +4648,11 @@
    "ad": "Ergi Tırpancı",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
-   "saniye": 935,
+   "vp": 1,
+   "saniye": 954,
    "mac": 1,
    "sayi": 2,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -4701,7 +4701,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 6,
-   "saniye": 724,
+   "saniye": 720,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -4727,7 +4727,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 6,
-   "saniye": 931,
+   "saniye": 950,
    "mac": 1,
    "sayi": 8,
    "rib": 3,
@@ -4753,9 +4753,9 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 13,
-   "saniye": 1319,
+   "saniye": 1338,
    "mac": 1,
-   "sayi": 12,
+   "sayi": 13,
    "rib": 4,
    "ast": 3,
    "tc": 1,
@@ -4770,8 +4770,8 @@
     10
    ],
    "sa": [
-    4,
-    4
+    5,
+    6
    ]
   },
   "778249": {
@@ -4779,7 +4779,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 4,
-   "saniye": 1047,
+   "saniye": 1066,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
@@ -4805,7 +4805,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 8,
-   "saniye": 1183,
+   "saniye": 1202,
    "mac": 1,
    "sayi": 10,
    "rib": 2,
@@ -4831,7 +4831,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 8,
-   "saniye": 1120,
+   "saniye": 1139,
    "mac": 1,
    "sayi": 9,
    "rib": 5,
@@ -4883,7 +4883,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 6,
-   "saniye": 866,
+   "saniye": 889,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -4961,7 +4961,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 3,
-   "saniye": 1174,
+   "saniye": 1170,
    "mac": 1,
    "sayi": 3,
    "rib": 2,

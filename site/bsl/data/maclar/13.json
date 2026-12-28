@@ -102,21 +102,16 @@
   {
    "id": 346374,
    "tarih": "2026-12-28T19:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "82",
+   "evSkor": "84",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "78",
+   "depSkor": "81",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969458",
-   "canliDurum": {
-    "periyot": 1,
-    "saat": "00:16",
-    "uzatma": true
-   }
+   "fiba": "2969458"
   }
  ]
 }

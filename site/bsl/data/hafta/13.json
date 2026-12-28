@@ -105,14 +105,4960 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "34",
+   "evSkor": "37",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "16",
+   "depSkor": "27",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2969458"
+   "fiba": "2969458",
+   "canliDurum": {
+    "periyot": 2,
+    "saat": "00:00",
+    "uzatma": false
+   }
   }
  ],
- "oyuncular": {}
+ "oyuncular": {
+  "734506": {
+   "ad": "Malachi Flynn",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": -3,
+   "saniye": 1042,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 0,
+   "tc": 2,
+   "blk": 2,
+   "tk": 3,
+   "uc": [
+    0,
+    4
+   ],
+   "sah": [
+    0,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "776656": {
+   "ad": "Isiaha Mike",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 8,
+   "saniye": 1337,
+   "mac": 1,
+   "sayi": 8,
+   "rib": 2,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    3,
+    7
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "608898": {
+   "ad": "Tyler Cavanaugh",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 22,
+   "saniye": 1030,
+   "mac": 1,
+   "sayi": 18,
+   "rib": 2,
+   "ast": 2,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    2
+   ],
+   "sah": [
+    7,
+    7
+   ],
+   "sa": [
+    2,
+    3
+   ]
+  },
+  "734505": {
+   "ad": "Trevion Williams",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 7,
+   "saniye": 664,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 3,
+   "ast": 4,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "131296": {
+   "ad": "Kenan Sipahi",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 13,
+   "saniye": 849,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 1,
+   "ast": 3,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    3
+   ],
+   "sah": [
+    5,
+    8
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "776935": {
+   "ad": "Aleksa Avramovic",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 23,
+   "saniye": 1439,
+   "mac": 1,
+   "sayi": 22,
+   "rib": 2,
+   "ast": 7,
+   "tc": 1,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    4,
+    8
+   ],
+   "sah": [
+    7,
+    13
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "358272": {
+   "ad": "İsmet Akpınar",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 7,
+   "saniye": 1246,
+   "mac": 1,
+   "sayi": 11,
+   "rib": 1,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    3,
+    6
+   ],
+   "sah": [
+    4,
+    9
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "776654": {
+   "ad": "Damien Inglis",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 20,
+   "saniye": 1063,
+   "mac": 1,
+   "sayi": 8,
+   "rib": 7,
+   "ast": 7,
+   "tc": 2,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    3,
+    5
+   ],
+   "sa": [
+    2,
+    3
+   ]
+  },
+  "283725": {
+   "ad": "Furkan Haltalı",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 13,
+   "saniye": 851,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 5,
+   "ast": 0,
+   "tc": 1,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    2
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
+  "47659": {
+   "ad": "Maxim Mutaf",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": -1,
+   "saniye": 397,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "776655": {
+   "ad": "David Dileo",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 6,
+   "saniye": 1197,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 1,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    1,
+    3
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "780954": {
+   "ad": "Luka Mitrovic",
+   "takim": "BAHÇEŞEHİR KOLEJİ",
+   "takimId": 265991,
+   "vp": 9,
+   "saniye": 885,
+   "mac": 1,
+   "sayi": 8,
+   "rib": 3,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    4,
+    5
+   ],
+   "sa": [
+    0,
+    2
+   ]
+  },
+  "791041": {
+   "ad": "Shaquille Harrison",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 12,
+   "saniye": 1686,
+   "mac": 1,
+   "sayi": 15,
+   "rib": 4,
+   "ast": 4,
+   "tc": 1,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    5,
+    13
+   ],
+   "sa": [
+    4,
+    5
+   ]
+  },
+  "105532": {
+   "ad": "Yiğit Arslan",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 6,
+   "saniye": 1619,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 1,
+   "ast": 4,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    5
+   ],
+   "sah": [
+    2,
+    7
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "133530": {
+   "ad": "Tolga Geçim",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 5,
+   "saniye": 1952,
+   "mac": 1,
+   "sayi": 1,
+   "rib": 2,
+   "ast": 5,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    0,
+    2
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "668986": {
+   "ad": "Tyler Cook",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 16,
+   "saniye": 1372,
+   "mac": 1,
+   "sayi": 15,
+   "rib": 1,
+   "ast": 2,
+   "tc": 4,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    6,
+    10
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
+  "590409": {
+   "ad": "Brady Manek",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 21,
+   "saniye": 1413,
+   "mac": 1,
+   "sayi": 17,
+   "rib": 6,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    5,
+    7
+   ],
+   "sah": [
+    6,
+    8
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "779255": {
+   "ad": "Marcus Keene",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 6,
+   "saniye": 1845,
+   "mac": 1,
+   "sayi": 13,
+   "rib": 2,
+   "ast": 4,
+   "tc": 0,
+   "blk": 0,
+   "tk": 4,
+   "uc": [
+    2,
+    7
+   ],
+   "sah": [
+    5,
+    14
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "222914": {
+   "ad": "Alican Güney",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "129295": {
+   "ad": "Ege Arar",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 9,
+   "saniye": 747,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 3,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "225810": {
+   "ad": "Troy Şav",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 12,
+   "saniye": 987,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 6,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "369269": {
+   "ad": "Yiğit Hamza Mestoğlu",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "473256": {
+   "ad": "Emanuel Terry",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": 1,
+   "saniye": 281,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "192987": {
+   "ad": "Rıdvan Öncel",
+   "takim": "TRABZONSPOR",
+   "takimId": 266029,
+   "vp": -1,
+   "saniye": 98,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778996": {
+   "ad": "Brae Ivey",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 8,
+   "saniye": 1373,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 4,
+   "ast": 6,
+   "tc": 0,
+   "blk": 0,
+   "tk": 4,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    2,
+    5
+   ],
+   "sa": [
+    2,
+    4
+   ]
+  },
+  "779010": {
+   "ad": "Victor Bailey Jr.",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 10,
+   "saniye": 1632,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 1,
+   "ast": 2,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    4,
+    9
+   ],
+   "sa": [
+    3,
+    3
+   ]
+  },
+  "736366": {
+   "ad": "John Meeks",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 9,
+   "saniye": 1994,
+   "mac": 1,
+   "sayi": 17,
+   "rib": 1,
+   "ast": 2,
+   "tc": 1,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    2,
+    6
+   ],
+   "sah": [
+    4,
+    13
+   ],
+   "sa": [
+    7,
+    8
+   ]
+  },
+  "124128": {
+   "ad": "Egemen Güven",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 10,
+   "saniye": 2087,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 8,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    4
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "411597": {
+   "ad": "Isaiah Miles",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 11,
+   "saniye": 1620,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 3,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    1,
+    5
+   ],
+   "sah": [
+    5,
+    9
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "779011": {
+   "ad": "Jhonathan Dunn",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": -2,
+   "saniye": 588,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    0,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "379563": {
+   "ad": "Mustafa Yılmaz",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 236,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "373162": {
+   "ad": "Marko Pecarski",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 12,
+   "saniye": 649,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 3,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    4,
+    5
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "392627": {
+   "ad": "Yaman Alişan",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 77,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "779130": {
+   "ad": "Ty  Brewer",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 9,
+   "saniye": 1744,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 3,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    4,
+    9
+   ],
+   "sah": [
+    4,
+    11
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "278617": {
+   "ad": "Erten Gazi",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "470765": {
+   "ad": "Mahir Ağva",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "777676": {
+   "ad": "Marcus Bingham Jr.",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 16,
+   "saniye": 1026,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 6,
+   "ast": 1,
+   "tc": 0,
+   "blk": 2,
+   "tk": 1,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    4,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "777704": {
+   "ad": "Trent Forrest",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 21,
+   "saniye": 1351,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 6,
+   "ast": 7,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    2,
+    3
+   ],
+   "sah": [
+    5,
+    8
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "144725": {
+   "ad": "Onuralp Bitim",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 13,
+   "saniye": 1762,
+   "mac": 1,
+   "sayi": 14,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 2,
+   "uc": [
+    2,
+    4
+   ],
+   "sah": [
+    6,
+    8
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "386832": {
+   "ad": "Will Clyburn",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 9,
+   "saniye": 991,
+   "mac": 1,
+   "sayi": 8,
+   "rib": 3,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    2,
+    3
+   ],
+   "sah": [
+    3,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "777705": {
+   "ad": "Shavon Shields",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 13,
+   "saniye": 1003,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 3,
+   "ast": 3,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    2,
+    3
+   ],
+   "sah": [
+    4,
+    7
+   ],
+   "sa": [
+    2,
+    3
+   ]
+  },
+  "735811": {
+   "ad": "Talen Horton-Tucker",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 11,
+   "saniye": 1124,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 5,
+   "ast": 6,
+   "tc": 2,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    6
+   ],
+   "sah": [
+    3,
+    11
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "27541": {
+   "ad": "Melih Mahmutoğlu",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 4,
+   "saniye": 1151,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 2,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    2,
+    6
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "378292": {
+   "ad": "Yiğit Yancı",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 5,
+   "saniye": 1096,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 2,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    2
+   ],
+   "sa": [
+    0,
+    2
+   ]
+  },
+  "785063": {
+   "ad": "Dwight Powell",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 9,
+   "saniye": 1047,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 2,
+   "ast": 2,
+   "tc": 1,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    2,
+    4
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "346709": {
+   "ad": "Ignas Sargiunas",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 29,
+   "saniye": 1195,
+   "mac": 1,
+   "sayi": 20,
+   "rib": 5,
+   "ast": 6,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    3,
+    4
+   ],
+   "sah": [
+    8,
+    9
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "414046": {
+   "ad": "Emre Adıgüzel",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": 0,
+   "saniye": 127,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "450016": {
+   "ad": "Doruk Alp Yancı",
+   "takim": "FENERBAHÇE TARFİN",
+   "takimId": 266025,
+   "vp": -1,
+   "saniye": 127,
+   "mac": 1,
+   "sayi": 1,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "250129": {
+   "ad": "Şehmus Hazer",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 11,
+   "saniye": 1849,
+   "mac": 1,
+   "sayi": 10,
+   "rib": 3,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    4,
+    6
+   ],
+   "sa": [
+    2,
+    3
+   ]
+  },
+  "779275": {
+   "ad": "Chimezie Metu",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 11,
+   "saniye": 1845,
+   "mac": 1,
+   "sayi": 14,
+   "rib": 3,
+   "ast": 2,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    1,
+    6
+   ],
+   "sah": [
+    5,
+    12
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
+  "779274": {
+   "ad": "Oumar Ballo",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 5,
+   "saniye": 678,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "779277": {
+   "ad": "Nikola Ivanovic",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 8,
+   "saniye": 880,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 4,
+   "ast": 3,
+   "tc": 0,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    0,
+    3
+   ],
+   "sah": [
+    2,
+    5
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "500054": {
+   "ad": "Dyshawn Pierre",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 11,
+   "saniye": 1582,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 7,
+   "ast": 2,
+   "tc": 1,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    6
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "128768": {
+   "ad": "Berkan Durmaz",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 1,
+   "saniye": 234,
+   "mac": 1,
+   "sayi": 1,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "502492": {
+   "ad": "Aleksej Nikolic",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 3,
+   "saniye": 819,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    1
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    0,
+    1
+   ]
+  },
+  "221447": {
+   "ad": "Can Korkmaz",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "779278": {
+   "ad": "Alen Smailagic",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 19,
+   "saniye": 1323,
+   "mac": 1,
+   "sayi": 20,
+   "rib": 4,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    4,
+    6
+   ],
+   "sah": [
+    7,
+    13
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "363559": {
+   "ad": "Efe Şekeroğlu",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "54128": {
+   "ad": "Buğrahan Tuncer",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 8,
+   "saniye": 1151,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 4,
+   "ast": 3,
+   "tc": 0,
+   "blk": 1,
+   "tk": 2,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "781548": {
+   "ad": "Kj Simpson",
+   "takim": "GALATASARAY MCT TECHNIC",
+   "takimId": 266026,
+   "vp": 21,
+   "saniye": 1639,
+   "mac": 1,
+   "sayi": 22,
+   "rib": 6,
+   "ast": 5,
+   "tc": 1,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    1,
+    5
+   ],
+   "sah": [
+    5,
+    14
+   ],
+   "sa": [
+    11,
+    13
+   ]
+  },
+  "384165": {
+   "ad": "Tim Schneider",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 4,
+   "saniye": 1084,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 5,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    0,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "202579": {
+   "ad": "Ata Kahraman",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 5,
+   "saniye": 377,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 3,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "418533": {
+   "ad": "Uros Trifunovic",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 14,
+   "saniye": 1906,
+   "mac": 1,
+   "sayi": 18,
+   "rib": 7,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    7
+   ],
+   "sah": [
+    8,
+    19
+   ],
+   "sa": [
+    0,
+    2
+   ]
+  },
+  "129216": {
+   "ad": "Doğuş Özdemiroğlu",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 11,
+   "saniye": 2162,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 5,
+   "ast": 8,
+   "tc": 2,
+   "blk": 0,
+   "tk": 4,
+   "uc": [
+    1,
+    5
+   ],
+   "sah": [
+    3,
+    12
+   ],
+   "sa": [
+    5,
+    8
+   ]
+  },
+  "778727": {
+   "ad": "Ismael Bako",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 29,
+   "saniye": 1808,
+   "mac": 1,
+   "sayi": 17,
+   "rib": 11,
+   "ast": 2,
+   "tc": 1,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    6,
+    8
+   ],
+   "sa": [
+    5,
+    5
+   ]
+  },
+  "112715": {
+   "ad": "Emircan Koşut",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "512899": {
+   "ad": "Akwasi Yeboah",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 2,
+   "saniye": 713,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 1,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    1,
+    4
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "410568": {
+   "ad": "Tony Taylor",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": -2,
+   "saniye": 1405,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 0,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    1,
+    7
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "668012": {
+   "ad": "Kris Bankston",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 6,
+   "saniye": 573,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 4,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "272903": {
+   "ad": "Mete Tekçevik",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "277894": {
+   "ad": "Göktuğ Baş",
+   "takim": "TÜRK TELEKOM",
+   "takimId": 266030,
+   "vp": 6,
+   "saniye": 735,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 1,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    2,
+    3
+   ],
+   "sa": [
+    0,
+    1
+   ]
+  },
+  "777634": {
+   "ad": "Daquan Jeffries",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 14,
+   "saniye": 1445,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 6,
+   "ast": 4,
+   "tc": 0,
+   "blk": 2,
+   "tk": 1,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    1,
+    3
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "697020": {
+   "ad": "David Dejulius",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 18,
+   "saniye": 1533,
+   "mac": 1,
+   "sayi": 19,
+   "rib": 1,
+   "ast": 4,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    4,
+    8
+   ],
+   "sah": [
+    6,
+    12
+   ],
+   "sa": [
+    3,
+    3
+   ]
+  },
+  "133112": {
+   "ad": "Metecan Birsen",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 5,
+   "saniye": 297,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 3,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "777637": {
+   "ad": "Jaylen Nowell",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 9,
+   "saniye": 881,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 3,
+   "ast": 2,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "397202": {
+   "ad": "Ante Zizic",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 19,
+   "saniye": 1331,
+   "mac": 1,
+   "sayi": 13,
+   "rib": 7,
+   "ast": 2,
+   "tc": 0,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    5,
+    6
+   ],
+   "sa": [
+    3,
+    6
+   ]
+  },
+  "114257": {
+   "ad": "Berk Uğurlu",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 6,
+   "saniye": 892,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 3,
+   "ast": 5,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    5
+   ],
+   "sah": [
+    2,
+    8
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "589830": {
+   "ad": "Conor Morgan",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 21,
+   "saniye": 1341,
+   "mac": 1,
+   "sayi": 18,
+   "rib": 4,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    2,
+    3
+   ],
+   "sah": [
+    7,
+    9
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "381972": {
+   "ad": "Yağız Aksu",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "363061": {
+   "ad": "Scottie Wilbekin",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 2,
+   "saniye": 999,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 3,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    1,
+    5
+   ],
+   "sah": [
+    3,
+    8
+   ],
+   "sa": [
+    0,
+    1
+   ]
+  },
+  "501381": {
+   "ad": "Anthony Brown",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 6,
+   "saniye": 1643,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 1,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    7
+   ],
+   "sah": [
+    4,
+    10
+   ],
+   "sa": [
+    2,
+    4
+   ]
+  },
+  "163489": {
+   "ad": "Furkan Korkmaz",
+   "takim": "BEŞİKTAŞ FUZUL",
+   "takimId": 265992,
+   "vp": 8,
+   "saniye": 1034,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 2,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    3,
+    6
+   ],
+   "sa": [
+    2,
+    3
+   ]
+  },
+  "778181": {
+   "ad": "Boo Buie",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 23,
+   "saniye": 2108,
+   "mac": 1,
+   "sayi": 21,
+   "rib": 3,
+   "ast": 10,
+   "tc": 0,
+   "blk": 1,
+   "tk": 2,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    4,
+    12
+   ],
+   "sa": [
+    12,
+    14
+   ]
+  },
+  "778161": {
+   "ad": "Johnny Davis",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 8,
+   "saniye": 1927,
+   "mac": 1,
+   "sayi": 13,
+   "rib": 3,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    5,
+    10
+   ],
+   "sa": [
+    3,
+    6
+   ]
+  },
+  "609266": {
+   "ad": "Matt Mitchell",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 7,
+   "saniye": 1706,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 4,
+   "ast": 1,
+   "tc": 2,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    4,
+    10
+   ],
+   "sa": [
+    0,
+    1
+   ]
+  },
+  "397073": {
+   "ad": "Altan Çamoğlu",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 2,
+   "saniye": 1184,
+   "mac": 1,
+   "sayi": 1,
+   "rib": 3,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    2
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "778184": {
+   "ad": "Oscar Cluff",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 27,
+   "saniye": 1630,
+   "mac": 1,
+   "sayi": 22,
+   "rib": 10,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    6,
+    11
+   ],
+   "sa": [
+    10,
+    10
+   ]
+  },
+  "254785": {
+   "ad": "Mert Akay",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 4,
+   "saniye": 766,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 2,
+   "ast": 0,
+   "tc": 1,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "419874": {
+   "ad": "Berk Can Akın",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": -2,
+   "saniye": 450,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "217226": {
+   "ad": "Atahan Demirtaş",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "358964": {
+   "ad": "Efe Sarıca",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778182": {
+   "ad": "Alex Reese",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 11,
+   "saniye": 1259,
+   "mac": 1,
+   "sayi": 14,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    4,
+    6
+   ],
+   "sah": [
+    4,
+    8
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "778183": {
+   "ad": "Paulius Danusevicius",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 0,
+   "saniye": 132,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "470601": {
+   "ad": "Filip Barna",
+   "takim": "BİOTEKNO KÖRFEZ BASKET",
+   "takimId": 268222,
+   "vp": 1,
+   "saniye": 837,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 2,
+   "ast": 0,
+   "tc": 2,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    4
+   ],
+   "sah": [
+    0,
+    4
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
+  "501134": {
+   "ad": "Jordon Crawford",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 10,
+   "saniye": 1408,
+   "mac": 1,
+   "sayi": 11,
+   "rib": 5,
+   "ast": 5,
+   "tc": 0,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    1,
+    5
+   ],
+   "sah": [
+    5,
+    13
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "666080": {
+   "ad": "Fabian White Jr.",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 17,
+   "saniye": 1740,
+   "mac": 1,
+   "sayi": 13,
+   "rib": 7,
+   "ast": 3,
+   "tc": 1,
+   "blk": 2,
+   "tk": 2,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    5,
+    12
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "510739": {
+   "ad": "Rasheed Sulaimon",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 23,
+   "saniye": 2215,
+   "mac": 1,
+   "sayi": 28,
+   "rib": 7,
+   "ast": 4,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    7,
+    13
+   ],
+   "sah": [
+    9,
+    22
+   ],
+   "sa": [
+    3,
+    5
+   ]
+  },
+  "500074": {
+   "ad": "Jeremy Simmons",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 11,
+   "saniye": 1598,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 4,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "122136": {
+   "ad": "Canberk Kuş",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 14,
+   "saniye": 1500,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 3,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    2
+   ],
+   "sah": [
+    4,
+    7
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "107520": {
+   "ad": "Kartal Özmızrak",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": -1,
+   "saniye": 168,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "127089": {
+   "ad": "Erdi Gülaslan",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "160245": {
+   "ad": "Enes Berkay Taşkıran",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 2,
+   "saniye": 732,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 2,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778461": {
+   "ad": "Nate Watson",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 8,
+   "saniye": 802,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 1,
+   "ast": 1,
+   "tc": 2,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "367110": {
+   "ad": "Emin Kara",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "609134": {
+   "ad": "Phill Scrubb",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 11,
+   "saniye": 974,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 0,
+   "ast": 4,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    3,
+    4
+   ],
+   "sah": [
+    3,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "502472": {
+   "ad": "Michal Sokolowski",
+   "takim": "GLİNT ÇAYIROVA BELEDİYESİ",
+   "takimId": 265994,
+   "vp": 3,
+   "saniye": 863,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 1,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    1
+   ]
+  },
+  "508583": {
+   "ad": "Darius Karutasu",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": -1,
+   "saniye": 301,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    0,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "333434": {
+   "ad": "Dario Saric",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 14,
+   "saniye": 1708,
+   "mac": 1,
+   "sayi": 11,
+   "rib": 8,
+   "ast": 1,
+   "tc": 2,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    2,
+    6
+   ],
+   "sah": [
+    3,
+    11
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
+  "689440": {
+   "ad": "Pj Dozier",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 16,
+   "saniye": 1301,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 5,
+   "ast": 3,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    2
+   ],
+   "sah": [
+    3,
+    7
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "782949": {
+   "ad": "Cameron Payne",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 20,
+   "saniye": 1772,
+   "mac": 1,
+   "sayi": 19,
+   "rib": 1,
+   "ast": 7,
+   "tc": 0,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    7,
+    11
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "735850": {
+   "ad": "Kai Jones",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 7,
+   "saniye": 897,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 2,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778403": {
+   "ad": "Santi Yusta",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 11,
+   "saniye": 1214,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 1,
+   "ast": 4,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    2,
+    4
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "609323": {
+   "ad": "Georgios Papagiannis",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 19,
+   "saniye": 1431,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 8,
+   "ast": 1,
+   "tc": 0,
+   "blk": 2,
+   "tk": 0,
+   "uc": [
+    1,
+    1
+   ],
+   "sah": [
+    4,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "452426": {
+   "ad": "Rüzgar Fenemen",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "137459": {
+   "ad": "Burak Can Yıldızlı",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "281408": {
+   "ad": "David Mutaf",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 5,
+   "saniye": 434,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 2,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    2,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778421": {
+   "ad": "Matthew Strazel",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 9,
+   "saniye": 1278,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 2,
+   "ast": 3,
+   "tc": 1,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    0,
+    3
+   ],
+   "sah": [
+    2,
+    5
+   ],
+   "sa": [
+    5,
+    5
+   ]
+  },
+  "157002": {
+   "ad": "Erkan Yılmaz",
+   "takim": "ANADOLU EFES",
+   "takimId": 265990,
+   "vp": 20,
+   "saniye": 1665,
+   "mac": 1,
+   "sayi": 15,
+   "rib": 3,
+   "ast": 4,
+   "tc": 1,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    7,
+    11
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "573226": {
+   "ad": "Briante Weber",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 8,
+   "saniye": 1620,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 1,
+   "ast": 2,
+   "tc": 2,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    3,
+    6
+   ],
+   "sa": [
+    3,
+    3
+   ]
+  },
+  "779071": {
+   "ad": "Ishmael El-Amin",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 3,
+   "saniye": 1695,
+   "mac": 1,
+   "sayi": 13,
+   "rib": 1,
+   "ast": 2,
+   "tc": 1,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    1,
+    8
+   ],
+   "sah": [
+    4,
+    15
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "500079": {
+   "ad": "Rashard Kelly",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 1,
+   "saniye": 1368,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 5,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    2,
+    10
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "254789": {
+   "ad": "Yavuz Gültekin",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 10,
+   "saniye": 1604,
+   "mac": 1,
+   "sayi": 10,
+   "rib": 2,
+   "ast": 3,
+   "tc": 0,
+   "blk": 1,
+   "tk": 2,
+   "uc": [
+    0,
+    3
+   ],
+   "sah": [
+    3,
+    7
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "609083": {
+   "ad": "Steven Enoch",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 12,
+   "saniye": 1712,
+   "mac": 1,
+   "sayi": 10,
+   "rib": 8,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 2,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    8
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "228502": {
+   "ad": "Muhaymin Mustafa",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 16,
+   "saniye": 1325,
+   "mac": 1,
+   "sayi": 11,
+   "rib": 9,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    4,
+    8
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
+  "500121": {
+   "ad": "Xavier Munford",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": -2,
+   "saniye": 261,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "410874": {
+   "ad": "Markel Starks",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": -1,
+   "saniye": 1089,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    3
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "218536": {
+   "ad": "Hakan Sayılı",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 9,
+   "saniye": 973,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 5,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    1
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "489514": {
+   "ad": "Eylem Eminoğlu",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "444058": {
+   "ad": "Egemen Yapıcı",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "786430": {
+   "ad": "Cyril Langevine",
+   "takim": "KARŞIYAKA",
+   "takimId": 266027,
+   "vp": 3,
+   "saniye": 353,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 2,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "196413": {
+   "ad": "Yiğitcan Saybir",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 10,
+   "saniye": 1556,
+   "mac": 1,
+   "sayi": 10,
+   "rib": 3,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    4,
+    8
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "485299": {
+   "ad": "Terrell Carter Ii",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 3,
+   "saniye": 692,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 1,
+   "ast": 0,
+   "tc": 1,
+   "blk": 2,
+   "tk": 2,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "389934": {
+   "ad": "Efe Postel",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 9,
+   "saniye": 1369,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 4,
+   "ast": 4,
+   "tc": 1,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    2,
+    5
+   ],
+   "sa": [
+    2,
+    3
+   ]
+  },
+  "778399": {
+   "ad": "Shavar Reynolds Jr.",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 18,
+   "saniye": 1639,
+   "mac": 1,
+   "sayi": 18,
+   "rib": 2,
+   "ast": 5,
+   "tc": 0,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    6,
+    10
+   ],
+   "sa": [
+    5,
+    6
+   ]
+  },
+  "778398": {
+   "ad": "Gabe Brown",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 5,
+   "saniye": 1145,
+   "mac": 1,
+   "sayi": 8,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    6
+   ],
+   "sah": [
+    2,
+    6
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "227173": {
+   "ad": "Sadık Kabaca",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 18,
+   "saniye": 1717,
+   "mac": 1,
+   "sayi": 17,
+   "rib": 3,
+   "ast": 2,
+   "tc": 0,
+   "blk": 2,
+   "tk": 0,
+   "uc": [
+    4,
+    5
+   ],
+   "sah": [
+    6,
+    9
+   ],
+   "sa": [
+    1,
+    4
+   ]
+  },
+  "778402": {
+   "ad": "Zach Nutall",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 0,
+   "saniye": 1132,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 1,
+   "ast": 3,
+   "tc": 1,
+   "blk": 0,
+   "tk": 3,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    1,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "736069": {
+   "ad": "Tre'shawn Thurman",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 11,
+   "saniye": 844,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 4,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    1
+   ],
+   "sah": [
+    3,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "732657": {
+   "ad": "Mantas Rubstavicius",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 1,
+   "saniye": 455,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "434482": {
+   "ad": "Emirhan Serbest",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "790524": {
+   "ad": "Chasson Randle",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 0,
+   "saniye": 1451,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 3,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    1,
+    5
+   ],
+   "sah": [
+    2,
+    10
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "197570": {
+   "ad": "Leon Apaydın",
+   "takim": "TOFAŞ",
+   "takimId": 265995,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "666515": {
+   "ad": "Ty Gordon",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 25,
+   "saniye": 1877,
+   "mac": 1,
+   "sayi": 19,
+   "rib": 5,
+   "ast": 4,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    3,
+    6
+   ],
+   "sah": [
+    8,
+    11
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "130898": {
+   "ad": "Okben Ulubay",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 17,
+   "saniye": 2081,
+   "mac": 1,
+   "sayi": 14,
+   "rib": 3,
+   "ast": 5,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    6
+   ],
+   "sah": [
+    6,
+    12
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "473261": {
+   "ad": "Peyton Aldridge",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 4,
+   "saniye": 1210,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 1,
+   "ast": 1,
+   "tc": 2,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    4
+   ],
+   "sah": [
+    1,
+    5
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "778310": {
+   "ad": "Zach Hankins",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 16,
+   "saniye": 1267,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 11,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    6
+   ],
+   "sa": [
+    3,
+    5
+   ]
+  },
+  "501076": {
+   "ad": "Quentin Peterson",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": -2,
+   "saniye": 1476,
+   "mac": 1,
+   "sayi": 7,
+   "rib": 1,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 4,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    1,
+    8
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "441857": {
+   "ad": "Alex Perez",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 17,
+   "saniye": 1751,
+   "mac": 1,
+   "sayi": 13,
+   "rib": 5,
+   "ast": 4,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    4
+   ],
+   "sah": [
+    5,
+    10
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "704476": {
+   "ad": "Edon Maxhuni",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 14,
+   "saniye": 823,
+   "mac": 1,
+   "sayi": 12,
+   "rib": 2,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    2,
+    2
+   ],
+   "sah": [
+    4,
+    6
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "106461": {
+   "ad": "Kadir Bayram",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 1,
+   "saniye": 246,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "109611": {
+   "ad": "Berk Demir",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 1,
+   "saniye": 168,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "85925": {
+   "ad": "Özgür Şahin",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "512379": {
+   "ad": "Boubacar Toure",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 4,
+   "saniye": 1100,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 4,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 3,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    3
+   ],
+   "sa": [
+    2,
+    6
+   ]
+  },
+  "307500": {
+   "ad": "Mehmet Oğuzhan Kızıl",
+   "takim": "PİZZABULLS BORDO BANDIRMA",
+   "takimId": 265993,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "606624": {
+   "ad": "Mike Davis Jr.",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 12,
+   "saniye": 2231,
+   "mac": 1,
+   "sayi": 19,
+   "rib": 1,
+   "ast": 5,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    3,
+    10
+   ],
+   "sah": [
+    7,
+    18
+   ],
+   "sa": [
+    2,
+    3
+   ]
+  },
+  "667498": {
+   "ad": "James Webb Iii",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 8,
+   "saniye": 1184,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 6,
+   "ast": 0,
+   "tc": 1,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    1,
+    4
+   ],
+   "sah": [
+    2,
+    6
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "776570": {
+   "ad": "Kevin Yebo",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 12,
+   "saniye": 1532,
+   "mac": 1,
+   "sayi": 9,
+   "rib": 5,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    3,
+    4
+   ],
+   "sa": [
+    3,
+    4
+   ]
+  },
+  "778080": {
+   "ad": "Dallas Moore",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 10,
+   "saniye": 1524,
+   "mac": 1,
+   "sayi": 11,
+   "rib": 2,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    2,
+    4
+   ],
+   "sah": [
+    4,
+    7
+   ],
+   "sa": [
+    1,
+    1
+   ]
+  },
+  "120437": {
+   "ad": "Egehan Arna",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 5,
+   "saniye": 2003,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 5,
+   "ast": 3,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    1,
+    4
+   ],
+   "sa": [
+    1,
+    4
+   ]
+  },
+  "470574": {
+   "ad": "Keye Van Der Vuurst",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 7,
+   "saniye": 781,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 5,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    1,
+    5
+   ],
+   "sa": [
+    2,
+    2
+   ]
+  },
+  "359434": {
+   "ad": "Errick Mccollum",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 4,
+   "saniye": 819,
+   "mac": 1,
+   "sayi": 6,
+   "rib": 2,
+   "ast": 3,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    5
+   ],
+   "sah": [
+    3,
+    9
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778079": {
+   "ad": "Amadou Sow",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 28,
+   "saniye": 1472,
+   "mac": 1,
+   "sayi": 22,
+   "rib": 9,
+   "ast": 0,
+   "tc": 1,
+   "blk": 3,
+   "tk": 0,
+   "uc": [
+    2,
+    6
+   ],
+   "sah": [
+    8,
+    14
+   ],
+   "sa": [
+    4,
+    5
+   ]
+  },
+  "351474": {
+   "ad": "Melih Tunca",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 186,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "57737": {
+   "ad": "Yunus Emre Sonsırma",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "249031": {
+   "ad": "Metehan Akyel",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "151935": {
+   "ad": "Muhsin Yaşar",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 2,
+   "saniye": 266,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "510723": {
+   "ad": "Leyton Hammonds",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 3,
+   "saniye": 704,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    2
+   ],
+   "sah": [
+    1,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778460": {
+   "ad": "Brandon Taylor",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 7,
+   "saniye": 972,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 1,
+   "ast": 4,
+   "tc": 2,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    2,
+    6
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "411169": {
+   "ad": "Will Cummings",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 10,
+   "saniye": 871,
+   "mac": 1,
+   "sayi": 8,
+   "rib": 2,
+   "ast": 2,
+   "tc": 1,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    2,
+    3
+   ],
+   "sah": [
+    3,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "303549": {
+   "ad": "Buğra Çal",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 9,
+   "saniye": 745,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 4,
+   "ast": 3,
+   "tc": 1,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    2,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "358242": {
+   "ad": "Martynas Sajus",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 3,
+   "saniye": 754,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    4
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "736260": {
+   "ad": "Micheal Moore",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 6,
+   "saniye": 496,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 3,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    2,
+    5
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "402930": {
+   "ad": "Mete Paçacı",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "443749": {
+   "ad": "Ahmet Aldin Türkoğlu",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "247547": {
+   "ad": "Ergi Tırpancı",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 0,
+   "saniye": 481,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 1,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    1,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "227653": {
+   "ad": "Ömer Can İlyasoğlu",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778459": {
+   "ad": "Warren Washington",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 5,
+   "saniye": 446,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "502519": {
+   "ad": "Bryce Brown",
+   "takim": "BURSASPOR BASKETBOL",
+   "takimId": 266176,
+   "vp": 3,
+   "saniye": 531,
+   "mac": 1,
+   "sayi": 3,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    1,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "516236": {
+   "ad": "Khyri Thomas",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 8,
+   "saniye": 784,
+   "mac": 1,
+   "sayi": 8,
+   "rib": 3,
+   "ast": 2,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    2,
+    6
+   ],
+   "sa": [
+    4,
+    4
+   ]
+  },
+  "778249": {
+   "ad": "Keandre Cook",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 4,
+   "saniye": 769,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 1,
+   "ast": 1,
+   "tc": 1,
+   "blk": 0,
+   "tk": 2,
+   "uc": [
+    1,
+    1
+   ],
+   "sah": [
+    1,
+    1
+   ],
+   "sa": [
+    1,
+    2
+   ]
+  },
+  "778246": {
+   "ad": "Max Abmas",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 3,
+   "saniye": 719,
+   "mac": 1,
+   "sayi": 5,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    1,
+    3
+   ],
+   "sah": [
+    2,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "310250": {
+   "ad": "Yiğit Onan",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 3,
+   "saniye": 639,
+   "mac": 1,
+   "sayi": 4,
+   "rib": 4,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    2,
+    7
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "675128": {
+   "ad": "Anzejs Pasecniks",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 4,
+   "saniye": 694,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 5,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    1,
+    4
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778279": {
+   "ad": "Chris Horton",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 4,
+   "saniye": 475,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 3,
+   "ast": 0,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "269217": {
+   "ad": "Tibet Görener",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": -3,
+   "saniye": 259,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    2
+   ],
+   "sah": [
+    0,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "284983": {
+   "ad": "Ozan Yılmaz",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 1,
+   "saniye": 195,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "609092": {
+   "ad": "Vrenz Bleijenbergh",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": -1,
+   "saniye": 580,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 1,
+   "ast": 1,
+   "tc": 0,
+   "blk": 1,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    3
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "470691": {
+   "ad": "Thomas Akyazılı",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 0,
+   "saniye": 405,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 1,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "572386": {
+   "ad": "Olivier Hanlan",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 2,
+   "saniye": 481,
+   "mac": 1,
+   "sayi": 2,
+   "rib": 2,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 1,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    1,
+    2
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "475706": {
+   "ad": "Osman Nurveren",
+   "takim": "ALİAĞA PETKİM SPOR",
+   "takimId": 266048,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  }
+ }
 }

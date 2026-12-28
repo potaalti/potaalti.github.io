@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "42",
+   "evSkor": "46",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
    "depSkor": "42",
@@ -114,7 +114,7 @@
    "fiba": "2969458",
    "canliDurum": {
     "periyot": 3,
-    "saat": "05:58",
+    "saat": "05:35",
     "uzatma": false
    }
   }
@@ -4441,7 +4441,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 4,
-   "saniye": 946,
+   "saniye": 970,
    "mac": 1,
    "sayi": 3,
    "rib": 3,
@@ -4466,13 +4466,13 @@
    "ad": "Brandon Taylor",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 6,
-   "saniye": 1214,
+   "vp": 9,
+   "saniye": 1238,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 7,
    "rib": 1,
    "ast": 5,
-   "tc": 2,
+   "tc": 3,
    "blk": 0,
    "tk": 1,
    "uc": [
@@ -4480,8 +4480,8 @@
     5
    ],
    "sah": [
-    2,
-    8
+    3,
+    9
    ],
    "sa": [
     0,
@@ -4493,7 +4493,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 13,
-   "saniye": 1113,
+   "saniye": 1137,
    "mac": 1,
    "sayi": 13,
    "rib": 2,
@@ -4544,10 +4544,10 @@
    "ad": "Martynas Sajus",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 5,
-   "saniye": 996,
+   "vp": 6,
+   "saniye": 1020,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 2,
    "ast": 1,
    "tc": 0,
@@ -4562,8 +4562,8 @@
     4
    ],
    "sa": [
-    2,
-    3
+    3,
+    4
    ]
   },
   "736260": {
@@ -4649,7 +4649,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 508,
+   "saniye": 532,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -4753,7 +4753,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 13,
-   "saniye": 1026,
+   "saniye": 1050,
    "mac": 1,
    "sayi": 10,
    "rib": 4,
@@ -4805,7 +4805,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 8,
-   "saniye": 961,
+   "saniye": 985,
    "mac": 1,
    "sayi": 10,
    "rib": 1,
@@ -4830,15 +4830,15 @@
    "ad": "Yiğit Onan",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 6,
-   "saniye": 881,
+   "vp": 5,
+   "saniye": 905,
    "mac": 1,
    "sayi": 7,
    "rib": 4,
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     0
@@ -4883,7 +4883,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 6,
-   "saniye": 717,
+   "saniye": 741,
    "mac": 1,
    "sayi": 4,
    "rib": 3,
@@ -4961,7 +4961,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 4,
-   "saniye": 822,
+   "saniye": 846,
    "mac": 1,
    "sayi": 3,
    "rib": 1,

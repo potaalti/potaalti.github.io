@@ -723,11 +723,11 @@ def tempo_ortalamasi(kutular):
 
 def akis_hesapla(sayilar, sure, kayit, resmi):
     """sayilar: [{t (maç başından saniye), taraf ev/dep, pts, tks, hh, is, ba}] zamana göre. Uygulamadaki BSL/TBL alanlarıyla:
-    fark {sure, simdi, d: [[saniye, ev - dep]]} ve ileri {ev, dep: {tks, hh, is, ba, benc, fark, seri, lider, degisim, esitlik}}.
+    fark {sure, simdi, d: [[saniye, ev - dep, ev sahibinin sayısı]]} ve ileri {ev, dep: {tks, hh, is, ba, benc, fark, seri, lider, degisim, esitlik}}.
     hh None ise (kaynakta yok) uygulamada o satır gösterilmez."""
     sayilar = sorted(sayilar, key=lambda x: x["t"])
     skor = {"ev": 0, "dep": 0}
-    d, son_fark = [[0, 0]], 0
+    d, son_fark = [[0, 0, 0]], 0
     ileri = {t: {"tks": 0, "hh": 0 if all(s["hh"] is not None for s in sayilar) else None, "is": 0, "ba": 0,
                  "benc": sum(o["sayi"] for o in kayit[t]["oyuncular"] if not o["ilk5"]), "fark": 0, "seri": 0, "lider": 0,
                  "degisim": 0, "esitlik": 0} for t in ("ev", "dep")}
@@ -760,7 +760,7 @@ def akis_hesapla(sayilar, sure, kayit, resmi):
             son_lider = yeni
         lider = yeni
         if fark != son_fark:
-            d.append([t, fark])
+            d.append([t, fark, skor["ev"]])
             son_fark = fark
     bitis = onceki_t if kayit.get("canli") else sure  # canlı maçta son sayının anına kadar
     if lider:
@@ -921,7 +921,9 @@ def kupa_uret(k):
         # Canlı maçın kutu skoru her çalışmada yeniden çekilir; canlıyken kaydedilmiş maç bitince bir kez daha (son hali)
         # Alınan faul (af) sonradan eklendi (2026-11-14): oyuncularında olmayan eski kutu skorlar bir kez yeniden çekilir
         eski_kutu = bool((kayit or {}).get("ev", {}).get("oyuncular")) and "af" not in kayit["ev"]["oyuncular"][0]
-        if kayit is None or m["durum"] == "canli" or kayit.get("canli") or "takim" not in (kayit.get("ev") or {}) or eski_kutu:
+        # Kaynak kutu skoru maçtan sonra geç girebiliyor (2026-12-28: iki FEC maçı oyuncusuz, biri 0-0 kalmış): boşsa yeniden sorulur
+        bos_kutu = not (kayit or {}).get("ev", {}).get("oyuncular")
+        if bos_kutu or m["durum"] == "canli" or kayit.get("canli") or "takim" not in (kayit.get("ev") or {}) or eski_kutu:
             try:
                 kayit = kutu(m)
                 kayit["canli"] = m["durum"] == "canli"
@@ -933,10 +935,10 @@ def kupa_uret(k):
                 if m["durum"] == "canli" and an is not None and m.get("evSkor") is not None:
                     onceki = oku(yol) or {}
                     d = (onceki.get("fark") or {}).get("d") if onceki.get("anlik") else None
-                    d = d or [[0, 0]]
+                    d = d or [[0, 0, 0]]
                     fark = int(m["evSkor"]) - int(m["depSkor"])
-                    if an > d[-1][0] and fark != d[-1][1]:
-                        d.append([an, fark])
+                    if an > d[-1][0] and (fark != d[-1][1] or int(m["evSkor"]) != d[-1][-1]):
+                        d.append([an, fark, int(m["evSkor"])])
                     yaz(yol, {"id": m["id"], "tarih": m["tarih"], "canli": True, "anlik": True,
                               "ev": {"id": m["ev"], "skor": m["evSkor"]}, "dep": {"id": m["dep"], "skor": m["depSkor"]},
                               "fark": {"sure": max(2400, an), "simdi": an, "d": d}})
@@ -958,7 +960,8 @@ def kupa_uret(k):
                 print(f"  {k['kod']} {m['id']}: çeyrek kutu skor alınamadı:", e)
         if m["durum"] == "canli":
             continue  # canlı maç takım ve oyuncu istatistiklerine bitince katılır
-        if "ileri" not in kayit:  # skor farkı ve gelişmiş istatistik (sonradan eklendi: eski kayıtlara da bir kez eklenir)
+        # Skor farkı ve gelişmiş istatistik sonradan eklendi, grafiğe skor 2026-12-28'de: eski kayıtlara da bir kez eklenir
+        if "ileri" not in kayit or len(((kayit.get("fark") or {}).get("d") or [[0, 0, 0]])[-1]) < 3:
             try:
                 kayit.update(akis(m, kayit))
                 yaz(yol, kayit)

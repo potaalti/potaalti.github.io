@@ -9,13 +9,16 @@ on:
 
 # Süren yayın iptal edilmez; sırada yalnızca en son bekleyen kalır (aradakiler atlanır). 2026-11-25: Avrupa verisi dakikada bir
 # gönderilince her yayın bir sonrakince iptal ediliyor, site hiç güncellenmiyordu.
+# 2026-12-28: bir yayın GitHub'ın indirme adımında takılı kaldı, arkasındaki bütün yayınlar bekledi: 10 dakika sınırı kondu
+# (yoksa 6 saat), takılan sıranın önüne geçmek için sıra adı pages-2 oldu.
 concurrency:
-  group: pages
+  group: pages-2
   cancel-in-progress: false
 
 jobs:
   yayinla:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write

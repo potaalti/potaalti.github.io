@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "8",
+   "evSkor": "12",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "5",
+   "depSkor": "9",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969458",
    "canliDurum": {
     "periyot": 1,
-    "saat": "06:58",
+    "saat": "05:47",
     "uzatma": false
    }
   }
@@ -4440,22 +4440,22 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 1,
-   "saniye": 195,
+   "vp": 4,
+   "saniye": 255,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 3,
    "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    1
    ],
    "sah": [
-    0,
-    1
+    1,
+    2
    ],
    "sa": [
     0,
@@ -4467,7 +4467,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 3,
-   "saniye": 195,
+   "saniye": 255,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -4493,7 +4493,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 2,
-   "saniye": 195,
+   "saniye": 255,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -4518,12 +4518,12 @@
    "ad": "Buğra Çal",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": -1,
-   "saniye": 195,
+   "vp": 1,
+   "saniye": 255,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
-   "ast": 0,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -4545,9 +4545,9 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 2,
-   "saniye": 195,
+   "saniye": 255,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 3,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -4562,8 +4562,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "736260": {
@@ -4752,12 +4752,12 @@
    "ad": "Khyri Thomas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 1,
-   "saniye": 195,
+   "vp": 2,
+   "saniye": 255,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -4779,7 +4779,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 0,
-   "saniye": 195,
+   "saniye": 255,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -4804,12 +4804,12 @@
    "ad": "Max Abmas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 3,
-   "saniye": 195,
+   "vp": 6,
+   "saniye": 255,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 5,
    "rib": 0,
-   "ast": 1,
+   "ast": 2,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -4818,8 +4818,8 @@
     2
    ],
    "sah": [
-    1,
-    2
+    2,
+    3
    ],
    "sa": [
     0,
@@ -4831,7 +4831,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 3,
-   "saniye": 195,
+   "saniye": 255,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -4857,7 +4857,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 1,
-   "saniye": 195,
+   "saniye": 255,
    "mac": 1,
    "sayi": 0,
    "rib": 1,

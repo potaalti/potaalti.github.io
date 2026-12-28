@@ -15,8 +15,8 @@
   "foto": "https://tbf.org.tr/res/99da907c-05b4-48c7-8602-01e28e534d59_11.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.4,
-  "astOrt": 8.2
+  "ribOrt": 3.2,
+  "astOrt": 7.6
  },
  {
   "id": "501134",
@@ -698,8 +698,8 @@
   "foto": "https://tbf.org.tr/res/b5e57780-efbf-457f-b922-00dace2218aa_4659435d1d20157d861.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.0,
-  "astOrt": 6.2
+  "ribOrt": 1.6,
+  "astOrt": 5.0
  },
  {
   "id": "129216",
@@ -755,8 +755,8 @@
   "foto": "https://tbf.org.tr/res/d5a95e2c-027b-41a7-8865-00981f12d913_yiitonan.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.2,
-  "astOrt": 1.8
+  "ribOrt": 4.8,
+  "astOrt": 1.6
  },
  {
   "id": "779278",
@@ -812,8 +812,8 @@
   "foto": "https://tbf.org.tr/res/70a79129-e7f4-4906-8781-e45efaef3e3d_khyrithomas.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.4,
-  "astOrt": 3.4
+  "ribOrt": 3.2,
+  "astOrt": 3.2
  },
  {
   "id": "778181",
@@ -1097,7 +1097,7 @@
   "foto": "https://tbf.org.tr/res/c4d6a1f9-0b75-4202-a726-ddd014608978_2.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.6,
+  "ribOrt": 4.4,
   "astOrt": 0.5
  },
  {
@@ -1210,8 +1210,8 @@
   "foto": "https://tbf.org.tr/res/c139f796-57f6-4d3f-9230-96692fda1dce_MaxAbmas.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 2.9,
-  "astOrt": 3.2
+  "ribOrt": 2.7,
+  "astOrt": 2.9
  },
  {
   "id": "776654",
@@ -1741,9 +1741,9 @@
   "sureOrt": "21:26",
   "foto": "https://tbf.org.tr/res/e42df09c-d4ef-40cd-9e48-d4d314de534e_KeandreCook.webp",
   "boy": null,
-  "mevkiTahmini": "on",
-  "ribOrt": 3.4,
-  "astOrt": 1.8
+  "mevkiTahmini": "arka",
+  "ribOrt": 3.1,
+  "astOrt": 1.7
  },
  {
   "id": "163489",
@@ -2368,8 +2368,8 @@
   "foto": "https://tbf.org.tr/res/9c040c1b-c7ce-4211-b5ae-2316194bbbb0_19.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.8,
-  "astOrt": 1.0
+  "ribOrt": 3.8,
+  "astOrt": 0.8
  },
  {
   "id": "776656",
@@ -2539,8 +2539,8 @@
   "foto": "https://tbf.org.tr/res/56e97691-cae0-40c7-8b5b-35763f157a2e_AnzejsPasecniks.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.2,
-  "astOrt": 0.6
+  "ribOrt": 2.0,
+  "astOrt": 0.5
  },
  {
   "id": "501871",
@@ -3427,8 +3427,8 @@
   "foto": "https://tbf.org.tr/res/dc437eb8-1aad-4f49-8346-619151fe881f_13.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.2,
-  "astOrt": 0.5
+  "ribOrt": 2.0,
+  "astOrt": 0.4
  },
  {
   "id": "378292",

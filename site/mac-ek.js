@@ -192,7 +192,7 @@ export const farkVarMi = (lig, hafta) => Number(hafta) >= (FARK_ILK_HAFTA[lig] ?
 // Kutu skorun yanındaki ek veriler: canlıda kutunun içinden, yoksa (biten maç) dosyadan gelen değer
 export const ileriVerisi = (kutu, dosyadan) => (kutu.ev.ileri && kutu.dep.ileri ? { ev: kutu.ev.ileri, dep: kutu.dep.ileri } : dosyadan);
 
-// fark: { sure, simdi, d: [[saniye, ev - deplasman], ...] }. Ev sahibi öndeyken üstte vurgu renginde, deplasman öndeyken
+// fark: { sure, simdi, d: [[saniye, ev - deplasman, ev sahibinin sayısı], ...] }. Ev sahibi öndeyken üstte vurgu renginde, deplasman öndeyken
 // altta turuncu. Noktalar arası düz çizgiyle birleşir (yumuşak görünüm); sıfırı kestiği yer araya eklenir ki renkler doğru ayrılsın.
 export function farkGrafigi(evAd, depAd, fark) {
   const d = fark?.d;
@@ -205,11 +205,11 @@ export function farkGrafigi(evAd, depAd, fark) {
   const son = Math.min(fark.sure, Math.max(fark.simdi ?? 0, d[d.length - 1][0]));
   // Aynı saniyedeki olaylardan (serbest atışlar) sonuncusu kalır; son nokta o anki farkla grafiğin sonuna uzar
   const noktalar = [];
-  for (const [t, f] of d) {
-    if (noktalar.length && noktalar[noktalar.length - 1][0] === t) noktalar[noktalar.length - 1][1] = f;
-    else noktalar.push([t, f]);
+  for (const n of d) {
+    if (noktalar.length && noktalar[noktalar.length - 1][0] === n[0]) noktalar[noktalar.length - 1] = n;
+    else noktalar.push(n);
   }
-  if (noktalar[noktalar.length - 1][0] < son) noktalar.push([son, noktalar[noktalar.length - 1][1]]);
+  if (noktalar[noktalar.length - 1][0] < son) noktalar.push([son, ...noktalar[noktalar.length - 1].slice(1)]);
   const tam = [noktalar[0]];
   for (let i = 1; i < noktalar.length; i++) {
     const [ta, fa] = noktalar[i - 1];
@@ -234,22 +234,24 @@ export function farkGrafigi(evAd, depAd, fark) {
       <text x="${x1 + 6}" y="${+y(olcek) + 4}">${olcek}</text><text x="${x1 + 6}" y="${orta + 4}">0</text><text x="${x1 + 6}" y="${+y(-olcek) + 4}">${olcek}</text>
       <line class="fark-imlec" x1="0" x2="0" y1="${ust}" y2="${alt}" visibility="hidden"/><circle class="fark-nokta" r="4" cx="0" cy="0" visibility="hidden"/>
     </svg></div>
-    <p class="soluk kucuk fark-ipucu">Grafiğe dokun ya da basılı tutup kaydır: o dakikadaki fark yazar.</p></div>`;
+    <p class="soluk kucuk fark-ipucu">Grafiğe dokun ya da basılı tutup kaydır: o dakikadaki skor ve fark yazar.</p></div>`;
 }
 
-// Grafikte dokunulan / tıklanan andaki dakika ve fark: telefonda basılı tutup yana kaydırınca değişir (sayfa dikey kaymaya devam
+// Grafikte dokunulan / tıklanan andaki dakika, skor ve fark: telefonda basılı tutup yana kaydırınca değişir (sayfa dikey kaymaya devam
 // eder, CSS touch-action: pan-y), bilgisayarda tıklayınca ya da basılıyken sürükleyince. Sayfa her yeniden çizildiğinde grafik
 // yenilendiği için dinleyiciler belgeye bir kez bağlanır.
 function farkAni(v, t) {
   let f = 0;
-  for (const [tn, fn] of v.d) { if (tn > t) break; f = fn; }
+  let ev; // ev sahibinin sayısı; veride yoksa yalnız fark yazar
+  for (const [tn, fn, en] of v.d) { if (tn > t) break; f = fn; ev = en; }
   let periyot, kalan;
   if (t <= 2400) { const p = Math.min(4, Math.floor(t / 600) + 1); periyot = `${p}. Çeyrek`; kalan = p * 600 - t; }
   else { const n = Math.ceil((t - 2400) / 300); periyot = `${n}. Uzatma`; kalan = 2400 + n * 300 - t; }
   kalan = Math.max(0, Math.round(kalan));
   const saat = `${String(Math.floor(kalan / 60)).padStart(2, '0')}:${String(kalan % 60).padStart(2, '0')}`;
+  const skor = ev == null ? '' : `<span class="fark-skor"><b class="ev">${ev}</b> – <b class="dep">${ev - f}</b></span>`;
   const durum = f === 0 ? '<b>Eşit</b>' : `<b class="${f > 0 ? 'ev' : 'dep'}">${esc(f > 0 ? v.ev : v.dep)} +${Math.abs(f)}</b>`;
-  return `<span>${periyot} · ${saat} <small>(${Math.min(Math.floor(t / 60) + 1, Math.ceil(v.sure / 60))}. dk)</small></span>${durum}`;
+  return `<span>${periyot} · ${saat} <small>(${Math.min(Math.floor(t / 60) + 1, Math.ceil(v.sure / 60))}. dk)</small></span>${skor}${durum}`;
 }
 const farkOku = svg => { try { return JSON.parse(svg.dataset.fark); } catch { return null; } };
 // Parmağın / farenin olduğu yerdeki an (maç başından saniye)

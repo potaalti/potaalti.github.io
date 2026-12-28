@@ -642,17 +642,18 @@ def oyuncu_ileri_topla(lig, maclar, forma, kayit):
 
 
 def fiba_fark(d):
-    """Skor farkı grafiği: maç başından geçen saniye ve skor farkı (ev - deplasman), sadece fark değişince. sure: toplam
+    """Skor farkı grafiği: maç başından geçen saniye, skor farkı (ev - deplasman) ve ev sahibinin
+    sayısı (kullanıcı 2026-12-28: "skor da yazsın"), sadece skor değişince. sure: toplam
     süre (uzatmalar dahil), simdi: son olayın saniyesi. Canlıda aynısını eski TBL sitesinin fetch_tbf.py'si (fiba_fark)
     kutu skora "fark" olarak yazar: ikisi aynı kalmalı."""
     normal = int(d.get("periodLengthREGULAR") or 10) * 60
     uzatma = int(d.get("periodLengthOVERTIME") or 5) * 60
-    noktalar, son, simdi, uzatmalar = [[0, 0]], 0, 0, set()
+    noktalar, son, simdi, uzatmalar = [[0, 0, 0]], (0, 0), 0, set()
     for e in reversed(d.get("pbp") or []):
         try:
             per = int(e.get("period") or 1)
             dk, sn = (int(x) for x in str(e.get("clock") or "0:0").split(":")[:2])
-            fark = int(e.get("s1") or 0) - int(e.get("s2") or 0)
+            skor = int(e.get("s1") or 0), int(e.get("s2") or 0)
         except ValueError:
             continue
         if e.get("periodType") == "OVERTIME":
@@ -662,9 +663,9 @@ def fiba_fark(d):
         else:
             t = per * normal - (dk * 60 + sn)
         simdi = max(simdi, t)
-        if fark != son:
-            noktalar.append([t, fark])
-            son = fark
+        if skor != son:
+            noktalar.append([t, skor[0] - skor[1], skor[0]])
+            son = skor
     return {"sure": 4 * normal + len(uzatmalar) * uzatma, "simdi": simdi, "d": noktalar}
 
 
@@ -675,8 +676,15 @@ FARK_ILK_HAFTA = {"bsl": 7, "tbl": 10}
 def fark_akisi_uret(lig, maclar, en_fazla=40):
     """Biten maçların skor farkı grafiği verisi: maç başına bir dosya (data/<lig>/fark/<id>.json), bir kez yazılır."""
     klasor = CIKTI / lig / "fark"
+
+    def skorlu(yol):  # skoru olmayan eski dosyalar (2026-12-28 öncesi) da bir kez yeniden yazılır
+        if not yol.exists():
+            return False
+        eski = json.loads(yol.read_text(encoding="utf-8"))
+        return len(eski["d"][-1]) == 3 or eski.get("skorsuz", False)
+
     eksik = [m for m in maclar if m["durum"] == "bitti" and m["hafta"] >= FARK_ILK_HAFTA[lig]
-             and not (klasor / f"{m['id']}.json").exists()][:en_fazla]
+             and not skorlu(klasor / f"{m['id']}.json")][:en_fazla]
     fiba_no = fiba_numaralari(lig, eksik)
     for m in eksik:
         no = fiba_no.get(str(m["id"]))
@@ -689,7 +697,10 @@ def fark_akisi_uret(lig, maclar, en_fazla=40):
             break
         if d.get("pbp"):
             klasor.mkdir(parents=True, exist_ok=True)
-            yaz(klasor / f"{m['id']}.json", fiba_fark(d))
+            yol, yeni = klasor / f"{m['id']}.json", fiba_fark(d)
+            eski = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else None
+            # FIBA'nın akışı sonradan yarım kalabiliyor (346325 Trabzonspor–Aliağa): eski tam grafik bozulmaz, skoru yazmaz
+            yaz(yol, {**eski, "skorsuz": True} if eski and len(eski["d"]) > len(yeni["d"]) else yeni)
 
 
 def anahtar(ad):

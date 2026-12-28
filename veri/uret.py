@@ -146,6 +146,8 @@ TBF_API = "https://www.tbf.org.tr/api"
 TURKIYE = timezone(timedelta(hours=3))
 TBF_SAYFA = {"tbl": "https://www.tbf.org.tr/ligler/tbl-2026-2027/maclar", "bsl": "https://www.tbf.org.tr/ligler/bsl-2026-2027/maclar"}
 TAKIM_ALANLARI = {"hr": "offensiveRebounds", "sr": "defensiveRebounds", "rib": "totalRebounds", "tk": "turnovers", "faul": "fouls"}
+TAKIM_FIBA = {"hr": "tot_sReboundsTeamOffensive", "sr": "tot_sReboundsTeamDefensive", "rib": "tot_sReboundsTeam",
+              "tk": "tot_sTurnoversTeam", "faul": "tot_sFoulsTeam"}
 
 
 def takim_istatistik_uret(lig, maclar, en_fazla=80):
@@ -154,25 +156,102 @@ def takim_istatistik_uret(lig, maclar, en_fazla=80):
     yol = CIKTI / lig / "takim-istatistik.json"
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     eksik = [m for m in maclar if m["durum"] == "bitti" and str(m["id"]) not in kayit][:en_fazla]
-    for m in eksik:
+    kalan = []
+    for i, m in enumerate(eksik):
         try:
             req = urllib.request.Request(f"{TBF_API}/Match/mac-istatistik?matchId={m['id']}",
                                          headers={"User-Agent": TARAYICI, "Accept": "application/json", "Referer": TBF_SAYFA[lig]})
             with urllib.request.urlopen(req, timeout=30) as yanit:
                 veri = json.load(yanit).get("data") or {}
             time.sleep(0.3)
-        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada devam edilir
-            print(f"{lig}: takım istatistiği alınamadı ({m['id']}):", e)
+        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa FIBA'dan
+            print(f"{lig}: takım istatistiği TBF'den alınamadı ({m['id']}):", e)
+            kalan += eksik[i:]
             break
         ev, dep = veri.get("homeTeamStats"), veri.get("awayTeamStats")
         if not ev or not dep:
+            kalan.append(m)
             continue
         kayit[str(m["id"])] = {t: {k: sayi(d.get(a)) for k, a in TAKIM_ALANLARI.items()} for t, d in (("ev", ev), ("dep", dep))}
+    # FIBA aynı sayıları veriyor (2026-12-28: 128 TBL maçında 1280 değerin hepsi aynı)
+    fiba_no = fiba_numaralari(lig, kalan) if kalan else {}
+    for m in kalan:
+        k = str(m["id"])
+        if not fiba_no.get(k):
+            continue
+        try:
+            tm = fiba_veri(fiba_no[k]).get("tm") or {}
+        except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
+            print(f"{lig}: takım istatistiği FIBA'dan alınamadı ({k}):", e)
+            break
+        if "1" in tm and "2" in tm:
+            kayit[k] = {t: {a: sayi(tm[n].get(f)) for a, f in TAKIM_FIBA.items()} for t, n in (("ev", "1"), ("dep", "2"))}
     if eksik or not yol.exists():
         yaz(yol, kayit)
 
 
 FIBA_URL = "https://fibalivestats.dcd.shared.geniussports.com/data/{}/data.json"
+
+_fiba_bellek = {}
+
+
+def fiba_veri(no):
+    """Maçın FIBA dosyası; bir çalışmada aynı maç bir kez indirilir (gelişmiş istatistik, şut bölgesi, skor farkı, seyirci... ortak)."""
+    if no not in _fiba_bellek:
+        if len(_fiba_bellek) >= 30:  # telefonun belleği dolmasın
+            _fiba_bellek.clear()
+        req = urllib.request.Request(FIBA_URL.format(no), headers={"User-Agent": TARAYICI})
+        with urllib.request.urlopen(req, timeout=30) as yanit:
+            _fiba_bellek[no] = json.load(yanit)
+        time.sleep(0.3)
+    return _fiba_bellek[no]
+
+
+KAYNAK = None  # main'de --kaynak
+
+
+def yedek_maclar(lig, h):
+    """Haftanın maçları {maç: FIBA numarası}, TBF'ye gitmeden: BSL'de sitedeki maç listesi, TBL'de eski TBL deposunun TBF yedeği."""
+    try:
+        if lig == "bsl":
+            liste = json.loads((KOK / "site" / "bsl" / "data" / "maclar" / f"{h}.json").read_text(encoding="utf-8"))["maclar"]
+            return {str(m["id"]): m.get("fiba") for m in liste}
+        ad = f"cache/tbf-yedek/Match_get_all_matches_for_filter_ActivityId_{TBF_LIG[lig]}_WeekFilter_{h}_Page_1_PageSize_1.json"
+        if KAYNAK and not KAYNAK.startswith("http"):
+            liste = json.loads((Path(KAYNAK).resolve().parents[1] / ad).read_text(encoding="utf-8"))
+        else:
+            with urllib.request.urlopen(f"https://raw.githubusercontent.com/potaalti/tbl_fantezi_lig/main/{ad}", timeout=30) as yanit:
+                liste = json.load(yanit)
+        return {str(m["matchId"]): m.get("genuisId") for m in liste}
+    except (OSError, ValueError, KeyError, TypeError):
+        return {}
+
+
+def fiba_numaralari(lig, maclar):
+    """Maçların FIBA numaraları {maç: no}; bulunan fiba-no.json'da saklanır. Sıra: dosya, depodaki yedek listeler, TBF. TBF maçı
+    numarasız veriyorsa değer None (FIBA verisi yok). 2026-12-28: numara yalnız TBF'den soruluyordu; TBF 403 verince son haftanın
+    gelişmiş istatistikleri, şut bölgeleri ve skor farkı grafikleri boş kaldı."""
+    yol = CIKTI / lig / "fiba-no.json"
+    kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
+    bos, degisti = {}, False
+    for h in sorted({m["hafta"] for m in maclar if str(m["id"]) not in kayit}):
+        for k, no in yedek_maclar(lig, h).items():
+            if no and k not in kayit:
+                kayit[k], degisti = no, True
+        if all(str(m["id"]) in kayit for m in maclar if m["hafta"] == h):
+            continue
+        try:
+            for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
+                if x.get("genuisId"):
+                    kayit[str(x["matchId"])], degisti = x["genuisId"], True
+                else:
+                    bos[str(x["matchId"])] = None
+        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada
+            print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
+    if degisti:
+        yaz(yol, kayit)
+    return {**bos, **kayit}
+
 
 
 def fiba_ileri(tm):
@@ -194,13 +273,7 @@ def ileri_istatistik_uret(lig, maclar, en_fazla=60):
     # Koç sonradan eklendi (2026-11-12): koçu olmayan eski kayıtlar da bir kez yeniden çekilir
     eksik = [m for m in maclar if m["durum"] == "bitti" and (str(m["id"]) not in kayit
                                                             or (kayit[str(m["id"])] and "koc" not in kayit[str(m["id"])]["ev"]))][:en_fazla]
-    fiba_no = {}
-    for h in sorted({m["hafta"] for m in eksik}):
-        try:
-            for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
-                fiba_no[str(x["matchId"])] = x.get("genuisId")
-        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada
-            print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
+    fiba_no = fiba_numaralari(lig, eksik)
     degisti = False
     for m in eksik:
         k = str(m["id"])
@@ -210,10 +283,7 @@ def ileri_istatistik_uret(lig, maclar, en_fazla=60):
             kayit[k], degisti = None, True
             continue
         try:
-            req = urllib.request.Request(FIBA_URL.format(fiba_no[k]), headers={"User-Agent": TARAYICI})
-            with urllib.request.urlopen(req, timeout=30) as yanit:
-                d = json.load(yanit)
-            time.sleep(0.3)
+            d = fiba_veri(fiba_no[k])
         except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
             print(f"{lig}: gelişmiş istatistik alınamadı ({k}):", e)
             break
@@ -268,13 +338,7 @@ def sut_bolge_uret(lig, maclar, en_fazla=60):
     yol = CIKTI / lig / "sut-bolge.json"
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     eksik = [m for m in maclar if m["durum"] == "bitti" and str(m["id"]) not in kayit][:en_fazla]
-    fiba_no = {}
-    for h in sorted({m["hafta"] for m in eksik}):
-        try:
-            for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
-                fiba_no[str(x["matchId"])] = x.get("genuisId")
-        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada
-            print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
+    fiba_no = fiba_numaralari(lig, eksik)
     degisti = False
     for m in eksik:
         k = str(m["id"])
@@ -284,10 +348,7 @@ def sut_bolge_uret(lig, maclar, en_fazla=60):
             kayit[k], degisti = None, True
             continue
         try:
-            req = urllib.request.Request(FIBA_URL.format(fiba_no[k]), headers={"User-Agent": TARAYICI})
-            with urllib.request.urlopen(req, timeout=30) as yanit:
-                ozet = sut_bolge_ozeti(json.load(yanit))
-            time.sleep(0.3)
+            ozet = sut_bolge_ozeti(fiba_veri(fiba_no[k]))
         except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
             print(f"{lig}: şut bölgeleri alınamadı ({k}):", e)
             break
@@ -484,20 +545,7 @@ def oyuncu_ileri_uret(lig, maclar, forma, en_fazla=260):
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     eksik = [m for m in maclar if m["durum"] == "bitti" and (str(m["id"]) not in kayit or (
         kayit[str(m["id"])] and kayit[str(m["id"])].get("s") != OYUNCU_ILERI_SURUM))][:en_fazla]
-    # FIBA maç numaraları fiba-no.json'da saklanır (2026-12-23: TBF API'si bu bilgisayara ve telefona 403 verdi; numarası bilinen
-    # maçlar TBF'siz çekilsin). Yalnız numarası bilinmeyen maçların haftası TBF'ye sorulur.
-    no_yol = CIKTI / lig / "fiba-no.json"
-    fiba_no = json.loads(no_yol.read_text(encoding="utf-8")) if no_yol.exists() else {}
-    no_degisti = False
-    for h in sorted({m["hafta"] for m in eksik if str(m["id"]) not in fiba_no}):
-        try:
-            for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
-                if x.get("genuisId"):
-                    fiba_no[str(x["matchId"])], no_degisti = x["genuisId"], True
-        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada
-            print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
-    if no_degisti:
-        yaz(no_yol, fiba_no)
+    fiba_no = fiba_numaralari(lig, eksik)
     degisti, hata = False, 0
     for m in eksik:
         k = str(m["id"])
@@ -506,9 +554,7 @@ def oyuncu_ileri_uret(lig, maclar, forma, en_fazla=260):
         ozet = None
         for deneme in range(3):  # FIBA arada zaman aşımı veriyor (2026-12-23): maç başına 3 deneme
             try:
-                req = urllib.request.Request(FIBA_URL.format(fiba_no[k]), headers={"User-Agent": TARAYICI})
-                with urllib.request.urlopen(req, timeout=30) as yanit:
-                    ozet = oyuncu_ileri_ozeti(json.load(yanit))
+                ozet = oyuncu_ileri_ozeti(fiba_veri(fiba_no[k]))
                 break
             except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
                 if deneme == 2:
@@ -631,22 +677,13 @@ def fark_akisi_uret(lig, maclar, en_fazla=40):
     klasor = CIKTI / lig / "fark"
     eksik = [m for m in maclar if m["durum"] == "bitti" and m["hafta"] >= FARK_ILK_HAFTA[lig]
              and not (klasor / f"{m['id']}.json").exists()][:en_fazla]
-    fiba_no = {}
-    for h in sorted({m["hafta"] for m in eksik}):
-        try:
-            for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
-                fiba_no[str(x["matchId"])] = x.get("genuisId")
-        except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada
-            print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
+    fiba_no = fiba_numaralari(lig, eksik)
     for m in eksik:
         no = fiba_no.get(str(m["id"]))
         if not no:
             continue
         try:
-            req = urllib.request.Request(FIBA_URL.format(no), headers={"User-Agent": TARAYICI})
-            with urllib.request.urlopen(req, timeout=30) as yanit:
-                d = json.load(yanit)
-            time.sleep(0.3)
+            d = fiba_veri(no)
         except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
             print(f"{lig}: skor farkı alınamadı ({m['id']}):", e)
             break
@@ -698,19 +735,39 @@ def seyirci_uret(lig, maclar, en_fazla=150):
     if yol.exists() and simdi.weekday() not in (5, 6, 0, 1):
         return
     sinir = (simdi - timedelta(days=3)).replace(tzinfo=None).isoformat()
-    eksik = [m for m in maclar if m["durum"] == "bitti"
-             and (not kayit["maclar"].get(str(m["id"])) or m["tarih"] >= sinir)][:en_fazla]
+    fibadan = set(kayit.get("fiba") or [])  # sayısı FIBA'dan gelen maçlar: TBF açılınca onun sayısı geçer
+    eksik = [m for m in maclar if m["durum"] == "bitti" and (not kayit["maclar"].get(str(m["id"])) or str(m["id"]) in fibadan
+                                                             or m["tarih"] >= sinir)][:en_fazla]
     degisti = not yol.exists()
     for m in eksik:
+        k = str(m["id"])
         try:
             sayi_ = tbf_getir(lig, f"/Match/mac-header?matchId={m['id']}").get("matchSpectatorCount")
             time.sleep(0.2)
         except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa sonraki çalışmada devam edilir
             print(f"{lig}: seyirci alınamadı ({m['id']}):", e)
             break
-        if sayi_ is not None and kayit["maclar"].get(str(m["id"])) != sayi_:
-            kayit["maclar"][str(m["id"])] = sayi_
+        if sayi_ is not None and (sayi_ or k not in fibadan) and (kayit["maclar"].get(k) != sayi_ or k in fibadan):
+            kayit["maclar"][k] = sayi_
+            fibadan.discard(k)
             degisti = True
+    # TBF'den gelmeyenler FIBA'dan (attendance; sayı girilmiş 113 TBL maçının 103'ünde TBF ile aynı, ötekilerde yakın). 0: girilmemiş
+    kalan = [m for m in eksik if str(m["id"]) not in kayit["maclar"]]
+    fiba_no = fiba_numaralari(lig, kalan) if kalan else {}
+    for m in kalan:
+        k = str(m["id"])
+        if not fiba_no.get(k):
+            continue
+        try:
+            sayi_ = sayi(fiba_veri(fiba_no[k]).get("attendance"))
+        except Exception as e:  # noqa: BLE001 - sonraki çalışmada yeniden denenir
+            print(f"{lig}: seyirci FIBA'dan alınamadı ({k}):", e)
+            break
+        if sayi_:
+            kayit["maclar"][k], degisti = sayi_, True
+            fibadan.add(k)
+    if fibadan or "fiba" in kayit:
+        kayit["fiba"] = sorted(fibadan)
     if degisti:
         kayit["guncelleme"] = simdi.isoformat(timespec="seconds")
         yaz(yol, kayit)
@@ -1080,23 +1137,14 @@ def normal_sure_skorlari(lig, maclar):
     yol = CIKTI / lig / "normal-sure.json"
     kayit = json.loads(yol.read_text(encoding="utf-8")) if yol.exists() else {}
     eksik = [m for m in maclar if str(m["id"]) not in kayit]
-    fiba_no = {}
-    for h in sorted({m["hafta"] for m in eksik}):
-        try:
-            for x in tbf_getir(lig, f"/Match/get-all-matches-for-filter?ActivityId={TBF_LIG[lig]}&WeekFilter={h}&Page=1&PageSize=-1") or []:
-                fiba_no[str(x["matchId"])] = x.get("genuisId")
-        except Exception as e:  # noqa: BLE001 - sonraki çalışmada
-            print(f"{lig}: {h}. hafta maç listesi alınamadı:", e)
+    fiba_no = fiba_numaralari(lig, eksik)
     degisti = False
     for m in eksik:
         no = fiba_no.get(str(m["id"]))
         if not no:
             continue
         try:
-            req = urllib.request.Request(FIBA_URL.format(no), headers={"User-Agent": TARAYICI})
-            with urllib.request.urlopen(req, timeout=30) as yanit:
-                d = json.load(yanit)
-            time.sleep(0.3)
+            d = fiba_veri(no)
         except Exception as e:  # noqa: BLE001
             print(f"{lig}: normal süre skoru alınamadı ({m['id']}):", e)
             continue
@@ -1671,7 +1719,9 @@ def main():
     ap.add_argument("--youtube", choices=["evet", "hayir", "sadece", "yayin"], default="evet")
     # TBL maç yayınları: kanalların Canlı sekmesinde kaç sayfa geriye bakılır (~30 yayın/sayfa; sezon başı için 40)
     ap.add_argument("--yayin-sayfa", type=int, default=3)
+    global KAYNAK
     args = ap.parse_args()
+    KAYNAK = args.kaynak
     if args.youtube == "yayin":
         b, t = tbl_yayin_uret(args.yayin_sayfa)
         print(f"tbl yayınları: {b} bulundu, toplam {t} maç")

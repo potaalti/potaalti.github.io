@@ -101,6 +101,23 @@
   "kod": "1204813f",
   "mac": 101
  },
+ "346374": {
+  "id": 346374,
+  "hafta": 13,
+  "tarih": "2026-12-28T19:00:00",
+  "ev": "bursaspor-basketbol",
+  "dep": "aliaga-petkim-spor",
+  "fav": "aliaga-petkim-spor",
+  "p": 0.2502,
+  "fark": -4.93,
+  "skor": [
+   79,
+   84
+  ],
+  "kayit": "2026-12-28T02:47:56.279Z",
+  "kod": "1204813f",
+  "mac": 103
+ },
  "346375": {
   "id": 346375,
   "hafta": 13,

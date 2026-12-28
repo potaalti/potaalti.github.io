@@ -108,13 +108,13 @@
    "evSkor": "37",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "31",
+   "depSkor": "32",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969458",
    "canliDurum": {
     "periyot": 3,
-    "saat": "09:20",
+    "saat": "08:52",
     "uzatma": false
    }
   }
@@ -4441,7 +4441,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 3,
-   "saniye": 744,
+   "saniye": 771,
    "mac": 1,
    "sayi": 3,
    "rib": 2,
@@ -4467,7 +4467,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 7,
-   "saniye": 1012,
+   "saniye": 1039,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -4493,7 +4493,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 9,
-   "saniye": 911,
+   "saniye": 938,
    "mac": 1,
    "sayi": 8,
    "rib": 2,
@@ -4518,8 +4518,8 @@
    "ad": "Buğra Çal",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 9,
-   "saniye": 785,
+   "vp": 8,
+   "saniye": 812,
    "mac": 1,
    "sayi": 4,
    "rib": 4,
@@ -4529,11 +4529,11 @@
    "tk": 0,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     2,
-    5
+    6
    ],
    "sa": [
     0,
@@ -4545,7 +4545,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 3,
-   "saniye": 794,
+   "saniye": 821,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -4752,11 +4752,11 @@
    "ad": "Khyri Thomas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 8,
-   "saniye": 824,
+   "vp": 9,
+   "saniye": 851,
    "mac": 1,
    "sayi": 8,
-   "rib": 3,
+   "rib": 4,
    "ast": 2,
    "tc": 0,
    "blk": 0,
@@ -4805,7 +4805,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 5,
-   "saniye": 759,
+   "saniye": 786,
    "mac": 1,
    "sayi": 7,
    "rib": 0,
@@ -4830,10 +4830,10 @@
    "ad": "Yiğit Onan",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 5,
-   "saniye": 679,
+   "vp": 6,
+   "saniye": 706,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 4,
    "ast": 0,
    "tc": 0,
@@ -4848,8 +4848,8 @@
     8
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "675128": {
@@ -4883,7 +4883,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 4,
-   "saniye": 515,
+   "saniye": 542,
    "mac": 1,
    "sayi": 2,
    "rib": 3,
@@ -4961,7 +4961,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 1,
-   "saniye": 620,
+   "saniye": 647,
    "mac": 1,
    "sayi": 0,
    "rib": 1,

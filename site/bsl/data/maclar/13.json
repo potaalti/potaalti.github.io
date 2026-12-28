@@ -105,7 +105,7 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "46",
+   "evSkor": "47",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
    "depSkor": "44",
@@ -114,7 +114,7 @@
    "fiba": "2969458",
    "canliDurum": {
     "periyot": 3,
-    "saat": "05:22",
+    "saat": "04:43",
     "uzatma": false
    }
   }

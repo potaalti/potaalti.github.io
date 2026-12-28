@@ -105,16 +105,16 @@
    "durum": "canli",
    "ev": "BURSASPOR BASKETBOL",
    "evId": 266176,
-   "evSkor": "64",
+   "evSkor": "69",
    "dep": "ALİAĞA PETKİM SPOR",
    "depId": 266048,
-   "depSkor": "62",
+   "depSkor": "64",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2969458",
    "canliDurum": {
     "periyot": 4,
-    "saat": "03:26",
+    "saat": "02:38",
     "uzatma": false
    }
   }
@@ -4440,22 +4440,22 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 5,
-   "saniye": 1130,
+   "vp": 8,
+   "saniye": 1158,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 6,
    "rib": 4,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    1,
-    2
+    2,
+    3
    ],
    "sah": [
-    1,
-    3
+    2,
+    4
    ],
    "sa": [
     0,
@@ -4466,12 +4466,12 @@
    "ad": "Brandon Taylor",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 16,
-   "saniye": 1879,
+   "vp": 19,
+   "saniye": 1907,
    "mac": 1,
-   "sayi": 13,
+   "sayi": 15,
    "rib": 2,
-   "ast": 7,
+   "ast": 8,
    "tc": 4,
    "blk": 0,
    "tk": 1,
@@ -4480,8 +4480,8 @@
     7
    ],
    "sah": [
-    4,
-    12
+    5,
+    13
    ],
    "sa": [
     3,
@@ -4545,7 +4545,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 13,
-   "saniye": 1494,
+   "saniye": 1522,
    "mac": 1,
    "sayi": 12,
    "rib": 4,
@@ -4649,7 +4649,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 3,
-   "saniye": 1125,
+   "saniye": 1153,
    "mac": 1,
    "sayi": 4,
    "rib": 4,
@@ -4727,7 +4727,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 5,
-   "saniye": 1132,
+   "saniye": 1160,
    "mac": 1,
    "sayi": 8,
    "rib": 3,
@@ -4753,7 +4753,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 15,
-   "saniye": 1664,
+   "saniye": 1692,
    "mac": 1,
    "sayi": 16,
    "rib": 5,
@@ -4804,12 +4804,12 @@
    "ad": "Max Abmas",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 12,
-   "saniye": 1385,
+   "vp": 13,
+   "saniye": 1413,
    "mac": 1,
    "sayi": 13,
    "rib": 2,
-   "ast": 3,
+   "ast": 4,
    "tc": 0,
    "blk": 0,
    "tk": 2,
@@ -4831,7 +4831,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 10,
-   "saniye": 1465,
+   "saniye": 1493,
    "mac": 1,
    "sayi": 9,
    "rib": 6,
@@ -4882,10 +4882,10 @@
    "ad": "Chris Horton",
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
-   "vp": 6,
-   "saniye": 1215,
+   "vp": 8,
+   "saniye": 1243,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 6,
    "rib": 3,
    "ast": 0,
    "tc": 0,
@@ -4896,8 +4896,8 @@
     0
    ],
    "sah": [
-    2,
-    3
+    3,
+    4
    ],
    "sa": [
     0,
@@ -4961,7 +4961,7 @@
    "takim": "ALİAĞA PETKİM SPOR",
    "takimId": 266048,
    "vp": 5,
-   "saniye": 1452,
+   "saniye": 1480,
    "mac": 1,
    "sayi": 6,
    "rib": 3,

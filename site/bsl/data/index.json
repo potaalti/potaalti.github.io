@@ -77,7 +77,7 @@
    "hafta": 13,
    "ilkMac": "2026-12-25T19:00:00+03:00",
    "macSayisi": 8,
-   "bitti": false
+   "bitti": true
   },
   {
    "hafta": 14,
@@ -182,5 +182,5 @@
    "bitti": false
   }
  ],
- "guncelleme": "2026-12-28T18:13:03+00:00"
+ "guncelleme": "2026-12-28T20:01:05+00:00"
 }

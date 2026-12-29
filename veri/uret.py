@@ -1761,7 +1761,8 @@ def main():
             print(f"youtube: {y} canlı yayın, {v} video")
     except Exception as e:  # YouTube okunamazsa önceki dosya kalır; ligler etkilenmez
         print("youtube okunamadı:", e)
-    if (CIKTI / "tb2l.json").exists():  # menüde TB2L (veri/tb2l.py)
+    import tb2l
+    if tb2l.hazir(tb2l.oku()):  # menüde TB2L (veri/tb2l.py)
         meta["tb2l"] = True
     yaz(CIKTI / "meta.json", meta)
     print("tamam:", CIKTI)

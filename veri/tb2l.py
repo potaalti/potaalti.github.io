@@ -80,6 +80,10 @@ def gerekenler(veri, simdi=None):
     return [h for o, h in sorted(liste) if not mesgul or o == 0][:EN_FAZLA]
 
 
+def hazir(veri):
+    return bool(veri["maclar"]) and all(str(h) in veri["sorulan"] for h in veri["haftalar"])
+
+
 def kutu_oku():
     try:
         return json.loads(KUTU.read_text(encoding="utf-8"))
@@ -289,10 +293,10 @@ def main():
             veri["lider"] = True
         veri["guncelleme"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         (CIKTI / "tb2l.json").write_text(json.dumps(veri, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        # Menüde TB2L, maçlar gelince görünür (meta.tb2l; uret.py de yazar)
+        # Menüde TB2L, bütün haftalar gelince görünür (yarım puan tablosu görünmesin; meta.tb2l, uret.py de yazar)
         meta_yol = CIKTI / "meta.json"
         meta = json.loads(meta_yol.read_text(encoding="utf-8"))
-        if veri["maclar"] and not meta.get("tb2l"):
+        if hazir(veri) and not meta.get("tb2l"):
             meta_yol.write_text(json.dumps({**meta, "tb2l": True}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"TB2L: {len(veri['maclar'])} maç, {len(veri['sorulan'])}/{len(veri['haftalar'])} hafta, {len(kutu['maclar'])} maç istatistiği")
     return 0

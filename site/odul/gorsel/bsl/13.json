@@ -1,0 +1,104 @@
+{
+ "hafta": 13,
+ "guncelleme": "2026-12-29T21:53:20.720Z",
+ "notlar": [],
+ "gorseller": [
+  {
+   "dosya": "01-13-haftanin-panoramasi.jpg",
+   "tur": "kapak",
+   "baslik": "13. Haftanın Panoraması"
+  },
+  {
+   "dosya": "02-mvp-ignas-sargiunas.jpg",
+   "tur": "mvp",
+   "baslik": "MVP",
+   "oyuncu": "Ignas Sargiunas",
+   "takim": "FENERBAHÇE TARFİN",
+   "vp": 29
+  },
+  {
+   "dosya": "03-kazanan-yerli-mvp-erkan-yilmaz.jpg",
+   "tur": "yerli",
+   "baslik": "Kazanan Yerli MVP",
+   "oyuncu": "Erkan Yılmaz",
+   "takim": "ANADOLU EFES",
+   "vp": 20
+  },
+  {
+   "dosya": "04-kaybeden-yabanci-mvp-ismael-bako.jpg",
+   "tur": "kaybedenYabanci",
+   "baslik": "Kaybeden Yabancı MVP",
+   "oyuncu": "Ismael Bako",
+   "takim": "TÜRK TELEKOM",
+   "vp": 29
+  },
+  {
+   "dosya": "05-kaybeden-yerli-mvp-muhaymin-mustafa.jpg",
+   "tur": "kaybedenYerli",
+   "baslik": "Kaybeden Yerli MVP",
+   "oyuncu": "Muhaymin Mustafa",
+   "takim": "KARŞIYAKA",
+   "vp": 16
+  },
+  {
+   "dosya": "06-altin-5.jpg",
+   "tur": "besli",
+   "baslik": "Altın 5",
+   "oyuncular": [
+    "Brandon Taylor",
+    "Ignas Sargiunas",
+    "Ty Gordon",
+    "Tyler Cavanaugh",
+    "Conor Morgan"
+   ]
+  },
+  {
+   "dosya": "07-gumus-5.jpg",
+   "tur": "besli",
+   "baslik": "Gümüş 5",
+   "oyuncular": [
+    "Aleksa Avramovic",
+    "Cam Payne",
+    "KJ Simpson",
+    "Erkan Yılmaz",
+    "Alen Smailagic"
+   ]
+  },
+  {
+   "dosya": "08-bronz-5.jpg",
+   "tur": "besli",
+   "baslik": "Bronz 5",
+   "oyuncular": [
+    "David DeJulius",
+    "Shavar Reynolds",
+    "Trent Forrest",
+    "Damien Inglis",
+    "Sadık Emir Kabaca"
+   ]
+  },
+  {
+   "dosya": "09-mansiyon-5.jpg",
+   "tur": "besli",
+   "baslik": "Mansiyon 5",
+   "oyuncular": [
+    "Alex Perez",
+    "PJ Dozier",
+    "Onuralp Bitim",
+    "Okben Ulubay",
+    "Ante Zizic"
+   ]
+  },
+  {
+   "dosya": "10-kaybedenler-kulubu.jpg",
+   "tur": "besli",
+   "baslik": "Kaybedenler Kulübü",
+   "oyuncular": [
+    "Boo Buie",
+    "Rasheed Sulaimon",
+    "Oscar Cluff",
+    "Amadou Sow",
+    "Ismael Bako"
+   ]
+  }
+ ]
+}

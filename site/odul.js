@@ -92,6 +92,20 @@ function sigdir(g, im, x, y, w, h, kapla = false) {
   const iw = im.width * k, ih = im.height * k;
   g.drawImage(im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
 }
+// Logo: büyük resim tek adımda küçültülünce kenarları tırtıklı oluyor (2026-12-30); çizileceği boya kadar yarı yarıya küçültülür
+function logoCiz(g, im, x, y, w, h) {
+  const olcek = g.getTransform().a, hedef = Math.min(w / im.width, h / im.height) * olcek;
+  let kay = im;
+  for (let k = hedef; k < 0.5; k *= 2) {
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(kay.width / 2)); c.height = Math.max(1, Math.round(kay.height / 2));
+    const cg = c.getContext('2d');
+    cg.imageSmoothingQuality = 'high';
+    cg.drawImage(kay, 0, 0, c.width, c.height);
+    kay = c;
+  }
+  sigdir(g, kay, x, y, w, h);
+}
 // Logo beyaz zeminliyse köşelerden başlayıp beyaza yakın pikselleri saydam yapar (taşkın doldurma)
 const seffafOnbellek = new Map();
 function beyaziSil(im) {
@@ -228,7 +242,7 @@ export async function tekli({ lig = 'tbl', tur, hafta, o, foto, logo }) {
       g.restore();
     }
   }
-  if (l) sigdir(g, logoKirp(l), 16, 1322, 172, 192);
+  if (l) logoCiz(g, logoKirp(l), 16, 1322, 172, 192);
   // Başlık
   const BS = '800 PXpx "Big Shoulders Display"';
   const TB = {
@@ -325,7 +339,7 @@ async function besliKartlar(g, oyuncular) {
     // Logo dairesi şablonda; logo içine
     const [cx, cy] = [bx - 1, by];
     g.save(); g.beginPath(); g.arc(cx, cy, 27.5, 0, 7); g.fillStyle = '#fff'; g.fill(); g.restore();
-    if (l) sigdir(g, logoKirp(l), cx - 21, cy - 21, 42, 42);
+    if (l) logoCiz(g, logoKirp(l), cx - 21, cy - 21, 42, 42);
     // İsim: şeridin eğimiyle, iki satır (ad / soyad)
     const parca = adBuyuk(o.ad, o).split(' ');
     const satir = parca.length > 1 ? [parca.slice(0, -1).join(' '), parca.at(-1)] : [parca[0]];

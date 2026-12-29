@@ -12,6 +12,7 @@ TBF maçı "bitti" yapınca kesin veri TBF'den alınır.
 Kullanım:  python veri_guncelle.py            -> her şeyi günceller (günde 2 kez)
            python veri_guncelle.py --akilli   -> sadece maç saatlerinde çalışır (3 dakikada bir tetiklenir)
 """
+import gzip
 import json
 import sys
 import time
@@ -189,9 +190,10 @@ def ad_anahtari(ad):
 
 def fiba_canli(genius_id):
     try:
-        req = urllib.request.Request(FIBA_URL.format(genius_id), headers={"User-Agent": HEADERS["User-Agent"]})
+        req = urllib.request.Request(FIBA_URL.format(genius_id), headers={"User-Agent": HEADERS["User-Agent"], "Accept-Encoding": "gzip"})  # 444 KB yerine 31 KB
         with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
+            ham = r.read()
+            return json.loads(gzip.decompress(ham) if r.headers.get("Content-Encoding") == "gzip" else ham)
     except urllib.error.HTTPError as e:
         if e.code not in (403, 404):  # 403/404: maç henüz başlamadı, FIBA'da veri yok
             print(f"  FIBA canlı veri alınamadı ({genius_id}): {e}")

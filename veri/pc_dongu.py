@@ -14,7 +14,7 @@ etiketiyle gönderir; o arada başkası (telefon, GitHub) göndermişse son hali
       puan tablosu, takım ve oyuncu istatistikleri: saat başı
       YouTube canlı yayın ve video listesi, TBL maç yayınları (TBF TV, HT Spor): 07'den 23'e iki saatte bir
       TB2L fikstürü, puan durumu, liderleri: sorulacak hafta ya da maç varsa (veri/tb2l.py)
-  --is ad1,ad2   zamanına bakmadan yalnızca bu işler (tbl, bsl, avrupa, yayin | veri, istatistik, gunluk, youtube, tb2l)
+  --is ad1,ad2   zamanına bakmadan yalnızca bu işler (tbl, bsl, avrupa, yayin | veri, istatistik, gunluk, youtube, tb2l, tb2lcanli)
   --kuru         üretir ama göndermez       --kok KLASÖR   kopyaların yeri (varsayılan ~/pota-pc)
 Kayıt: ~/pota-pc.log. Kopyalar: ~/pota-pc/<canli|gunluk>/{app,tbl} (çalışma klasörlerine dokunmaz).
 """
@@ -205,7 +205,25 @@ def tb2l_gerekli(app):
         return False
 
 
+def tb2l_canli(app, bitis, kuru):
+    """TB2L canlı skoru (kullanıcı 2026-12-30, ikinci planda): BSL/TBL'nin dakikalık görevini bekletmesin diye 15 dakikalık görevin
+    sonunda, sıradaki tetiklemeye kadar döner. Dakikada bir; BSL maçı varken 3 dakikada bir (aynı depoya BSL canlısı da gönderiliyor)."""
+    sor = ("import sys; sys.path.insert(0, 'veri'); import tb2l; "
+           "sys.exit(0 if not tb2l.canli_maclar(tb2l.oku()) else 13 if tb2l.buyukler_oynuyor(ligler=('bsl',)) else 11)")
+    while True:
+        dakika = {11: 1, 13: 3}.get(calistir([sys.executable, "-c", sor], app, 60).returncode)
+        if not dakika:  # izlenecek maç yok (ya da betik hata verdi)
+            return
+        tur = time.monotonic()
+        is_yap("TB2L canlı", app, [(["veri/tb2l.py", "--canli"], ".", 120)], ["site/data/tb2l.json"], "TB2L canlı skor (pc)", kuru)
+        bekle = max(5, dakika * 60 - (time.monotonic() - tur))
+        if time.monotonic() + bekle > bitis:
+            return
+        time.sleep(bekle)
+
+
 def gunluk(kok, secili, kuru):
+    basladi = time.monotonic()
     tbl, app = kok / "gunluk" / "tbl", kok / "gunluk" / "app"
     hazirla(tbl, TBL_URL)
     hazirla(app, APP_URL, APP_SEYREK)
@@ -245,6 +263,8 @@ def gunluk(kok, secili, kuru):
     if yap["youtube"]:
         bitti("youtube", is_yap("YouTube", app, [(["veri/uret.py", "--youtube", "sadece"], ".", 300)],
                                 ["site/data/youtube.json", "site/data/tbl/yayin.json"], "YouTube listesi güncellendi (pc)", kuru))
+    if not secili or "tb2lcanli" in secili:
+        tb2l_canli(app, basladi + 14 * 60, kuru)
 
 
 def main():

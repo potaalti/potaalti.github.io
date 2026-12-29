@@ -5,6 +5,7 @@ yapılmaz (gerekenler), hepsi tbf_fren.py üzerinden.
 Liderler: biten her maçın istatistiği bir kez sorulur (bir çalışmada en çok EN_FAZLA_KUTU maç), özeti veri/tb2l-kutu.json'da birikir
 (siteye girmez); BSL ya da TBL maçı varken TB2L ikinci planda: yalnız biten maçların skoru, yarım saatte bir. Site yalnız ilk 10'ları indirir (site/data/tb2l-lider.json, Liderler'e basınca). Maçların %90'ı toplanınca açılır.
   python veri/tb2l.py          gerekiyorsa günceller (gerekmiyorsa internete çıkmaz)
+  python veri/tb2l.py --canli  yalnız oynanan maçların skoru, FIBA'dan (TBF'ye gitmez; TBF listesinde FIBA numarası olan maçlar)
 """
 import json
 import sys
@@ -37,10 +38,10 @@ def oku():
         return {"haftalar": [], "sorulan": {}, "maclar": []}
 
 
-def buyukler_oynuyor(simdi=None):
+def buyukler_oynuyor(simdi=None, ligler=("bsl", "tbl")):
     """BSL ya da TBL maç saati mi (sitedeki fikstürden; başlamadan 15 dakika önceden 2,5 saat sonrasına kadar)."""
     simdi = simdi or simdi_tr()
-    for lig in ("bsl", "tbl"):
+    for lig in ligler:
         try:
             maclar = json.loads((CIKTI / lig / "takimlar.json").read_text(encoding="utf-8"))["maclar"]
         except (OSError, ValueError, KeyError):
@@ -64,7 +65,7 @@ def gerekenler(veri, simdi=None):
             liste.append((1, h))
             continue
         yas = simdi - datetime.fromisoformat(son)
-        acik = [datetime.fromisoformat(m["tarih"]) for m in maclar if m["durum"] != "bitti"]
+        acik = [datetime.fromisoformat(m["tarih"]) for m in maclar if m["durum"] != "bitti" or m.get("gecici")]
         if maclar and not acik:
             continue
         beklenen = [t for t in acik if t + timedelta(minutes=90) <= simdi]
@@ -94,7 +95,7 @@ def kutu_gerekenler(veri, kutu, simdi=None):
     liste = []
     for m in veri["maclar"]:
         k = str(m["id"])
-        if m["durum"] != "bitti" or k in kutu["maclar"]:
+        if m["durum"] != "bitti" or m.get("gecici") or k in kutu["maclar"]:
             continue
         son = kutu["bos"].get(k)
         if son and (simdi - datetime.fromisoformat(son) < timedelta(days=1) or simdi - datetime.fromisoformat(m["tarih"]) > timedelta(days=10)):
@@ -162,7 +163,46 @@ def mac_kaydi(m, h):
         durum = "oynanmadi"  # "bitti" yapılmış ama skoru girilmemiş
     return {"id": m["matchId"], "hafta": h, "tarih": m["matchDate"], "durum": durum, "ev": " ".join(m["homeTeam"]["name"].split()),
             "dep": " ".join(m["awayTeam"]["name"].split()), "evSkor": ev if durum != "oynanmadi" else None,
-            "depSkor": dep if durum != "oynanmadi" else None, "salon": m.get("salonAdi"), "yayin": m.get("broadcastChannel")}
+            "depSkor": dep if durum != "oynanmadi" else None, "salon": m.get("salonAdi"), "yayin": m.get("broadcastChannel"),
+            **({"fiba": str(m["genuisId"])} if m.get("genuisId") and durum != "bitti" else {})}
+
+
+def birlestir(eski, yeni, simdi):
+    """TBF listesi canlı maçı "oynanmadı" gösterir: FIBA'dan gelen skor, TBF maçı bitirene kadar (en çok 1 gün) kalır."""
+    e = eski.get(yeni["id"])
+    if yeni["durum"] == "bitti" or not e or not (e.get("canliDurum") or e.get("gecici")) or simdi - datetime.fromisoformat(e["tarih"]) > timedelta(days=1):
+        return yeni
+    return {**yeni, **{k: e[k] for k in ("durum", "evSkor", "depSkor", "canliDurum", "gecici") if k in e}}
+
+
+def canli_maclar(veri, simdi=None):
+    """FIBA'dan izlenecek maçlar: başlamasına 10 dakika kaladan 3 saat sonrasına kadar (canlı kalan 6 saat), bitmemiş."""
+    simdi = simdi or simdi_tr()
+    return [m for m in veri["maclar"] if m.get("fiba") and m["durum"] != "bitti" and not m["tarih"].endswith("T00:00:00")
+            and -600 <= (simdi - datetime.fromisoformat(m["tarih"])).total_seconds() <= (21600 if m["durum"] == "canli" else 10800)]
+
+
+def canli_guncelle():
+    """Oynanan maçların skorunu yeniler; FIBA'da biten maç, TBF kesinleştirene kadar geçici biter."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "bsl"))
+    from veri_guncelle import fiba_basladi, fiba_bitti, fiba_canli
+    veri = oku()
+    onceki = json.dumps(veri["maclar"], ensure_ascii=False)
+    for m in canli_maclar(veri):
+        d = fiba_canli(m["fiba"])
+        if not d or not fiba_basladi(d):
+            continue
+        m["evSkor"], m["depSkor"] = (tamsayi(d["tm"][n].get("score")) or 0 for n in ("1", "2"))
+        if fiba_bitti(d):
+            m.update(durum="bitti", gecici=True)
+            m.pop("canliDurum", None)
+        else:
+            m.update(durum="canli", canliDurum={"periyot": d.get("period"), "saat": d.get("clock"), "uzatma": d.get("periodType") == "OVERTIME"})
+    if json.dumps(veri["maclar"], ensure_ascii=False) != onceki:
+        veri["gruplar"] = gruplar_uret(veri["maclar"])
+        veri["guncelleme"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        (CIKTI / "tb2l.json").write_text(json.dumps(veri, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return 0
 
 
 def gruplar_uret(maclar):
@@ -207,6 +247,8 @@ def gruplar_uret(maclar):
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if "--canli" in sys.argv:
+        return canli_guncelle()
     tbf_fren.ARA = ARALIK
     veri, kutu = oku(), kutu_oku()
     if not gerekli():
@@ -221,7 +263,8 @@ def main():
             yanit = tbf_fren.getir(f"{API}/Match/get-all-matches-for-filter?ActivityId={LIG_ID}&WeekFilter={h}&Page=1&PageSize=-1", BASLIK)["data"] or []
             if any(m.get("activityId") not in (None, LIG_ID) for m in yanit):
                 raise RuntimeError(f"{h}. haftada başka ligin maçı geldi")
-            yeni = [mac_kaydi(m, h) for m in yanit]
+            eski = {m["id"]: m for m in veri["maclar"]}
+            yeni = [birlestir(eski, mac_kaydi(m, h), simdi_tr()) for m in yanit]
             if yeni:  # boş cevap eldeki maçları silmesin
                 veri["maclar"] = [m for m in veri["maclar"] if m["hafta"] != h] + yeni
             veri["sorulan"][str(h)] = simdi_tr().isoformat(timespec="seconds")

@@ -2923,11 +2923,11 @@ function tb2lMacSatiri(m) {
   const saat = m.tarih.endsWith('T00:00:00') ? '–' : saatYazisi(m.tarih);
   if (MOBIL.matches) {
     const satir = t => `<span class="m2-t ${kazananSinifi(m, t)} ${kay(t)}">${ad(t)}${m.durum === 'oynanmadi' ? '' : `<b class="sk">${m[`${t}Skor`] ?? 0}</b>`}</span>`;
-    const durum = m.durum === 'oynanmadi' ? `<b>${saat}</b>` : m.durum === 'canli' ? '<span class="canli-yazi">Canlı</span>' : '<small>MS</small>';
+    const durum = m.durum === 'oynanmadi' ? `<b>${saat}</b>` : m.durum === 'canli' ? `<span class="canli-yazi">${m.canliDurum ? canliYazisi(m) : 'Canlı'}</span>` : '<small>MS</small>';
     return `<div class="mac m2"><span class="m2-takimlar">${satir('ev')}${satir('dep')}</span><span class="m2-d">${durum}</span></div>`;
   }
   const orta = m.durum === 'oynanmadi' ? `<strong>${saat}</strong>`
-    : `<strong>${m.evSkor ?? 0} - ${m.depSkor ?? 0}</strong><small>${m.durum === 'canli' ? '<span class="canli-yazi">Canlı</span>' : 'MS'}</small>`;
+    : `<strong>${m.evSkor ?? 0} - ${m.depSkor ?? 0}</strong><small>${m.durum === 'canli' ? `<span class="canli-yazi">${m.canliDurum ? canliYazisi(m) : 'Canlı'}</span>` : 'MS'}</small>`;
   return `<div class="mac sb"><span class="sb-t ${kazananSinifi(m, 'ev')} ${kay('ev')}">${ad('ev')}</span><span class="skor">${orta}</span>
     <span class="sb-t dep ${kazananSinifi(m, 'dep')} ${kay('dep')}">${ad('dep')}</span></div>`;
 }
@@ -3729,8 +3729,9 @@ async function canliYenile() {
       try { koy(S.avrupa, `${kod}/mac/${mid}`, await getir(`data/avrupa/${kod}/mac/${mid}.json`)); } catch { /* sonraki denemede */ }
     }
   }
-  // TB2L sayfası açıkken 5 dakikada bir
-  if (rota()[0] === 'tb2l' && S.tb2l.v && simdi - (S.tb2l.zaman ??= simdi) > 300000) {
+  // TB2L sayfası açıkken: maç saatinde yarım dakikada bir, yoksa 5 dakikada bir
+  const tb2lMacVar = () => S.tb2l.v.maclar.some(m => m.durum !== 'bitti' && Math.abs(simdi - new Date(m.tarih).getTime() - 5400000) < 6000000);
+  if (rota()[0] === 'tb2l' && S.tb2l.v && simdi - (S.tb2l.zaman ??= simdi) > (tb2lMacVar() ? 28000 : 300000)) {
     S.tb2l.zaman = simdi;
     try { koy(S.tb2l, 'v', await getir('data/tb2l.json')); } catch { /* sonraki denemede */ }
   }

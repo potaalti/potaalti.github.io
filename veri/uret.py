@@ -24,6 +24,7 @@ Kaynak dosyalar internetten okunur; biten maçların kutu skorları cache/ klas�
   python veri/uret.py --kaynak C:/.../tbl-fantezi/site/data   # yerel kopyadan
 """
 import argparse
+import gzip
 import json
 import math
 import re
@@ -198,9 +199,10 @@ def fiba_veri(no):
     if no not in _fiba_bellek:
         if len(_fiba_bellek) >= 30:  # telefonun belleği dolmasın
             _fiba_bellek.clear()
-        req = urllib.request.Request(FIBA_URL.format(no), headers={"User-Agent": TARAYICI})
+        req = urllib.request.Request(FIBA_URL.format(no), headers={"User-Agent": TARAYICI, "Accept-Encoding": "gzip"})
         with urllib.request.urlopen(req, timeout=30) as yanit:
-            _fiba_bellek[no] = json.load(yanit)
+            ham = yanit.read()
+            _fiba_bellek[no] = json.loads(gzip.decompress(ham) if yanit.headers.get("Content-Encoding") == "gzip" else ham)
         time.sleep(0.3)
     return _fiba_bellek[no]
 

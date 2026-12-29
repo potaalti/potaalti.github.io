@@ -21,6 +21,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent / "veri"))
+import tbf_fren  # noqa: E402
 # Web dosyaları Pota Altı App'in site/bsl/ klasöründe
 DATA = ROOT.parent / "site" / "bsl" / "data"
 CACHE = ROOT / "cache"
@@ -67,18 +69,11 @@ def api(yol, deneme=3):
     global TBF_KAPALI
     if TBF_KAPALI:
         raise RuntimeError(f"TBF kapalı: {yol}")
-    for i in range(deneme):
-        try:
-            req = urllib.request.Request(API + yol, headers=HEADERS)
-            with urllib.request.urlopen(req, timeout=30) as r:
-                veri = json.load(r)
-            time.sleep(0.3)
-            return veri["data"]
-        except Exception as e:  # noqa: BLE001 - ağ hatalarında yeniden dene
-            if i == deneme - 1:
-                TBF_KAPALI = True
-                raise RuntimeError(f"TBF isteği başarısız: {yol} ({e})") from e
-            time.sleep(2 * (i + 1))
+    try:
+        return tbf_fren.getir(API + yol, HEADERS, deneme)["data"]
+    except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamıyor
+        TBF_KAPALI = True
+        raise RuntimeError(f"TBF isteği başarısız: {yol} ({e})") from e
 
 
 def json_yaz(yol, veri):

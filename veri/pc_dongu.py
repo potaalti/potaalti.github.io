@@ -13,7 +13,8 @@ etiketiyle gönderir; o arada başkası (telefon, GitHub) göndermişse son hali
       takım logoları: 08, 13, 18, 23
       puan tablosu, takım ve oyuncu istatistikleri: saat başı
       YouTube canlı yayın ve video listesi, TBL maç yayınları (TBF TV, HT Spor): 07'den 23'e iki saatte bir
-  --is ad1,ad2   zamanına bakmadan yalnızca bu işler (tbl, bsl, avrupa, yayin | veri, istatistik, gunluk, youtube)
+      TB2L fikstürü, puan durumu, liderleri: sorulacak hafta ya da maç varsa (veri/tb2l.py)
+  --is ad1,ad2   zamanına bakmadan yalnızca bu işler (tbl, bsl, avrupa, yayin | veri, istatistik, gunluk, youtube, tb2l)
   --kuru         üretir ama göndermez       --kok KLASÖR   kopyaların yeri (varsayılan ~/pota-pc)
 Kayıt: ~/pota-pc.log. Kopyalar: ~/pota-pc/<canli|gunluk>/{app,tbl} (çalışma klasörlerine dokunmaz).
 """
@@ -193,6 +194,17 @@ def zamani_gelen(durum, ad, saatler):
     return None if durum.get(ad) == dilim else dilim
 
 
+def tb2l_gerekli(app):
+    """TB2L'de sorulacak hafta var mı ve TBF açık mı (internete çıkmadan: veri/tb2l.py gerekli, veri/tbf_fren.py)."""
+    try:
+        r = calistir([sys.executable, "-c", "import sys, time; sys.path.insert(0, 'veri'); import tb2l, tbf_fren as f; "
+                      "k = f._oku(f.KLASOR / 'durum.json', {}).get('kapali', 0) > time.time(); "
+                      "sys.exit(0 if not k and tb2l.gerekli() else 1)"], app, 60)
+        return r.returncode == 0
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
 def gunluk(kok, secili, kuru):
     tbl, app = kok / "gunluk" / "tbl", kok / "gunluk" / "app"
     hazirla(tbl, TBL_URL)
@@ -228,6 +240,8 @@ def gunluk(kok, secili, kuru):
         bitti("istatistik", tamam)
         if ek:
             bitti("gunluk", tamam)
+    if (not secili and tb2l_gerekli(app)) or "tb2l" in secili:
+        is_yap("TB2L", app, [(["veri/tb2l.py"], ".", 300)], ["site/data", "veri"], "TB2L güncellendi (pc)", kuru)
     if yap["youtube"]:
         bitti("youtube", is_yap("YouTube", app, [(["veri/uret.py", "--youtube", "sadece"], ".", 300)],
                                 ["site/data/youtube.json", "site/data/tbl/yayin.json"], "YouTube listesi güncellendi (pc)", kuru))

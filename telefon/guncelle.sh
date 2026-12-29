@@ -131,6 +131,8 @@ guncelle() {
       # Liderler ve seyirci sayıları sadece günde 2 kezlik tam güncellemede (seyirci Cumartesi–Salı dışında atlanır)
       timeout 900 python veri/uret.py $([ $gunluk = 1 ] && echo --gunluk) > /dev/null || echo "Puan tablosu ve liderler üretilemedi"
     fi
+    # TB2L fikstürü ve puan durumu (gerekmiyorsa internete çıkmaz)
+    if [ $gunluk = 1 ] || [ $saatlik = 1 ]; then timeout 300 python veri/tb2l.py || echo "TB2L alınamadı"; fi
     # Telefonun durumu (2026-11-28: telefon 22 Kasım'dan beri TBL verisi gönderemiyordu, uzaktan görülemedi): saatlik turda
     # eski TBL görevinin son kayıtları ve döngünün durumu site/data/telefon.json'a yazılır (yönetici Durum sayfasında görünür)
     if [ $gunluk = 1 ] || [ $saatlik = 1 ]; then
@@ -159,6 +161,7 @@ print(json.dumps({"zaman": time.strftime("%Y-%m-%dT%H:%M:%S"), "tblDongu": calis
 PY
     fi
     git add site/data site/bsl/data site/tbl/data
+    [ -f veri/tb2l-kutu.json ] && git add veri/tb2l-kutu.json
     if git diff --cached --quiet; then
       { [ $gunluk = 1 ] || [ $saatlik = 1 ]; } && echo "değişiklik yok"
       return 0

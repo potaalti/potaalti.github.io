@@ -35,6 +35,8 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import tbf_fren
+
 KOK = Path(__file__).resolve().parent.parent
 CIKTI = KOK / "site" / "data"
 CACHE = KOK / "cache"
@@ -159,11 +161,7 @@ def takim_istatistik_uret(lig, maclar, en_fazla=80):
     kalan = []
     for i, m in enumerate(eksik):
         try:
-            req = urllib.request.Request(f"{TBF_API}/Match/mac-istatistik?matchId={m['id']}",
-                                         headers={"User-Agent": TARAYICI, "Accept": "application/json", "Referer": TBF_SAYFA[lig]})
-            with urllib.request.urlopen(req, timeout=30) as yanit:
-                veri = json.load(yanit).get("data") or {}
-            time.sleep(0.3)
+            veri = tbf_getir(lig, f"/Match/mac-istatistik?matchId={m['id']}")
         except Exception as e:  # noqa: BLE001 - TBF'ye ulaşılamazsa FIBA'dan
             print(f"{lig}: takım istatistiği TBF'den alınamadı ({m['id']}):", e)
             kalan += eksik[i:]
@@ -730,9 +728,7 @@ ALANLAR = ["sayi", "rib", "hr", "sr", "ast", "tc", "blk", "tk", "faul", "vp"]
 
 
 def tbf_getir(lig, yol):
-    req = urllib.request.Request(f"{TBF_API}{yol}", headers={"User-Agent": TARAYICI, "Accept": "application/json", "Referer": TBF_SAYFA[lig]})
-    with urllib.request.urlopen(req, timeout=30) as yanit:
-        return json.load(yanit).get("data") or {}
+    return tbf_fren.getir(f"{TBF_API}{yol}", {"User-Agent": TARAYICI, "Accept": "application/json", "Referer": TBF_SAYFA[lig]}).get("data") or {}
 
 
 def seyirci_uret(lig, maclar, en_fazla=150):
@@ -1763,6 +1759,8 @@ def main():
             print(f"youtube: {y} canlı yayın, {v} video")
     except Exception as e:  # YouTube okunamazsa önceki dosya kalır; ligler etkilenmez
         print("youtube okunamadı:", e)
+    if (CIKTI / "tb2l.json").exists():  # menüde TB2L (veri/tb2l.py)
+        meta["tb2l"] = True
     yaz(CIKTI / "meta.json", meta)
     print("tamam:", CIKTI)
 

@@ -24,7 +24,7 @@ const LIGLER = { bsl: { kisa: 'BSL', ad: 'Basketbol Süper Ligi' }, tbl: { kisa:
 
 const S = {
   meta: null, index: null, hata: null,
-  tablo: {}, liderler: {}, rehber: {}, takimRenk: {}, takimIst: {}, ileriIst: {}, oyuncuIleri: {}, dizilis: {}, sutBolge: {}, mevki: {}, oyuncular: {}, takimlar: {}, oyuncu: {}, artieksi: {}, kariyer: {}, seyirci: {}, tahminKayit: {}, odul: {}, avrupa: {}, durum: {}, rekorlar: {}, rekorlar50: {}, rekorlaryerli: {}, istatistik: {}, // lig -> veri (oyuncu: lig -> id -> detay)
+  tablo: {}, liderler: {}, rehber: {}, takimRenk: {}, takimIst: {}, ileriIst: {}, oyuncuIleri: {}, dizilis: {}, sutBolge: {}, mevki: {}, oyuncular: {}, takimlar: {}, oyuncu: {}, artieksi: {}, kariyer: {}, seyirci: {}, tahminKayit: {}, odul: {}, avrupa: {}, tb2l: {}, durum: {}, rekorlar: {}, rekorlar50: {}, rekorlaryerli: {}, istatistik: {}, // lig -> veri (oyuncu: lig -> id -> detay)
   maclar: {}, // `${lig}-${hafta}` -> maç listesi
   kutular: {}, // maç id -> kutu skor (null: yok)
   farklar: {}, // maç id -> skor farkı grafiği verisi (biten maçlar, null: yok)
@@ -112,7 +112,8 @@ function aktifMenu() {
   return s;
 }
 // Avrupa 2026-11-12'den beri herkese açık (önce yalnızca yöneticiye görünen ön çalışmaydı)
-const menuListesi = () => [...MENU.slice(0, 4), ['avrupa', 'Avrupa', '🌍'], ...MENU.slice(4)];
+// TB2L (kullanıcı 2026-12-30): TBL ile Avrupa arasında; maç verisi geldiyse (meta.tb2l, veri/tb2l.py) görünür
+const menuListesi = () => [...MENU.slice(0, 4), ...(S.meta?.tb2l ? [['tb2l', 'TB2L', '🏅']] : []), ['avrupa', 'Avrupa', '🌍'], ...MENU.slice(4)];
 function menuCiz() {
   const aktif = aktifMenu();
   const bag = ([y, ad, ikon]) => `<a href="${y === 'fantezi' ? fanteziAdresi() : `#/${y}`}" class="${y === aktif ? 'aktif' : ''}"><span class="ikon">${ikon}</span><span>${ad}</span></a>`;
@@ -210,6 +211,7 @@ function gorunumIc() {
     case 'dogum': return `<div class="dar">${gorunumDogum()}</div>`;
     case 'tahmin': return `<div class="dar">${gorunumTahmin(a, b)}</div>`;
     case 'avrupa': return `<div class="dar">${gorunumAvrupa(a, b, rota()[3])}</div>`;
+    case 'tb2l': return `<div class="dar">${gorunumTb2l(a)}</div>`;
     case 'fantezi':
       if (a === 'tbl') { location.replace('tbl/'); return ''; } // eski adres: TBL Fantezi artık kendi sayfasında
       return `<div class="dar">${gorunumFantezi()}</div>`;
@@ -266,8 +268,8 @@ const bugunMacVar = () => (S.index?.macSaatleri ?? []).some(m => m.tarih.slice(0
 function gorunumMaclar(istenenLig, istenenHafta) {
   const lig = istenenLig ?? (bugunMacVar() ? 'bugun' : S.ui.sonLig || 'bsl');
   S.ui.sonLig = lig;
-  const ligSec = `<div class="secenekler">${[['bugun', 'Bugün'], ...Object.entries(LIGLER).map(([l, b]) => [l, b.kisa]), ['avrupa', 'Avrupa']]
-    .map(([l, ad]) => `<a class="secenek ${l === lig ? 'aktif' : ''}" href="#/maclar/${l}">${ad}</a>`).join('')}</div>`;
+  const ligSec = `<div class="secenekler">${[['bugun', 'Bugün'], ...Object.entries(LIGLER).map(([l, b]) => [l, b.kisa]), ...(S.meta?.tb2l ? [['tb2l', 'TB2L']] : []), ['avrupa', 'Avrupa']]
+    .map(([l, ad]) => `<a class="secenek ${l === lig ? 'aktif' : ''}" href="#/${l === 'tb2l' ? l : `maclar/${l}`}">${ad}</a>`).join('')}</div>`;
   const icerik = lig === 'bugun' ? gununMaclari() : lig === 'avrupa' ? avrupaFiksturu(istenenHafta) : haftaFiksturu(lig, Number(istenenHafta) || null, `#/maclar/${lig}`);
   return `${ligSec}${icerik}`;
 }
@@ -2903,6 +2905,65 @@ function gorunumAvrupa(kod, tur, id) {
       <p class="soluk" style="margin:0 0 10px">2026-27 sezonu${idx.guncelleme ? ` · ${tarihSaat(idx.guncelleme)} itibarıyla` : ''}</p></div>${avGunKarti(idx)}${cipler}`}${icerik}${tur ? '' : avGorselKarti(idx)}`;
 }
 
+// ---------- TB2L (kullanıcı 2026-12-30): fikstür, puan durumu, liderler; data/tb2l.json, tb2l-lider.json (yalnız Liderler açılınca iner), veri/tb2l.py ----------
+const tb2lVeri = () => { yukle(S.tb2l, 'v', 'data/tb2l.json'); return S.tb2l.v; };
+// Açılan hafta: maçları bitmemiş ilk hafta; ondan önce bir hafta bittiyse ve sıradaki maça 2 günden çok varsa biten hafta
+function tb2lHafta(d, haftalar) {
+  const mac = h => d.maclar.filter(m => m.hafta === h);
+  const simdi = Date.now(), gun = 864e5;
+  // Ertelenmiş maç haftayı açık tutmasın: son 3 günde ya da ileride maçı olan ilk hafta
+  const i = haftalar.findIndex(h => mac(h).some(m => m.durum !== 'bitti' && new Date(m.tarih).getTime() > simdi - 3 * gun));
+  if (i < 0) return haftalar.at(-1);
+  const ilk = Math.min(...mac(haftalar[i]).map(m => new Date(m.tarih).getTime()));
+  return i > 0 && ilk - simdi > 2 * gun ? haftalar[i - 1] : haftalar[i];
+}
+function tb2lMacSatiri(m) {
+  const kay = t => (m.durum === 'bitti' && !kazananSinifi(m, t) ? 'kaybeden' : '');
+  const ad = t => `<span class="ad">${esc(kisaAd(baslik(m[t])))}</span>`;
+  const saat = m.tarih.endsWith('T00:00:00') ? '–' : saatYazisi(m.tarih);
+  if (MOBIL.matches) {
+    const satir = t => `<span class="m2-t ${kazananSinifi(m, t)} ${kay(t)}">${ad(t)}${m.durum === 'oynanmadi' ? '' : `<b class="sk">${m[`${t}Skor`] ?? 0}</b>`}</span>`;
+    const durum = m.durum === 'oynanmadi' ? `<b>${saat}</b>` : m.durum === 'canli' ? '<span class="canli-yazi">Canlı</span>' : '<small>MS</small>';
+    return `<div class="mac m2"><span class="m2-takimlar">${satir('ev')}${satir('dep')}</span><span class="m2-d">${durum}</span></div>`;
+  }
+  const orta = m.durum === 'oynanmadi' ? `<strong>${saat}</strong>`
+    : `<strong>${m.evSkor ?? 0} - ${m.depSkor ?? 0}</strong><small>${m.durum === 'canli' ? '<span class="canli-yazi">Canlı</span>' : 'MS'}</small>`;
+  return `<div class="mac sb"><span class="sb-t ${kazananSinifi(m, 'ev')} ${kay('ev')}">${ad('ev')}</span><span class="skor">${orta}</span>
+    <span class="sb-t dep ${kazananSinifi(m, 'dep')} ${kay('dep')}">${ad('dep')}</span></div>`;
+}
+function tb2lTablo(g) {
+  return `<div class="kart"><h3>${esc(g.ad)}</h3><div class="tablo-kap"><table class="puan-tablosu">
+    <thead><tr><th>#</th><th>Takım</th><th class="sayi">O</th><th class="sayi">G</th><th class="sayi">M</th><th class="sayi">G%</th><th class="sayi dar-gizle">A</th><th class="sayi dar-gizle">Y</th><th class="sayi">Av.</th><th>Son 5</th></tr></thead>
+    <tbody>${g.satirlar.map(s => `<tr><td class="sira"><span class="madalya">${s.sira}</span></td><td class="takim-ad">${esc(MOBIL.matches ? kisaAd(baslik(s.ad)) : baslik(s.ad))}</td>
+      <td class="sayi">${s.o}</td><td class="sayi"><b>${s.g}</b></td><td class="sayi">${s.m}</td><td class="sayi">${yuzdeYazisi(s)}</td>
+      <td class="sayi dar-gizle">${s.atilan}</td><td class="sayi dar-gizle">${s.yenilen}</td><td class="sayi">${isaretli(s.averaj)}</td>
+      <td><span class="form">${s.son5.map(x => `<i class="${x}">${x}</i>`).join('')}</span></td></tr>`).join('')}</tbody></table></div></div>`;
+}
+function tb2lLiderler() {
+  yukle(S.tb2l, 'lider', 'data/tb2l-lider.json');
+  const l = S.tb2l.lider;
+  if (!l) return `<p class="bos">${l === null ? 'Lider verisi okunamadı.' : 'Yükleniyor…'}</p>`;
+  return `<p class="soluk kucuk">Maç başı ortalamalar. Şart: takımının maçlarının en az %40'ında oynamış olmak.${l.mac < l.biten ? ` ${l.biten} maçın ${l.mac}'i sayıldı.` : ''}</p>
+    <div class="izgara esit">${l.kategoriler.map(k => `<div class="kart" style="margin:0"><h3>${esc(k.ad)}</h3><ol class="lider-listesi">${k.liste.map((o, i) => `<li><span class="no">${i + 1}</span>
+      <span class="ad"><strong>${esc(o.ad)}</strong><small>${esc(kisaAd(baslik(o.takim)))} · ${o.n} maç</small></span><b class="deger">${o.deger.toFixed(1)}</b></li>`).join('')}</ol></div>`).join('')}</div>`;
+}
+function gorunumTb2l(sec) {
+  const d = tb2lVeri();
+  if (!d) return `<p class="bos">${d === null ? 'TB2L verisi henüz yok.' : 'Yükleniyor…'}</p>`;
+  const tablo = sec === 'tablo', lider = sec === 'lider' && d.lider;
+  const ust = `<div class="secenekler">${[['', 'Fikstür', !tablo && !lider], ['/tablo', 'Puan durumu', tablo], ...(d.lider ? [['/lider', 'Liderler', lider]] : [])].map(([y, ad, a]) => `<a class="secenek ${a ? 'aktif' : ''}" href="#/tb2l${y}">${ad}</a>`).join('')}</div>`;
+  const alt = `<p class="soluk kucuk">${tarihSaat(d.guncelleme)} itibarıyla.</p>`;
+  if (tablo) return `${ust}${d.gruplar.map(tb2lTablo).join('')}${alt}`;
+  if (lider) return `${ust}${tb2lLiderler()}${alt}`;
+  const haftalar = [...new Set(d.maclar.map(m => m.hafta))].sort((x, y) => x - y);
+  const n = haftalar.includes(Number(sec)) ? Number(sec) : tb2lHafta(d, haftalar), i = haftalar.indexOf(n);
+  const maclar = d.maclar.filter(m => m.hafta === n), gunler = new Map();
+  for (const m of [...maclar].sort((x, y) => x.tarih.localeCompare(y.tarih))) gunler.set(m.tarih.slice(0, 10), [...(gunler.get(m.tarih.slice(0, 10)) ?? []), m]);
+  const ok = (h, isaret) => (h === undefined ? `<span>${isaret}</span>` : `<a href="#/tb2l/${h}" aria-label="${h}. hafta">${isaret}</a>`);
+  return `${ust}<div class="hafta-secici">${ok(haftalar[i - 1], '‹')}<div class="baslik"><strong>TB2L ${n}. Hafta</strong><small>${haftaDurumu(maclar)}</small></div>${ok(haftalar[i + 1], '›')}</div>
+    ${[...gunler.values()].map(g => `<section class="kart mac-gun"><h3>${gunBasligi(g[0].tarih)}</h3>${g.map(tb2lMacSatiri).join('')}</section>`).join('')}${alt}`;
+}
+
 // ---------- Sezon rekorları (data/<lig>/rekorlar.json, veri/uret.py) ----------
 // Seri kartları (kullanıcı 2026-12-14: mağlubiyet, evde ve deplasmanda galibiyet serisi eklendi)
 const SERI_REKOR = new Set(['seri', 'mseri', 'evseri', 'depseri']);
@@ -3335,7 +3396,7 @@ function gorunumDurum() {
 // özet sayılar, tek renk çubuk grafik (dokununca / üstüne gelince değer yazar), cihaz · sistem · kaynak · bölüm dağılımları.
 const IST_DONEMLER = [['bugun', 'Bugün'], ['hafta', '7 gün'], ['ay', '30 gün']];
 const IST_LIG = { bsl: 'BSL', tbl: 'TBL', el: 'EuroLeague', ec: 'EuroCup', bcl: 'BCL', fec: 'FIBA Europe Cup' };
-const IST_BOLUM = { '': 'Ana sayfa', maclar: 'Maçlar', mac: 'Maç sayfaları', takim: 'Takımlar', oyuncu: 'Oyuncular', avrupa: 'Avrupa', yayin: 'Yayın', izle: 'Maç yayınları', fantezi: 'Fantezi', durum: 'Durum' };
+const IST_BOLUM = { '': 'Ana sayfa', maclar: 'Maçlar', mac: 'Maç sayfaları', takim: 'Takımlar', oyuncu: 'Oyuncular', avrupa: 'Avrupa', tb2l: 'TB2L', yayin: 'Yayın', izle: 'Maç yayınları', fantezi: 'Fantezi', durum: 'Durum' };
 function istBolumAdi(yol) {
   const [kok, h = ''] = yol.split('#');
   if (/\/tbl\/$/.test(kok)) return 'TBL Fantezi';
@@ -3667,6 +3728,11 @@ async function canliYenile() {
     if (tur === 'mac' && S.avrupa[kod]?.maclar?.find(m => m.id === mid)?.durum === 'canli') {
       try { koy(S.avrupa, `${kod}/mac/${mid}`, await getir(`data/avrupa/${kod}/mac/${mid}.json`)); } catch { /* sonraki denemede */ }
     }
+  }
+  // TB2L sayfası açıkken 5 dakikada bir
+  if (rota()[0] === 'tb2l' && S.tb2l.v && simdi - (S.tb2l.zaman ??= simdi) > 300000) {
+    S.tb2l.zaman = simdi;
+    try { koy(S.tb2l, 'v', await getir('data/tb2l.json')); } catch { /* sonraki denemede */ }
   }
   const [s, lig, id] = rota();
   if (s === 'mac' && macBul(lig, Number(id))?.durum === 'canli') {

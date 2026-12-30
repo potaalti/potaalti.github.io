@@ -1442,13 +1442,22 @@ function aktifBulucu(rehberHam) {
   const rehber = new Map((Array.isArray(rehberHam) ? rehberHam : Object.entries(rehberHam ?? {}).map(([id, v]) => ({ id, ...v }))).map(r => [String(r.id), r]));
   return id => rehber.get(String(id))?.aktif !== false;
 }
-function yerliLiderleri(lig, kod, esik, oyuncular, rehberHam) {
-  const turkMu = turkBulucu(rehberHam);
-  // Devşirmeler (Larkin, Wilbekin, Flynn) yerli listesinde yok, Tümü'nde normal sırada (kullanıcı 2026-11-27)
-  const aktif = aktifBulucu(rehberHam);
-  return (oyuncular ?? []).filter(o => o.mac >= esik && turkMu(o.id) && !devsirmeMi(o.id, o.ad) && aktif(o.id))
-    .map(o => ({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: liderDegeri(kod, o), atis: kod === 'uc' ? o.uc : null }))
-    .sort((a, b) => b.deger - a.deger);
+// Listelerde eşitlik (kullanıcı 2026-12-30): eşit = ekranda aynı görünen değer. Ortalamada çok maç oynayan, üçlük isabetinde yüzdesi iyi
+// olan, yüzdelerde çok deneyen, sezon toplamında az maçta yapan, +/-'de takımının farkı kötü olan (+/- sayfasıyla aynı) üstte.
+// x.es: eşitliği bozan değerler (sırayla, büyük olan üstte); hâlâ eşitse yuvarlanmamış değer, sonra ad
+const yuvarla = (v, hane = 1) => Math.round(v * 10 ** hane) / 10 ** hane;
+const esitlikli = (hane = 1, yon = 1) => (a, b) => {
+  const d = yon * (yuvarla(b.deger, hane) - yuvarla(a.deger, hane));
+  if (d) return d;
+  for (let i = 0; i < (a.es?.length ?? 0); i++) if (a.es[i] !== b.es[i]) return b.es[i] - a.es[i];
+  return yon * (b.deger - a.deger) || String(a.ad).localeCompare(String(b.ad), 'tr');
+};
+const atisOrani = ([i, d]) => (d ? i / d : 0);
+// Oyuncunun (oyuncular.json) temel istatistikte eşitlik değerleri
+function oyuncuEsitlik(kod, o, toplamMi) {
+  if (kod === 'uc') return [atisOrani(o.uc), o.mac];
+  if (kod === 'pm') { const fark = o.top?.etki ? o.top.etki[0] + o.top.etki[1] : 0; return [-(toplamMi ? fark : fark / o.mac), -o.mac]; }
+  return toplamMi ? [-o.mac] : [o.mac, oyuncuToplamDegeri(o, kod)];
 }
 const rehberAdresi = lig => (lig === 'bsl' ? 'bsl/data/oyuncular.json' : `${KAYNAK}/oyuncular.json`);
 
@@ -1466,15 +1475,13 @@ function kiyasArama(metin) {
   const uyar = (ad, a) => ad.includes(a) || a.split(/\s+/).every(k => ad.split(/\s+/).some(p => p.startsWith(k)));
   return adlar => aranan.findIndex(a => a.length >= 2 && adlar.some(ad => uyar(aramaNorm(ad), a))) + 1;
 }
-// Yeterli maçı ve lisansı olan bütün oyuncular (aramada; liderler.json yalnız ilk 15'i tutar, kural uret.py ile aynı).
-// az: maçı yetmeyenler; adı yazılınca sırasız ("–") çıkarlar
-function tumLiderler(kod, esik, oyuncular, rehberHam, yayindaki) {
-  const aktif = aktifBulucu(rehberHam);
-  // Eşitlikte liderler.json'daki sıra korunur (arayınca liste yer değiştirmesin)
-  const sira = new Map(yayindaki.map((x, i) => [x.id, i]));
-  const sirali = uygun => oyuncular.filter(o => o.mac > 0 && aktif(o.id) && uygun(o))
-    .map(o => ({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: liderDegeri(kod, o), atis: kod === 'uc' ? o.uc : null }))
-    .sort((a, b) => b.deger - a.deger || (a.atis ? a.atis[1] - b.atis[1] : 0) || (sira.get(a.id) ?? 99) - (sira.get(b.id) ?? 99));
+// Temel kartlar (sayı, ribaund…) bütün oyunculardan: maçı ve lisansı yetenler; yerli: yalnız Türkler (devşirmeler yerli listesinde
+// yok, Tümü'nde normal sırada; kullanıcı 2026-11-27). az: maçı yetmeyenler; adı yazılınca sırasız ("–") çıkarlar
+function tumLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli) {
+  const aktif = aktifBulucu(rehberHam), turkMu = turkBulucu(rehberHam);
+  const sirali = uygun => oyuncular.filter(o => o.mac > 0 && aktif(o.id) && uygun(o) && (!yalnizYerli || (turkMu(o.id) && !devsirmeMi(o.id, o.ad))))
+    .map(o => ({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: liderDegeri(kod, o), atis: kod === 'uc' ? o.uc : null, es: oyuncuEsitlik(kod, o, toplamVarsayilan(kod)) }))
+    .sort(esitlikli());
   return { liste: sirali(o => o.mac >= esik), az: sirali(o => o.mac < esik) };
 }
 // ---------- Oyuncu liderleri, Gelişmiş (kullanıcı 2026-12-03) ----------
@@ -1499,18 +1506,18 @@ function gelismisLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli, lig) {
   const oynayan = oyuncular.filter(o => o.mac > 0).map(o => ({ o, t: oyuncuToplami(o) }));
   const takim = {}; // takımın bütün bitirişleri ve dakikaları (hücum payı için)
   for (const { o, t } of oynayan) { const x = takim[o.takim] ??= { bitiris: 0, dk: 0 }; x.bitiris += t.bitiris; x.dk += t.dk; }
-  // [değer, sıralamada dikkate alınır mı, alt yazı]
+  // [değer, sıralamada dikkate alınır mı, alt yazı, eşitlikte büyük olan üstte (deneme, asist, yedekten maç; yoksa maç)]
   const hesap = ({ o, t }) => {
-    const mb = v => v / o.mac, yuzde = ([i, d], enAz) => [d ? (100 * i) / d : null, mb(d) >= enAz, `${i}/${d}`];
+    const mb = v => v / o.mac, yuzde = ([i, d], enAz) => [d ? (100 * i) / d : null, mb(d) >= enAz, `${i}/${d}`, d];
     switch (kod) {
-      case 'g-ts': { const p = 2 * (t.atis + 0.44 * o.sa[1]); return [p ? (100 * t.sayi) / p : null, mb(t.atis) >= 5]; }
-      case 'g-efg': return [t.atis ? (100 * (o.iki[0] + 1.5 * o.uc[0])) / t.atis : null, mb(t.atis) >= 5];
+      case 'g-ts': { const p = 2 * (t.atis + 0.44 * o.sa[1]); return [p ? (100 * t.sayi) / p : null, mb(t.atis) >= 5, undefined, p]; }
+      case 'g-efg': return [t.atis ? (100 * (o.iki[0] + 1.5 * o.uc[0])) / t.atis : null, mb(t.atis) >= 5, undefined, t.atis];
       case 'g-iki': return yuzde(o.iki, 3);
       case 'g-uc': return yuzde(o.uc, 2.5);
       case 'g-sa': return yuzde(o.sa, 2);
-      case 'g-astk': return [t.tk ? t.ast / t.tk : null, mb(t.ast) >= 2.5, `${t.ast}/${t.tk}`];
+      case 'g-astk': return [t.tk ? t.ast / t.tk : null, mb(t.ast) >= 2.5, `${t.ast}/${t.tk}`, t.ast];
       // Yedekten en az eşik kadar maç (liderlerdeki maç eşiği)
-      case 'g-yedek': { const y = o.top?.yedek; return y?.[0] ? [y[1] / y[0], y[0] >= esik, `yedekten ${y[0]} maç`] : [null, false]; }
+      case 'g-yedek': { const y = o.top?.yedek; return y?.[0] ? [y[1] / y[0], y[0] >= esik, `yedekten ${y[0]} maç`, y[0]] : [null, false]; }
       case 'g-pay': return [o.top?.takimSayi ? (100 * t.sayi) / o.top.takimSayi : null, true];
       case 'g-usg': { const x = takim[o.takim]; return [t.dk && x.bitiris ? (100 * t.bitiris * (x.dk / 5)) / (t.dk * x.bitiris) : null, true]; }
       default: { const v = { 'g-s30': t.sayi, 'g-r30': t.rib, 'g-a30': t.ast }[kod]; return [t.dk ? (30 * v) / t.dk : null, true]; }
@@ -1520,13 +1527,11 @@ function gelismisLiderler(kod, esik, oyuncular, rehberHam, yalnizYerli, lig) {
   for (const x of oynayan) {
     const { o, t } = x;
     if (!aktif(o.id) || (yalnizYerli && (!turkMu(o.id) || devsirmeMi(o.id, o.ad)))) continue;
-    const [deger, yeter, alt] = hesap(x);
+    const [deger, yeter, alt, esit] = hesap(x);
     if (deger == null) continue;
-    (yeter && o.mac >= esik && t.dk / o.mac >= OYUNCU_GELISMIS_DK ? liste : az).push({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger, alt, atis: null });
+    (yeter && o.mac >= esik && t.dk / o.mac >= OYUNCU_GELISMIS_DK ? liste : az).push({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger, alt, atis: null, es: [esit ?? o.mac, o.mac] });
   }
-  // Eşitlikte daha çok deneyen üstte (%100 serbest atış gibi)
-  const payda = x => Number(String(x.alt ?? '').split('/')[1]) || 0;
-  const sirala = (a, b) => b.deger - a.deger || payda(b) - payda(a) || a.ad.localeCompare(b.ad, 'tr');
+  const sirala = esitlikli(kod === 'g-astk' ? 2 : 1);
   return { liste: liste.sort(sirala), az: az.sort(sirala) };
 }
 // ---------- Oyuncu liderleri, FIBA (kullanıcı 2026-12-23: basket faul, boyalı alan…): veri/uret.py oyuncu_ileri_uret ----------
@@ -1563,9 +1568,9 @@ function oranLiderler(lig, kod, esik, oyuncular, rehberHam, yalnizYerli) {
     const [i, n] = hesap(o, f, d.bolge?.[o.id]) ?? [0, 0];
     if (!n) continue;
     const mac = kod === 'o-csy' || kod === 'o-asz' ? (f?.mac ?? 0) : o.mac; // FIBA akışından olanlarda FIBA'daki maç sayısı
-    (mac >= esik && n / mac >= enAz ? liste : az).push({ id: o.id, ad: o.ad, takim: o.takim, mac, deger: (100 * i) / n, alt: `${i}/${n}`, atis: null });
+    (mac >= esik && n / mac >= enAz ? liste : az).push({ id: o.id, ad: o.ad, takim: o.takim, mac, deger: (100 * i) / n, alt: `${i}/${n}`, atis: null, es: [n, mac] });
   }
-  const sirala = (a, b) => b.deger - a.deger || Number(b.alt.split('/')[1]) - Number(a.alt.split('/')[1]) || a.ad.localeCompare(b.ad, 'tr');
+  const sirala = esitlikli();
   return { liste: liste.sort(sirala), az: az.sort(sirala) };
 }
 // Asist ikilileri (oyuncu-ileri.json ikili: [asist yapan, atan, takım, asist]): kimin kime kaç asist yaptığı; Yerli: ikisi de yerli
@@ -1573,9 +1578,10 @@ function ikiliKarti(lig, kac, yerli) {
   const d = S.oyuncuIleri[lig], oyuncular = ligVerisi(lig, 'oyuncular'), rh = S.rehber[lig];
   if (!d || !oyuncular || !rh) return '<p class="bos">Yükleniyor…</p>';
   if (!d.ikili?.length) return '<p class="bos">Henüz veri yok</p>';
-  const ad = new Map(oyuncular.map(o => [String(o.id), o.ad])), turkMu = turkBulucu(rh), aktif = lisansBulucu(rh);
+  const ad = new Map(oyuncular.map(o => [String(o.id), o.ad])), mac = new Map(oyuncular.map(o => [String(o.id), o.mac])), turkMu = turkBulucu(rh), aktif = lisansBulucu(rh);
   const uygun = id => aktif(id) && (!yerli || (turkMu(id) && !devsirmeMi(id, ad.get(id))));
-  const liste = d.ikili.filter(([a, b]) => ad.has(a) && ad.has(b) && uygun(a) && uygun(b)).slice(0, kac);
+  const liste = d.ikili.filter(([a, b]) => ad.has(a) && ad.has(b) && uygun(a) && uygun(b))
+    .map(x => ({ x, deger: x[3], ad: ad.get(x[0]), es: [-Math.min(mac.get(x[0]), mac.get(x[1]))] })).sort(esitlikli()).slice(0, kac).map(k => k.x);
   return `<ol class="lider-listesi">${liste.map(([a, b, t, n], i) => `<li><span class="no">${i + 1}</span>
     <span class="ad"><a href="#/oyuncu/${lig}/${a}" class="oyuncu-link"><b>${esc(ad.get(a))}</b></a><span class="ikili-atan"><span class="soluk">→ </span><a href="#/oyuncu/${lig}/${b}" class="oyuncu-link"><b>${esc(ad.get(b))}</b></a></span><small><a href="#/takim/${lig}/${t}">${esc(takimKisa(lig, t))}</a></small></span>
     <span class="deger">${n}<small class="mb-deger">asist</small></span></li>`).join('')}</ol>`;
@@ -1591,9 +1597,9 @@ function fibaLiderler(lig, kod, esik, oyuncular, rehberHam, yalnizYerli, toplamM
     if (!o || !n || !aktif(id) || (yalnizYerli && (!turkMu(id) || devsirmeMi(id, o.ad)))) continue;
     const top = v[i];
     if (!top) continue; // hiç yapmayan listeye girmez
-    (n >= esik ? liste : az).push({ id, ad: o.ad, takim: o.takim, mac: n, deger: toplam ? top : top / n, tam: toplam, alt: toplam ? `${sayi(top / n)} / maç` : `toplam ${top}`, atis: null });
+    (n >= esik ? liste : az).push({ id, ad: o.ad, takim: o.takim, mac: n, deger: toplam ? top : top / n, tam: toplam, alt: toplam ? `${sayi(top / n)} / maç` : `toplam ${top}`, atis: null, es: [toplam ? -n : n] });
   }
-  const sirala = (a, b) => b.deger - a.deger || a.mac - b.mac || a.ad.localeCompare(b.ad, 'tr');
+  const sirala = esitlikli();
   return { liste: liste.sort(sirala), az: az.sort(sirala) };
 }
 // Maç başı / Toplam düğmesi (kullanıcı 2026-12-23: "bütün lider değerleri için bir toplam tuşu"). Toplamda da maç eşiği var (kullanıcı 2026-12-23: liderlere girmek için en az şu kadar maç).
@@ -1625,9 +1631,9 @@ function degerLiderleri(kod, esik, oyuncular, rehberHam, yalnizYerli, toplamMi) 
     if (!o.mac || !aktif(o.id) || (yalnizYerli && (!turkMu(o.id) || devsirmeMi(o.id, o.ad)))) continue;
     const top = oyuncuToplamDegeri(o, kod), mb = top / o.mac;
     (o.mac >= esik ? liste : az).push({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: toplamMi ? top : mb, tam: toplamMi,
-      alt: toplamMi ? `${yaz(mb)} / maç` : `toplam ${kod === 'pm' ? isaretli(top) : top}`, atis: null });
+      alt: toplamMi ? `${yaz(mb)} / maç` : `toplam ${kod === 'pm' ? isaretli(top) : top}`, atis: null, es: oyuncuEsitlik(kod, o, toplamMi) });
   }
-  const sirala = (a, b) => b.deger - a.deger || a.mac - b.mac || a.ad.localeCompare(b.ad, 'tr');
+  const sirala = esitlikli();
   return { liste: liste.sort(sirala), az: az.sort(sirala) };
 }
 // Liderlerin grupları (kullanıcı 2026-12-23: "sayfayı açınca bir sürü şey çıkıyor"): bir seferde bir grup açık. Kodlar: liderler.json
@@ -1685,7 +1691,7 @@ function verimliDizilisler(lig, takimlar, k) {
       if (x.oy.every(aktif) && x.sn >= DIZILIS_DK[k] * 60 * Math.max(5, mac)) sonuc.push({ ...x, mac, net40: ((x.at - x.ye) * 2400) / x.sn });
     }
   }
-  return sonuc.sort((a, b) => b.net40 - a.net40 || b.sn - a.sn);
+  return sonuc.sort((a, b) => yuvarla(b.net40) - yuvarla(a.net40) || b.sn - a.sn); // eşitse birlikte çok oynayan üstte
 }
 const soyadi = ad => { const k = String(ad ?? '').trim().split(/\s+/); return /^(jr\.?|sr\.?|ii|iii|iv)$/i.test(k.at(-1) ?? '') && k.length > 2 ? k.slice(-2).join(' ') : k.at(-1); };
 function dizilisListesiHtml(lig, liste, kac, k, takimGoster) {
@@ -1720,14 +1726,14 @@ function degerliListesi(lig, donem, ters = false) {
   let liste;
   if (donem === 'sezon') {
     liste = oyuncular.filter(o => o.top?.etki && o.mac >= l.esik && o.top.sn / o.mac >= OYUNCU_GELISMIS_DK * 60 && uygun(o.id))
-      .map(o => ({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: (o.top.etki[0] - o.top.etki[1]) / o.mac, sahada: o.top.etki[0] / o.mac, kenarda: o.top.etki[1] / o.mac }));
+      .map(o => ({ id: o.id, ad: o.ad, takim: o.takim, mac: o.mac, deger: (o.top.etki[0] - o.top.etki[1]) / o.mac, sahada: o.top.etki[0] / o.mac, kenarda: o.top.etki[1] / o.mac, es: [o.mac] }));
   } else {
     const adlar = new Map(oyuncular.map(o => [String(o.id), o.ad]));
     liste = Object.entries(S.etkiHafta[lig].haftalar?.[donem] ?? {})
       .filter(([id, [, , sn]]) => sn >= OYUNCU_GELISMIS_DK * 60 && uygun(id))
-      .map(([id, [pm, fark, , n, takim]]) => ({ id, ad: adlar.get(id) ?? id, takim, mac: n, deger: 2 * pm - fark, sahada: pm, kenarda: fark - pm }));
+      .map(([id, [pm, fark, sn, n, takim]]) => ({ id, ad: adlar.get(id) ?? id, takim, mac: n, deger: 2 * pm - fark, sahada: pm, kenarda: fark - pm, es: [sn] }));
   }
-  return liste.sort((a, b) => (ters ? a.deger - b.deger : b.deger - a.deger) || a.ad.localeCompare(b.ad, 'tr')).slice(0, 10).map((x, i) => ({ ...x, sira: i + 1 }));
+  return liste.sort(esitlikli(1, ters ? -1 : 1)).slice(0, 10).map((x, i) => ({ ...x, sira: i + 1 }));
 }
 function liderListesi(lig, k0, kac, eslesme = () => 0) {
   const uygun = bireyselUygunBulucu(lig);
@@ -1831,7 +1837,7 @@ function takimLiderVerisi(lig) {
     const yedekPay = x.sure?.yedekSn != null && x.sure.sn ? (100 * x.sure.yedekSn) / x.sure.sn : null;
     const skorcu = x.kadro ? x.kadro.filter(o => o.mac >= Math.ceil(n / 2) && o.sayi >= 10).length : null;
     return {
-      id: x.id, ad: x.ad, n, ileriN, yenilen: sira?.yenilen ?? null, o: sira?.o ?? x.o, yerli, yedekPay, skorcu, cekis, fiba: fiba[x.id] ?? null,
+      id: x.id, ad: x.ad, n, sira: sira?.sira ?? 99, ileriN, yenilen: sira?.yenilen ?? null, o: sira?.o ?? x.o, yerli, yedekPay, skorcu, cekis, fiba: fiba[x.id] ?? null,
       // Kendi istatistikleri ve rakiplerinin ona karşı yaptıkları (izin verilen; takimlar.json rakipToplam)
       kendi: { top, atis: x.atis, ileri },
       rakip: r ? { top: r, atis: { iki: r.iki, uc: r.uc, sa: r.sa }, ileri: ileriR } : null,
@@ -1845,12 +1851,12 @@ function takimLiderDegeri(x, kod, mod, izin = false) {
   const { top, atis, ileri } = k;
   if (kod.endsWith('%')) {
     const [i, d] = atis[kod.slice(0, -1)] ?? [0, 0];
-    return { deger: d ? (100 * i) / d : null, alt: x.n ? `${sayi(i / x.n)}/${sayi(d / x.n)}` : '' };
+    return { deger: d ? (100 * i) / d : null, es: [d], alt: x.n ? `${sayi(i / x.n)}/${sayi(d / x.n)}` : '' };
   }
-  if (kod === 'ucI') return { deger: bol(atis.uc[0], x.n) };
+  if (kod === 'ucI') return { deger: bol(atis.uc[0], x.n), es: [atisOrani(atis.uc)] };
   if (kod === 'sayi' && izin) return { deger: x.yenilen == null ? null : bol(x.yenilen, x.o) };
   if (kod === 'yedekSure') return { deger: x.yedekPay };
-  if (kod === 'cekis') { const [g, m] = x.cekis; return { deger: g + m >= 3 ? (100 * g) / (g + m) : null, ek: `${g}-${m}`, sira2: g + m }; } // en az 3 çekişmeli maç
+  if (kod === 'cekis') { const [g, m] = x.cekis; return { deger: g + m >= 3 ? (100 * g) / (g + m) : null, ek: `${g}-${m}`, es: [g + m] }; } // en az 3 çekişmeli maç
   if (['geri10', 'c4', 'ch', 'tf'].includes(kod)) {
     const f = x.fiba;
     if (!f?.mac) return { deger: null };
@@ -1917,8 +1923,10 @@ function takimLiderleriKarti(lig) {
       const izin = !!izinVar && !!S.ui.takimLiderIzin[anahtar];
       const yon = izin ? -yon0 : yon0;
       const kac = acik ? Infinity : TAKIM_LIDER_KAC;
-      const tum = veri.map(x => ({ x, kod, ...takimLiderDegeri(x, kod, mod, izin) })).filter(r => r.deger != null)
-        .sort((a, b) => yon * (b.deger - a.deger) || (b.sira2 ?? 0) - (a.sira2 ?? 0) || a.x.ad.localeCompare(b.x.ad, 'tr'));
+      // Eşitlikte (es yoksa) ortalamada çok maç oynayan, toplamda az maçta yapan; o da eşitse puan durumunda önde olan
+      const topla = mod === 'toplam' || kod === 'geri10';
+      const tum = veri.map(x => { const r = takimLiderDegeri(x, kod, mod, izin); return { x, kod, ad: x.ad, ...r, es: [...(r.es ?? [topla ? -yon * x.n : x.n]), yon * (r.deger ?? 0), -x.sira] }; })
+        .filter(r => r.deger != null).sort(esitlikli(kod === 'astk' ? 2 : 1, yon));
       const liste = tum.slice(0, kac);
       // Aranan takım görünen listede yoksa sırasıyla alta eklenir
       const ekler = tum.map((r, i) => [r, i + 1]).filter(([r, sira]) => sira > liste.length && eslesme(r.x));
@@ -1975,16 +1983,12 @@ function oyuncuLiderleriKarti(lig) {
       k = temel.get(kod);
       if (!k) return '';
       liste = k;
+      // Hep bütün oyunculardan hesaplanır (liderler.json yalnız ilk 15'i tutar; kartın süre şartı ve eşitlik kuralı burada)
+      const oyuncular = ligVerisi(lig, 'oyuncular');
+      yukle(S.rehber, lig, rehberAdresi(lig));
       if (liderToplamMi(lig, kod) !== toplamVarsayilan(kod)) {
-        // Düğmeyle öbür türe geçilince bütün oyunculardan hesaplanır (liderler.json yalnız varsayılan türün ilk 15'i)
-        const oyuncular = ligVerisi(lig, 'oyuncular');
-        yukle(S.rehber, lig, rehberAdresi(lig));
         liste = { ...k, ad: k.ad.replace(' (toplam)', ''), tur: 'fiba', liste: [], ...(oyuncular && S.rehber[lig] ? degerLiderleri(kod, l.esik, oyuncular, S.rehber[lig], yerli, liderToplamMi(lig, kod)) : {}) };
-      } else if (yerli) {
-        const oyuncular = ligVerisi(lig, 'oyuncular');
-        yukle(S.rehber, lig, rehberAdresi(lig));
-        liste = { ...k, liste: oyuncular && S.rehber[lig] ? yerliLiderleri(lig, k.id, l.esik, oyuncular, S.rehber[lig]) : [] };
-      } else if (hepsi && araniyor) liste = { ...k, ...tumLiderler(k.id, l.esik, hepsi, S.rehber[lig], k.liste) };
+      } else liste = { ...k, liste: [], ...(oyuncular && S.rehber[lig] ? tumLiderler(kod, l.esik, oyuncular, S.rehber[lig], yerli) : {}) };
     }
     const ldD = liderDugmeleri(lig, kod, yerli);
     const top = toplamDugmeli(kod) ? `<button class="tl-ac${liderToplamMi(lig, kod) ? ' aktif' : ''}" data-is="ld-toplam" data-id="${lig}|${kod}" title="${liderToplamMi(lig, kod) ? 'Maç başına dön' : 'Sezon toplamı'}">Toplam</button>` : '';
@@ -2065,7 +2069,7 @@ const LIDER_GORSEL = {
   pm: ['+/- LİDERLERİ', 'PLUS-MINUS (TOTAL)', 'SEZON TOPLAMI'], dk: ['SÜRE LİDERLERİ', 'MINUTES PER GAME', 'DAKİKA / MAÇ'],
   uc: ['ÜÇLÜK LİDERLERİ', '3-POINTERS MADE', 'İSABETLİ ÜÇLÜK'],
 };
-const liderDegeri = (kod, o) => (kod === 'uc' ? (Array.isArray(o.uc) ? o.uc[0] : o.uc) : o[kod]);
+const liderDegeri = (kod, o) => (kod === 'uc' ? o.uc[0] : kod === 'tcblk' ? oyuncuToplamDegeri(o, kod) / o.mac : o[kod]);
 const liderYazisi = (kod, v) => (kod === 'uc' ? String(v) : kod === 'pm' ? isaretli(v)
   : (Math.round(Number(v) * 10) / 10).toLocaleString('tr-TR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
 // Kart düğmeleri (kullanıcı 2026-11-27): solda Genel | Yerli, sağda yöneticiye tek ⬇ (seçili olanın görselini indirir; paylaş yok)
@@ -2079,19 +2083,14 @@ async function liderGorselPaylas(anahtar, indir) {
   const [lig, kod, yerliMi] = anahtar.split('|');
   const yerli = yerliMi === '1';
   const l = ligVerisi(lig, 'liderler');
-  const k = l.kategoriler.find(x => x.id === kod);
   const [gorsel, elle, rehberHam] = await Promise.all([getir(`data/${lig}/gorsel.json`).catch(() => ({ foto: {}, logo: {} })),
     getir('odul/foto/liste.json').catch(() => ({})), S.rehber[lig] ?? getir(rehberAdresi(lig)).catch(() => null)]);
   const turk = turkBulucu(rehberHam);
   const logolar = new Map(Object.entries(gorsel.logo ?? {}).map(([ad, url]) => [takimAnahtari(ad), `data/${lig}/logo/${dosyaAnahtari(ad)}${uzanti(url)}`]));
   const foto = id => (elle[id] ? `odul/foto/${elle[id]}` : gorsel.foto?.[id] ? `data/${lig}/foto/${id}${uzanti(gorsel.foto[id])}` : null);
-  let liste;
-  if (yerli) {
-    const oyuncular = S.oyuncular?.[lig] ?? await getir(`data/${lig}/oyuncular.json`);
-    liste = yerliLiderleri(lig, kod, l.esik, oyuncular, rehberHam).slice(0, 5);
-  } else {
-    liste = k.liste.slice(0, 5);
-  }
+  // Karttakiyle aynı liste (süre şartı ve eşitlik kuralı dahil)
+  const oyuncular = S.oyuncular?.[lig] ?? await getir(`data/${lig}/oyuncular.json`), uygun = bireyselUygunBulucu(lig) ?? (() => true);
+  const liste = tumLiderler(kod, l.esik, oyuncular, rehberHam, yerli).liste.filter(x => uygun(x.id)).slice(0, 5);
   const [baslik, ingilizce, birim] = LIDER_GORSEL[kod];
   const satirlar = liste.map(x => ({ ad: x.ad, id: x.id, yerli: turk(x.id), takimId: x.takim, deger: liderYazisi(kod, x.deger), foto: foto(x.id),
     logo: logolar.get(takimAnahtari(takimAdi(lig, x.takim))) ?? null,
@@ -2140,7 +2139,9 @@ function oyuncularKarti(lig) {
   const takimMac = Object.fromEntries((ligVerisi(lig, 'takimlar')?.takimlar ?? []).map(t => [t.id, t.kutuMac ?? 0]));
   const yeter = o => (o.kadro ?? o.mac) >= Math.ceil((takimMac[o.takim] ?? 0) / OYUNCU_MAC_BOLEN) && oyuncuAtisYeter(o, sirala);
   const secili = liste.filter(o => o.mac > 0 && (!ara || eslesme(o)))
-    .sort((a, b) => yeter(b) - yeter(a) || oyuncuSiraDegeri(b, sirala) - oyuncuSiraDegeri(a, sirala));
+    .map(o => ({ o, ad: o.ad, deger: oyuncuSiraDegeri(o, sirala) * (sirala in OYUNCU_ATIS_ENAZ ? 100 : 1),
+      es: sirala in OYUNCU_ATIS_ENAZ ? [o[sirala][1]] : sirala === 'mac' ? [o.dk] : oyuncuEsitlik(sirala === 'ucm' ? 'uc' : sirala, o, sirala === 'pm') }))
+    .sort((a, b) => yeter(b.o) - yeter(a.o) || esitlikli(sirala in OYUNCU_ATIS_ENAZ ? 6 : 1)(a, b)).map(x => x.o);
   // Sıralanan istatistik adın hemen yanında (telefonda tablonun sağı ekrana sığmıyor)
   const sutunlar = [...(OYUNCU_EK_SUTUN[sirala] ? [[sirala, ...OYUNCU_EK_SUTUN[sirala]]] : []), ['dk', 'Dk', o => sayi(o.dk)], ['sayi', 'Sy', o => sayi(o.sayi)],
     ['rib', 'Rb', o => sayi(o.rib)], ['ast', 'As', o => sayi(o.ast)], ['pm', '+/-', o => isaretli(o.pm)], ['vp', 'VP', o => sayi(o.vp)], ['mac', 'M', o => o.mac]]
@@ -2171,7 +2172,7 @@ const KADRO_ACIKLAMA = 'Sütun başlığına dokununca sıralanır; telefonda di
 function kadroTablosu(kadro, href) {
   const s = S.ui.kadroSirala;
   const c = s && KADRO_SUTUNLARI.find(([k]) => k === s.k);
-  const liste = c ? [...kadro].sort((a, b) => s.yon * (c[2](b) - c[2](a))) : kadro;
+  const liste = c ? [...kadro].sort((a, b) => s.yon * (c[2](b) - c[2](a)) || (['iki', 'uc', 'sa'].includes(s.k) ? (b[s.k]?.[1] ?? 0) - (a[s.k]?.[1] ?? 0) : 0) || (b.mac ?? 0) - (a.mac ?? 0)) : kadro;
   const th = ([k, ad]) => `<th class="sayi sirala ${s?.k === k ? 'aktif' : ''}" data-is="kd-sirala" data-id="${k}">${ad}${s?.k === k ? (s.yon > 0 ? ' ▼' : ' ▲') : ''}</th>`;
   return `<div class="tablo-kap"><table class="kadro">
     <thead><tr><th>Oyuncu</th>${KADRO_SUTUNLARI.map(th).join('')}</tr></thead>

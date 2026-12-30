@@ -1048,10 +1048,11 @@ def lig_uret(kaynak, lig, bilgi, gunluk=False):
             sirali = sorted(uygun, key=lambda o: (-o[anah][0], o[anah][1]))
             deger = lambda o: o[anah][0]
         elif anah == "tcblk":
-            deger = lambda o: round(o["tc"] + o["blk"], 1)  # noqa: E731
-            sirali = sorted(uygun, key=lambda o: -deger(o))
+            deger = lambda o: ort(o["top"]["tc"] + o["top"]["blk"], o["mac"])  # noqa: E731
+            sirali = sorted(uygun, key=lambda o: (-deger(o), -o["mac"], o["ad"]))
         else:
-            sirali = sorted(uygun, key=lambda o: -o[anah])
+            # Eşitlikte çok maç oynayan, +/-'de takımının farkı kötü olan üstte (kullanıcı 2026-12-30; sitede app.js esitlikli)
+            sirali = sorted(uygun, key=lambda o: (-o[anah], sum(o["top"]["etki"]) if anah == "pm" else -o["mac"], -o["top"].get(anah, 0), o["ad"]))
             deger = lambda o: o[anah]
         liderler["kategoriler"].append({"id": anah, "ad": ad, "tur": tur, "liste": [
             {"id": o["id"], "ad": o["ad"], "takim": o["takim"], "mac": o["mac"], "deger": deger(o),

@@ -147,7 +147,7 @@ def liderler_uret(veri, kutu):
     uygun = [o for o in oyuncu.values() if o["n"] >= 0.4 * takim_mac[o["takim"]]]
     kat = []
     for i, (kod, ad) in enumerate(KATEGORILER):
-        ilk = sorted(uygun, key=lambda o: (-o["top"][i] / o["n"], -o["top"][i], o["ad"]))[:10]
+        ilk = sorted(uygun, key=lambda o: (-round(o["top"][i] / o["n"] + 1e-9, 1), -o["n"], -o["top"][i], o["ad"]))[:10]  # eşitlikte çok maç oynayan
         kat.append({"kod": kod, "ad": ad, "liste": [{"ad": ad_kucult(o["ad"], True) if o["ad"].isupper() else o["ad"], "takim": o["takim"],
                                                      "n": o["n"], "deger": round(o["top"][i] / o["n"] + 1e-9, 1)} for o in ilk]})
     return {"mac": len(var_), "biten": len(biten), "kategoriler": kat}

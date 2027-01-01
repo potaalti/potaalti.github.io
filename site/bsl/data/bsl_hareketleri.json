@@ -1,5 +1,61 @@
 [
  {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "736126",
+  "ad": "Jordan Loyd",
+  "tur": "ayrildi",
+  "eskiTakim": "ANADOLU EFES"
+ },
+ {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "741031",
+  "ad": "Royce Hamm Jr.",
+  "tur": "ayrildi",
+  "eskiTakim": "TRABZONSPOR"
+ },
+ {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "756112",
+  "ad": "Nysier Brooks",
+  "tur": "ayrildi",
+  "eskiTakim": "GLİNT ÇAYIROVA BELEDİYESİ"
+ },
+ {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "779012",
+  "ad": "Mustapha Amzil",
+  "tur": "ayrildi",
+  "eskiTakim": "YUKATEL DENİZLİ BASKET"
+ },
+ {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "354404",
+  "ad": "Doğan Bozveli",
+  "tur": "ayrildi",
+  "eskiTakim": "PİZZABULLS BORDO BANDIRMA"
+ },
+ {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "497055",
+  "ad": "Bulut Yenice",
+  "tur": "yeni",
+  "yeniTakim": "YUKATEL DENİZLİ BASKET"
+ },
+ {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "794020",
+  "ad": "Reggie Perry",
+  "tur": "yeni",
+  "yeniTakim": "BEŞİKTAŞ FUZUL"
+ },
+ {
+  "zaman": "2027-01-01T21:48:55+00:00",
+  "id": "793016",
+  "ad": "Jalen Blackmon",
+  "tur": "yeni",
+  "yeniTakim": "TÜRK TELEKOM"
+ },
+ {
   "zaman": "2026-12-18T20:10:34+00:00",
   "id": "512899",
   "ad": "Akwasi Yeboah",

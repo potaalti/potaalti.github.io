@@ -168,5 +168,22 @@
   "kayit": "2026-12-26T02:56:10.143Z",
   "kod": "1204813f",
   "mac": 96
+ },
+ "346384": {
+  "id": 346384,
+  "hafta": 14,
+  "tarih": "2027-01-01T19:00:00",
+  "ev": "biotekno-korfez-basket",
+  "dep": "pizzabulls-bordo-bandirma",
+  "fav": "biotekno-korfez-basket",
+  "p": 0.6104,
+  "fark": 2.01,
+  "skor": [
+   86,
+   84
+  ],
+  "kayit": "2027-01-01T03:45:09.285Z",
+  "kod": "1204813f",
+  "mac": 104
  }
 }

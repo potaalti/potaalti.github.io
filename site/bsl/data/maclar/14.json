@@ -4,16 +4,16 @@
   {
    "id": 346384,
    "tarih": "2027-01-01T19:00:00",
-   "durum": "oynanmadi",
+   "durum": "bitti",
    "ev": "BİOTEKNO KÖRFEZ BASKET",
    "evId": 268222,
-   "evSkor": null,
+   "evSkor": "88",
    "dep": "PİZZABULLS BORDO BANDIRMA",
    "depId": 265993,
-   "depSkor": null,
+   "depSkor": "77",
    "salon": "Şehit Polis Recep Topaloğlu Spor Salonu",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971632"
   },
   {
    "id": 346385,
@@ -27,7 +27,7 @@
    "depSkor": null,
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971321"
   },
   {
    "id": 346379,
@@ -41,7 +41,7 @@
    "depSkor": null,
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971322"
   },
   {
    "id": 346378,
@@ -55,7 +55,7 @@
    "depSkor": null,
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971323"
   },
   {
    "id": 346382,
@@ -69,7 +69,7 @@
    "depSkor": null,
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971324"
   },
   {
    "id": 346383,
@@ -83,7 +83,7 @@
    "depSkor": null,
    "salon": "Enka Spor Salonu",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971354"
   },
   {
    "id": 346381,
@@ -97,7 +97,7 @@
    "depSkor": null,
    "salon": "Turkcell Basketbol Gelişim Merkezi",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971355"
   },
   {
    "id": 346380,
@@ -111,7 +111,7 @@
    "depSkor": null,
    "salon": "Hayri Gür Spor Salonu",
    "yayin": "beINSports",
-   "fiba": null
+   "fiba": "2971356"
   }
  ]
 }

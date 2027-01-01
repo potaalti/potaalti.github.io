@@ -77,9 +77,17 @@ def api(yol, deneme=3):
         raise RuntimeError(f"TBF isteği başarısız: {yol} ({e})") from e
 
 
+DEGISTI = False  # bu çalışmada herhangi bir dosyanın içeriği değişti mi
+
+
 def json_yaz(yol, veri):
+    global DEGISTI
     yol.parent.mkdir(parents=True, exist_ok=True)
-    yol.write_text(json.dumps(veri, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
+    metin = json.dumps(veri, ensure_ascii=False, indent=1)
+    if yol.exists() and yol.read_text(encoding="utf-8") == metin:
+        return
+    DEGISTI = True
+    yol.write_text(metin, encoding="utf-8", newline="\n")
 
 
 def saniye(sure):
@@ -509,10 +517,13 @@ def guncelle(akilli):
     if eski and not akilli and not TBF_KAPALI:
         kadro_hareketleri(eski, rehber)
     json_yaz(DATA / "oyuncular.json", liste)
-    json_yaz(DATA / "index.json", {
+    yeni_index = {
         "guncelHafta": guncel, "haftalar": takvim,
         "guncelleme": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    })
+    }
+    # Veri değişmediyse saat de değişmez: maç saatinde dakikada bir boş gönderim oluyordu (2027-01-02)
+    if DEGISTI or {**yeni_index, "guncelleme": 0} != {**onceki_index, "guncelleme": 0}:
+        json_yaz(DATA / "index.json", yeni_index)
     print(f"Oyuncu listesi: {len(liste)} oyuncu ({sum(o['turk'] for o in liste)} Türk). Tamamlandı.")
 
 

@@ -1,10 +1,9 @@
 {
- "zaman": "2027-01-01T15:09:59",
- "tblDongu": false,
- "tblKayitYasi": 10779,
+ "zaman": "2027-01-01T16:09:58",
+ "tblDongu": true,
+ "tblKayitYasi": 65,
  "tblSonCommit": "2027-01-01 12:10:16 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
-  "  Hafta 15: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
   "  Hafta 17: 8/8 maç bitti, 188 oyuncu",
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
@@ -28,6 +27,7 @@
   "  Hafta 17: 8/8 maç bitti, 188 oyuncu",
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi."
+  "GitHub'a gönderildi.",
+  "=== 16:08 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
  ]
 }

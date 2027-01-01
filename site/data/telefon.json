@@ -1,17 +1,19 @@
 {
- "zaman": "2027-01-01T11:12:23",
+ "zaman": "2027-01-01T12:10:40",
  "tblDongu": false,
- "tblKayitYasi": 43280,
- "tblSonCommit": "2026-12-31 23:00:21 +0300 Veriler güncellendi (pc)",
+ "tblKayitYasi": 21,
+ "tblSonCommit": "2027-01-01 12:10:16 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
-  "=== 2026-12-30 16:50 ===",
-  "=== 2026-12-30 16:50 ===",
-  "error: cannot lock ref 'refs/remotes/origin/main': is at 4e9f4fcff2749694a15d6d2cf0796cb6ebc9aa25 but expected 62dc3f87447f99c154a6cdab746ced14951b02af",
-  "HATA: GitHub'dan alınamadı (git fetch)",
-  "=== 2026-12-30 23:12 ===",
+  "  Hafta 15: 8/8 maç bitti, 191 oyuncu",
+  "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
+  "  Hafta 17: 8/8 maç bitti, 188 oyuncu",
+  "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
+  "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
+  "GitHub'a gönderildi.",
+  "=== 2026-12-31 23:11 ===",
   "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 2026-12-31 12:02 ===",
-  "TBF'ye ulaşılamıyor (HTTP 403; 80 dk daha sorulmayacak): bu çalışmada listeler yedekten, canlı maçlar FIBA'dan",
+  "=== 2027-01-01 12:10 ===",
+  "TBF'ye ulaşılamıyor (HTTP 403; 2 dk daha sorulmayacak): bu çalışmada listeler yedekten, canlı maçlar FIBA'dan",
   "Güncel TBL haftası: 17",
   "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
@@ -26,8 +28,6 @@
   "  Hafta 17: 8/8 maç bitti, 188 oyuncu",
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi.",
-  "=== 2026-12-31 23:11 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı."
+  "GitHub'a gönderildi."
  ]
 }

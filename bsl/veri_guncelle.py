@@ -171,6 +171,16 @@ def tbf_haftalari():
         return [{"sezon_Hafta": h["hafta"], "isCurrentWeek": h["hafta"] == index["guncelHafta"]} for h in index["haftalar"]]
 
 
+def guncel_ilerlet(guncel, takvim):
+    """TBF kapalıyken güncel hafta sitedeki son değerde takılı kalıyordu (2027-01-01: 12'de kaldı, 14. hafta hiç işlenmedi):
+    ilk maçının saati gelen (10 dk kala) hafta güncel sayılır. takvim: index.json'daki haftalar."""
+    sinir = (datetime.now(timezone.utc) + timedelta(minutes=10))
+    basladi_ = {h["hafta"] for h in takvim if h.get("ilkMac") and "T00:00:00" not in h["ilkMac"] and datetime.fromisoformat(h["ilkMac"]) <= sinir}
+    while guncel + 1 in basladi_:  # sırayla: öne alınan tek maç yüzünden ilerideki haftaya atlanmasın
+        guncel += 1
+    return guncel
+
+
 def mac_istatistik(mac_id, bitti):
     yol = f"/Match/mac-istatistik?matchId={mac_id}"
     if TBF_KAPALI and not bitti:
@@ -267,7 +277,8 @@ def mac_saatinde(tarih, simdi=None):
 def guncelleme_gerekli():
     """--akilli: sitedeki son veriye göre bitmemiş bir maçın saatinde miyiz (internete çıkmadan)."""
     try:
-        guncel = json.loads((DATA / "index.json").read_text(encoding="utf-8"))["guncelHafta"]
+        index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
+        guncel = guncel_ilerlet(index["guncelHafta"], index["haftalar"])
     except (OSError, ValueError, KeyError):
         return True
     for hafta in (guncel, guncel + 1):
@@ -372,11 +383,12 @@ def guncelle(akilli):
     tbf_haftalar = tbf_haftalari()
     tum = sorted(int(h["sezon_Hafta"]) for h in tbf_haftalar)
     guncel = next((int(h["sezon_Hafta"]) for h in tbf_haftalar if h["isCurrentWeek"]), 1)
-    print(f"Güncel BSL haftası: {guncel}")
-
     onceki_index = {}
     if (DATA / "index.json").exists():
         onceki_index = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
+    if TBF_KAPALI:
+        guncel = guncel_ilerlet(guncel, onceki_index.get("haftalar", []))
+    print(f"Güncel BSL haftası: {guncel}")
     onceki_takvim = {h["hafta"]: h for h in onceki_index.get("haftalar", [])}
     # Maç saati güncellemesinde TBF kadroları yeniden çekilmez (günde 2 tam güncelleme yeter)
     if (akilli or TBF_KAPALI) and (DATA / "oyuncular.json").exists():
@@ -401,6 +413,10 @@ def guncelle(akilli):
             json_yaz(DATA / "maclar" / f"{hafta}.json", {"hafta": hafta, "maclar": maclar})
             continue
         oyuncular = {}
+        # Sitedeki son hal: FIBA'ya ulaşılamayan turda oynanan/biten maçın skoru ve puanları silinmesin (2027-01-01: telefon)
+        onceki_yol = DATA / "hafta" / f"{hafta}.json"
+        onceki = json.loads(onceki_yol.read_text(encoding="utf-8")) if onceki_yol.exists() else {}
+        onceki_mac = {x["id"]: x for x in onceki.get("maclar", [])}
         for mac, m in zip(maclar, ham):
             stat = None
             # Başlamış ama TBF'de henüz bitmemiş maç: canlı veri FIBA LiveStats'ten. TBF kapalıyken başlamış her maç
@@ -422,9 +438,24 @@ def guncelle(akilli):
                     elif mac["durum"] != "bitti":
                         mac.update(durum="canli", evSkor=ev, depSkor=dep, canliDurum=durum)
             if stat is None:
+                e = onceki_mac.get(mac["id"], {})
+                if mac["durum"] in ("oynanmadi", "canli") and e.get("durum") in ("canli", "bitti") and basladi(mac["tarih"]):
+                    mac.update({a: e[a] for a in ("durum", "evSkor", "depSkor", "canliDurum") if a in e})
                 if mac["durum"] == "oynanmadi":
                     continue
                 stat = mac_istatistik(mac["id"], mac["durum"] == "bitti")
+                if not stat.get("homeTopFive") and e.get("durum") in ("canli", "bitti"):
+                    for pid, k in onceki.get("oyuncular", {}).items():
+                        if k.get("takimId") not in (mac["evId"], mac["depId"]):
+                            continue
+                        oyuncular[pid] = k
+                        s = sezon_stat.setdefault(pid, {"ad": k["ad"], "vp": 0, "mac": 0, "rib": 0, "blk": 0, "ast": 0})
+                        s.update(takim=k["takim"], takimId=k["takimId"])
+                        if k.get("saniye"):
+                            s["mac"] += 1
+                            for a in ("vp", "rib", "blk", "ast"):
+                                s[a] += k.get(a) or 0
+                    continue
             for liste, taraf in STAT_LISTELERI:
                 for o in stat.get(liste) or []:
                     pid = str(o["playerId"])

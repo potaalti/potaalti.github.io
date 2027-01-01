@@ -1,18 +1,19 @@
 {
- "zaman": "2027-01-01T18:10:54",
+ "zaman": "2027-01-01T19:01:30",
  "tblDongu": true,
- "tblKayitYasi": 7321,
- "tblSonCommit": "2027-01-01 12:10:16 +0300 Veriler güncellendi (telefon)",
+ "tblKayitYasi": 57,
+ "tblSonCommit": "2027-01-01 19:00:30 +0300 Veriler güncellendi (telefon)",
  "tblKayit": [
+  "  Hafta 13: 8/8 maç bitti, 191 oyuncu",
+  "  Hafta 14: 8/8 maç bitti, 191 oyuncu",
+  "  Hafta 15: 8/8 maç bitti, 191 oyuncu",
   "  Hafta 16: 8/8 maç bitti, 192 oyuncu",
   "  Hafta 17: 8/8 maç bitti, 188 oyuncu",
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
   "GitHub'a gönderildi.",
-  "=== 2026-12-31 23:11 ===",
-  "Bilgisayar çekiyor; telefon bu turu atladı.",
-  "=== 2027-01-01 12:10 ===",
-  "TBF'ye ulaşılamıyor (HTTP 403; 2 dk daha sorulmayacak): bu çalışmada listeler yedekten, canlı maçlar FIBA'dan",
+  "=== 2027-01-01 19:00 ===",
+  "TBF'ye ulaşılamıyor (HTTP 403; 71 dk daha sorulmayacak): bu çalışmada listeler yedekten, canlı maçlar FIBA'dan",
   "Güncel TBL haftası: 17",
   "  Hafta 7: 8/8 maç bitti, 186 oyuncu",
   "  Hafta 8: 8/8 maç bitti, 186 oyuncu",
@@ -27,7 +28,6 @@
   "  Hafta 17: 8/8 maç bitti, 188 oyuncu",
   "BSL: güncel hafta 13, 30 haftanın maçları yazıldı",
   "Oyuncu rehberi: 280 oyuncu. Tamamlandı.",
-  "GitHub'a gönderildi.",
-  "=== 16:08 maç günü: telefon uyanık, maç saatlerinde 60 sn'de bir güncellenecek ==="
+  "GitHub'a gönderildi."
  ]
 }

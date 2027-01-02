@@ -30,7 +30,7 @@
    "fiba": "2971321",
    "canliDurum": {
     "periyot": 4,
-    "saat": "01:08",
+    "saat": "01:03",
     "uzatma": false
    }
   },
@@ -826,7 +826,7 @@
    "ad": "Dallas Moore",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 12,
+   "vp": 11,
    "saniye": 1655,
    "mac": 1,
    "sayi": 12,
@@ -845,7 +845,7 @@
    ],
    "sa": [
     0,
-    0
+    1
    ]
   },
   "120437": {

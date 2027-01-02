@@ -852,7 +852,7 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 13,
+   "vp": 12,
    "saniye": 1326,
    "mac": 1,
    "sayi": 13,
@@ -863,11 +863,11 @@
    "tk": 1,
    "uc": [
     3,
-    5
+    6
    ],
    "sah": [
     4,
-    7
+    8
    ],
    "sa": [
     2,
@@ -1294,11 +1294,11 @@
    "ad": "Ty  Brewer",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 11,
+   "vp": 12,
    "saniye": 1044,
    "mac": 1,
    "sayi": 10,
-   "rib": 4,
+   "rib": 5,
    "ast": 1,
    "tc": 1,
    "blk": 1,

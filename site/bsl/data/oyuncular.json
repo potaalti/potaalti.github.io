@@ -565,8 +565,8 @@
   "foto": "https://tbf.org.tr/res/cd2600fd-0882-4293-909a-2c42a50739ff_galatasaray_0014_10.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.3,
-  "astOrt": 2.5
+  "ribOrt": 4.9,
+  "astOrt": 2.3
  },
  {
   "id": "609095",
@@ -1059,8 +1059,8 @@
   "foto": "https://tbf.org.tr/res/ddca2f66-04a7-4575-9348-7baaed59ad4d_galatasaray_0004_2.webp",
   "boy": 190,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.0,
-  "astOrt": 2.8
+  "ribOrt": 2.8,
+  "astOrt": 2.6
  },
  {
   "id": "777705",
@@ -1078,8 +1078,8 @@
   "foto": "https://tbf.org.tr/res/caefe816-95e5-41d0-80f8-1e23d8d8fe30_fb31shavon.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 4.8,
-  "astOrt": 1.1
+  "ribOrt": 4.3,
+  "astOrt": 1.0
  },
  {
   "id": "510723",
@@ -1248,8 +1248,8 @@
   "foto": "https://tbf.org.tr/res/3639b8e1-8ef7-455a-bc0e-489b6aac10c3_11web.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 3.1,
-  "astOrt": 3.5
+  "ribOrt": 2.8,
+  "astOrt": 3.2
  },
  {
   "id": "778182",
@@ -1570,8 +1570,8 @@
   "foto": "https://tbf.org.tr/res/fd0a3198-3ddc-4e99-830e-565f367bcdf3_galatasaray_0013_11.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 5.2,
-  "astOrt": 0.2
+  "ribOrt": 4.8,
+  "astOrt": 0.1
  },
  {
   "id": "779277",
@@ -1589,8 +1589,8 @@
   "foto": "https://tbf.org.tr/res/55be2cbf-d3d5-4f2a-b271-df89d0a13efc_galatasaray_0010_18.webp",
   "boy": null,
   "mevkiTahmini": "arka",
-  "ribOrt": 1.6,
-  "astOrt": 2.3
+  "ribOrt": 1.4,
+  "astOrt": 2.0
  },
  {
   "id": "689440",
@@ -2025,8 +2025,8 @@
   "foto": "https://tbf.org.tr/res/b15f1d32-163e-42d2-9a53-b2da49602c90_galatasaray_0008_21.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.8,
-  "astOrt": 1.1
+  "ribOrt": 3.5,
+  "astOrt": 1.0
  },
  {
   "id": "254789",
@@ -2120,8 +2120,8 @@
   "foto": "https://tbf.org.tr/res/52ee205d-f08b-4732-82ab-8b31c72a5a66_21web.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 2.8,
-  "astOrt": 1.1
+  "ribOrt": 2.5,
+  "astOrt": 1.0
  },
  {
   "id": "741031",
@@ -2480,7 +2480,7 @@
   "foto": "https://tbf.org.tr/res/9976a276-40ff-4b92-a53c-d19b786ec793_5web.webp",
   "boy": 216,
   "mevkiTahmini": "on",
-  "ribOrt": 3.3,
+  "ribOrt": 3.0,
   "astOrt": 0.6
  },
  {
@@ -2687,7 +2687,7 @@
   "foto": "https://tbf.org.tr/res/a092e28b-eb56-4c24-98ee-1c4ddf332668_17web.webp",
   "boy": 197,
   "mevkiTahmini": "on",
-  "ribOrt": 2.3,
+  "ribOrt": 2.1,
   "astOrt": 0.8
  },
  {

@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "54",
+   "evSkor": "55",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "62",
@@ -58,7 +58,7 @@
    "fiba": "2971323",
    "canliDurum": {
     "periyot": 3,
-    "saat": "00:06",
+    "saat": "00:00",
     "uzatma": false
    }
   },

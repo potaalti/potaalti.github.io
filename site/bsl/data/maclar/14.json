@@ -46,16 +46,21 @@
   {
    "id": 346378,
    "tarih": "2027-01-02T18:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2971323"
+   "fiba": "2971323",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:52",
+    "uzatma": false
+   }
   },
   {
    "id": 346382,

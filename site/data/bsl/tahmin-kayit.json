@@ -169,6 +169,57 @@
   "kod": "1204813f",
   "mac": 96
  },
+ "346378": {
+  "id": 346378,
+  "hafta": 14,
+  "tarih": "2027-01-02T18:00:00",
+  "ev": "turk-telekom",
+  "dep": "bahcesehir-koleji",
+  "fav": "bahcesehir-koleji",
+  "p": 0.3934,
+  "fark": -1.94,
+  "skor": [
+   84,
+   86
+  ],
+  "kayit": "2027-01-02T03:23:14.438Z",
+  "kod": "1204813f",
+  "mac": 105
+ },
+ "346379": {
+  "id": 346379,
+  "hafta": 14,
+  "tarih": "2027-01-02T15:30:00",
+  "ev": "fenerbahce-tarfin",
+  "dep": "galatasaray-mct-technic",
+  "fav": "fenerbahce-tarfin",
+  "p": 0.9285,
+  "fark": 11.05,
+  "skor": [
+   87,
+   76
+  ],
+  "kayit": "2027-01-02T03:23:14.438Z",
+  "kod": "1204813f",
+  "mac": 105
+ },
+ "346382": {
+  "id": 346382,
+  "hafta": 14,
+  "tarih": "2027-01-02T20:30:00",
+  "ev": "tofas",
+  "dep": "bursaspor-basketbol",
+  "fav": "tofas",
+  "p": 0.7195,
+  "fark": 4.18,
+  "skor": [
+   83,
+   79
+  ],
+  "kayit": "2027-01-02T03:23:14.438Z",
+  "kod": "1204813f",
+  "mac": 105
+ },
  "346384": {
   "id": 346384,
   "hafta": 14,
@@ -185,5 +236,22 @@
   "kayit": "2027-01-01T03:45:09.285Z",
   "kod": "1204813f",
   "mac": 104
+ },
+ "346385": {
+  "id": 346385,
+  "hafta": 14,
+  "tarih": "2027-01-02T13:00:00",
+  "ev": "esenler-erokspor",
+  "dep": "yukatel-denizli-basket",
+  "fav": "esenler-erokspor",
+  "p": 0.774,
+  "fark": 5.43,
+  "skor": [
+   88,
+   82
+  ],
+  "kayit": "2027-01-02T03:23:14.438Z",
+  "kod": "1204813f",
+  "mac": 105
  }
 }

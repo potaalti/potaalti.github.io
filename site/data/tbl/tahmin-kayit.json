@@ -168,5 +168,56 @@
   "kayit": "2026-12-26T02:56:10.143Z",
   "kod": "1204813f",
   "mac": 128
+ },
+ "346048": {
+  "id": 346048,
+  "hafta": 18,
+  "tarih": "2027-01-02T16:30:00",
+  "ev": "kipas-k-b-b",
+  "dep": "goztepe-isonem",
+  "fav": "kipas-k-b-b",
+  "p": 0.7931,
+  "fark": 5.69,
+  "skor": [
+   82,
+   76
+  ],
+  "kayit": "2027-01-02T03:23:14.438Z",
+  "kod": "1204813f",
+  "mac": 136
+ },
+ "346049": {
+  "id": 346049,
+  "hafta": 18,
+  "tarih": "2027-01-02T16:00:00",
+  "ev": "ogm-ormanspor",
+  "dep": "buyukcekmece-basketbol",
+  "fav": "ogm-ormanspor",
+  "p": 0.6418,
+  "fark": 2.51,
+  "skor": [
+   80,
+   77
+  ],
+  "kayit": "2027-01-02T03:23:14.438Z",
+  "kod": "1204813f",
+  "mac": 136
+ },
+ "346050": {
+  "id": 346050,
+  "hafta": 18,
+  "tarih": "2027-01-02T16:00:00",
+  "ev": "mke-ankaragucu",
+  "dep": "yalova-harem-spor",
+  "fav": "yalova-harem-spor",
+  "p": 0.19,
+  "fark": -6.13,
+  "skor": [
+   78,
+   84
+  ],
+  "kayit": "2027-01-02T03:23:14.438Z",
+  "kod": "1204813f",
+  "mac": 136
  }
 }

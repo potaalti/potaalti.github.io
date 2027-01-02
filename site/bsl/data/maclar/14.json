@@ -35,16 +35,16 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "14",
+   "evSkor": "15",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "6",
+   "depSkor": "8",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2971322",
    "canliDurum": {
     "periyot": 1,
-    "saat": "04:52",
+    "saat": "04:33",
     "uzatma": false
    }
   },

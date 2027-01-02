@@ -3255,7 +3255,7 @@
   "foto": "https://tbf.org.tr/res/954420b9-ae42-4705-a733-ec383f26fe20_77.webp",
   "boy": 205,
   "mevkiTahmini": "on",
-  "ribOrt": 1.6,
+  "ribOrt": 1.5,
   "astOrt": 0.6
  },
  {
@@ -4201,8 +4201,8 @@
   "foto": "https://tbf.org.tr/res/2336e217-729e-43ac-a3cf-8f11835ef8e3_19.webp",
   "boy": 192,
   "mevkiTahmini": "arka",
-  "ribOrt": 0.5,
-  "astOrt": 0.5
+  "ribOrt": 0.4,
+  "astOrt": 0.4
  },
  {
   "id": "318204",

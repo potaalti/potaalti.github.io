@@ -58,7 +58,7 @@
    "fiba": "2971323",
    "canliDurum": {
     "periyot": 1,
-    "saat": "00:38",
+    "saat": "00:16",
     "uzatma": false
    }
   },
@@ -2023,7 +2023,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 1,
-   "saniye": 198,
+   "saniye": 199,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2049,7 +2049,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 2,
-   "saniye": 407,
+   "saniye": 430,
    "mac": 1,
    "sayi": 2,
    "rib": 4,
@@ -2153,7 +2153,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 98,
+   "saniye": 121,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2179,7 +2179,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 5,
-   "saniye": 363,
+   "saniye": 386,
    "mac": 1,
    "sayi": 5,
    "rib": 1,
@@ -2231,7 +2231,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 1,
-   "saniye": 363,
+   "saniye": 387,
    "mac": 1,
    "sayi": 0,
    "rib": 3,
@@ -2282,11 +2282,11 @@
    "ad": "Ismael Bako",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 1,
-   "saniye": 98,
+   "vp": 2,
+   "saniye": 121,
    "mac": 1,
    "sayi": 0,
-   "rib": 2,
+   "rib": 3,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2438,8 +2438,8 @@
    "ad": "Marcquise Reed",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 3,
-   "saniye": 271,
+   "vp": 2,
+   "saniye": 295,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -2449,11 +2449,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     0,
@@ -2465,7 +2465,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 3,
-   "saniye": 203,
+   "saniye": 226,
    "mac": 1,
    "sayi": 4,
    "rib": 1,
@@ -2490,8 +2490,8 @@
    "ad": "İsmet Akpınar",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 203,
+   "vp": -1,
+   "saniye": 226,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2501,11 +2501,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2516,11 +2516,11 @@
    "ad": "Damien Inglis",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 203,
+   "vp": 1,
+   "saniye": 226,
    "mac": 1,
    "sayi": 0,
-   "rib": 3,
+   "rib": 4,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2543,7 +2543,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 4,
-   "saniye": 283,
+   "saniye": 307,
    "mac": 1,
    "sayi": 0,
    "rib": 3,

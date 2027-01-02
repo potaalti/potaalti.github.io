@@ -1372,12 +1372,12 @@
    "ad": "Sertaç Şanlı",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 3,
+   "vp": 4,
    "saniye": 551,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 1,
@@ -1502,10 +1502,10 @@
    "ad": "Talen Horton-Tucker",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 29,
+   "vp": 30,
    "saniye": 1103,
    "mac": 1,
-   "sayi": 28,
+   "sayi": 29,
    "rib": 5,
    "ast": 0,
    "tc": 0,
@@ -1520,8 +1520,8 @@
     13
    ],
    "sa": [
-    5,
-    7
+    6,
+    8
    ]
   },
   "27541": {

@@ -24,13 +24,13 @@
    "evSkor": "30",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
-   "depSkor": "28",
+   "depSkor": "30",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2971321",
    "canliDurum": {
     "periyot": 2,
-    "saat": "05:40",
+    "saat": "05:09",
     "uzatma": false
    }
   },
@@ -801,7 +801,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 4,
-   "saniye": 512,
+   "saniye": 544,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -827,7 +827,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 1,
-   "saniye": 582,
+   "saniye": 614,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -852,8 +852,8 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 2,
-   "saniye": 568,
+   "vp": 1,
+   "saniye": 600,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -863,11 +863,11 @@
    "tk": 1,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     0,
@@ -879,7 +879,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 3,
-   "saniye": 330,
+   "saniye": 362,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -957,7 +957,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 390,
+   "saniye": 422,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -1061,7 +1061,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -1,
-   "saniye": 859,
+   "saniye": 891,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -1113,7 +1113,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 6,
-   "saniye": 605,
+   "saniye": 637,
    "mac": 1,
    "sayi": 5,
    "rib": 0,
@@ -1243,7 +1243,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 9,
-   "saniye": 370,
+   "saniye": 402,
    "mac": 1,
    "sayi": 9,
    "rib": 1,
@@ -1295,7 +1295,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 7,
-   "saniye": 330,
+   "saniye": 362,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -1346,11 +1346,11 @@
    "ad": "Mahir Ağva",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 10,
-   "saniye": 471,
+   "vp": 13,
+   "saniye": 503,
    "mac": 1,
-   "sayi": 3,
-   "rib": 7,
+   "sayi": 5,
+   "rib": 8,
    "ast": 4,
    "tc": 0,
    "blk": 0,
@@ -1360,8 +1360,8 @@
     0
    ],
    "sah": [
-    1,
-    4
+    2,
+    5
    ],
    "sa": [
     1,

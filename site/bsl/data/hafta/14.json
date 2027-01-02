@@ -52,7 +52,7 @@
    "evSkor": "10",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "13",
+   "depSkor": "15",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2971323",
@@ -2075,7 +2075,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 2,
-   "saniye": 464,
+   "saniye": 463,
    "mac": 1,
    "sayi": 3,
    "rib": 0,
@@ -2127,7 +2127,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": -1,
-   "saniye": 106,
+   "saniye": 105,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2153,7 +2153,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 1,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2283,7 +2283,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 0,
+   "saniye": 1,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2464,10 +2464,10 @@
    "ad": "Aleksa Avramovic",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 2,
+   "vp": 4,
    "saniye": 106,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -2482,8 +2482,8 @@
     1
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "358272": {

@@ -49,7 +49,7 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "22",
+   "evSkor": "23",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
    "depSkor": "37",
@@ -58,7 +58,7 @@
    "fiba": "2971323",
    "canliDurum": {
     "periyot": 2,
-    "saat": "03:31",
+    "saat": "03:23",
     "uzatma": false
    }
   },
@@ -2023,7 +2023,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 1,
-   "saniye": 612,
+   "saniye": 613,
    "mac": 1,
    "sayi": 3,
    "rib": 1,
@@ -2259,7 +2259,7 @@
    "vp": 4,
    "saniye": 552,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 1,
    "rib": 1,
    "ast": 3,
    "tc": 0,
@@ -2274,8 +2274,8 @@
     0
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "778727": {
@@ -2309,7 +2309,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 2,
-   "saniye": 677,
+   "saniye": 676,
    "mac": 1,
    "sayi": 8,
    "rib": 0,
@@ -2595,7 +2595,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 0,
-   "saniye": 84,
+   "saniye": 85,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

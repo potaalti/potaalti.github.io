@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "79",
+   "evSkor": "81",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "72",
@@ -1502,10 +1502,10 @@
    "ad": "Talen Horton-Tucker",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 30,
+   "vp": 31,
    "saniye": 1103,
    "mac": 1,
-   "sayi": 29,
+   "sayi": 30,
    "rib": 5,
    "ast": 0,
    "tc": 0,
@@ -1520,8 +1520,8 @@
     13
    ],
    "sa": [
-    6,
-    8
+    7,
+    9
    ]
   },
   "27541": {

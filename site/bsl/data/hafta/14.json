@@ -18,16 +18,21 @@
   {
    "id": 346385,
    "tarih": "2027-01-02T13:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2971321"
+   "fiba": "2971321",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:35",
+    "uzatma": false
+   }
   },
   {
    "id": 346379,
@@ -717,6 +722,630 @@
    "ad": "Mehmet Oğuzhan Kızıl",
    "takim": "PİZZABULLS BORDO BANDIRMA",
    "takimId": 265993,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "606624": {
+   "ad": "Mike Davis Jr.",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "667498": {
+   "ad": "James Webb Iii",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "776570": {
+   "ad": "Kevin Yebo",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778080": {
+   "ad": "Dallas Moore",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": -1,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    1
+   ],
+   "sah": [
+    0,
+    1
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "120437": {
+   "ad": "Egehan Arna",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "359434": {
+   "ad": "Errick Mccollum",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "149239": {
+   "ad": "Cem Ulusoy",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "502518": {
+   "ad": "Jordan Usher",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778079": {
+   "ad": "Amadou Sow",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "351474": {
+   "ad": "Melih Tunca",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "57737": {
+   "ad": "Yunus Emre Sonsırma",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "151935": {
+   "ad": "Muhsin Yaşar",
+   "takim": "ESENLER EROKSPOR",
+   "takimId": 266024,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "778996": {
+   "ad": "Brae Ivey",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "779010": {
+   "ad": "Victor Bailey Jr.",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "736366": {
+   "ad": "John Meeks",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "124128": {
+   "ad": "Egemen Güven",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "411597": {
+   "ad": "Isaiah Miles",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 25,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "779011": {
+   "ad": "Jhonathan Dunn",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "379563": {
+   "ad": "Mustafa Yılmaz",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "373162": {
+   "ad": "Marko Pecarski",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "392627": {
+   "ad": "Yaman Alişan",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "779130": {
+   "ad": "Ty  Brewer",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "497055": {
+   "ad": "Bulut Yenice",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
+   "vp": 0,
+   "saniye": 0,
+   "mac": 1,
+   "sayi": 0,
+   "rib": 0,
+   "ast": 0,
+   "tc": 0,
+   "blk": 0,
+   "tk": 0,
+   "uc": [
+    0,
+    0
+   ],
+   "sah": [
+    0,
+    0
+   ],
+   "sa": [
+    0,
+    0
+   ]
+  },
+  "470765": {
+   "ad": "Mahir Ağva",
+   "takim": "YUKATEL DENİZLİ BASKET",
+   "takimId": 266028,
    "vp": 0,
    "saniye": 0,
    "mac": 1,

@@ -18,16 +18,21 @@
   {
    "id": 346385,
    "tarih": "2027-01-02T13:00:00",
-   "durum": "oynanmadi",
+   "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": null,
+   "evSkor": "0",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
-   "depSkor": null,
+   "depSkor": "0",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
-   "fiba": "2971321"
+   "fiba": "2971321",
+   "canliDurum": {
+    "periyot": 1,
+    "saat": "09:35",
+    "uzatma": false
+   }
   },
   {
    "id": 346379,

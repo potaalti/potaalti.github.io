@@ -718,7 +718,7 @@
   "boy": 191,
   "mevkiTahmini": "arka",
   "ribOrt": 4.4,
-  "astOrt": 5.4
+  "astOrt": 5.5
  },
  {
   "id": "120437",
@@ -1153,7 +1153,7 @@
   "foto": "https://tbf.org.tr/res/96e9e881-9839-4a3d-9721-f82cc13a82d7_turktelekom_0008_10.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.2,
+  "ribOrt": 3.3,
   "astOrt": 0.8
  },
  {
@@ -2386,7 +2386,7 @@
   "boy": null,
   "mevkiTahmini": "on",
   "ribOrt": 2.6,
-  "astOrt": 0.9
+  "astOrt": 1.0
  },
  {
   "id": "776935",

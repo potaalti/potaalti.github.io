@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "77",
+   "evSkor": "79",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "72",
@@ -1450,10 +1450,10 @@
    "ad": "Will Clyburn",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 13,
+   "vp": 15,
    "saniye": 1408,
    "mac": 1,
-   "sayi": 10,
+   "sayi": 12,
    "rib": 7,
    "ast": 1,
    "tc": 0,
@@ -1468,8 +1468,8 @@
     6
    ],
    "sa": [
-    4,
-    5
+    6,
+    7
    ]
   },
   "777705": {

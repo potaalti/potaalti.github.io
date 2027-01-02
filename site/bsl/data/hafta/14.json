@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "44",
+   "evSkor": "45",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "47",
@@ -1398,10 +1398,10 @@
    "ad": "Trent Forrest",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 8,
+   "vp": 9,
    "saniye": 826,
    "mac": 1,
-   "sayi": 6,
+   "sayi": 7,
    "rib": 2,
    "ast": 4,
    "tc": 0,
@@ -1416,8 +1416,8 @@
     6
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "144725": {

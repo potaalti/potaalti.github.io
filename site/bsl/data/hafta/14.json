@@ -46,21 +46,16 @@
   {
    "id": 346378,
    "tarih": "2027-01-02T18:00:00",
-   "durum": "canli",
+   "durum": "bitti",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
    "evSkor": "79",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "81",
+   "depSkor": "83",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
-   "fiba": "2971323",
-   "canliDurum": {
-    "periyot": 4,
-    "saat": "00:05",
-    "uzatma": false
-   }
+   "fiba": "2971323"
   },
   {
    "id": 346382,
@@ -2023,7 +2018,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 12,
-   "saniye": 1967,
+   "saniye": 1973,
    "mac": 1,
    "sayi": 11,
    "rib": 7,
@@ -2049,7 +2044,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 16,
-   "saniye": 1896,
+   "saniye": 1902,
    "mac": 1,
    "sayi": 12,
    "rib": 8,
@@ -2075,7 +2070,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 16,
-   "saniye": 1645,
+   "saniye": 1651,
    "mac": 1,
    "sayi": 11,
    "rib": 5,
@@ -2230,8 +2225,8 @@
    "ad": "Akwasi Yeboah",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 2,
-   "saniye": 1160,
+   "vp": 1,
+   "saniye": 1166,
    "mac": 1,
    "sayi": 2,
    "rib": 5,
@@ -2241,11 +2236,11 @@
    "tk": 2,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     1,
-    6
+    7
    ],
    "sa": [
     0,
@@ -2257,7 +2252,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 8,
-   "saniye": 1262,
+   "saniye": 1268,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -2335,7 +2330,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 17,
-   "saniye": 1246,
+   "saniye": 1252,
    "mac": 1,
    "sayi": 9,
    "rib": 2,
@@ -2387,7 +2382,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 10,
-   "saniye": 1521,
+   "saniye": 1527,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -2413,7 +2408,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 13,
-   "saniye": 1342,
+   "saniye": 1347,
    "mac": 1,
    "sayi": 6,
    "rib": 8,
@@ -2438,10 +2433,10 @@
    "ad": "Marcquise Reed",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 24,
-   "saniye": 1555,
+   "vp": 26,
+   "saniye": 1561,
    "mac": 1,
-   "sayi": 25,
+   "sayi": 27,
    "rib": 0,
    "ast": 2,
    "tc": 3,
@@ -2456,8 +2451,8 @@
     14
    ],
    "sa": [
-    7,
-    7
+    9,
+    9
    ]
   },
   "776935": {
@@ -2465,7 +2460,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 4,
-   "saniye": 823,
+   "saniye": 829,
    "mac": 1,
    "sayi": 6,
    "rib": 2,

@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "48",
+   "evSkor": "49",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "51",
@@ -1632,10 +1632,10 @@
    "ad": "Ignas Sargiunas",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 4,
+   "vp": 6,
    "saniye": 791,
    "mac": 1,
-   "sayi": 2,
+   "sayi": 4,
    "rib": 0,
    "ast": 2,
    "tc": 1,
@@ -1650,8 +1650,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "318204": {

@@ -527,7 +527,7 @@
   "foto": "https://tbf.org.tr/res/c4c9ba1b-02ee-4479-b73d-1adbbb1ad500_turktelekom_0003_30.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.9,
+  "ribOrt": 4.0,
   "astOrt": 0.9
  },
  {
@@ -2952,8 +2952,8 @@
   "foto": "https://tbf.org.tr/res/8fa46d78-3817-4e1c-8126-68ac4f125450_luka_mitrovic.webp",
   "boy": null,
   "mevkiTahmini": "on",
-  "ribOrt": 3.3,
-  "astOrt": 0.8
+  "ribOrt": 3.5,
+  "astOrt": 1.0
  },
  {
   "id": "794020",

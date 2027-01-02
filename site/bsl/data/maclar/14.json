@@ -49,16 +49,16 @@
    "durum": "canli",
    "ev": "TÜRK TELEKOM",
    "evId": 266030,
-   "evSkor": "61",
+   "evSkor": "63",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "66",
+   "depSkor": "68",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2971323",
    "canliDurum": {
     "periyot": 4,
-    "saat": "07:32",
+    "saat": "06:33",
     "uzatma": false
    }
   },

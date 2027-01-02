@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "36",
+   "evSkor": "37",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
    "depSkor": "30",
@@ -800,10 +800,10 @@
    "ad": "Kevin Yebo",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 5,
+   "vp": 6,
    "saniye": 641,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 0,
    "ast": 1,
    "tc": 0,
@@ -818,8 +818,8 @@
     2
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "778080": {

@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "76",
+   "evSkor": "77",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "71",
@@ -44,7 +44,7 @@
    "fiba": "2971322",
    "canliDurum": {
     "periyot": 4,
-    "saat": "06:18",
+    "saat": "05:57",
     "uzatma": false
    }
   },

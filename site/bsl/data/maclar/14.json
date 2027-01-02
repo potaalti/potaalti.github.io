@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "28",
+   "evSkor": "30",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
    "depSkor": "19",
@@ -30,7 +30,7 @@
    "fiba": "2971321",
    "canliDurum": {
     "periyot": 2,
-    "saat": "07:56",
+    "saat": "07:41",
     "uzatma": false
    }
   },

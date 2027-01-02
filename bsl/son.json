@@ -1,0 +1,21 @@
+{
+ "zaman": "2027-01-02T13:29:59.578Z",
+ "dosya": "2027-01-02T13-29.json",
+ "ozet": "f1740aa550600c699aef8517ed381b8c316993fa23fabf856fce1e3b727a6dbe",
+ "sayilar": {
+  "alinan": 128,
+  "ayar": 9,
+  "bekleme": 150,
+  "hareketler": 155,
+  "istekler": 13,
+  "kadrolar": 16,
+  "lig": 5,
+  "oyuncular": 257,
+  "saat": 144,
+  "sayac": 17,
+  "secimler": 128,
+  "takimlar": 16,
+  "teklifler": 121,
+  "uyeler": 17
+ }
+}

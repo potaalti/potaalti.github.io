@@ -21,7 +21,7 @@
    "durum": "canli",
    "ev": "ESENLER EROKSPOR",
    "evId": 266024,
-   "evSkor": "50",
+   "evSkor": "52",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
    "depSkor": "38",
@@ -30,7 +30,7 @@
    "fiba": "2971321",
    "canliDurum": {
     "periyot": 3,
-    "saat": "06:08",
+    "saat": "05:20",
     "uzatma": false
    }
   },
@@ -749,7 +749,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 12,
-   "saniye": 1070,
+   "saniye": 1118,
    "mac": 1,
    "sayi": 9,
    "rib": 2,
@@ -775,7 +775,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 0,
-   "saniye": 814,
+   "saniye": 862,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -827,7 +827,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 2,
-   "saniye": 1028,
+   "saniye": 1076,
    "mac": 1,
    "sayi": 4,
    "rib": 0,
@@ -852,11 +852,11 @@
    "ad": "Egehan Arna",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 10,
-   "saniye": 1141,
+   "vp": 12,
+   "saniye": 1189,
    "mac": 1,
-   "sayi": 11,
-   "rib": 1,
+   "sayi": 13,
+   "rib": 2,
    "ast": 1,
    "tc": 0,
    "blk": 0,
@@ -867,11 +867,11 @@
    ],
    "sah": [
     4,
-    6
+    7
    ],
    "sa": [
-    0,
-    0
+    2,
+    2
    ]
   },
   "359434": {
@@ -957,7 +957,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 10,
-   "saniye": 963,
+   "saniye": 1011,
    "mac": 1,
    "sayi": 9,
    "rib": 5,
@@ -1061,7 +1061,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -4,
-   "saniye": 1432,
+   "saniye": 1480,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -1086,8 +1086,8 @@
    "ad": "Victor Bailey Jr.",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": -1,
-   "saniye": 832,
+   "vp": -2,
+   "saniye": 880,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1097,11 +1097,11 @@
    "tk": 1,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    1
+    2
    ],
    "sa": [
     0,
@@ -1112,8 +1112,8 @@
    "ad": "John Meeks",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 9,
-   "saniye": 1178,
+   "vp": 8,
+   "saniye": 1226,
    "mac": 1,
    "sayi": 10,
    "rib": 1,
@@ -1127,7 +1127,7 @@
    ],
    "sah": [
     4,
-    8
+    9
    ],
    "sa": [
     0,
@@ -1242,14 +1242,14 @@
    "ad": "Marko Pecarski",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 8,
-   "saniye": 590,
+   "vp": 10,
+   "saniye": 638,
    "mac": 1,
    "sayi": 9,
-   "rib": 1,
+   "rib": 2,
    "ast": 1,
    "tc": 0,
-   "blk": 0,
+   "blk": 1,
    "tk": 1,
    "uc": [
     0,
@@ -1346,11 +1346,11 @@
    "ad": "Mahir Ağva",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 19,
-   "saniye": 917,
+   "vp": 20,
+   "saniye": 965,
    "mac": 1,
    "sayi": 5,
-   "rib": 12,
+   "rib": 13,
    "ast": 7,
    "tc": 0,
    "blk": 1,

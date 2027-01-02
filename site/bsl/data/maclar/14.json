@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "4",
+   "evSkor": "7",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "2",
+   "depSkor": "4",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2971324",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:50",
+    "saat": "06:36",
     "uzatma": false
    }
   },

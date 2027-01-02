@@ -63,16 +63,16 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "4",
+   "evSkor": "7",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "2",
+   "depSkor": "4",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2971324",
    "canliDurum": {
     "periyot": 1,
-    "saat": "07:50",
+    "saat": "06:36",
     "uzatma": false
    }
   },
@@ -2621,10 +2621,10 @@
    "takim": "TOFAŞ",
    "takimId": 265995,
    "vp": 0,
-   "saniye": 129,
+   "saniye": 204,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2635,7 +2635,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2646,14 +2646,14 @@
    "ad": "Terrell Carter Ii",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 4,
-   "saniye": 129,
+   "vp": 5,
+   "saniye": 204,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
    "ast": 0,
    "tc": 1,
-   "blk": 0,
+   "blk": 1,
    "tk": 0,
    "uc": [
     0,
@@ -2672,12 +2672,12 @@
    "ad": "Efe Postel",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 1,
-   "saniye": 129,
+   "vp": 2,
+   "saniye": 204,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
-   "ast": 0,
+   "ast": 1,
    "tc": 0,
    "blk": 0,
    "tk": 0,
@@ -2698,11 +2698,11 @@
    "ad": "Shavar Reynolds Jr.",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 129,
+   "vp": 1,
+   "saniye": 204,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2724,22 +2724,22 @@
    "ad": "Gabe Brown",
    "takim": "TOFAŞ",
    "takimId": 265995,
-   "vp": 0,
-   "saniye": 129,
+   "vp": 2,
+   "saniye": 204,
    "mac": 1,
-   "sayi": 0,
+   "sayi": 3,
    "rib": 0,
    "ast": 0,
    "tc": 0,
    "blk": 0,
    "tk": 0,
    "uc": [
-    0,
-    0
+    1,
+    2
    ],
    "sah": [
-    0,
-    0
+    1,
+    2
    ],
    "sa": [
     0,
@@ -2932,11 +2932,11 @@
    "ad": "Leyton Hammonds",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
-   "saniye": 129,
+   "vp": 4,
+   "saniye": 204,
    "mac": 1,
-   "sayi": 0,
-   "rib": 0,
+   "sayi": 2,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2946,8 +2946,8 @@
     0
    ],
    "sah": [
-    0,
-    0
+    1,
+    1
    ],
    "sa": [
     0,
@@ -2958,8 +2958,8 @@
    "ad": "Will Cummings",
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
-   "vp": 0,
-   "saniye": 129,
+   "vp": -2,
+   "saniye": 204,
    "mac": 1,
    "sayi": 1,
    "rib": 0,
@@ -2969,11 +2969,11 @@
    "tk": 0,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    2
    ],
    "sa": [
     1,
@@ -2985,7 +2985,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": -1,
-   "saniye": 129,
+   "saniye": 204,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -3011,7 +3011,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 0,
-   "saniye": 129,
+   "saniye": 204,
    "mac": 1,
    "sayi": 1,
    "rib": 0,
@@ -3037,7 +3037,7 @@
    "takim": "BURSASPOR BASKETBOL",
    "takimId": 266176,
    "vp": 1,
-   "saniye": 129,
+   "saniye": 204,
    "mac": 1,
    "sayi": 0,
    "rib": 0,

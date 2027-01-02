@@ -30,7 +30,7 @@
    "fiba": "2971321",
    "canliDurum": {
     "periyot": 4,
-    "saat": "04:10",
+    "saat": "03:51",
     "uzatma": false
    }
   },
@@ -749,7 +749,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 20,
-   "saniye": 1719,
+   "saniye": 1738,
    "mac": 1,
    "sayi": 17,
    "rib": 3,
@@ -801,7 +801,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 9,
-   "saniye": 1090,
+   "saniye": 1109,
    "mac": 1,
    "sayi": 10,
    "rib": 0,
@@ -826,11 +826,11 @@
    "ad": "Dallas Moore",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 4,
-   "saniye": 1468,
+   "vp": 5,
+   "saniye": 1487,
    "mac": 1,
    "sayi": 6,
-   "rib": 0,
+   "rib": 1,
    "ast": 3,
    "tc": 1,
    "blk": 0,
@@ -853,7 +853,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 13,
-   "saniye": 1581,
+   "saniye": 1600,
    "mac": 1,
    "sayi": 13,
    "rib": 5,
@@ -956,8 +956,8 @@
    "ad": "Amadou Sow",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 11,
-   "saniye": 1563,
+   "vp": 10,
+   "saniye": 1582,
    "mac": 1,
    "sayi": 11,
    "rib": 7,
@@ -975,7 +975,7 @@
    ],
    "sa": [
     0,
-    2
+    3
    ]
   },
   "351474": {
@@ -1060,8 +1060,8 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 3,
-   "saniye": 2150,
+   "vp": 2,
+   "saniye": 2169,
    "mac": 1,
    "sayi": 4,
    "rib": 2,
@@ -1071,11 +1071,11 @@
    "tk": 4,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     2,
-    8
+    9
    ],
    "sa": [
     0,
@@ -1087,7 +1087,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -1,
-   "saniye": 1002,
+   "saniye": 1021,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -1113,7 +1113,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 15,
-   "saniye": 1896,
+   "saniye": 1915,
    "mac": 1,
    "sayi": 19,
    "rib": 2,
@@ -1243,7 +1243,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 18,
-   "saniye": 1228,
+   "saniye": 1247,
    "mac": 1,
    "sayi": 14,
    "rib": 5,
@@ -1347,7 +1347,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 33,
-   "saniye": 1549,
+   "saniye": 1568,
    "mac": 1,
    "sayi": 14,
    "rib": 16,

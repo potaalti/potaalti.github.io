@@ -35,7 +35,7 @@
    "durum": "canli",
    "ev": "FENERBAHÇE TARFİN",
    "evId": 266025,
-   "evSkor": "86",
+   "evSkor": "88",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
    "depSkor": "75",
@@ -44,7 +44,7 @@
    "fiba": "2971322",
    "canliDurum": {
     "periyot": 4,
-    "saat": "02:57",
+    "saat": "02:23",
     "uzatma": false
    }
   },
@@ -1425,7 +1425,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 1,
-   "saniye": 1502,
+   "saniye": 1536,
    "mac": 1,
    "sayi": 4,
    "rib": 6,
@@ -1450,11 +1450,11 @@
    "ad": "Will Clyburn",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 16,
-   "saniye": 1537,
+   "vp": 17,
+   "saniye": 1571,
    "mac": 1,
    "sayi": 12,
-   "rib": 7,
+   "rib": 8,
    "ast": 2,
    "tc": 0,
    "blk": 0,
@@ -1477,7 +1477,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 6,
-   "saniye": 1376,
+   "saniye": 1410,
    "mac": 1,
    "sayi": 8,
    "rib": 5,
@@ -1502,10 +1502,10 @@
    "ad": "Talen Horton-Tucker",
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
-   "vp": 34,
-   "saniye": 1204,
+   "vp": 36,
+   "saniye": 1238,
    "mac": 1,
-   "sayi": 32,
+   "sayi": 34,
    "rib": 6,
    "ast": 0,
    "tc": 0,
@@ -1516,8 +1516,8 @@
     4
    ],
    "sah": [
-    11,
-    14
+    12,
+    15
    ],
    "sa": [
     7,
@@ -1607,7 +1607,7 @@
    "takim": "FENERBAHÇE TARFİN",
    "takimId": 266025,
    "vp": 5,
-   "saniye": 895,
+   "saniye": 929,
    "mac": 1,
    "sayi": 0,
    "rib": 4,
@@ -1685,7 +1685,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 8,
-   "saniye": 1552,
+   "saniye": 1586,
    "mac": 1,
    "sayi": 8,
    "rib": 3,
@@ -1710,8 +1710,8 @@
    "ad": "Chimezie Metu",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 8,
-   "saniye": 1527,
+   "vp": 7,
+   "saniye": 1561,
    "mac": 1,
    "sayi": 10,
    "rib": 4,
@@ -1721,11 +1721,11 @@
    "tk": 1,
    "uc": [
     1,
-    3
+    4
    ],
    "sah": [
     3,
-    9
+    10
    ],
    "sa": [
     3,
@@ -1789,7 +1789,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 11,
-   "saniye": 1358,
+   "saniye": 1392,
    "mac": 1,
    "sayi": 7,
    "rib": 5,
@@ -1893,7 +1893,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 5,
-   "saniye": 1055,
+   "saniye": 1089,
    "mac": 1,
    "sayi": 9,
    "rib": 4,
@@ -1971,7 +1971,7 @@
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
    "vp": 14,
-   "saniye": 1490,
+   "saniye": 1524,
    "mac": 1,
    "sayi": 14,
    "rib": 4,

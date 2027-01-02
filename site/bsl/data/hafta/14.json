@@ -1164,7 +1164,7 @@
    "ad": "Isaiah Miles",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 0,
+   "vp": -1,
    "saniye": 469,
    "mac": 1,
    "sayi": 2,
@@ -1172,7 +1172,7 @@
    "ast": 0,
    "tc": 0,
    "blk": 0,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     0,
     1

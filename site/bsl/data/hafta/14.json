@@ -58,7 +58,7 @@
    "fiba": "2971323",
    "canliDurum": {
     "periyot": 4,
-    "saat": "00:58",
+    "saat": "00:34",
     "uzatma": false
    }
   },
@@ -2023,7 +2023,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 12,
-   "saniye": 1914,
+   "saniye": 1938,
    "mac": 1,
    "sayi": 11,
    "rib": 7,
@@ -2049,10 +2049,10 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 17,
-   "saniye": 1844,
+   "saniye": 1867,
    "mac": 1,
    "sayi": 12,
-   "rib": 7,
+   "rib": 8,
    "ast": 8,
    "tc": 3,
    "blk": 0,
@@ -2067,7 +2067,7 @@
    ],
    "sa": [
     0,
-    2
+    3
    ]
   },
   "668012": {
@@ -2075,7 +2075,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 13,
-   "saniye": 1601,
+   "saniye": 1625,
    "mac": 1,
    "sayi": 9,
    "rib": 4,
@@ -2179,7 +2179,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 21,
-   "saniye": 1245,
+   "saniye": 1268,
    "mac": 1,
    "sayi": 22,
    "rib": 3,
@@ -2257,7 +2257,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 6,
-   "saniye": 1210,
+   "saniye": 1233,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -2309,7 +2309,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 2,
-   "saniye": 1509,
+   "saniye": 1532,
    "mac": 1,
    "sayi": 11,
    "rib": 2,
@@ -2361,7 +2361,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 10,
-   "saniye": 1482,
+   "saniye": 1505,
    "mac": 1,
    "sayi": 11,
    "rib": 4,
@@ -2386,8 +2386,8 @@
    "ad": "Kenan Sipahi",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 11,
-   "saniye": 1469,
+   "vp": 10,
+   "saniye": 1492,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -2397,11 +2397,11 @@
    "tk": 1,
    "uc": [
     1,
-    2
+    3
    ],
    "sah": [
     2,
-    5
+    6
    ],
    "sa": [
     0,
@@ -2413,7 +2413,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 13,
-   "saniye": 1310,
+   "saniye": 1333,
    "mac": 1,
    "sayi": 6,
    "rib": 8,
@@ -2439,7 +2439,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 24,
-   "saniye": 1503,
+   "saniye": 1526,
    "mac": 1,
    "sayi": 25,
    "rib": 0,

@@ -58,7 +58,7 @@
    "fiba": "2971323",
    "canliDurum": {
     "periyot": 1,
-    "saat": "09:27",
+    "saat": "08:28",
     "uzatma": false
    }
   },
@@ -1996,8 +1996,8 @@
    "ad": "Jalen Blackmon",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": -1,
-   "saniye": 33,
+   "vp": -2,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2007,11 +2007,11 @@
    "tk": 1,
    "uc": [
     0,
-    0
+    1
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2023,7 +2023,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 1,
-   "saniye": 33,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
    "rib": 1,
@@ -2048,11 +2048,11 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 0,
-   "saniye": 33,
+   "vp": 1,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2074,8 +2074,8 @@
    "ad": "Kris Bankston",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 0,
-   "saniye": 33,
+   "vp": -1,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2089,7 +2089,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2101,7 +2101,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 0,
-   "saniye": 33,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2308,8 +2308,8 @@
    "ad": "Malachi Flynn",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 0,
-   "saniye": 33,
+   "vp": -1,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2323,7 +2323,7 @@
    ],
    "sah": [
     0,
-    0
+    1
    ],
    "sa": [
     0,
@@ -2335,7 +2335,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 1,
-   "saniye": 33,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2360,11 +2360,11 @@
    "ad": "Tyler Cavanaugh",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": -1,
-   "saniye": 33,
+   "vp": 0,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
-   "rib": 0,
+   "rib": 1,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2387,7 +2387,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 0,
-   "saniye": 33,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
    "rib": 0,
@@ -2412,11 +2412,11 @@
    "ad": "Luka Mitrovic",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": -1,
-   "saniye": 33,
+   "vp": 0,
+   "saniye": 94,
    "mac": 1,
    "sayi": 0,
-   "rib": 1,
+   "rib": 2,
    "ast": 0,
    "tc": 0,
    "blk": 0,

@@ -52,13 +52,13 @@
    "evSkor": "53",
    "dep": "BAHÇEŞEHİR KOLEJİ",
    "depId": 265991,
-   "depSkor": "59",
+   "depSkor": "62",
    "salon": "Ankara Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2971323",
    "canliDurum": {
     "periyot": 3,
-    "saat": "01:30",
+    "saat": "00:48",
     "uzatma": false
    }
   },
@@ -2023,7 +2023,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 6,
-   "saniye": 1285,
+   "saniye": 1324,
    "mac": 1,
    "sayi": 7,
    "rib": 3,
@@ -2048,8 +2048,8 @@
    "ad": "Doğuş Özdemiroğlu",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 13,
-   "saniye": 1214,
+   "vp": 12,
+   "saniye": 1254,
    "mac": 1,
    "sayi": 6,
    "rib": 7,
@@ -2059,11 +2059,11 @@
    "tk": 2,
    "uc": [
     0,
-    2
+    3
    ],
    "sah": [
     3,
-    7
+    8
    ],
    "sa": [
     0,
@@ -2178,15 +2178,15 @@
    "ad": "Jerrick Harding",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 17,
-   "saniye": 847,
+   "vp": 16,
+   "saniye": 887,
    "mac": 1,
    "sayi": 16,
    "rib": 2,
    "ast": 0,
    "tc": 1,
    "blk": 1,
-   "tk": 0,
+   "tk": 1,
    "uc": [
     3,
     4
@@ -2257,7 +2257,7 @@
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
    "vp": 3,
-   "saniye": 771,
+   "saniye": 811,
    "mac": 1,
    "sayi": 1,
    "rib": 1,
@@ -2282,11 +2282,11 @@
    "ad": "Ismael Bako",
    "takim": "TÜRK TELEKOM",
    "takimId": 266030,
-   "vp": 3,
-   "saniye": 630,
+   "vp": 4,
+   "saniye": 670,
    "mac": 1,
    "sayi": 0,
-   "rib": 4,
+   "rib": 5,
    "ast": 0,
    "tc": 0,
    "blk": 0,
@@ -2335,7 +2335,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 16,
-   "saniye": 912,
+   "saniye": 952,
    "mac": 1,
    "sayi": 9,
    "rib": 2,
@@ -2387,7 +2387,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 8,
-   "saniye": 995,
+   "saniye": 1035,
    "mac": 1,
    "sayi": 5,
    "rib": 2,
@@ -2438,13 +2438,13 @@
    "ad": "Marcquise Reed",
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
-   "vp": 13,
-   "saniye": 873,
+   "vp": 17,
+   "saniye": 913,
    "mac": 1,
-   "sayi": 13,
+   "sayi": 16,
    "rib": 0,
    "ast": 2,
-   "tc": 1,
+   "tc": 2,
    "blk": 0,
    "tk": 0,
    "uc": [
@@ -2452,12 +2452,12 @@
     2
    ],
    "sah": [
-    4,
-    7
+    5,
+    8
    ],
    "sa": [
-    4,
-    4
+    5,
+    5
    ]
   },
   "776935": {
@@ -2517,7 +2517,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 2,
-   "saniye": 637,
+   "saniye": 677,
    "mac": 1,
    "sayi": 2,
    "rib": 4,
@@ -2543,7 +2543,7 @@
    "takim": "BAHÇEŞEHİR KOLEJİ",
    "takimId": 265991,
    "vp": 12,
-   "saniye": 782,
+   "saniye": 822,
    "mac": 1,
    "sayi": 5,
    "rib": 7,

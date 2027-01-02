@@ -30,7 +30,7 @@
    "fiba": "2971321",
    "canliDurum": {
     "periyot": 2,
-    "saat": "00:57",
+    "saat": "00:35",
     "uzatma": false
    }
   },
@@ -749,7 +749,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 9,
-   "saniye": 794,
+   "saniye": 824,
    "mac": 1,
    "sayi": 7,
    "rib": 2,
@@ -775,7 +775,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 1,
-   "saniye": 538,
+   "saniye": 568,
    "mac": 1,
    "sayi": 2,
    "rib": 2,
@@ -853,7 +853,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 7,
-   "saniye": 865,
+   "saniye": 895,
    "mac": 1,
    "sayi": 8,
    "rib": 1,
@@ -957,7 +957,7 @@
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
    "vp": 11,
-   "saniye": 687,
+   "saniye": 717,
    "mac": 1,
    "sayi": 9,
    "rib": 4,
@@ -1008,11 +1008,11 @@
    "ad": "Yunus Emre Sonsırma",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 6,
-   "saniye": 360,
+   "vp": 7,
+   "saniye": 390,
    "mac": 1,
    "sayi": 3,
-   "rib": 0,
+   "rib": 1,
    "ast": 3,
    "tc": 0,
    "blk": 0,
@@ -1060,8 +1060,8 @@
    "ad": "Brae Ivey",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": -1,
-   "saniye": 1156,
+   "vp": -2,
+   "saniye": 1186,
    "mac": 1,
    "sayi": 2,
    "rib": 1,
@@ -1071,11 +1071,11 @@
    "tk": 2,
    "uc": [
     0,
-    1
+    2
    ],
    "sah": [
     1,
-    4
+    5
    ],
    "sa": [
     0,
@@ -1112,8 +1112,8 @@
    "ad": "John Meeks",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 9,
-   "saniye": 902,
+   "vp": 8,
+   "saniye": 932,
    "mac": 1,
    "sayi": 10,
    "rib": 0,
@@ -1123,11 +1123,11 @@
    "tk": 0,
    "uc": [
     2,
-    4
+    5
    ],
    "sah": [
     4,
-    7
+    8
    ],
    "sa": [
     0,
@@ -1139,7 +1139,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": 1,
-   "saniye": 471,
+   "saniye": 501,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1165,7 +1165,7 @@
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
    "vp": -1,
-   "saniye": 657,
+   "saniye": 687,
    "mac": 1,
    "sayi": 2,
    "rib": 0,
@@ -1294,11 +1294,11 @@
    "ad": "Ty  Brewer",
    "takim": "YUKATEL DENİZLİ BASKET",
    "takimId": 266028,
-   "vp": 7,
-   "saniye": 627,
+   "vp": 8,
+   "saniye": 657,
    "mac": 1,
    "sayi": 5,
-   "rib": 2,
+   "rib": 3,
    "ast": 1,
    "tc": 1,
    "blk": 1,

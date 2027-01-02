@@ -1762,10 +1762,10 @@
    "ad": "Nikola Ivanovic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 1,
+   "vp": 2,
    "saniye": 476,
    "mac": 1,
-   "sayi": 3,
+   "sayi": 4,
    "rib": 0,
    "ast": 0,
    "tc": 0,
@@ -1780,8 +1780,8 @@
     3
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "500054": {

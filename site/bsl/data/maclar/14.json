@@ -63,7 +63,7 @@
    "durum": "canli",
    "ev": "TOFAŞ",
    "evId": 265995,
-   "evSkor": "8",
+   "evSkor": "10",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
    "depSkor": "10",
@@ -72,7 +72,7 @@
    "fiba": "2971324",
    "canliDurum": {
     "periyot": 1,
-    "saat": "04:54",
+    "saat": "04:14",
     "uzatma": false
    }
   },

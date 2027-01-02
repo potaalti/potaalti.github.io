@@ -38,7 +38,7 @@
    "evSkor": "66",
    "dep": "GALATASARAY MCT TECHNIC",
    "depId": 266026,
-   "depSkor": "63",
+   "depSkor": "64",
    "salon": "Ülker Spor ve Etkinlik Salonu",
    "yayin": "beINSports",
    "fiba": "2971322",
@@ -1892,10 +1892,10 @@
    "ad": "Alen Smailagic",
    "takim": "GALATASARAY MCT TECHNIC",
    "takimId": 266026,
-   "vp": 1,
+   "vp": 2,
    "saniye": 707,
    "mac": 1,
-   "sayi": 5,
+   "sayi": 6,
    "rib": 2,
    "ast": 0,
    "tc": 0,
@@ -1910,8 +1910,8 @@
     6
    ],
    "sa": [
-    0,
-    0
+    1,
+    1
    ]
   },
   "363559": {

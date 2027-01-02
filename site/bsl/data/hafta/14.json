@@ -30,7 +30,7 @@
    "fiba": "2971321",
    "canliDurum": {
     "periyot": 2,
-    "saat": "07:10",
+    "saat": "06:57",
     "uzatma": false
    }
   },
@@ -878,7 +878,7 @@
    "ad": "Errick Mccollum",
    "takim": "ESENLER EROKSPOR",
    "takimId": 266024,
-   "vp": 4,
+   "vp": 3,
    "saniye": 254,
    "mac": 1,
    "sayi": 2,
@@ -893,7 +893,7 @@
    ],
    "sah": [
     1,
-    2
+    3
    ],
    "sa": [
     0,

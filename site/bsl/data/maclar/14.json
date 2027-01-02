@@ -66,13 +66,13 @@
    "evSkor": "0",
    "dep": "BURSASPOR BASKETBOL",
    "depId": 266176,
-   "depSkor": "0",
+   "depSkor": "1",
    "salon": "Tofaş Spor Salonu",
    "yayin": "beINSports",
    "fiba": "2971324",
    "canliDurum": {
     "periyot": 1,
-    "saat": "09:59",
+    "saat": "09:37",
     "uzatma": false
    }
   },

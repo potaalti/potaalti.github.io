@@ -24,7 +24,7 @@
    "evSkor": "79",
    "dep": "YUKATEL DENİZLİ BASKET",
    "depId": 266028,
-   "depSkor": "71",
+   "depSkor": "72",
    "salon": "Beşiktaş Akatlar Spor Kompleksi",
    "yayin": "beINSports",
    "fiba": "2971321",
@@ -1063,7 +1063,7 @@
    "vp": 3,
    "saniye": 2283,
    "mac": 1,
-   "sayi": 4,
+   "sayi": 5,
    "rib": 2,
    "ast": 6,
    "tc": 2,
@@ -1078,8 +1078,8 @@
     9
    ],
    "sa": [
-    0,
-    0
+    1,
+    2
    ]
   },
   "779010": {
